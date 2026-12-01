@@ -7,6 +7,7 @@
 -- verfügbaren Bestand hat (gleiche Rechnung wie für den Shop: eigene Lager ohne Messe minus offene
 -- Reservierungen), gebündelt EINE Mail je E-Mail-Adresse und Shop. Danach status = 'benachrichtigt'.
 -- Bestellvorschläge zeigen die Zahl der offenen Wünsche je Artikel.
+-- Datenschutz: E-Mail wird nach dem Versand / beim Entfernen / nach 12 Monaten ohne Wiederkehr geleert (email_enc = '').
 --
 -- E-Mail verschlüsselt wie bei Kunden/Newsletter (Encryption::encrypt + HMAC-Hash zum Bündeln/Suchen).
 -- Ohne Double-Opt-in (Jacky 2026-12-01): einmalige Benachrichtigung, Pflicht-Häkchen im Formular,

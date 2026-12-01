@@ -127,6 +127,11 @@ class VerfuegbarWunschService
         $ausgabe ??= fn(string $z) => null;
         $ergebnis = ['mails' => 0, 'wuensche' => 0, 'fehler' => 0];
 
+        // Aufbewahrung: Anmeldungen, deren Artikel 12 Monate nicht wiederkam, löschen (Adresse weg, Zeile bleibt für die Statistik)
+        $alt = $this->db->exec("UPDATE verfuegbar_wuensche SET status = 'entfernt', email_enc = '', email_hash = ''
+                                 WHERE status = 'offen' AND angemeldet_am < NOW() - INTERVAL 12 MONTH");
+        if ($alt) $ausgabe("Wieder verfügbar: $alt Anmeldung(en) älter als 12 Monate gelöscht.");
+
         // Welche Artikel mit offenen Wünschen sind wieder verfügbar? (je Artikel nur einmal rechnen)
         $artikel = $this->db->query("
             SELECT DISTINCT w.artikel_id
@@ -163,7 +168,8 @@ class VerfuegbarWunschService
         }
 
         $shops = $this->db->query("SELECT id, name, wc_url FROM shops")->fetchAll(PDO::FETCH_UNIQUE | PDO::FETCH_ASSOC);
-        $markiere = $this->db->prepare("UPDATE verfuegbar_wuensche SET status = 'benachrichtigt', benachrichtigt_am = NOW() WHERE id = ? AND status = 'offen'");
+        // Nach dem Versand wird die E-Mail-Adresse gelöscht (Datenschutzerklärung: nur für diese eine Benachrichtigung)
+        $markiere = $this->db->prepare("UPDATE verfuegbar_wuensche SET status = 'benachrichtigt', benachrichtigt_am = NOW(), email_enc = '', email_hash = '' WHERE id = ? AND status = 'offen'");
 
         foreach ($gruppen as $zeilen) {
             $shopId = (int)$zeilen[0]['shop_id'];
@@ -262,7 +268,7 @@ class VerfuegbarWunschService
         $stmt->execute([$artikelId, $status]);
         $zeilen = $stmt->fetchAll(PDO::FETCH_ASSOC);
         foreach ($zeilen as &$z) {
-            $z['email'] = Encryption::decrypt($z['email_enc']);
+            $z['email'] = $z['email_enc'] !== '' ? Encryption::decrypt($z['email_enc']) : '— (nach Versand gelöscht)';
             unset($z['email_enc']);
         }
         unset($z);
@@ -272,7 +278,7 @@ class VerfuegbarWunschService
     /** Wunsch von Hand entfernen (z. B. Kunde hat angerufen, Artikel kommt nie wieder). */
     public function entfernen(int $wunschId, int $benutzerId): bool
     {
-        $stmt = $this->db->prepare("UPDATE verfuegbar_wuensche SET status = 'entfernt' WHERE id = ? AND status = 'offen'");
+        $stmt = $this->db->prepare("UPDATE verfuegbar_wuensche SET status = 'entfernt', email_enc = '', email_hash = '' WHERE id = ? AND status = 'offen'");
         $stmt->execute([$wunschId]);
         if ($stmt->rowCount()) {
             Logger::log('shop.verfuegbar_entfernt', 'verfuegbar_wuensche', $wunschId, [], $benutzerId);
