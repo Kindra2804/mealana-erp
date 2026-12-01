@@ -229,6 +229,18 @@ Solche Anträge sammelt **Verkauf → Widerrufe** (Zähler im Menü und Hinweis 
 
 ---
 
+
+## Wartelisten – „Benachrichtigen, wenn wieder verfügbar“
+
+Ist ein Artikel oder eine Farbe im Shop ausverkauft (kein Auslaufartikel, kein Überverkauf), können sich Kunden unter „Nicht vorrätig“ mit ihrer E-Mail-Adresse eintragen.
+
+1. Das ERP holt die Anmeldungen alle 15 Minuten aus den Shops (dort werden sie gelöscht) → **Verkauf → 🔔 Wartelisten** (Zahl im Menü = Artikel mit Wartenden).
+2. **Täglich 07:00** prüft das ERP, welche Artikel wieder verfügbar sind: Bestand der eigenen Lager ohne Messe minus Reservierungen. Eine Lieferung, die schon komplett verkauft/reserviert ist, löst keine Mail aus.
+3. Je E-Mail-Adresse und Shop geht **eine** Mail mit allen wieder lieferbaren Artikeln (Bild + Link). Danach steht die Anmeldung unter „Bereits benachrichtigt“.
+
+Die **Bestellvorschläge** zeigen „🔔 x warten“ (oben) und schlagen mindestens so viele Stück vor, wie Kunden warten. Einzelne Anmeldungen: „Anmeldungen zeigen“ → ✕.
+
+**Voraussetzungen je Shop:** NAHTLOS Connector ab 1.10.0 · WooCommerce → Einstellungen → Produkte → Lager: „Nicht vorrätige Artikel im Katalog ausblenden“ **aus** · Windows-Aufgabe `cron/verfuegbar_benachrichtigen.php` täglich 07:00.
 ## Mahnwesen
 
 Der Cronjob `cron/mahnwesen.php` läuft täglich.

@@ -139,6 +139,7 @@
 - [WooCommerce Sync Design](db_design_entscheidungen.md) — Kategorie-Sync, Kanal-Chips (+ DB-Design allgemein)
 - [Shop-Theme/UX](project_shop_theme.md) — Swatch-Scroll-Fix wartet auf Babsi, Theme-Kauf pausiert
 - [🛍️ Shop-Anzeige Merkmale/Pflege/Sale](project_shop_anzeige_merkmale.md) — 2026-11-26 geplant: Merkmale als Woo-Filter, Pflege-Box + Badges im Plugin, Sale-% + „Alter Preis“; zuerst SOW
+- [🔔 Wieder-verfügbar-Benachrichtigung](project_wieder_verfuegbar_benachrichtigung.md) — ✅ 2026-12-01 gebaut (Migr. 267 → nächste 268, Connector 1.10.0, Cron 07:00 gebündelt, Wartelisten + Bestellvorschläge); offen: Shop-Test, Woo „ausblenden“ aus, Live 1.0.32
 - [Hersteller-Shop-Filter + GPSR](project_hersteller_shop_filter.md) — Attribut fertig, GPSR offen
 - [Google Shopping + Search Console](project_google_shopping_search_console.md) — Plan 2026-11-15; ERP→Woo GTIN/Yoast/Alt gebaut (1.0.19), Search Console + Merchant Center (SOW zuerst) offen, …
 - [Kundendatenbank Design](project_kundendatenbank.md) — AES-256-GCM, DSGVO

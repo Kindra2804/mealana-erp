@@ -209,6 +209,7 @@ require_once __DIR__ . '/includes/shell_top.php';
             <a href="#einkauf">Einkauf & Bestellungen</a>
             <a href="#verkauf">Aufträge & Verkauf</a>
             <a href="#zahlungseingaenge" class="sub">↳ Zahlungseingänge (Kontencheck)</a>
+            <a href="#wartelisten" class="sub">↳ Wartelisten (wieder verfügbar)</a>
             <a href="#mahnwesen" class="sub">↳ Mahnwesen</a>
             <a href="#haendler" class="sub">↳ Händler-Außenlager</a>
             <a href="#dropshipping" class="sub">↳ Dropshipping (Strecke)</a>
@@ -662,6 +663,14 @@ require_once __DIR__ . '/includes/shell_top.php';
             <div class="ba-step"><div class="ba-step-nr">5</div><div>Am Ende „Heute von dir gebucht“ mit der Summe am Kontoauszug vergleichen</div></div>
             <div class="ba-hint">💡 Kleinerer Betrag = Teilzahlung, der Rest bleibt in der Liste. Größerer Betrag → Rückfrage „Überzahlung“. Auszug von gestern? Oben „Buchungsdatum vorbelegen“ ändern. Fällig = älteste Rechnung, ohne Rechnung Bestelldatum + 14 Tage. Sortierung nach Fälligkeit, Bestellung, Zahlart oder Betrag; Chips filtern nach Zahlart oder „überfällig“. Tasten: ↑ ↓ Zeile wechseln, Esc zurück zur Suche.</div>
             <div class="ba-warn">⚠ Nicht in der Liste: Kassen-Aufträge, Bar/Karte bei Abholung, PayPal-Bestellungen aus dem Shop (kommen bezahlt an), JTL-Archiv. Während der 8 Sekunden die Seite nicht schließen — sonst wird diese Zahlung nicht gebucht (der Browser warnt).</div>
+
+            <h3 id="wartelisten">Wartelisten – „Benachrichtigen, wenn wieder verfügbar“ <span class="ba-badge ba-badge-fertig">Fertig</span></h3>
+            <p>Ist ein Artikel oder eine Farbe im Shop ausverkauft, können sich Kunden unter „Nicht vorrätig“ mit ihrer E-Mail-Adresse eintragen. Gilt nur für Artikel, die wiederkommen: Auslaufartikel verschwinden bei Bestand 0 aus dem Shop, bei „Überverkauf erlaubt“ kann man ohnehin bestellen.</p>
+            <div class="ba-step"><div class="ba-step-nr">1</div><div>Die Anmeldungen holt das ERP alle 15 Minuten aus den Shops (dort werden sie gelöscht) → Verkauf → <strong>🔔 Wartelisten</strong> (Zahl im Menü = Artikel mit Wartenden)</div></div>
+            <div class="ba-step"><div class="ba-step-nr">2</div><div><strong>Täglich 07:00</strong> prüft das ERP, welche Artikel wieder verfügbar sind (Bestand der eigenen Lager ohne Messe, minus Reservierungen – eine schon verkaufte Lieferung zählt also nicht)</div></div>
+            <div class="ba-step"><div class="ba-step-nr">3</div><div>Je E-Mail-Adresse und Shop geht <strong>eine</strong> Mail mit allen wieder lieferbaren Artikeln raus (Bild + Link). Danach steht die Anmeldung unter „Bereits benachrichtigt“</div></div>
+            <div class="ba-hint">💡 Die <strong>Bestellvorschläge</strong> zeigen „🔔 x warten“ (oben in der Liste) und schlagen mindestens so viele Stück vor, wie Kunden warten. Einzelne Anmeldungen kann man unter „Anmeldungen zeigen“ mit ✕ entfernen (z. B. Kunde hat angerufen).</div>
+            <div class="ba-warn">⚠ Voraussetzungen je Shop: NAHTLOS Connector ab 1.10.0 · WooCommerce → Einstellungen → Produkte → Lager: „Nicht vorrätige Artikel im Katalog ausblenden“ <strong>aus</strong> · Windows-Aufgabe <code>cron/verfuegbar_benachrichtigen.php</code> täglich 07:00.</div>
 
             <h3 id="mahnwesen">Mahnwesen <span class="ba-badge ba-badge-fertig">Fertig</span></h3>
             <p>Der Cronjob läuft täglich.</p>
