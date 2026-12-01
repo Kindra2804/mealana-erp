@@ -71,19 +71,22 @@ add_filter('woocommerce_get_stock_html', function ($html, $produkt) {
     $ds   = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
     $text = nahtlos_vw_zustimmungstext();
     ob_start(); ?>
-    <form class="nahtlos-vw" id="<?php echo esc_attr($id); ?>" data-produkt="<?php echo (int)$produkt->get_id(); ?>"
+    <?php /* Bewusst KEIN <form>: bei Varianten setzt Woo diese Anzeige IN das Warenkorb-Formular ein,
+             ein verschachteltes <form> wirft der Browser weg (1.10.0-Fehler). Darum div + eigener Knopf,
+             Felder ohne name/required (sonst würden sie mit dem Warenkorb-Formular abgeschickt/blockieren). */ ?>
+    <div class="nahtlos-vw" id="<?php echo esc_attr($id); ?>" data-produkt="<?php echo (int)$produkt->get_id(); ?>"
           data-ziel="<?php echo esc_url(rest_url('nahtlos/v1/verfuegbar/anmelden')); ?>">
         <div class="nvw-titel">🔔 Benachrichtige mich, wenn der Artikel wieder verfügbar ist</div>
         <div class="nvw-zeile">
-            <input type="email" name="email" placeholder="E-Mail-Adresse" required autocomplete="email" maxlength="200">
-            <button type="submit" class="button wp-element-button">Benachrichtigen</button>
+            <input type="email" class="nvw-email" placeholder="E-Mail-Adresse" autocomplete="email" maxlength="200">
+            <button type="button" class="button wp-element-button nvw-knopf">Benachrichtigen</button>
         </div>
-        <div class="nvw-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-        <label class="nvw-ok"><input type="checkbox" name="zustimmung" required>
+        <div class="nvw-hp" aria-hidden="true"><input type="text" class="nvw-website" tabindex="-1" autocomplete="off"></div>
+        <label class="nvw-ok"><input type="checkbox" class="nvw-zustimmung">
             <span><?php echo esc_html($text); ?><?php if ($ds): ?> Mehr in der <a href="<?php echo esc_url($ds); ?>" target="_blank">Datenschutzerklärung</a>.<?php endif; ?></span>
         </label>
         <div class="nvw-meldung" role="status"></div>
-    </form>
+    </div>
     <?php
     return $html . ob_get_clean();
 }, 20, 2);
@@ -107,27 +110,40 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('nahtlos-vw');
     // Delegiert: das Formular einer Variante wird erst nach der Farbauswahl eingesetzt
     wp_add_inline_script('nahtlos-vw', <<<'JS'
-document.addEventListener('submit', function (e) {
-    var f = e.target.closest ? e.target.closest('form.nahtlos-vw') : null;
-    if (!f) return;
-    e.preventDefault();
-    var m = f.querySelector('.nvw-meldung'), b = f.querySelector('button');
+function nahtlosVwSenden(f) {
+    var m = f.querySelector('.nvw-meldung'), b = f.querySelector('.nvw-knopf'),
+        email = f.querySelector('.nvw-email'), ok = f.querySelector('.nvw-zustimmung');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        m.className = 'nvw-meldung fehler'; m.textContent = 'Bitte eine gültige E-Mail-Adresse eingeben.'; email.focus(); return;
+    }
+    if (!ok.checked) { m.className = 'nvw-meldung fehler'; m.textContent = 'Bitte das Häkchen setzen.'; return; }
     m.className = 'nvw-meldung'; m.textContent = '…'; b.disabled = true;
     fetch(f.dataset.ziel, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ produkt: parseInt(f.dataset.produkt, 10), email: f.email.value,
-                               zustimmung: f.zustimmung.checked, website: f.website.value })
+        body: JSON.stringify({ produkt: parseInt(f.dataset.produkt, 10), email: email.value.trim(),
+                               zustimmung: ok.checked, website: f.querySelector('.nvw-website').value })
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (x.ok) {
             m.className = 'nvw-meldung ok';
             m.textContent = 'Danke! Wir schicken dir eine E-Mail, sobald der Artikel wieder da ist.';
-            f.email.disabled = true; f.zustimmung.disabled = true;
+            email.disabled = true; ok.disabled = true;
         } else {
             m.className = 'nvw-meldung fehler'; m.textContent = (x.d && x.d.message) || 'Das hat leider nicht geklappt.'; b.disabled = false;
         }
       })
       .catch(function () { m.className = 'nvw-meldung fehler'; m.textContent = 'Keine Verbindung – bitte später nochmal versuchen.'; b.disabled = false; });
+}
+// Delegiert: bei Varianten wird der Kasten erst nach der Farbauswahl eingesetzt
+document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.nahtlos-vw .nvw-knopf') : null;
+    if (b) { e.preventDefault(); nahtlosVwSenden(b.closest('.nahtlos-vw')); }
+});
+// Enter im E-Mail-Feld: nicht das Warenkorb-Formular abschicken, sondern uns
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('nvw-email')) {
+        e.preventDefault(); nahtlosVwSenden(e.target.closest('.nahtlos-vw'));
+    }
 });
 JS);
 });

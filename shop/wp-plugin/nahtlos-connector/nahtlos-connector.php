@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NAHTLOS Connector
  * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP).
- * Version:           1.10.0
+ * Version:           1.10.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            MEALANA KG
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') || exit;
 
-const NAHTLOS_VERSION = '1.10.0';
+const NAHTLOS_VERSION = '1.10.1';
 const NAHTLOS_OPTION_SLIDER = 'nahtlos_slider';
 
 // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise) – eigene Datei, Rechenkern = Kopie aus dem ERP
@@ -37,7 +37,7 @@ require_once __DIR__ . '/includes/mengen-aktionen.php';
 require_once __DIR__ . '/includes/newsletter.php';   // [nahtlos_newsletter] Anmeldeformular (1.8.0)
 require_once __DIR__ . '/includes/pflege-auszeichnung.php';   // Pflege-Box + GOTS/BIO-Badges (1.9.0)
 require_once __DIR__ . '/includes/sale-anzeige.php';          // SALE 36% + „Alter Preis“ (1.9.0)
-require_once __DIR__ . '/includes/verfuegbar.php';            // „Benachrichtigen, wenn wieder verfügbar“ (1.10.0)
+require_once __DIR__ . '/includes/verfuegbar.php';            // „Benachrichtigen, wenn wieder verfügbar“ (1.10.0, 1.10.1 ohne verschachteltes form)
 
 // ── REST-Schnittstelle für das ERP ─────────────────────────────────────────
 
