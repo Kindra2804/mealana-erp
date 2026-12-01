@@ -51,7 +51,14 @@ class BelegBilder
      */
     public static function anreichern(array $positionen, string $typ): array
     {
-        if (!self::aktiv($typ) || !$positionen) return $positionen;
+        if (!self::aktiv($typ)) return $positionen;
+        return self::immerAnreichern($positionen);
+    }
+
+    /** Wie anreichern(), aber ohne Einstellung -- Mails, die vom Bild leben („Wieder verfügbar“). */
+    public static function immerAnreichern(array $positionen): array
+    {
+        if (!$positionen) return $positionen;
 
         $ids = array_values(array_unique(array_filter(array_map(fn($p) => (int)($p['artikel_id'] ?? 0), $positionen))));
         $bilder = self::hauptbilder($ids);

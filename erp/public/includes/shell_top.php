@@ -80,6 +80,11 @@ $sidebarItems = match ($activeModule ?? '') {
              ? (int)Database::getInstance()->query("SELECT (SELECT COALESCE(SUM(widerrufe_ungeklaert), 0) FROM shops WHERE ist_aktiv = 1)
                                                          + (SELECT COUNT(*) FROM auftraege WHERE widerruf_status = 'beantragt')")->fetchColumn()
              : 0],
+        // Badge = Artikel mit offenen „Benachrichtigen, wenn wieder verfügbar“-Wünschen (Migration 267)
+        ['icon' => '🔔', 'label' => 'Wartelisten',         'href' => BASE_PATH . '/auftraege/wartelisten.php',
+         'badge' => ($activeModule ?? '') === 'verkauf'
+             ? (int)Database::getInstance()->query("SELECT COUNT(DISTINCT artikel_id) FROM verfuegbar_wuensche WHERE status = 'offen'")->fetchColumn()
+             : 0],
         ['icon' => '🎁', 'label' => 'Gutscheine',         'href' => BASE_PATH . '/gutscheine/liste.php'],
         ['icon' => '🏬', 'label' => 'Händler',            'href' => BASE_PATH . '/haendler/liste.php'],
     ],

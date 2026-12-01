@@ -1,0 +1,52 @@
+{#
+  „Wieder lieferbar“ (Migration 267) — gebündelt: alle Artikel, auf die diese Adresse in diesem Shop
+  gewartet hat und die jetzt wieder verfügbar sind. Variablen: positionen[{bezeichnung, url, bild_base64}], shop_url.
+  Einmalige Mail: danach ist die Anmeldung erledigt (kein Abmelde-Link nötig).
+#}
+{% extends "mails/basis_layout.html.twig" %}
+
+{% block inhalt %}
+
+<p>Guten Tag,</p>
+
+<div class="success">
+    🔔 <strong>{% if positionen|length == 1 %}Der Artikel, auf den Sie gewartet haben, ist wieder lieferbar!{% else %}Die Artikel, auf die Sie gewartet haben, sind wieder lieferbar!{% endif %}</strong>
+</div>
+
+<p>Sie hatten uns gebeten, Ihnen Bescheid zu geben — hier {% if positionen|length == 1 %}ist er{% else %}sind sie{% endif %}:</p>
+
+<table class="table" style="width:100%">
+    <tbody>
+    {% for pos in positionen %}
+    <tr>
+        <td style="padding:8px 10px;font-size:14px;vertical-align:middle">
+            {% include "mails/_artikelbild.html.twig" %}
+            <a href="{{ pos.url }}" style="color:#2c3e50;font-weight:600;text-decoration:none;line-height:48px">{{ pos.bezeichnung }}</a>
+        </td>
+        <td style="padding:8px 10px;text-align:right;vertical-align:middle;white-space:nowrap">
+            <a href="{{ pos.url }}" style="font-size:13px">Zum Artikel →</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<p style="font-size:13px;color:#555;margin-top:16px">
+    Bitte beachten Sie: Wir können die Ware nicht für Sie zurücklegen — wer zuerst bestellt, bekommt sie.
+</p>
+
+{% if shop_url %}
+<p><a class="btn" href="{{ shop_url }}">Zum Shop</a></p>
+{% endif %}
+
+<p style="font-size:13px;margin-top:20px">
+    Viel Freude beim Stöbern!<br>
+    Ihr {{ marke }}-Team
+</p>
+
+<p style="font-size:11px;color:#999;margin-top:18px">
+    Sie erhalten diese Nachricht einmalig, weil Sie sich im Shop für eine Benachrichtigung zu
+    {% if positionen|length == 1 %}diesem Artikel{% else %}diesen Artikeln{% endif %} eingetragen haben. Ihre Anmeldung ist damit erledigt.
+</p>
+
+{% endblock %}

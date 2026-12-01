@@ -355,6 +355,8 @@ final class Zugriffsregeln
             'stornieren.php'            => 'auftraege.stornieren',
             'mahnung_manuell_ajax.php'  => 'auftraege.bearbeiten',
             'mahnwesen.php'             => 'auftraege.anzeigen',
+            'wartelisten.php'           => 'auftraege.anzeigen',
+            'warteliste_aktion.php'     => 'auftraege.bearbeiten',
             'mahnwesen_aktion.php'      => 'auftraege.bearbeiten',
             'dropshipping_aktion.php'   => 'auftraege.bearbeiten',
         ],

@@ -30,6 +30,7 @@ require_once __DIR__ . '/../src/modules/shop/ShopSyncRepository.php';
 require_once __DIR__ . '/../src/modules/shop/ShopSyncService.php';
 require_once __DIR__ . '/../src/modules/shop/ShopBestellungSyncService.php';
 require_once __DIR__ . '/../src/modules/shop/WiderrufService.php';
+require_once __DIR__ . '/../src/modules/shop/VerfuegbarWunschService.php';
 require_once __DIR__ . '/../src/modules/gutscheine/GutscheinService.php';
 
 $jarvisId = (int)Database::getInstance()
@@ -40,6 +41,7 @@ $repo             = new ShopSyncRepository();
 $artikelSync      = new ShopSyncService();
 $bestellungSync   = new ShopBestellungSyncService();
 $widerrufService  = new WiderrufService();
+$verfuegbarService = new VerfuegbarWunschService();
 $gutscheinService = new GutscheinService();
 
 // Lizenz: ohne Modul Shop kein Abgleich, sonst nur so viele Shops wie lizenziert (älteste zuerst)
@@ -130,6 +132,20 @@ foreach ($repo->findAktiveShops() as $shop) {
     $ungeklaert = $widerrufService->zaehleUngeklaerte($shop);
     if ($ungeklaert) {
         echo "[{$shop['slug']}] Widerrufe ohne Zuordnung: {$ungeklaert}\n";
+    }
+
+    // „Benachrichtigen, wenn wieder verfügbar“: Anmeldungen abholen (Plugin >= 1.10.0, sonst still übersprungen).
+    // Verschickt wird nur einmal täglich (cron/verfuegbar_benachrichtigen.php, 07:00).
+    try {
+        $vw = $verfuegbarService->abholen($shop, $jarvisId);
+        if ($vw && ($vw['neu'] || $vw['unbekannt'])) {
+            echo "[{$shop['slug']}] Wieder-verfügbar-Anmeldungen: {$vw['neu']} neu, {$vw['doppelt']} doppelt, {$vw['unbekannt']} ohne Artikel
+";
+        }
+    } catch (Throwable $e) {
+        Logger::log('shop.cron_fehler', 'shops', (int)$shop['id'], [
+            'richtung' => 'verfuegbar', 'shop' => $shop['slug'], 'fehler' => $e->getMessage(),
+        ], $jarvisId, 'error');
     }
 
     // ERP → Shop: Zahlungs-/Versandstand melden (z.B. am Packplatz versendet, an der

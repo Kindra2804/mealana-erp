@@ -329,7 +329,8 @@ class BestellungRepository
 
     /**
      * Bestellvorschläge: Alle aktiven Nicht-Vater-Artikel die unter Meldebestand
-     * ODER in Unterdeckung (verfügbar < 0) sind, mit Standard-Lieferant-Infos.
+     * ODER in Unterdeckung (verfügbar < 0) sind ODER auf die mehr Kunden warten, als verfügbar ist
+     * (Wartelisten, Migration 267 -- stehen oben), mit Standard-Lieferant-Infos.
      */
     public function findBestellvorschlaege(): array
     {
@@ -347,6 +348,8 @@ class BestellungRepository
                     (SELECT SUM(r.menge) FROM reservierungen r WHERE r.artikel_id = a.id AND r.status = 'offen'),
                     0
                 )                  AS reserviert,
+                -- Kunden, die im Shop auf „Benachrichtigen, wenn wieder verfügbar“ gedrückt haben (Migration 267)
+                (SELECT COUNT(*) FROM verfuegbar_wuensche vw WHERE vw.artikel_id = a.id AND vw.status = 'offen') AS wartend,
                 al.lieferant_id    AS std_lieferant_id,
                 l.name             AS std_lieferant_name,
                 COALESCE(al.vpe_menge, 1) AS vpe_menge,
@@ -358,7 +361,8 @@ class BestellungRepository
             HAVING
                 (a.meldebestand IS NOT NULL AND a.meldebestand > 0 AND gesamtbestand <= a.meldebestand)
                 OR (gesamtbestand - reserviert) < 0
-            ORDER BY a.name
+                OR (wartend > 0 AND (gesamtbestand - reserviert) < wartend)
+            ORDER BY wartend > 0 DESC, a.name
         ");
         return $stmt->fetchAll();
     }

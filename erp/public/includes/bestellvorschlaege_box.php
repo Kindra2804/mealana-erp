@@ -22,7 +22,7 @@ $mode = $mode ?? 'liste';
     <summary style="cursor:pointer;padding:10px 14px;background:#fff8e1;border:1px solid #f59e0b;border-radius:4px;font-weight:600;font-size:13px;list-style:none;display:flex;align-items:center;gap:8px;user-select:none">
         <span>⚠ Bestellvorschläge</span>
         <span style="background:#f59e0b;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600"><?= count($vorschlaege) ?></span>
-        <span style="margin-left:auto;font-size:11px;font-weight:400;color:var(--color-text-muted)">unter Meldebestand / Unterdeckung</span>
+        <span style="margin-left:auto;font-size:11px;font-weight:400;color:var(--color-text-muted)">unter Meldebestand / Unterdeckung / Kunden warten</span>
     </summary>
     <div style="border:1px solid #f59e0b;border-top:none;border-radius:0 0 4px 4px;background:#fff;overflow:hidden">
         <table class="erp-table" style="margin:0">
@@ -47,6 +47,9 @@ $mode = $mode ?? 'liste';
                 $bedarf = 0;
                 if ($verf < 0) $bedarf = (int)ceil(abs($verf));
                 if ($melde !== null && $verf < $melde) $bedarf = max($bedarf, (int)ceil($melde - $verf));
+                // Wartende Kunden (Shop „Benachrichtigen, wenn wieder verfügbar“): mindestens 1 Stück je Kunde
+                $wartend = (int)($v['wartend'] ?? 0);
+                if ($wartend > 0 && $verf < $wartend) $bedarf = max($bedarf, (int)ceil($wartend - $verf));
 
                 $vpe      = max(1, (int)($v['vpe_menge'] ?? 1));
                 $anzVpe   = (int)ceil($bedarf / $vpe);
@@ -64,7 +67,11 @@ $mode = $mode ?? 'liste';
                 <tr data-std-lieferant="<?= $stdLiefId ?>">
                     <td>
                         <div style="font-size:13px;font-weight:500"><?= htmlspecialchars($v['artikel_name']) ?></div>
-                        <div style="font-size:11px;color:var(--color-text-muted)"><?= htmlspecialchars($v['artikelnummer']) ?></div>
+                        <div style="font-size:11px;color:var(--color-text-muted)"><?= htmlspecialchars($v['artikelnummer']) ?>
+                            <?php if ($wartend > 0): ?>
+                                · <a href="<?= BASE_PATH ?>/auftraege/wartelisten.php" style="color:#2563eb;font-weight:600;text-decoration:none" title="Kunden warten im Shop auf diesen Artikel">🔔 <?= $wartend ?> <?= $wartend === 1 ? 'wartet' : 'warten' ?></a>
+                            <?php endif; ?>
+                        </div>
                     </td>
                     <td style="text-align:right;line-height:1.7;font-size:12px"><?= $bestandHtml ?></td>
                     <td style="text-align:right;color:var(--color-text-muted);font-size:12px">
