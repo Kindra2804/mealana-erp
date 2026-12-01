@@ -113,9 +113,11 @@ require_once __DIR__ . '/shell_top.php';
   </div>
 
   <div class="ks-card">
-    <div class="ks-card-title">2 — Artikel scannen</div>
-    <div style="display:flex;gap:10px">
-      <input type="text" id="msv-scan" class="ks-input" placeholder="EAN / Artikelnummer scannen oder eingeben" autofocus>
+    <div class="ks-card-title">2 — Artikel scannen oder suchen</div>
+    <div style="position:relative">
+      <input type="text" id="msv-scan" class="ks-input" placeholder="EAN / Artikelnummer scannen – oder Name tippen (ohne EAN)" autocomplete="off" autofocus>
+      <!-- Trefferliste der Namenssuche (für Artikel ohne EAN) -->
+      <div id="msv-treffer" style="display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:320px;overflow-y:auto;margin-top:4px"></div>
     </div>
     <div id="msv-feedback" style="font-size:13px;margin-top:8px;min-height:18px"></div>
 
@@ -124,7 +126,7 @@ require_once __DIR__ . '/shell_top.php';
         <tr>
           <th>Artikel</th>
           <th style="width:90px;text-align:right">Bestand</th>
-          <th style="width:110px;text-align:right">Menge</th>
+          <th style="width:160px;text-align:right">Menge</th>
           <th style="width:50px"></th>
         </tr>
       </thead>
