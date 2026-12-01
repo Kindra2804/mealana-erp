@@ -1,0 +1,210 @@
+<?php
+/**
+ * NAHTLOS Connector — „Benachrichtigen, wenn wieder verfügbar“ (ab 1.10.0, ERP-Migration 267)
+ *
+ * Shop-Seite:
+ *  - Ist ein Artikel/eine Farbe nicht vorrätig UND kein Überverkauf erlaubt (das ERP schickt dann
+ *    backorders = no), hängt unter „Nicht vorrätig“ ein kleines Formular: E-Mail + Pflicht-Häkchen.
+ *    Auslaufgarn sieht man hier nie — das deaktiviert das ERP bei Bestand 0, es verschwindet aus dem Shop.
+ *  - Funktioniert auch für Varianten: Woo baut die Verfügbarkeits-Anzeige je Farbe über denselben
+ *    Filter (woocommerce_get_stock_html) und tauscht sie per JavaScript aus → Absenden per Delegation.
+ *  - Absenden per fetch an POST /wp-json/nahtlos/v1/verfuegbar/anmelden (öffentlich, ohne Nonce —
+ *    WP Super Cache liefert sonst veraltete Nonces aus; Schutz: Honeypot + Limit je IP).
+ *    SKU und Link ermittelt der Server aus der Produkt-ID, nie aus dem Browser.
+ *
+ * ERP-Seite (Application-Password, manage_woocommerce):
+ *  - GET  /verfuegbar/wuensche           → offene Anmeldungen (das ERP holt sie im Shop-Sync alle 15 min)
+ *  - POST /verfuegbar/wuensche/erledigt  → {ids:[…]} löscht sie hier. Die Daten liegen danach nur im ERP,
+ *    das auch die (gebündelte) Mail verschickt.
+ */
+if (!defined('ABSPATH')) exit;
+
+const NAHTLOS_VW_DB_VERSION = '1';
+
+function nahtlos_vw_tabelle(): string
+{
+    global $wpdb;
+    return $wpdb->prefix . 'nahtlos_verfuegbar';
+}
+
+// Tabelle beim ersten Aufruf nach dem Update anlegen (kein Aktivierungs-Hook nötig: Plugin wird per ZIP ersetzt)
+add_action('plugins_loaded', function () {
+    if (get_option('nahtlos_vw_db_version') === NAHTLOS_VW_DB_VERSION) return;
+    global $wpdb;
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    dbDelta('CREATE TABLE ' . nahtlos_vw_tabelle() . ' (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        email VARCHAR(200) NOT NULL,
+        produkt_id BIGINT UNSIGNED NOT NULL,
+        sku VARCHAR(100) NOT NULL,
+        url VARCHAR(500) NOT NULL,
+        zustimmung VARCHAR(500) NOT NULL,
+        zeit DATETIME NOT NULL,
+        PRIMARY KEY  (id),
+        KEY produkt_email (produkt_id, email)
+    ) ' . $wpdb->get_charset_collate() . ';');
+    update_option('nahtlos_vw_db_version', NAHTLOS_VW_DB_VERSION, false);
+});
+
+/** Darf man sich für dieses Produkt/diese Variante eintragen? */
+function nahtlos_vw_moeglich($produkt): bool
+{
+    if (!$produkt instanceof WC_Product) return false;
+    if ($produkt->is_type('variable') || $produkt->is_type('grouped') || $produkt->is_type('external')) return false;
+    if ($produkt->is_in_stock() || $produkt->backorders_allowed()) return false;   // vorrätig oder Überverkauf
+    return $produkt->get_sku() !== '';   // SKU = ERP-Artikelnummer, ohne kann das ERP nichts zuordnen
+}
+
+function nahtlos_vw_zustimmungstext(): string
+{
+    return 'Ja, ich möchte einmalig per E-Mail informiert werden, sobald dieser Artikel wieder verfügbar ist. '
+         . 'Meine E-Mail-Adresse wird nur dafür verwendet.';
+}
+
+// ── Formular unter „Nicht vorrätig“ ─────────────────────────────────────────
+
+add_filter('woocommerce_get_stock_html', function ($html, $produkt) {
+    if (!is_product() && !wp_doing_ajax()) return $html;   // nur auf der Produktseite (Varianten kommen per AJAX/JSON)
+    if (!nahtlos_vw_moeglich($produkt)) return $html;
+
+    $id   = 'nvw-' . $produkt->get_id();
+    $ds   = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
+    $text = nahtlos_vw_zustimmungstext();
+    ob_start(); ?>
+    <form class="nahtlos-vw" id="<?php echo esc_attr($id); ?>" data-produkt="<?php echo (int)$produkt->get_id(); ?>"
+          data-ziel="<?php echo esc_url(rest_url('nahtlos/v1/verfuegbar/anmelden')); ?>">
+        <div class="nvw-titel">🔔 Benachrichtige mich, wenn der Artikel wieder verfügbar ist</div>
+        <div class="nvw-zeile">
+            <input type="email" name="email" placeholder="E-Mail-Adresse" required autocomplete="email" maxlength="200">
+            <button type="submit" class="button wp-element-button">Benachrichtigen</button>
+        </div>
+        <div class="nvw-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="nvw-ok"><input type="checkbox" name="zustimmung" required>
+            <span><?php echo esc_html($text); ?><?php if ($ds): ?> Mehr in der <a href="<?php echo esc_url($ds); ?>" target="_blank">Datenschutzerklärung</a>.<?php endif; ?></span>
+        </label>
+        <div class="nvw-meldung" role="status"></div>
+    </form>
+    <?php
+    return $html . ob_get_clean();
+}, 20, 2);
+
+add_action('wp_enqueue_scripts', function () {
+    if (!function_exists('is_product') || !is_product()) return;
+    wp_register_style('nahtlos-vw', false, [], NAHTLOS_VERSION);
+    wp_enqueue_style('nahtlos-vw');
+    wp_add_inline_style('nahtlos-vw', '
+        .nahtlos-vw { margin: 12px 0 18px; padding: 12px 14px; border: 1px solid rgba(0,0,0,.12); border-radius: 8px; background: rgba(0,0,0,.02); max-width: 520px; }
+        .nahtlos-vw .nvw-titel { font-weight: 600; margin-bottom: 8px; }
+        .nahtlos-vw .nvw-zeile { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nahtlos-vw input[type=email] { flex: 1 1 200px; padding: 8px 10px; }
+        .nahtlos-vw .nvw-ok { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.5; margin-top: 8px; }
+        .nahtlos-vw .nvw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .nahtlos-vw .nvw-meldung { font-size: 13px; margin-top: 6px; }
+        .nahtlos-vw .nvw-meldung.ok { color: #1e7b3a; font-weight: 600; }
+        .nahtlos-vw .nvw-meldung.fehler { color: #b42318; }
+    ');
+    wp_register_script('nahtlos-vw', false, [], NAHTLOS_VERSION, true);
+    wp_enqueue_script('nahtlos-vw');
+    // Delegiert: das Formular einer Variante wird erst nach der Farbauswahl eingesetzt
+    wp_add_inline_script('nahtlos-vw', <<<'JS'
+document.addEventListener('submit', function (e) {
+    var f = e.target.closest ? e.target.closest('form.nahtlos-vw') : null;
+    if (!f) return;
+    e.preventDefault();
+    var m = f.querySelector('.nvw-meldung'), b = f.querySelector('button');
+    m.className = 'nvw-meldung'; m.textContent = '…'; b.disabled = true;
+    fetch(f.dataset.ziel, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ produkt: parseInt(f.dataset.produkt, 10), email: f.email.value,
+                               zustimmung: f.zustimmung.checked, website: f.website.value })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok) {
+            m.className = 'nvw-meldung ok';
+            m.textContent = 'Danke! Wir schicken dir eine E-Mail, sobald der Artikel wieder da ist.';
+            f.email.disabled = true; f.zustimmung.disabled = true;
+        } else {
+            m.className = 'nvw-meldung fehler'; m.textContent = (x.d && x.d.message) || 'Das hat leider nicht geklappt.'; b.disabled = false;
+        }
+      })
+      .catch(function () { m.className = 'nvw-meldung fehler'; m.textContent = 'Keine Verbindung – bitte später nochmal versuchen.'; b.disabled = false; });
+});
+JS);
+});
+
+// ── REST ────────────────────────────────────────────────────────────────────
+
+add_action('rest_api_init', function () {
+    register_rest_route('nahtlos/v1', '/verfuegbar/anmelden', [
+        'methods'             => 'POST',
+        'permission_callback' => '__return_true',   // öffentlich (Kunden), Schutz siehe nahtlos_vw_anmelden()
+        'callback'            => 'nahtlos_vw_anmelden',
+    ]);
+    $erp = fn() => current_user_can('manage_woocommerce');
+    register_rest_route('nahtlos/v1', '/verfuegbar/wuensche', [
+        'methods' => 'GET', 'permission_callback' => $erp, 'callback' => 'nahtlos_vw_liste',
+    ]);
+    register_rest_route('nahtlos/v1', '/verfuegbar/wuensche/erledigt', [
+        'methods' => 'POST', 'permission_callback' => $erp, 'callback' => 'nahtlos_vw_erledigt',
+    ]);
+});
+
+function nahtlos_vw_anmelden(WP_REST_Request $r)
+{
+    global $wpdb;
+    if (trim((string)$r->get_param('website')) !== '') {
+        return ['ok' => true];   // Honeypot: Bot bekommt „ok“, gespeichert wird nichts
+    }
+    // höchstens 10 Anmeldungen je IP und Stunde
+    $ipSchluessel = 'nahtlos_vw_' . md5((string)($_SERVER['REMOTE_ADDR'] ?? ''));
+    $anzahl = (int)get_transient($ipSchluessel);
+    if ($anzahl >= 10) {
+        return new WP_Error('nahtlos_vw_limit', 'Zu viele Anmeldungen – bitte später nochmal versuchen.', ['status' => 429]);
+    }
+    if (!$r->get_param('zustimmung')) {
+        return new WP_Error('nahtlos_vw_zustimmung', 'Bitte das Häkchen setzen.', ['status' => 400]);
+    }
+    $email = strtolower(trim(sanitize_email((string)$r->get_param('email'))));
+    if (!is_email($email)) {
+        return new WP_Error('nahtlos_vw_email', 'Bitte eine gültige E-Mail-Adresse eingeben.', ['status' => 400]);
+    }
+    $produkt = wc_get_product((int)$r->get_param('produkt'));
+    if (!nahtlos_vw_moeglich($produkt)) {
+        return new WP_Error('nahtlos_vw_produkt', 'Dieser Artikel ist bereits verfügbar oder nicht vormerkbar.', ['status' => 400]);
+    }
+    set_transient($ipSchluessel, $anzahl + 1, HOUR_IN_SECONDS);
+
+    // gleiche Adresse für dasselbe Produkt schon vorgemerkt (und vom ERP noch nicht abgeholt) → nicht doppelt
+    $schon = $wpdb->get_var($wpdb->prepare('SELECT id FROM ' . nahtlos_vw_tabelle() . ' WHERE produkt_id = %d AND email = %s', $produkt->get_id(), $email));
+    if (!$schon) {
+        $wpdb->insert(nahtlos_vw_tabelle(), [
+            'email'      => $email,
+            'produkt_id' => $produkt->get_id(),
+            'sku'        => $produkt->get_sku(),
+            'url'        => $produkt->get_permalink(),   // bei Varianten mit vorausgewählter Farbe
+            'zustimmung' => nahtlos_vw_zustimmungstext(),
+            'zeit'       => current_time('mysql', true),  // UTC
+        ]);
+    }
+    return ['ok' => true];
+}
+
+function nahtlos_vw_liste()
+{
+    global $wpdb;
+    $zeilen = $wpdb->get_results('SELECT id, email, produkt_id, sku, url, zustimmung, zeit FROM ' . nahtlos_vw_tabelle() . ' ORDER BY id LIMIT 500', ARRAY_A);
+    foreach ($zeilen as &$z) {
+        $z['zeit'] = $z['zeit'] . ' UTC';
+    }
+    return ['wuensche' => $zeilen ?: []];
+}
+
+function nahtlos_vw_erledigt(WP_REST_Request $r)
+{
+    global $wpdb;
+    $ids = array_values(array_filter(array_map('intval', (array)$r->get_param('ids'))));
+    if (!$ids) return ['geloescht' => 0];
+    $ph = implode(',', array_fill(0, count($ids), '%d'));
+    $n = $wpdb->query($wpdb->prepare('DELETE FROM ' . nahtlos_vw_tabelle() . " WHERE id IN ($ph)", ...$ids));
+    return ['geloescht' => (int)$n];
+}
