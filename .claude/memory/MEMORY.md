@@ -41,6 +41,7 @@
 - [🧾 Kassen-Liste + Mini-Anhänger](project_kassenliste.md) — ✅ 2026-11-19 gebaut (Migr. 256 Kurznamen; nächste Migr. 258), Notiz 1.0.27; Ränder + Kategorie-Häkchen → 1.0.28; Scan-Test + Babsi + Live offen
 - [🏷️ Preisschilder-Werkstatt](project_preisschilder.md) — ✅ komplett 2026-11-12 (Messe/Laden/Aufsteller/IVAR/Anhänger+Strickstücke, …
 
+- [🔴 Messe verlor Chargen](bug_messe_chargen_verlust.md) — ✅ behoben 2026-12-01 (1.0.32); Live: scripts/messe_chargen_reparieren.php ausführen, JTL-Export #3 verwerfen + neu
 - [🟢 Schilder fehlten in Artikelliste](bug_schilder_partnerware_liste.md) — ✅ behoben 2026-11-14 (12d8371): Einklapp-Regel nur, wenn Layout in derselben Kategorie; Live mit nächstem …
 
 - [🔤 Artikel-Benennungsschema](project_artikel_benennung.md) — 2026-11-21: Nr Hersteller-Vater-Kind(4-stellig), Name „Vater Farbe [Art] (Nr)“; ✅ 2026-11-22 komplett gebaut (Vorschau, Import, JTL-Nr überall, Generator, Datentransfer jtl_liste, Paket 1.0.28); **▶ 23.11. abends: Babsis Liste fertig → Jacky spielt 1.0.28 im Live ein** (Checkliste docs/umstellung/)
