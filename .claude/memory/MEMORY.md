@@ -139,7 +139,7 @@
 - [WooCommerce Sync Design](db_design_entscheidungen.md) — Kategorie-Sync, Kanal-Chips (+ DB-Design allgemein)
 - [Shop-Theme/UX](project_shop_theme.md) — Swatch-Scroll-Fix wartet auf Babsi, Theme-Kauf pausiert
 - [🛍️ Shop-Anzeige Merkmale/Pflege/Sale](project_shop_anzeige_merkmale.md) — 2026-11-26 geplant: Merkmale als Woo-Filter, Pflege-Box + Badges im Plugin, Sale-% + „Alter Preis“; zuerst SOW
-- [🔔 Wieder-verfügbar-Benachrichtigung](project_wieder_verfuegbar_benachrichtigung.md) — ✅ 2026-12-01 gebaut + Shops (Connector 1.10.1 indra/SOW/Bio, ausblenden aus, Datenschutz); Migr. 267; offen: Live 1.0.32 + Aufgabe 07:00
+- [🔔 Wieder-verfügbar-Benachrichtigung](project_wieder_verfuegbar_benachrichtigung.md) — ✅ 2026-12-01 gebaut + Shops (Connector 1.10.2 indra/SOW/Bio, ausverkaufte Farben durchgestrichen, ausblenden aus, Datenschutz); Migr. 267; offen: Live 1.0.32 + Aufgabe 07:00
 - [🗣️ Kundenansprache du/Sie](project_kunden_anrede.md) — Babsi: „du“ (Handarbeit); einstellbar seit 1.0.32 (Migr. 268 → nächste 269), neue Kundentexte nur über Anrede::t / Twig a()
 - [Hersteller-Shop-Filter + GPSR](project_hersteller_shop_filter.md) — Attribut fertig, GPSR offen
 - [Google Shopping + Search Console](project_google_shopping_search_console.md) — Plan 2026-11-15; ERP→Woo GTIN/Yoast/Alt gebaut (1.0.19), Search Console + Merchant Center (SOW zuerst) offen, …

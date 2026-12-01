@@ -91,6 +91,24 @@ add_filter('woocommerce_get_stock_html', function ($html, $produkt) {
     return $html . ob_get_clean();
 }, 20, 2);
 
+// ── Ausverkaufte Farben erkennbar machen (1.10.2, Babsi) ────────────────────
+// Seit „Nicht vorrätige ausblenden“ aus ist, sehen alle Farbfelder gleich aus. Darum liefert das Plugin je
+// Variantenartikel eine kleine Liste (Attribute + ausverkauft ja/nein) mit; das Script unten streicht die Felder
+// ausverkaufter Farben durch – anklickbar bleiben sie (dann erscheint der Benachrichtigen-Kasten).
+// Eigene Liste statt data-product_variations, weil Woo die ab 30 Varianten nicht mehr mitschickt (viele Garne!).
+add_action('woocommerce_after_variations_table', function () {
+    global $product;
+    if (!$product instanceof WC_Product || !$product->is_type('variable')) return;
+    $liste = [];
+    foreach ($product->get_children() as $kindId) {
+        $v = wc_get_product($kindId);
+        if (!$v || !$v->exists() || $v->get_status() !== 'publish') continue;
+        $liste[] = ['a' => $v->get_variation_attributes(), 'aus' => !$v->is_in_stock() && !$v->backorders_allowed()];
+    }
+    if (!array_filter(array_column($liste, 'aus'))) return;   // nichts ausverkauft → nichts ausgeben
+    echo '<script type="application/json" class="nahtlos-vw-aus">' . wp_json_encode($liste) . '</script>';
+});
+
 add_action('wp_enqueue_scripts', function () {
     if (!function_exists('is_product') || !is_product()) return;
     wp_register_style('nahtlos-vw', false, [], NAHTLOS_VERSION);
@@ -105,6 +123,17 @@ add_action('wp_enqueue_scripts', function () {
         .nahtlos-vw .nvw-meldung { font-size: 13px; margin-top: 6px; }
         .nahtlos-vw .nvw-meldung.ok { color: #1e7b3a; font-weight: 600; }
         .nahtlos-vw .nvw-meldung.fehler { color: #b42318; }
+        /* ausverkaufte Farbe: blass + diagonal durchgestrichen, aber klickbar */
+        .variable-item.nahtlos-ausverkauft { opacity: .55; }
+        .variable-item.nahtlos-ausverkauft .variable-item-span { text-decoration: line-through; }
+        /* Farb-/Bildfelder haben keinen Text → dort ein Diagonalstrich */
+        .color-variable-item.nahtlos-ausverkauft .variable-item-contents,
+        .image-variable-item.nahtlos-ausverkauft .variable-item-contents { position: relative; }
+        .color-variable-item.nahtlos-ausverkauft .variable-item-contents::after,
+        .image-variable-item.nahtlos-ausverkauft .variable-item-contents::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(110,110,110,.9) 50%, transparent calc(50% + 1px)); }
+        .variable-item.nahtlos-ausverkauft.selected { opacity: .9; }
+        select option.nahtlos-ausverkauft { color: #999; }
     ');
     wp_register_script('nahtlos-vw', false, [], NAHTLOS_VERSION, true);
     wp_enqueue_script('nahtlos-vw');
@@ -139,6 +168,39 @@ document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.nahtlos-vw .nvw-knopf') : null;
     if (b) { e.preventDefault(); nahtlosVwSenden(b.closest('.nahtlos-vw')); }
 });
+// Ausverkaufte Farben markieren: ein Wert gilt als ausverkauft, wenn ALLE Varianten mit diesem Wert ausverkauft sind
+// (bei mehreren Achsen, z. B. Farbe + Stärke, nur dann). Leere Attribute in Woo heißen „beliebig“.
+function nahtlosVwMarkieren() {
+    document.querySelectorAll('script.nahtlos-vw-aus').forEach(function (s) {
+        var liste; try { liste = JSON.parse(s.textContent); } catch (e) { return; }
+        var form = s.closest('form') || document;
+        var status = {};   // attribut → wert → {alle, aus}
+        liste.forEach(function (v) {
+            Object.keys(v.a).forEach(function (attr) {
+                var w = v.a[attr]; if (w === '') return;
+                status[attr] = status[attr] || {};
+                var st = status[attr][w] = status[attr][w] || { alle: 0, aus: 0 };
+                st.alle++; if (v.aus) st.aus++;
+            });
+        });
+        Object.keys(status).forEach(function (attr) {
+            Object.keys(status[attr]).forEach(function (w) {
+                var aus = status[attr][w].aus === status[attr][w].alle;
+                form.querySelectorAll('[data-attribute_name="' + attr + '"] .variable-item').forEach(function (li) {
+                    if (li.getAttribute('data-value') !== w) return;
+                    li.classList.toggle('nahtlos-ausverkauft', aus);
+                    if (aus && li.title.indexOf('nicht lieferbar') < 0) li.title = (li.title ? li.title + ' – ' : '') + 'derzeit nicht lieferbar';
+                });
+                form.querySelectorAll('select[data-attribute_name="' + attr + '"] option').forEach(function (o) {
+                    if (o.value === w) o.classList.toggle('nahtlos-ausverkauft', aus);
+                });
+            });
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', nahtlosVwMarkieren);
+// Swatches baut seine Felder teils erst nach dem Laden (und nach „Zurücksetzen“) neu → nachziehen
+if (window.jQuery) jQuery(document).on('woocommerce_update_variation_values reset_data wc_variation_form', function () { setTimeout(nahtlosVwMarkieren, 50); });
 // Enter im E-Mail-Feld: nicht das Warenkorb-Formular abschicken, sondern uns
 document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('nvw-email')) {
