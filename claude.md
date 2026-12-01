@@ -565,6 +565,15 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-01: Messe-Verbesserungen + Chargen-Fix, „Wieder verfügbar“, Kundenansprache du/Sie – 1.0.32 + 1.0.33 LIVE
+
+Details in `.claude/memory/project_wieder_verfuegbar_benachrichtigung.md`, `project_kunden_anrede.md`, `bug_messe_chargen_verlust.md`. Migrationen **267–268**, nächste **269**.
+- **Messe vorbereiten:** neueste Scans oben, Knopf „alle“ (auch je Charge / „Alle Chargen komplett“), Namenssuche für Artikel ohne EAN im Scan-Feld.
+- **Fix Messe-Chargen (1.0.33):** Artikel mit Chargen ohne Chargenpflicht gingen ohne Charge zur Messe → `reduziereBestand(NULL)` nahm still die größte Charge (und begrenzte bei 0 → Menge erfunden), Rückkehr „ohne Charge“. Jetzt Chargen-Auswahl auch bei `hat_chargen`, `MesseSyncService::chargenAufteilen()` verteilt chargenlose Positionen auf echten Bestand. Live per JTL-Rückimport repariert; Skript `scripts/messe_chargen_reparieren.php` für künftige Fälle.
+- **„Benachrichtigen, wenn wieder verfügbar“** (Migr. 267 `verfuegbar_wuensche`, `VerfuegbarWunschService`): Formular im Shop (Connector **1.10.2** auf indra/SOW/Bio, ausverkaufte Farben blass + durchgestrichen, Woo „ausblenden“ aus, Datenschutz ergänzt), Abholen im `cron/shop_sync.php`, Mail gebündelt je Adresse+Shop über **neuen Cron `cron/verfuegbar_benachrichtigen.php` täglich 07:00** (verfügbar = ohne Messe minus Reservierungen), Verkauf → 🔔 Wartelisten, Bestellvorschläge „🔔 x warten“. E-Mail nach Versand / 12 Monaten gelöscht.
+- **Kundenansprache du/Sie** (Migr. 268, Einstellungen → System; MeaLana = du): `Anrede::t()` / Twig `a()` + `mails/_anrede.html.twig` in allen Kundenmails, Betreffzeilen, PDFs (AB/Rechnung/Korrektur/Mahnung), Bon, Kundenanzeige, Shop-Notizen. B2B + Rechtstexte bleiben „Sie“. **Neue Kundentexte nur noch über Anrede::t / a().**
+- `tools/paket/bauen.php` stürzt manchmal mit PHP-Segfault ab (ZIP fehlt) → nochmal bauen und ZIP prüfen. Eingespielte Version nie gleich neu bauen → nächste Nummer.
+
 ## Update 2026-11-26: Merkmale/Pflege/Sale im Shop (1.0.31 + Plugin 1.9.0 live), Babsis Liste am Live bereinigt
 
 Details in `.claude/memory/project_shop_anzeige_merkmale.md`, `project_artikel_benennung.md`. Migrationen **265–266**, nächste **267**.
