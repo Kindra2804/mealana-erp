@@ -14,6 +14,9 @@ Wunsch Babsi, Entscheidung Jacky 2026-12-01: selbst gebaut (ERP = Quelle der Wah
 - Connector 1.10.0 (`includes/verfuegbar.php`): Formular über Filter woocommerce_get_stock_html (auch Varianten), öffentlicher REST POST verfuegbar/anmelden ohne Nonce (WP Super Cache), Honeypot + 10/h je IP; nur wenn nicht vorrätig und backorders nicht erlaubt, SKU nötig.
 - Kein Double-Opt-in (Jacky: Pflicht-Häkchen reicht), Häkchen-Text als Nachweis gespeichert.
 
-**Offen:** Plugin in einem Shop testen (keine lokale WP-Instanz), „Nicht vorrätige ausblenden“ je Shop aus, Datenschutz-Satz, Windows-Aufgabe 07:00 am Live, Paket 1.0.32.
+**Shops ✅ 2026-12-01:** Connector **1.10.1** in indra/SOW/Bio (1.10.0 hatte `<form>` im Varianten-Warenkorb-Formular → Browser verwirft verschachteltes form; jetzt div + Knopf + Enter-Abfang, Felder ohne name/required), ausblenden = no, Datenschutz-Abschnitt nach Newsletter (Sie-Form, Löschfristen). Klick-Test je Shop mit Testadresse, danach gelöscht. Skript `.claude-browser-tools/connector_110.js` (LIB=wp_lib|sow_lib|bio_lib), wiederholbar. Farbfelder (Swatches) verstecken das select → per jQuery setzen.
+- Datenschutz: E-Mail wird nach Versand / Entfernen / 12 Monaten ohne Wiederkehr geleert.
+
+**Offen:** Jacky spielt Paket 1.0.32 am Live ein + Windows-Aufgabe 07:00; erste echte Anmeldung/Mail beobachten. MeaLana-Shop (JTL) bekommt es beim Umzug.
 
 **How to apply:** Bei Änderungen an der Shop-Bestandslogik dieselbe Rechnung hier mitziehen. Verwandt: [[project_woo_shop_checkliste]], [[project_shop_anzeige_merkmale]].
