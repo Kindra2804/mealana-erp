@@ -1,6 +1,6 @@
 ---
 name: bug_messe_chargen_verlust
-description: Messe verlor Chargen bei Artikeln mit Chargen ohne Chargenpflicht – behoben 2026-12-01 (1.0.32), Reparatur-Skript messe_chargen_reparieren.php für Live
+description: Messe verlor Chargen bei Artikeln mit Chargen ohne Chargenpflicht – behoben 2026-12-01 (1.0.33), Reparatur-Skript messe_chargen_reparieren.php für Live
 metadata:
   type: project
 ---
@@ -11,7 +11,7 @@ Gefunden von Jacky 2026-12-01 (Papier-Messe → Rücklagerung → ERP→JTL-Expo
 
 **Fix (Commit 795e979):** Auswahl auch bei `hat_chargen`; `MesseSyncService::chargenAufteilen()` verteilt chargenlose Positionen serverseitig auf echten Bestand (erst ohne Charge, dann älteste Charge). Test Hin/Rück mit Charge ✅.
 
-**Live-Reparatur offen (Jacky nach 1.0.32):** `php scripts/messe_chargen_reparieren.php` (Liste) → `--sync=N` (Plan) → `--ausfuehren` (chargeNachtragen, einzige Charge bzw. größter Fehlbestand ggü. JTL-Basis, sonst manuell). Danach offenen JTL-Export #3 **verwerfen** und neu erstellen – NICHT den alten einspielen.
+**Live-Reparatur offen (Jacky nach 1.0.33 – 1.0.32 war ohne den Fix schon eingespielt):** `php scripts/messe_chargen_reparieren.php` (Liste) → `--sync=N` (Plan) → `--ausfuehren` (chargeNachtragen, einzige Charge bzw. größter Fehlbestand ggü. JTL-Basis, sonst manuell). Danach offenen JTL-Export #3 **verwerfen** und neu erstellen – NICHT den alten einspielen.
 
 Nebenbefund: `tools/paket/bauen.php` stürzt manchmal mit PHP-Segfault ab (keine Meldung, ZIP fehlt) → einfach nochmal bauen und ZIP prüfen.
 
