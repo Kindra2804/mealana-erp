@@ -28,6 +28,48 @@ class MesseSyncService
      * werden, welche Charge zurückkommt/verkauft/Schwund ist.
      * Gibt sync_id zurück — wird für Pre-Sync benötigt.
      */
+    /**
+     * Positionen OHNE Charge auf den tatsächlichen Bestand im Quell-Lager verteilen (Fix 2026-12-01):
+     * Vorher ging z. B. ein Artikel mit Chargen, aber ohne Chargenpflicht ohne Charge zur Messe —
+     * der Warenausgang nahm still die größte Charge im Laden, im Messe-Lager kam er OHNE Charge an,
+     * und die Rückkehr buchte ihn ohne Charge zurück → die Charge war weg (Bestand „ohne Charge“).
+     * Jetzt: zuerst Bestand ohne Charge, dann die älteste Charge … — Hin- und Rückweg immer mit derselben Charge.
+     * Mehr als vorhanden bleibt (wie bisher) als Rest ohne Charge.
+     */
+    private function chargenAufteilen(array $positionen, int $vonLagerId): array
+    {
+        $stmt = $this->db->prepare("
+            SELECT charge, bestand FROM lagerbestand
+            WHERE artikel_id = ? AND lager_id = ? AND bestand > 0
+            ORDER BY charge IS NOT NULL, id
+        ");
+        $schonVerplant = [];   // artikel|charge → Menge, falls derselbe Artikel mehrfach in der Liste steht
+        $ergebnis = [];
+        foreach ($positionen as $pos) {
+            $charge = $pos['charge'] ?? null;
+            if ($charge !== null && $charge !== '') {
+                $k = (int)$pos['artikel_id'] . '|' . $charge;
+                $schonVerplant[$k] = ($schonVerplant[$k] ?? 0) + (float)$pos['menge'];
+                $ergebnis[] = $pos;
+                continue;
+            }
+            $rest = (float)$pos['menge'];
+            $stmt->execute([(int)$pos['artikel_id'], $vonLagerId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $zeile) {
+                if ($rest <= 0) break;
+                $k = (int)$pos['artikel_id'] . '|' . ($zeile['charge'] ?? '');
+                $frei = (float)$zeile['bestand'] - ($schonVerplant[$k] ?? 0);
+                if ($frei <= 0) continue;
+                $nimm = min($frei, $rest);
+                $schonVerplant[$k] = ($schonVerplant[$k] ?? 0) + $nimm;
+                $ergebnis[] = array_merge($pos, ['charge' => $zeile['charge'], 'menge' => $nimm]);
+                $rest -= $nimm;
+            }
+            if ($rest > 0) $ergebnis[] = array_merge($pos, ['charge' => null, 'menge' => $rest]);
+        }
+        return $ergebnis;
+    }
+
     public function umbuchungZurMesse(array $positionen, int $vonLagerId, int $nachLagerId, ?int $kasseId, int $benutzerId, string $variante = 'elektronisch'): array
     {
         if (empty($positionen)) {
@@ -96,7 +138,7 @@ class MesseSyncService
                     (:sync_id, :artikel_id, :bezeichnung, :ean, :charge, :menge)
             ");
 
-            foreach ($positionen as $pos) {
+            foreach ($this->chargenAufteilen($positionen, $vonLagerId) as $pos) {
                 $charge = $pos['charge'] ?? null;
 
                 // Umlagerung: Ausgang aus Hauptlager

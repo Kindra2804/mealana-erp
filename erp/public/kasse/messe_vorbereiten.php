@@ -268,7 +268,7 @@ require_once __DIR__ . '/shell_top.php';
 <div class="ov" id="ov-msv-charge" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw">
     <div style="font-weight:700;font-size:15px;margin-bottom:4px" id="msv-charge-titel">Charge wählen</div>
-    <div style="font-size:12px;color:#64748b;margin-bottom:12px">Dieser Artikel ist chargenpflichtig — es kann nur aus den tatsächlich vorhandenen Chargen umgebucht werden.</div>
+    <div style="font-size:12px;color:#64748b;margin-bottom:12px">Dieser Artikel hat Chargen — bitte wählen, welche Charge(n) zur Messe gehen (wichtig für die Farbgleichheit). Bei der Rückkehr kommen sie mit derselben Charge zurück.</div>
     <div id="msv-charge-liste" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto"></div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
       <button type="button" class="ks-btn ks-btn-primary" onclick="msvChargeAbbrechen()">Fertig ✓</button>

@@ -104,7 +104,9 @@ function msvScannen(code) {
                 msvFeedback(d.fehler || 'Nicht gefunden', 'fehler');
                 return;
             }
-            if (d.charge_pflicht) {
+            // Chargen-Auswahl auch bei Artikeln MIT Chargen ohne Chargenpflicht (sonst ging die Ware ohne
+            // Charge zur Messe und kam ohne Charge zurück → Charge im Laden verloren, Fix 2026-12-01)
+            if (d.charge_pflicht || d.hat_chargen) {
                 msvChargenAuswahlOeffnen(d);
             } else {
                 msvHinzufuegen(d, null, d.bestand_physisch || 0);
@@ -148,7 +150,7 @@ function msvChargeListeRender() {
         const verbleibend = c.bestand - imWarenkorb;
         html += '<div style="display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px">';
         html += '  <div style="flex:1">';
-        html += '    <div style="font-weight:600;font-size:13px">' + escHtmlMsv(c.charge) + '</div>';
+        html += '    <div style="font-weight:600;font-size:13px">' + (c.charge ? escHtmlMsv(c.charge) : '<span style="color:#94a3b8">— ohne Charge —</span>') + '</div>';
         html += '    <div style="font-size:11px;color:#94a3b8">verfügbar: ' + verbleibend + (imWarenkorb > 0 ? ' &nbsp;·&nbsp; im Warenkorb: ' + imWarenkorb : '') + '</div>';
         html += '  </div>';
         html += '  <button type="button" class="ks-btn ks-btn-secondary" style="padding:5px 12px;font-size:14px;font-weight:700"' + (imWarenkorb <= 0 ? ' disabled' : '') + ' onclick="msvChargeDelta(' + idx + ', -1)">−</button>';
@@ -218,6 +220,7 @@ function msvHinzufuegen(artikel, charge, bestand, mengeNeu) {
             bestand: Math.floor(Number(bestand) || 0), // DB liefert Strings wie "12.000"
             menge: mengeNeu,
             charge: charge,
+            mitChargen: !!(artikel.charge_pflicht || artikel.hat_chargen),
         });
     }
     msvFeedback(artikel.bezeichnung + (charge ? ' (' + charge + ')' : '') + ' hinzugefügt.', 'ok');
@@ -241,6 +244,7 @@ function msvRender() {
         html += '<tr>';
         html += '  <td>' + escHtmlMsv(p.bezeichnung);
         if (p.charge) html += '<div style="font-size:11px;color:#2563eb">Charge: ' + escHtmlMsv(p.charge) + '</div>';
+        else if (p.mitChargen) html += '<div style="font-size:11px;color:#94a3b8">ohne Charge</div>';
         html += (p.ean ? '<div style="font-size:11px;color:#94a3b8">' + escHtmlMsv(p.ean) + '</div>' : '') + '</td>';
         html += '  <td style="text-align:right' + (zuHoch ? ';color:#dc2626;font-weight:700' : '') + '">' + p.bestand + '</td>';
         html += '  <td style="text-align:right;white-space:nowrap"><input type="number" min="1" max="' + (p.charge ? p.bestand : '') + '" value="' + p.menge + '" class="ks-input" style="width:70px;text-align:right;padding:4px 6px" onchange="msvMengeAendern(' + idx + ', this.value)">'
