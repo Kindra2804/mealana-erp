@@ -330,6 +330,7 @@ if ($tab === 'system') {
 
     setSetting($db, 'preisanzeige_auftrag', $preisanzeige);
     setSetting($db, 'kleinunternehmer',     $kleinunternehmer);
+    setSetting($db, 'kunden_anrede', ($_POST['kunden_anrede'] ?? 'sie') === 'du' ? 'du' : 'sie');
     setSetting($db, 'kundenanzeige_willkommenstext', $kdWillkommen);
     setSetting($db, 'kundenanzeige_qr_aktiv',        $kdQrAktiv);
     setSetting($db, 'lieferschein_charge_anzeigen',  $lsChargeAnzeigen);

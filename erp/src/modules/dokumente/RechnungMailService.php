@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/../../core/Mailer.php';
 require_once __DIR__ . '/DokumentService.php';
@@ -42,7 +43,7 @@ class RechnungMailService
         $mailer = (new Mailer())->fuerShop((int)($r['shop_id'] ?? 0))->fuerPartnerAuftrag(['id' => (int)$r['auftrag_id']]);
         $mailer->sendeTemplate(
             empfaenger:   $email,
-            betreff:      'Ihre Rechnung ' . $r['rechnung_nr'],
+            betreff:      Anrede::t('Deine Rechnung ', 'Ihre Rechnung ') . $r['rechnung_nr'],
             templatePfad: 'mails/rechnung_mail.html.twig',
             variablen: [
                 'logo_base64'    => $mailer->ladeShopLogo((int)($r['shop_id'] ?? 1)),

@@ -124,7 +124,7 @@
   {# ── Hinweis ── #}
   <div class="dankessatz" style="margin-top:12pt;">
     Der Korrekturbetrag von <strong>{{ (-summen.brutto_gesamt)|number_format(2, ',', '.') }} EUR</strong>
-    wird Ihnen {% if auftrag.zahlungsart == 'bar' %}bar ausbezahlt{% else %}auf Ihr Konto rücküberwiesen{% endif %}.
+    wird {{ a('dir', 'Ihnen') }} {% if auftrag.zahlungsart == 'bar' %}bar ausbezahlt{% else %}auf {{ a('dein', 'Ihr') }} Konto rücküberwiesen{% endif %}.
     Bei Fragen stehen wir gerne zur Verfügung.
   </div>
 

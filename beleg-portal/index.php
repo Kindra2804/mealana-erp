@@ -35,7 +35,7 @@ $tage = (int)bp_config()['abgerufen_tage'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title><?= $beleg ? 'Ihr Beleg ' . $h($beleg['bon_nr']) : 'Beleg nicht verfügbar' ?></title>
+    <title><?= $beleg ? 'Beleg ' . $h($beleg['bon_nr']) : 'Beleg nicht verfügbar' ?></title>
     <style>
         :root { --bg: #f3f4f6; --karte: #fff; --text: #1f2937; --leise: #6b7280; --akzent: #1e3a5f; --knopf-text: #fff; }
         @media (prefers-color-scheme: dark) {
@@ -67,7 +67,7 @@ $tage = (int)bp_config()['abgerufen_tage'];
     <div class="betrag">€ <?= $h($beleg['betrag']) ?></div>
     <a class="knopf" href="?t=<?= $h($token) ?>&amp;pdf=1">Beleg herunterladen (PDF)</a>
     <a class="zweit" href="?t=<?= $h($token) ?>&amp;pdf=1&amp;ansehen=1">Im Browser ansehen</a>
-    <div class="hinweis">Bitte speichern Sie den Beleg — er ist hier nur <?= $tage ?> Tage abrufbar.<br>Vielen Dank für Ihren Einkauf!</div>
+    <div class="hinweis">Bitte den Beleg speichern — er ist hier nur <?= $tage ?> Tage abrufbar.<br>Vielen Dank für den Einkauf!</div>
 <?php else: ?>
     <h1>Beleg nicht verfügbar</h1>
     <div class="hinweis">Dieser Beleg ist abgelaufen oder der Link ist unvollständig.<br>

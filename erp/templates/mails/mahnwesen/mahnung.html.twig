@@ -1,7 +1,7 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
   {% if stufe == 2 %}
@@ -11,20 +11,20 @@
     zu unserer Rechnung <strong>{{ rechnung_nr }}</strong> konnten wir trotz Zahlungserinnerung
     noch keinen vollständigen Zahlungseingang feststellen.
   {% endif %}
-  Im Anhang finden Sie die {{ titel }} mit allen Details.
+  {{ a('Im Anhang findest du', 'Im Anhang finden Sie') }} die {{ titel }} mit allen Details.
 </p>
 
 <div class="hinweis">
-  <strong>Bitte überweisen Sie € {{ gesamt }} bis zum {{ frist }}.</strong><br>
-  Verwenden Sie dabei bitte die Rechnungsnummer <strong>{{ rechnung_nr }}</strong> als Verwendungszweck.
+  <strong>{{ a('Bitte überweise', 'Bitte überweisen Sie') }} € {{ gesamt }} bis zum {{ frist }}.</strong><br>
+  {{ a('Verwende dabei', 'Verwenden Sie dabei') }} bitte die Rechnungsnummer <strong>{{ rechnung_nr }}</strong> als Verwendungszweck.
 </div>
 
 <p>
-  Falls Sie die Zahlung inzwischen veranlasst haben, betrachten Sie diese Nachricht bitte als gegenstandslos —
+  {{ a('Falls du die Zahlung inzwischen veranlasst hast, betrachte diese Nachricht bitte als gegenstandslos', 'Falls Sie die Zahlung inzwischen veranlasst haben, betrachten Sie diese Nachricht bitte als gegenstandslos') }} —
   Überweisungen können einige Banktage benötigen.
 </p>
 
-<p>Mit freundlichen Grüßen,<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

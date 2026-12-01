@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../src/core/Anrede.php';
 require_once __DIR__ . '/../../includes/auth_check.php';
 require_once __DIR__ . '/../../../src/core/Database.php';
 require_once __DIR__ . '/../../../src/core/Logger.php';
@@ -442,7 +443,7 @@ if ($isAbholung) {
             $mailerAb = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);
             $mailerAb->sendeTemplate(
                 empfaenger:   $email,
-                betreff:      'Ihre Bestellung ' . $auftrag['auftrag_nr'] . ' liegt zur Abholung bereit',
+                betreff:      Anrede::t('Deine Bestellung ', 'Ihre Bestellung ') . $auftrag['auftrag_nr'] . ' liegt zur Abholung bereit',
                 templatePfad: 'mails/fertig_zur_abholung.html.twig',
                 variablen: [
                     'logo_base64'    => $mailerAb->ladeShopLogo((int)($auftrag['shop_id'] ?? 1)),

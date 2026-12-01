@@ -859,6 +859,24 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
         </div>
 
         <div class="card" style="margin-bottom:12px">
+            <div class="card-header">Kundenansprache</div>
+            <div style="padding:16px">
+                <div class="form-group">
+                    <label class="form-label">Kunden werden angesprochen mit</label>
+                    <select name="kunden_anrede" class="erp-select" style="max-width:260px">
+                        <?php foreach (['du' => 'du („Hallo Anna, deine Bestellung …“)', 'sie' => 'Sie („Sehr geehrte Frau …, Ihre Bestellung …“)'] as $val => $lbl): ?>
+                            <option value="<?= $val ?>" <?= ($rows['kunden_anrede'] ?? 'sie') === $val ? 'selected' : '' ?>><?= htmlspecialchars($lbl) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div style="color:var(--color-text-muted);font-size:12px;margin-top:4px">
+                        Gilt für Mails, Belege (Auftragsbestätigung, Rechnung, Mahnung …), Kassenbon und Kundenanzeige.
+                        Lieferanten, Partner, Händler und Mitarbeiter werden immer mit „Sie“ angeschrieben.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
             <div class="card-header">Steuerrecht</div>
             <div style="padding:16px">
                 <label style="font-size:13px;cursor:pointer;display:flex;align-items:flex-start;gap:10px">

@@ -2,22 +2,16 @@
 
 {% block inhalt %}
 
-{% if anrede == 'Frau' %}
-<p>Sehr geehrte Frau {{ nachname }},</p>
-{% elseif anrede == 'Herr' %}
-<p>Sehr geehrter Herr {{ nachname }},</p>
-{% else %}
-<p>Guten Tag{% if kunde_name %} {{ kunde_name }}{% endif %},</p>
-{% endif %}
+{% include "mails/_anrede.html.twig" %}
 
 {% if ist_teillieferung %}
 <div class="hinweis" style="border-left-color:#3b82f6;background:#eff6ff">
-    <strong>Teillieferung:</strong> Ein Teil Ihrer Bestellung ist auf dem Weg zu Ihnen.
+    <strong>Teillieferung:</strong> {{ a('Ein Teil deiner Bestellung ist auf dem Weg zu dir.', 'Ein Teil Ihrer Bestellung ist auf dem Weg zu Ihnen.') }}
     Die restlichen Artikel folgen in einer separaten Sendung.
 </div>
 {% endif %}
 
-<p>Ihre Bestellung <strong>{{ auftrag_nummer }}</strong> wurde soeben versendet!</p>
+<p>{{ a('Deine', 'Ihre') }} Bestellung <strong>{{ auftrag_nummer }}</strong> wurde soeben versendet!</p>
 
 {% if positionen is defined and positionen|length %}
 <p style="font-size:12px;font-weight:600;color:#666;margin:20px 0 6px;text-transform:uppercase;letter-spacing:.05em">
@@ -77,13 +71,13 @@
 </div>
 
 <p style="font-size:13px;color:#555;margin-top:20px">
-    Bei Fragen stehen wir Ihnen gerne unter
+    Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
     <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
 <p style="font-size:13px;margin-top:16px">
-    Mit freundlichen Grüßen,<br>
-    Ihr {{ marke }}-Team
+    {{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>
+    {{ a('Dein', 'Ihr') }} {{ marke }}-Team
 </p>
 
 {% endblock %}

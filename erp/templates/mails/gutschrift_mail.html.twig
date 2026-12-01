@@ -1,10 +1,10 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
-  im Anhang finden Sie {{ gs_art == 'vollstorno' ? 'die Stornorechnung' : 'die Rechnungskorrektur' }} <strong>{{ gs_nr }}</strong>
+  {{ a('im Anhang findest du', 'im Anhang finden Sie') }} {{ gs_art == 'vollstorno' ? 'die Stornorechnung' : 'die Rechnungskorrektur' }} <strong>{{ gs_nr }}</strong>
   zu Auftrag <strong>{{ auftrag_nummer }}</strong>.
 </p>
 
@@ -26,13 +26,13 @@
   <strong>Stornorechnung:</strong>
   Die ursprüngliche Rechnung wurde vollständig storniert.
   Der Betrag von <strong>€&nbsp;{{ brutto_gesamt|number_format(2, ',', '.') }}</strong>
-  wird Ihnen erstattet bzw. mit offenen Beträgen verrechnet.
+  wird {{ a('dir', 'Ihnen') }} erstattet bzw. mit offenen Beträgen verrechnet.
 </div>
 {% else %}
 <div class="hinweis">
   <strong>Rechnungskorrektur:</strong>
   Die Rechnung wird um die angeführten Positionen
-  über <strong>€&nbsp;{{ brutto_gesamt|number_format(2, ',', '.') }}</strong> korrigiert; der Betrag wird Ihnen erstattet bzw. verrechnet.
+  über <strong>€&nbsp;{{ brutto_gesamt|number_format(2, ',', '.') }}</strong> korrigiert; der Betrag wird {{ a('dir', 'Ihnen') }} erstattet bzw. verrechnet.
 </div>
 {% endif %}
 
@@ -41,11 +41,11 @@
 {% endif %}
 
 <p>
-  Bei Fragen stehen wir Ihnen gerne unter
+  Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
   <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
-<p>Mit freundlichen Grüßen<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }}<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

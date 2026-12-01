@@ -1,28 +1,28 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
-  wie besprochen schicken wir Ihnen Ihre Bestellung <strong>{{ auftrag_nummer }}</strong>
+  wie besprochen schicken wir {{ a('dir deine', 'Ihnen Ihre') }} Bestellung <strong>{{ auftrag_nummer }}</strong>
   zu, statt sie zur Abholung bereitzulegen. Dafür kommen Versandkosten von
   <strong>€&nbsp;{{ versandkosten|number_format(2, ',', '.') }}</strong> dazu.
 </p>
 
 <div class="hinweis">
   Offener Restbetrag: <strong>€&nbsp;{{ rest|number_format(2, ',', '.') }}</strong><br>
-  Bitte überweisen Sie den Betrag unter Angabe der Bestellnummer <strong>{{ auftrag_nummer }}</strong>.
+  {{ a('Bitte überweise den Betrag', 'Bitte überweisen Sie den Betrag') }} unter Angabe der Bestellnummer <strong>{{ auftrag_nummer }}</strong>.
   {% if firma_iban %}<br>IBAN: <strong>{{ firma_iban }}</strong>{% if firma_bic %} · BIC: {{ firma_bic }}{% endif %}{% endif %}
 </div>
 
-<p>Sobald der Betrag eingegangen ist, geht Ihr Paket auf die Reise.</p>
+<p>Sobald der Betrag eingegangen ist, geht {{ a('dein', 'Ihr') }} Paket auf die Reise.</p>
 
 <p>
-  Bei Fragen stehen wir Ihnen gerne unter
+  Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
   <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
-<p>Mit freundlichen Grüßen<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }}<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

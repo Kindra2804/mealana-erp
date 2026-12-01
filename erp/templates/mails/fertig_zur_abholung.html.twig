@@ -2,27 +2,21 @@
 
 {% block inhalt %}
 
-{% if anrede == 'Frau' %}
-<p>Sehr geehrte Frau {{ nachname }},</p>
-{% elseif anrede == 'Herr' %}
-<p>Sehr geehrter Herr {{ nachname }},</p>
-{% else %}
-<p>Guten Tag{% if kunde_name %} {{ kunde_name }}{% endif %},</p>
-{% endif %}
+{% include "mails/_anrede.html.twig" %}
 
 <div class="success">
-    🏪 <strong>Ihre Bestellung liegt zur Abholung bereit!</strong>
+    🏪 <strong>{{ a('Deine', 'Ihre') }} Bestellung liegt zur Abholung bereit!</strong>
 </div>
 
 <p>
-    Ihre Bestellung <strong>{{ auftrag_nummer }}</strong> wurde zusammengestellt
+    {{ a('Deine', 'Ihre') }} Bestellung <strong>{{ auftrag_nummer }}</strong> wurde zusammengestellt
     und kann ab sofort bei uns abgeholt werden.
-    Den Abholzettel finden Sie im Anhang dieser E-Mail.
+    {{ a('Den Abholzettel findest du', 'Den Abholzettel finden Sie') }} im Anhang dieser E-Mail.
 </p>
 
 {% if positionen is defined and positionen|length %}
 <p style="font-size:12px;font-weight:600;color:#666;margin:20px 0 4px;text-transform:uppercase;letter-spacing:.05em">
-    Ihre Artikel
+    {{ a('Deine', 'Ihre') }} Artikel
 </p>
 <table class="table">
     <thead>
@@ -65,12 +59,12 @@
 {% endif %}
 
 <p style="font-size:13px;color:#555;margin-top:16px">
-    {{ (abholort is defined and abholort and abholort.hinweis) ? abholort.hinweis : 'Bitte bringen Sie bei der Abholung dieses Mail oder den beigelegten Abholzettel mit.' }}
+    {{ (abholort is defined and abholort and abholort.hinweis) ? abholort.hinweis : a('Bitte bring zur Abholung dieses Mail oder den beigelegten Abholzettel mit.', 'Bitte bringen Sie bei der Abholung dieses Mail oder den beigelegten Abholzettel mit.') }}
 </p>
 
 <p style="font-size:13px;margin-top:20px">
-    Wir freuen uns auf Ihren Besuch!<br>
-    Ihr {{ marke }}-Team
+    {{ a('Wir freuen uns auf deinen Besuch!', 'Wir freuen uns auf Ihren Besuch!') }}<br>
+    {{ a('Dein', 'Ihr') }} {{ marke }}-Team
 </p>
 
 {% endblock %}

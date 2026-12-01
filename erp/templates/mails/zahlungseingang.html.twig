@@ -2,26 +2,20 @@
 
 {% block inhalt %}
 
-{% if anrede == 'Frau' %}
-<p>Sehr geehrte Frau {{ nachname }},</p>
-{% elseif anrede == 'Herr' %}
-<p>Sehr geehrter Herr {{ nachname }},</p>
-{% else %}
-<p>Guten Tag{% if kunde_name %} {{ kunde_name }}{% endif %},</p>
-{% endif %}
+{% include "mails/_anrede.html.twig" %}
 
 {% if neuer_status == 'bezahlt' %}
 <div class="success">
-    ✅ <strong>Ihre Zahlung ist vollständig eingegangen – vielen Dank!</strong>
+    ✅ <strong>{{ a('Deine', 'Ihre') }} Zahlung ist vollständig eingegangen – vielen Dank!</strong>
 </div>
 {% else %}
 <div class="hinweis">
-    Ihre Teilzahlung ist eingegangen. Der verbleibende Betrag ist noch offen.
+    {{ a('Deine', 'Ihre') }} Teilzahlung ist eingegangen. Der verbleibende Betrag ist noch offen.
 </div>
 {% endif %}
 
 <p>
-    die Zahlung für Ihre Bestellung <strong>{{ auftrag_nummer }}</strong>
+    die Zahlung für {{ a('deine', 'Ihre') }} Bestellung <strong>{{ auftrag_nummer }}</strong>
     vom {{ buchungsdatum }}
     in Höhe von <strong>{{ betrag_eingegangen|number_format(2, ',', '.') }} EUR</strong>
     ist per {{ zahlungsart_label }} bei uns eingegangen.
@@ -29,7 +23,7 @@
 
 {% if positionen is defined and positionen|length %}
 <p style="font-size:12px;font-weight:600;color:#666;margin:20px 0 4px;text-transform:uppercase;letter-spacing:.05em">
-    Überblick Ihrer Bestellung
+    Überblick {{ a('deiner', 'Ihrer') }} Bestellung
 </p>
 <table class="table">
     <thead>
@@ -81,23 +75,23 @@
 
 {% if neuer_status == 'bezahlt' %}
 <p style="font-size:13px;color:#555;margin-top:16px">
-    Der Versand der Ware wird Ihnen gesondert per E-Mail mit Sendungsverfolgung mitgeteilt.
+    Der Versand der Ware wird {{ a('dir', 'Ihnen') }} gesondert per E-Mail mit Sendungsverfolgung mitgeteilt.
 </p>
 {% else %}
 <p style="font-size:13px;color:#555;margin-top:16px">
-    Sobald der gesamte Betrag bei uns eingegangen ist, wird Ihre Bestellung für den Versand vorbereitet.
-    Bitte beachten Sie: unbezahlte Bestellungen werden nach 14 Tagen automatisch storniert.
+    Sobald der gesamte Betrag bei uns eingegangen ist, wird {{ a('deine', 'Ihre') }} Bestellung für den Versand vorbereitet.
+    {{ a('Bitte beachte:', 'Bitte beachten Sie:') }} unbezahlte Bestellungen werden nach 14 Tagen automatisch storniert.
 </p>
 {% endif %}
 
 <p style="font-size:13px;color:#555;margin-top:16px">
-    Bei Fragen stehen wir Ihnen gerne unter
+    Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
     <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
 <p style="font-size:13px;margin-top:20px">
-    Mit freundlichen Grüßen,<br>
-    Ihr {{ marke }}-Team
+    {{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>
+    {{ a('Dein', 'Ihr') }} {{ marke }}-Team
 </p>
 
 {% endblock %}

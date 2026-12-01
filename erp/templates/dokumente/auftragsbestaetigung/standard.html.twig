@@ -104,16 +104,16 @@
 
   <div class="hinweisblock">
     {% if auftrag.lieferart == 'abholung' %}
-      Ihre Bestellung liegt zur Abholung bereit sobald wir Sie benachrichtigen.
+      {{ a('Deine Bestellung liegt zur Abholung bereit, sobald wir dich benachrichtigen.', 'Ihre Bestellung liegt zur Abholung bereit sobald wir Sie benachrichtigen.') }}
       {% if auftrag.kontakt_notiz %}
         <br>Kontakt: {{ auftrag.kontakt_notiz }}
       {% endif %}
       <br>Bei Abholung Bezahlung in Bar oder Bankomat möglich.
       Bitte um vorherige Terminvereinbarung!
     {% else %}
-      Wir werden Ihre Bestellung schnellstmöglich versenden und Sie per E-Mail benachrichtigen.
+      {{ a('Wir versenden deine Bestellung schnellstmöglich und benachrichtigen dich per E-Mail.', 'Wir werden Ihre Bestellung schnellstmöglich versenden und Sie per E-Mail benachrichtigen.') }}
     {% endif %}
-    <br><br>Vielen Dank für Ihre Bestellung!
+    <br><br>{{ a('Vielen Dank für deine Bestellung!', 'Vielen Dank für Ihre Bestellung!') }}
   </div>
 
   {% include '_partials/_footer.html.twig' %}

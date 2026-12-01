@@ -230,6 +230,8 @@ class Mailer
 
         $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../templates');
         $twig   = new \Twig\Environment($loader);
+        require_once __DIR__ . '/Anrede.php';
+        Anrede::twigAnmelden($twig);   // {{ a('du-Text', 'Sie-Text') }} + {{ du }}
 
         // Globale Firma-/Social-Daten als Defaults — caller-Werte in $variablen haben Vorrang
         $defaults = [
@@ -249,6 +251,14 @@ class Mailer
             'social_pinterest' => $this->config['social_pinterest'] ?? '',
         ];
         $vars = array_merge($defaults, $variablen);
+        // Du-Anrede braucht den Vornamen: fehlt er, aus „Vorname Nachname“ ableiten (nur wenn der Nachname passt,
+        // sonst — z. B. Firmenname — bleibt es bei „Hallo,“)
+        if (trim((string)($vars['vorname'] ?? '')) === '') {
+            $voll = trim((string)($vars['kunde_name'] ?? ''));
+            $nach = trim((string)($vars['nachname'] ?? ''));
+            $vars['vorname'] = ($nach !== '' && $voll !== $nach && str_ends_with($voll, ' ' . $nach))
+                ? trim(substr($voll, 0, -strlen($nach))) : '';
+        }
         // Kontaktadresse („Bei Fragen … unter …“): einige Aufrufer lasen einen nie vorhandenen
         // Schlüssel firma_email → leer. Ersatz: Absender-Adresse, sonst Firmen-Mail (Shop-Test 2026-11-13)
         if (trim((string)($vars['firma_email'] ?? '')) === '') {

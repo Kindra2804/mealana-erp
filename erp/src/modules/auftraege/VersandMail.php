@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/../../core/Mailer.php';
 require_once __DIR__ . '/../dokumente/BelegBilder.php';
@@ -60,7 +61,7 @@ class VersandMail
         $trackingUrl = $baseUrl ? $baseUrl . urlencode($tracking) : '';
         $betreff     = $istTeillieferung
             ? 'Teillieferung zu Auftrag ' . $auftrag['auftrag_nr'] . ' versendet'
-            : 'Ihr Auftrag ' . $auftrag['auftrag_nr'] . ' wurde versendet';
+            : Anrede::t('Dein Auftrag ', 'Ihr Auftrag ') . $auftrag['auftrag_nr'] . ' wurde versendet';
 
         try {
             $mailer = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);

@@ -1,0 +1,14 @@
+{#
+  Anrede am Mailanfang — je nach Einstellung Kundenansprache (Anrede::du(), Migration 268):
+  du:  „Hallo Anna,“ (Vorname; der Mailer leitet ihn aus kunde_name/nachname ab, sonst „Hallo,“)
+  Sie: „Sehr geehrte Frau Muster,“ / „Sehr geehrter Herr …,“ / „Guten Tag Name,“
+#}
+{% if du %}
+<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>
+{% elseif anrede is defined and anrede == 'Frau' %}
+<p>Sehr geehrte Frau {{ nachname }},</p>
+{% elseif anrede is defined and anrede == 'Herr' %}
+<p>Sehr geehrter Herr {{ nachname }},</p>
+{% else %}
+<p>Guten Tag{% if kunde_name is defined and kunde_name %} {{ kunde_name }}{% endif %},</p>
+{% endif %}

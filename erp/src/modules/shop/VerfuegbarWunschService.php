@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/../../core/Logger.php';
 require_once __DIR__ . '/../../core/Encryption.php';
 require_once __DIR__ . '/../../core/Mailer.php';
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/WooCommerceClient.php';
 require_once __DIR__ . '/ShopSyncRepository.php';
 require_once __DIR__ . '/../dokumente/BelegBilder.php';
@@ -180,7 +181,7 @@ class VerfuegbarWunschService
             $mailer = (new Mailer())->fuerShop($shopId);
             $betreff = count($positionen) === 1
                 ? 'Wieder lieferbar: ' . $positionen[0]['bezeichnung']
-                : count($positionen) . ' Artikel, auf die Sie warten, sind wieder lieferbar';
+                : count($positionen) . Anrede::t(' Artikel, auf die du wartest, sind wieder lieferbar', ' Artikel, auf die Sie warten, sind wieder lieferbar');
             try {
                 $mailer->sendeTemplate($email, $betreff, 'mails/wieder_verfuegbar.html.twig', [
                     'positionen' => $positionen,

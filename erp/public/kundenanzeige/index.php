@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../src/core/Firmenlogo.php';
 // Bewusst OHNE auth_check.php — Kiosk-Tablet neben der Kasse, nie eingeloggt.
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../../src/core/Database.php';
+require_once __DIR__ . '/../../src/core/Anrede.php';
 
 // Darf nie gecacht werden — Kiosk-Tablet muss bei jedem (Neu-)Laden garantiert die
 // aktuelle Version bekommen, nicht eine alte (evtl. fehlerhafte) aus dem Browser-Cache.
@@ -105,6 +106,12 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
     <div id="kd-root"></div>
 
     <script>
+    // Kundenansprache (Einstellungen → System): du oder Sie
+    const KD_T = <?= json_encode(Anrede::du()
+        ? ['einkauf' => 'Dein Einkauf', 'dank' => 'Vielen Dank für deinen Einkauf!', 'gespeichert' => 'Beleg abgerufen — bitte speichere ihn am Handy', 'beleg' => 'Dein Beleg']
+        : ['einkauf' => 'Ihr Einkauf', 'dank' => 'Vielen Dank für Ihren Einkauf!', 'gespeichert' => 'Beleg abgerufen — bitte speichern Sie ihn am Handy', 'beleg' => 'Ihr Beleg'], JSON_UNESCAPED_UNICODE) ?>;
+    </script>
+    <script>
     const KASSE_ID  = <?= $kasseId ?>;
     const LOGO_URL  = <?= json_encode($logoUrl) ?>;
     const WILLKOMMEN = <?= json_encode($willkommenstext) ?>;
@@ -163,7 +170,7 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
             + '</div>'
             + '<div class="kd-rechts">'
             +   '<div class="kd-bonliste">'
-            +     '<div class="kd-bonliste-kopf"><span>Artikel</span><span>Ihr Einkauf</span></div>'
+            +     '<div class="kd-bonliste-kopf"><span>Artikel</span><span>' + KD_T.einkauf + '</span></div>'
             +     '<div class="kd-bonzeilen">' + zeilenHtml + '</div>'
             +     '<div class="kd-summen">'
             +       '<div class="kd-summen-zeile"><span>MwSt. inkludiert</span><span></span></div>'
@@ -184,7 +191,7 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
                 + '<div class="kd-abrechnen-betrag">€ ' + fmt(Math.abs(p.betrag)) + '</div>'
                 + '<div class="kd-abrechnen-zeile">wird als Gutschein ausgegeben'
                 + (p.gutschein_code ? '<br>Nr. <strong>' + esc(p.gutschein_code) + '</strong>' : '') + '</div>';
-            if (p.abgeschlossen) gs += '<div class="kd-dank">Vielen Dank für Ihren Einkauf!</div>';
+            if (p.abgeschlossen) gs += '<div class="kd-dank">' + KD_T.dank + '</div>';
             return gs;
         }
         // Auszahlung (Rückgabe): aus Kundensicht nichts gegeben, Betrag als Rückgeld
@@ -203,7 +210,7 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
             }
         }
         if (p.abgeschlossen) {
-            html += '<div class="kd-dank">Vielen Dank für Ihren Einkauf!</div>';
+            html += '<div class="kd-dank">' + KD_T.dank + '</div>';
         }
         return html;
     }
@@ -215,8 +222,8 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
             return;
         }
         const links = p.beleg_abgerufen
-            ? '<div class="kd-qr-ok">✓</div><div class="kd-qr-hinweis">Beleg abgerufen — bitte speichern Sie ihn am Handy</div>'
-            : '<img class="kd-qr-bild" src="' + esc(p.beleg_qr) + '" alt="QR-Code"><div class="kd-qr-hinweis">Ihr Beleg: QR-Code mit dem Handy scannen</div>';
+            ? '<div class="kd-qr-ok">✓</div><div class="kd-qr-hinweis">' + KD_T.gespeichert + '</div>'
+            : '<img class="kd-qr-bild" src="' + esc(p.beleg_qr) + '" alt="QR-Code"><div class="kd-qr-hinweis">' + KD_T.beleg + ': QR-Code mit dem Handy scannen</div>';
         root.innerHTML = '<div class="kd-split">'
             + '<div class="kd-links">' + links + '</div>'
             + '<div class="kd-rechts"><div class="kd-abrechnen-zentriert" style="gap:14px">' + abrechnenInhalt(p) + '</div></div>'

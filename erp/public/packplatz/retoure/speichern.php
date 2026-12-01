@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../src/core/Anrede.php';
 require_once __DIR__ . '/../../includes/auth_check.php';
 require_once __DIR__ . '/../../../src/core/Database.php';
 require_once __DIR__ . '/../../../src/modules/lager/LagerService.php';
@@ -211,7 +212,7 @@ if ($mailSenden) {
             $konfig = $db->query("SELECT schluessel, wert FROM system_einstellungen WHERE schluessel IN ('firmenname','firma_email')")->fetchAll(PDO::FETCH_KEY_PAIR);
             $mailer->sendeTemplate(
                 $email,
-                'Ihre Retoure zu ' . $auftrag['auftrag_nr'] . ' wurde bearbeitet',
+                Anrede::t('Deine Retoure zu ', 'Ihre Retoure zu ') . $auftrag['auftrag_nr'] . ' wurde bearbeitet',
                 'mails/retoure.html.twig',
                 [
                     'kunde_name'     => $kdName ?: 'Kunde',

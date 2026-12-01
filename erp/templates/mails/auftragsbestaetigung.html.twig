@@ -2,30 +2,24 @@
 
 {% block inhalt %}
 
-{% if anrede == 'Frau' %}
-<p>Sehr geehrte Frau {{ nachname }},</p>
-{% elseif anrede == 'Herr' %}
-<p>Sehr geehrter Herr {{ nachname }},</p>
-{% else %}
-<p>Guten Tag{% if kunde_name %} {{ kunde_name }}{% endif %},</p>
-{% endif %}
+{% include "mails/_anrede.html.twig" %}
 
-<p>vielen Dank für Ihre Bestellung bei {{ marke }}!</p>
+<p>vielen Dank für {{ a('deine', 'Ihre') }} Bestellung bei {{ marke }}!</p>
 
 {# ── Status-Nachricht ────────────────────────────────────────────────────── #}
 {% if alles_lagernd is defined and alles_lagernd %}
   {% if zahlungsstatus == 'bezahlt' %}
   <div class="success">
-      ✅ <strong>Alle bestellten Artikel sind auf Lager und Ihre Zahlung ist eingegangen.</strong>
-      Ihre Bestellung wird sofort für den Versand vorbereitet!
+      ✅ <strong>Alle bestellten Artikel sind auf Lager und {{ a('deine', 'Ihre') }} Zahlung ist eingegangen.</strong>
+      {{ a('Deine', 'Ihre') }} Bestellung wird sofort für den Versand vorbereitet!
   </div>
   {% else %}
   <div class="hinweis">
       Alle bestellten Artikel sind auf Lager.
       {% if zahlungsart == 'vorkasse' %}
-      Sobald Ihre Überweisung bei uns eingeht, wird Ihre Bestellung sofort für den Versand vorbereitet.
+      {{ a('Sobald deine Überweisung bei uns eingeht, wird deine Bestellung', 'Sobald Ihre Überweisung bei uns eingeht, wird Ihre Bestellung') }} sofort für den Versand vorbereitet.
       {% else %}
-      Über den weiteren Verlauf Ihrer Bestellung werden wir Sie gesondert informieren.
+      {{ a('Über den weiteren Verlauf deiner Bestellung informieren wir dich gesondert.', 'Über den weiteren Verlauf Ihrer Bestellung werden wir Sie gesondert informieren.') }}
       {% endif %}
   </div>
   {% endif %}
@@ -36,7 +30,7 @@
 <div class="warn">
     <strong>Hinweis: Folgende Artikel sind derzeit nicht in ausreichender Menge auf Lager</strong>
     — die Lieferung kann sich dadurch um 2–3 Wochen verzögern.
-    Den genauen Einlieferungstermin können Sie gerne telefonisch erfragen
+    Den genauen Einlieferungstermin {{ a('kannst du gerne', 'können Sie gerne') }} telefonisch erfragen
     {% if firma_tel is defined and firma_tel %}({{ firma_tel }}){% endif %}:
     <ul style="margin:8px 0 0;padding-left:20px">
     {% for uv in positionen_uv %}
@@ -129,7 +123,7 @@
 {% if zahlungsart == 'vorkasse' %}
 <div class="hinweis">
     <p style="margin:0 0 10px"><strong>Zahlungsart: Vorkasse – Überweisung</strong></p>
-    <p style="margin:0 0 8px">Bitte überweisen Sie den Betrag auf folgendes Konto:</p>
+    <p style="margin:0 0 8px">{{ a('Bitte überweise den Betrag', 'Bitte überweisen Sie den Betrag') }} auf folgendes Konto:</p>
     <table style="font-size:13px;border-collapse:collapse">
         <tr><td style="color:#666;padding:2px 16px 2px 0">Kontoinhaber:</td><td><strong>{{ firmenname }}</strong></td></tr>
         {% if firma_bank is defined and firma_bank %}<tr><td style="color:#666;padding:2px 16px 2px 0">Bankinstitut:</td><td>{{ firma_bank }}</td></tr>{% endif %}
@@ -139,7 +133,7 @@
         <tr><td style="color:#666;padding:4px 16px 0 0;font-weight:700">Betrag:</td><td style="font-weight:700;font-size:15px">{{ brutto_gesamt|number_format(2, ',', '.') }} €</td></tr>
     </table>
     <p style="margin:10px 0 0;font-size:12px;color:#666">
-        Bitte beachten Sie: unbezahlte Bestellungen werden nach 14 Tagen automatisch storniert.
+        {{ a('Bitte beachte:', 'Bitte beachten Sie:') }} unbezahlte Bestellungen werden nach 14 Tagen automatisch storniert.
     </p>
 </div>
 
@@ -152,20 +146,20 @@
 {% elseif zahlungsart == 'nachnahme' %}
 <div class="hinweis">
     <strong>Zahlungsart: Nachnahme</strong><br>
-    Bitte halten Sie den Betrag von <strong>{{ brutto_gesamt|number_format(2, ',', '.') }} €</strong>
+    {{ a('Bitte halte den Betrag', 'Bitte halten Sie den Betrag') }} von <strong>{{ brutto_gesamt|number_format(2, ',', '.') }} €</strong>
     für den Paketboten bereit.
 </div>
 
 {% elseif zahlungsart == 'bar' %}
 <div class="hinweis">
     <strong>Zahlungsart: Barzahlung bei Abholung</strong><br>
-    Wir informieren Sie, sobald Ihre Bestellung zur Abholung bereit ist.
+    {{ a('Wir informieren dich, sobald deine Bestellung', 'Wir informieren Sie, sobald Ihre Bestellung') }} zur Abholung bereit ist.
 </div>
 
 {% elseif zahlungsart == 'rechnung' %}
 <div class="hinweis">
     <strong>Zahlungsart: Kauf auf Rechnung</strong><br>
-    Sie erhalten Ihre Rechnung gemeinsam mit der Lieferung.
+    {{ a('Du erhältst deine Rechnung', 'Sie erhalten Ihre Rechnung') }} gemeinsam mit der Lieferung.
 </div>
 {% endif %}
 </div>
@@ -178,21 +172,21 @@
     <span style="color:#666">{% for zeile in abholort.oeffnungszeiten %}{{ zeile }}<br>{% endfor %}</span>
     {% endif %}
     {% if zahlungsart != 'bar' %}{# bei Barzahlung steht der Satz schon im Zahlungshinweis #}
-    <span style="color:#666">Wir informieren Sie, sobald Ihre Bestellung zur Abholung bereit ist.</span>
+    <span style="color:#666">{{ a('Wir informieren dich, sobald deine Bestellung', 'Wir informieren Sie, sobald Ihre Bestellung') }} zur Abholung bereit ist.</span>
     {% endif %}
 </div>
 {% endif %}
 
 <p style="font-size:13px;color:#555;margin-top:20px">
-    Über den weiteren Verlauf Ihrer Bestellung werden wir Sie jeweils gesondert informieren.<br>
-    Bei Fragen stehen wir Ihnen gerne unter
+    {{ a('Über den weiteren Verlauf deiner Bestellung informieren wir dich jeweils gesondert.', 'Über den weiteren Verlauf Ihrer Bestellung werden wir Sie jeweils gesondert informieren.') }}<br>
+    Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
     <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a>
     {% if firma_tel is defined and firma_tel %}oder {{ firma_tel }}{% endif %} zur Verfügung.
 </p>
 
 <p style="font-size:13px;margin-top:16px">
-    Mit freundlichen Grüßen,<br>
-    Ihr {{ marke }}-Team
+    {{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>
+    {{ a('Dein', 'Ihr') }} {{ marke }}-Team
 </p>
 
 {% endblock %}

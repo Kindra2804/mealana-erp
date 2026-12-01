@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/../../core/Logger.php';
 require_once __DIR__ . '/../../core/Mailer.php';
 require_once __DIR__ . '/AuftragRepository.php';
@@ -284,7 +285,7 @@ class AuftragService
             $mailer = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);
             $mailer->sendeTemplate(
                 $email,
-                'Ihr Auftrag ' . $auftrag['auftrag_nr'] . ' wurde storniert',
+                Anrede::t('Dein Auftrag ', 'Ihr Auftrag ') . $auftrag['auftrag_nr'] . ' wurde storniert',
                 'mails/auftrag_storniert.html.twig',
                 [
                     'kunde_name'     => $kdName,
@@ -766,7 +767,7 @@ class AuftragService
             $mailer = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);
             $mailer->sendeTemplate(
                 empfaenger:   $email,
-                betreff:      'Ihre Bestellung ' . $auftrag['auftrag_nr'] . ' — Versand statt Abholung',
+                betreff:      Anrede::t('Deine Bestellung ', 'Ihre Bestellung ') . $auftrag['auftrag_nr'] . ' — Versand statt Abholung',
                 templatePfad: 'mails/versandart_restbetrag.html.twig',
                 variablen: [
                     'logo_base64'    => $mailer->ladeShopLogo((int)($auftrag['shop_id'] ?? 1)),

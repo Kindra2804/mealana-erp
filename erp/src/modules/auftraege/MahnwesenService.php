@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/../../core/Mailer.php';
 require_once __DIR__ . '/../../core/Logger.php';
@@ -463,7 +464,7 @@ class MahnwesenService
             try {
                 $this->mailer($auftragId)->sendeTemplate(
                     empfaenger:  $email,
-                    betreff:     'Ihr Auftrag ' . $auftrag['auftrag_nr'] . ' wurde storniert',
+                    betreff:     Anrede::t('Dein Auftrag ', 'Ihr Auftrag ') . $auftrag['auftrag_nr'] . ' wurde storniert',
                     templatePfad: 'mails/mahnwesen/stornierung.html.twig',
                     variablen: [
                         'kunde_name'    => $kundeName,

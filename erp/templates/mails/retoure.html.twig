@@ -1,10 +1,10 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
-  Ihre Retoure zu Auftrag <strong>{{ auftrag_nummer }}</strong> ist bei uns eingelangt
+  {{ a('Deine', 'Ihre') }} Retoure zu Auftrag <strong>{{ auftrag_nummer }}</strong> ist bei uns eingelangt
   und wurde bearbeitet.
 </p>
 
@@ -24,14 +24,14 @@
 {% if ergebnis == 'gutschrift' %}
 <div class="hinweis">
   <strong>Ergebnis: Rechnungskorrektur</strong><br>
-  Ihre Rechnung wurde um <strong>€&nbsp;{{ gs_betrag|number_format(2, ',', '.') }}</strong>
-  korrigiert{% if gs_nr %} (Rechnungskorrektur {{ gs_nr }}){% endif %} — der Betrag wird Ihnen erstattet.
+  {{ a('Deine', 'Ihre') }} Rechnung wurde um <strong>€&nbsp;{{ gs_betrag|number_format(2, ',', '.') }}</strong>
+  korrigiert{% if gs_nr %} (Rechnungskorrektur {{ gs_nr }}){% endif %} — der Betrag wird {{ a('dir', 'Ihnen') }} erstattet.
   {% if gs_anhang %}Die Rechnungskorrektur ist im Anhang beigefügt.{% endif %}
 </div>
 {% elseif ergebnis == 'ersatz' %}
 <div class="hinweis">
   <strong>Ergebnis: Ersatzlieferung</strong><br>
-  Wir werden Ihnen die entsprechenden Artikel baldmöglichst erneut zusenden.
+  Wir werden {{ a('dir', 'Ihnen') }} die entsprechenden Artikel baldmöglichst erneut zusenden.
 </div>
 {% else %}
 <div class="hinweis">
@@ -44,11 +44,11 @@
 {% endif %}
 
 <p>
-  Bei Fragen stehen wir Ihnen gerne unter
+  Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
   <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
-<p>Mit freundlichen Grüßen<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }}<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

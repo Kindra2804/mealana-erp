@@ -1,10 +1,10 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
-  Ihre Bestellung <strong>{{ auftrag_nummer }}</strong> wurde storniert.
+  {{ a('Deine', 'Ihre') }} Bestellung <strong>{{ auftrag_nummer }}</strong> wurde storniert.
 </p>
 
 <div class="warn">
@@ -29,11 +29,11 @@
 {% endif %}
 
 <p>
-  Falls Sie dazu Fragen haben oder die Stornierung nicht erwartet haben, wenden Sie sich bitte
+  {{ a('Falls du dazu Fragen hast oder die Stornierung nicht erwartet hast, wende dich bitte', 'Falls Sie dazu Fragen haben oder die Stornierung nicht erwartet haben, wenden Sie sich bitte') }}
   gerne an uns: <a href="mailto:{{ firma_email }}">{{ firma_email }}</a>
 </p>
 
-<p>Mit freundlichen Grüßen,<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

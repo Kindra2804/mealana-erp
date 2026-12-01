@@ -32,7 +32,7 @@ Es gibt vier Bereiche:
 | **Firma** | Firmenname, Adresse, Logo — erscheinen auf PDFs |
 | **Kanäle** | WooCommerce-Shops verwalten |
 | **Mail/SMTP** | E-Mail-Versand konfigurieren |
-| **System** | Preisanzeige, Kleinunternehmer-Modus, PLC-Ordner |
+| **System** | Preisanzeige, **Kundenansprache (du/Sie)**, Kleinunternehmer-Modus, PLC-Ordner |
 
 ---
 
@@ -141,6 +141,7 @@ Jeder Shop kann seine Kundenmails unter der eigenen Adresse verschicken, z. B. `
 |-------------|-----------|
 | **Preisanzeige in Aufträgen** | Brutto oder Netto als Hauptanzeige |
 | **Kleinunternehmer-Modus** | Kein Steuerausweis auf Rechnungen (§ 6 Abs. 1 Z 27 UStG) |
+| **Kundenansprache** | „du“ oder „Sie“ in allen Texten an Kunden (Mails, Belege, Kassenbon, Kundenanzeige, Shop-Notizen); Lieferanten/Partner/Händler/Mitarbeiter immer „Sie“ |
 | **PLC-Polling-Ordner** | Pfad zum Ordner den der Paketdrucker (PLC) überwacht |
 | **Artikelbilder auf Belegen** | Je Beleg/Mail einschaltbar: Rechnung (A4), Rechnungskorrektur, Auftragsbestätigung (PDF), Lieferschein, Pickliste, Abholzettel, Kassenbon A4 · Mails Auftragsbestätigung, Abholung, Versand. Kleines Vorschaubild des Hauptbilds (feste Größe), Kind-Artikel ohne eigenes Bild zeigen das Vaterbild. Gilt für neu erstellte Belege. Standard: Rechnung, Lieferschein, Pickliste, AB-Mail. Kleine 80-mm-Bons nie. |
 | **Kundenanzeige** | Willkommenstext; **Beleg-QR auf der Kundenanzeige zeigen** (Paperless: QR links neben dem Betrag, nach dem Abruf ein ✓; aus = QR nur am Kassenbildschirm) |

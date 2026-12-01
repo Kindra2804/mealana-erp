@@ -1012,7 +1012,7 @@ function obMobilBelegHtml(bon) {
     }
     h += '<div class="l"></div>';
     h += '<div class="z" style="font-size:10px">Beleg außerhalb der Betriebsstätte —<br>wird in der Registrierkasse nacherfasst.</div>';
-    h += '<div class="z" style="margin-top:6px">Danke für Ihren Einkauf!</div>';
+    h += '<div class="z" style="margin-top:6px">Vielen Dank für den Einkauf!</div>';
     return h;
 }
 
@@ -1149,7 +1149,7 @@ function obQuittungAnzeigen(bon) {
             h += '<div style="font-size:9px;color:#666;word-break:break-all">' + obEsc(bon.rksv_qr) + '</div>';
         }
     }
-    h += '<div class="z" style="margin-top:8px">Danke für Ihren Einkauf!</div>';
+    h += '<div class="z" style="margin-top:8px">Vielen Dank für den Einkauf!</div>';
 
     document.getElementById('ob-quittung-inhalt').innerHTML = h;
     document.getElementById('ob-quittung-overlay').classList.add('aktiv');

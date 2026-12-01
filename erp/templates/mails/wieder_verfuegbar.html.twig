@@ -7,13 +7,13 @@
 
 {% block inhalt %}
 
-<p>Guten Tag,</p>
+{% include "mails/_anrede.html.twig" %}
 
 <div class="success">
-    🔔 <strong>{% if positionen|length == 1 %}Der Artikel, auf den Sie gewartet haben, ist wieder lieferbar!{% else %}Die Artikel, auf die Sie gewartet haben, sind wieder lieferbar!{% endif %}</strong>
+    🔔 <strong>{% if positionen|length == 1 %}{{ a('Der Artikel, auf den du gewartet hast, ist wieder lieferbar!', 'Der Artikel, auf den Sie gewartet haben, ist wieder lieferbar!') }}{% else %}{{ a('Die Artikel, auf die du gewartet hast, sind wieder lieferbar!', 'Die Artikel, auf die Sie gewartet haben, sind wieder lieferbar!') }}{% endif %}</strong>
 </div>
 
-<p>Sie hatten uns gebeten, Ihnen Bescheid zu geben — hier {% if positionen|length == 1 %}ist er{% else %}sind sie{% endif %}:</p>
+<p>{{ a('Du hattest uns gebeten, dir Bescheid zu geben', 'Sie hatten uns gebeten, Ihnen Bescheid zu geben') }} — hier {% if positionen|length == 1 %}ist er{% else %}sind sie{% endif %}:</p>
 
 <table class="table" style="width:100%">
     <tbody>
@@ -32,7 +32,7 @@
 </table>
 
 <p style="font-size:13px;color:#555;margin-top:16px">
-    Bitte beachten Sie: Wir können die Ware nicht für Sie zurücklegen — wer zuerst bestellt, bekommt sie.
+    {{ a('Bitte beachte: Wir können die Ware nicht für dich zurücklegen', 'Bitte beachten Sie: Wir können die Ware nicht für Sie zurücklegen') }} — wer zuerst bestellt, bekommt sie.
 </p>
 
 {% if shop_url %}
@@ -41,12 +41,12 @@
 
 <p style="font-size:13px;margin-top:20px">
     Viel Freude beim Stöbern!<br>
-    Ihr {{ marke }}-Team
+    {{ a('Dein', 'Ihr') }} {{ marke }}-Team
 </p>
 
 <p style="font-size:11px;color:#999;margin-top:18px">
-    Sie erhalten diese Nachricht einmalig, weil Sie sich im Shop für eine Benachrichtigung zu
-    {% if positionen|length == 1 %}diesem Artikel{% else %}diesen Artikeln{% endif %} eingetragen haben. Ihre Anmeldung ist damit erledigt.
+    {{ a('Du erhältst diese Nachricht einmalig, weil du dich im Shop', 'Sie erhalten diese Nachricht einmalig, weil Sie sich im Shop') }} für eine Benachrichtigung zu
+    {% if positionen|length == 1 %}diesem Artikel{% else %}diesen Artikeln{% endif %} {{ a('eingetragen hast. Deine Anmeldung ist damit erledigt.', 'eingetragen haben. Ihre Anmeldung ist damit erledigt.') }}
 </p>
 
 {% endblock %}

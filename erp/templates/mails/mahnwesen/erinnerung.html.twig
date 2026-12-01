@@ -1,10 +1,10 @@
 {% extends "mails/basis_layout.html.twig" %}
 
 {% block inhalt %}
-<p>Sehr geehrte/r {{ kunde_name }},</p>
+{% if du %}<p>Hallo{% if vorname is defined and vorname %} {{ vorname }}{% endif %},</p>{% else %}<p>Sehr geehrte/r {{ kunde_name }},</p>{% endif %}
 
 <p>
-  vielen Dank für Ihre Bestellung bei {{ marke }}.<br>
+  vielen Dank für {{ a('deine', 'Ihre') }} Bestellung bei {{ marke }}.<br>
   Leider haben wir noch keinen Zahlungseingang für die folgende Bestellung festgestellt:
 </p>
 
@@ -24,20 +24,20 @@
 </table>
 
 <div class="hinweis">
-  <strong>Bitte überweisen Sie den ausstehenden Betrag bis zum {{ faellig_am }}.</strong><br>
-  Verwenden Sie dabei unbedingt die Auftragsnummer <strong>{{ auftrag_nummer }}</strong> als Verwendungszweck.
+  <strong>{{ a('Bitte überweise den ausstehenden Betrag', 'Bitte überweisen Sie den ausstehenden Betrag') }} bis zum {{ faellig_am }}.</strong><br>
+  {{ a('Verwende dabei', 'Verwenden Sie dabei') }} unbedingt die Auftragsnummer <strong>{{ auftrag_nummer }}</strong> als Verwendungszweck.
 </div>
 
 <p>
-  Falls Sie bereits bezahlt haben, bitten wir Sie, diese Erinnerung zu ignorieren —
+  {{ a('Falls du bereits bezahlt hast, ignoriere diese Erinnerung bitte', 'Falls Sie bereits bezahlt haben, bitten wir Sie, diese Erinnerung zu ignorieren') }} —
   Überweisungen können einige Banktage benötigen bis sie bei uns eintreffen.
 </p>
 
 <p>
-  Bei Fragen stehen wir Ihnen gerne unter <a href="mailto:{{ firma_email }}">{{ firma_email }}</a> zur Verfügung.
+  Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter <a href="mailto:{{ firma_email }}">{{ firma_email }}</a> zur Verfügung.
 </p>
 
-<p>Mit freundlichen Grüßen,<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

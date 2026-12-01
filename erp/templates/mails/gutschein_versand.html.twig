@@ -40,11 +40,11 @@
 </p>
 
 <p>
-  Bei Fragen stehen wir Ihnen gerne unter
+  Bei Fragen stehen wir {{ a('dir', 'Ihnen') }} gerne unter
   <a href="mailto:{{ firma_email }}" style="color:#2c3e50">{{ firma_email }}</a> zur Verfügung.
 </p>
 
-<p>Mit freundlichen Grüßen<br>Ihr {{ marke }}-Team</p>
+<p>{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }}<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
 {% endblock %}
 
 {% block footer_extra %}

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/core/Anrede.php';
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/kasse/KassenService.php';
 require_once __DIR__ . '/../../src/modules/kasse/MesseSyncService.php';
@@ -518,7 +519,7 @@ $sendeAbholMail = function (array $auftrag, string $bonNr, array $anhaenge) {
     $mailer = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);
     $mailer->sendeTemplate(
         empfaenger:   $email,
-        betreff:      'Ihre Bestellung ' . $auftrag['auftrag_nr'] . ' — Vielen Dank für Ihren Einkauf!',
+        betreff:      Anrede::t('Deine Bestellung ', 'Ihre Bestellung ') . $auftrag['auftrag_nr'] . Anrede::t(' — Vielen Dank für deinen Einkauf!', ' — Vielen Dank für Ihren Einkauf!'),
         templatePfad: 'mails/abholung_kasse.html.twig',
         variablen: [
             'logo_base64'    => $mailer->ladeShopLogo((int)($auftrag['shop_id'] ?? 1)),

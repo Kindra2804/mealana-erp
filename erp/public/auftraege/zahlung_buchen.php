@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/core/Anrede.php';
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/auftraege/Positionsrechnung.php';
 require_once __DIR__ . '/../../src/modules/auftraege/AuftragService.php';
@@ -140,7 +141,7 @@ try {
     $mailer = (new Mailer())->fuerShop((int)($auftrag['shop_id'] ?? 0))->fuerPartnerAuftrag($auftrag);
     $mailer->sendeTemplate(
         empfaenger:   $email,
-        betreff:      'Ihre Zahlung für Bestellung ' . $auftrag['auftrag_nr'] . ' vom ' . $buchungsDatumFormatiert . ' ist eingegangen',
+        betreff:      Anrede::t('Deine Zahlung für Bestellung ', 'Ihre Zahlung für Bestellung ') . $auftrag['auftrag_nr'] . ' vom ' . $buchungsDatumFormatiert . ' ist eingegangen',
         templatePfad: 'mails/zahlungseingang.html.twig',
         variablen: [
             'logo_base64'      => $mailer->ladeShopLogo((int)($auftrag['shop_id'] ?? 1)),

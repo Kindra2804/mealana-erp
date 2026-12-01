@@ -24,6 +24,9 @@ class PdfGenerator
             'autoescape' => 'html',
         ]);
 
+        require_once __DIR__ . '/../../core/Anrede.php';
+        Anrede::twigAnmelden($this->twig);   // {{ a('du-Text', 'Sie-Text') }}
+
         $this->twig->addFilter(new \Twig\TwigFilter(
             'euroformat',
             fn($v) => number_format((float)$v, 2, ',', '.')

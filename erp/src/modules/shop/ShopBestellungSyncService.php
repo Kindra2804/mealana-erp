@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../core/Anrede.php';
 require_once __DIR__ . '/ShopSyncRepository.php';
 require_once __DIR__ . '/WooCommerceClient.php';
 require_once __DIR__ . '/../../core/Logger.php';
@@ -272,14 +273,14 @@ class ShopBestellungSyncService
     {
         $datum = !empty($auftrag['versand_datum']) ? date('d.m.Y', strtotime($auftrag['versand_datum'])) : date('d.m.Y');
         if (!empty($auftrag['tracking_nr'])) {
-            return 'Ihre Bestellung wurde am ' . $datum . ' versendet'
+            return Anrede::t('Deine Bestellung wurde am ', 'Ihre Bestellung wurde am ') . $datum . ' versendet'
                 . (!empty($auftrag['versanddienstleister']) ? ' mit ' . (VersandMail::DIENSTLEISTER[$auftrag['versanddienstleister']] ?? $auftrag['versanddienstleister']) : '')
                 . ', Sendungsnummer ' . $auftrag['tracking_nr'] . '.';
         }
         if (($auftrag['lieferart'] ?? '') === 'abholung') {
-            return 'Ihre Bestellung wurde am ' . date('d.m.Y') . ' abgeholt. Vielen Dank!';
+            return Anrede::t('Deine Bestellung wurde am ', 'Ihre Bestellung wurde am ') . date('d.m.Y') . ' abgeholt. Vielen Dank!';
         }
-        return 'Ihre Bestellung wurde am ' . date('d.m.Y') . ' abgeschlossen.';
+        return Anrede::t('Deine Bestellung wurde am ', 'Ihre Bestellung wurde am ') . date('d.m.Y') . ' abgeschlossen.';
     }
 
     /**

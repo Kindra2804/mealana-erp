@@ -71,17 +71,17 @@
 
   {% set name = (adr.vorname ?? '') ~ ' ' ~ (adr.nachname ?? '') %}
   <div class="text">
-    {% if name|trim %}Sehr geehrte/r {{ name|trim }},{% else %}Sehr geehrte Damen und Herren,{% endif %}
+    {% if du %}Hallo{% if name|trim %} {{ name|trim }}{% endif %},{% elseif name|trim %}Sehr geehrte/r {{ name|trim }},{% else %}Sehr geehrte Damen und Herren,{% endif %}
   </div>
 
   <div class="text">
     {% if mahnung.stufe == 2 %}
       leider konnten wir trotz unserer Zahlungserinnerung und 1. Mahnung noch keinen Zahlungseingang
-      zur oben genannten Rechnung feststellen. Wir bitten Sie dringend, den offenen Betrag
+      zur oben genannten Rechnung feststellen. {{ a('Wir bitten dich dringend,', 'Wir bitten Sie dringend,') }} den offenen Betrag
       bis spätestens <strong>{{ mahnung.neue_frist }}</strong> zu überweisen.
     {% else %}
       zu der oben genannten Rechnung konnten wir trotz unserer Zahlungserinnerung noch keinen
-      vollständigen Zahlungseingang feststellen. Bitte überweisen Sie den offenen Betrag
+      vollständigen Zahlungseingang feststellen. {{ a('Bitte überweise den offenen Betrag', 'Bitte überweisen Sie den offenen Betrag') }}
       bis <strong>{{ mahnung.neue_frist }}</strong>.
     {% endif %}
   </div>
@@ -101,7 +101,7 @@
   </table>
 
   <div class="text">
-    Bitte geben Sie bei der Überweisung die Rechnungsnummer <strong>{{ rechnung.nr }}</strong> an.
+    {{ a('Bitte gib bei der Überweisung', 'Bitte geben Sie bei der Überweisung') }} die Rechnungsnummer <strong>{{ rechnung.nr }}</strong> an.
     Bankverbindung: {{ firma.bank_name ?? '' }}, IBAN {{ firma.iban ?? '' }}, BIC {{ firma.bic ?? '' }}.
   </div>
 
@@ -109,7 +109,7 @@
     {% if mahnung.stufe == 2 %}
       Sollte bis zu diesem Termin keine Zahlung eingehen, müssen wir weitere Schritte einleiten.
     {% endif %}
-    Falls Sie die Zahlung inzwischen veranlasst haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.
+    {{ a('Falls du die Zahlung inzwischen veranlasst hast, betrachte dieses Schreiben bitte als gegenstandslos.', 'Falls Sie die Zahlung inzwischen veranlasst haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.') }}
   </div>
 
   <div class="text">Mit freundlichen Grüßen<br>{{ shop.name ?? firma.firmenname ?? 'MEALANA KG' }}</div>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/core/Anrede.php';
 require_once __DIR__ . '/../../src/core/Firmenlogo.php';
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/kasse/KassenService.php';
@@ -503,7 +504,7 @@ if (!empty($restPositionen)):
 <?php endif; ?>
 
 <div class="linie"></div>
-<div class="zentriert" style="font-size:11px">Danke für Ihren Einkauf!</div>
+<div class="zentriert" style="font-size:11px"><?= Anrede::t('Danke für deinen Einkauf!', 'Danke für Ihren Einkauf!') ?></div>
 <div class="zentriert" style="font-size:9px;color:#666;margin-top:4px"><?= htmlspecialchars($firmenname) ?></div>
 
 <button class="druck-btn" onclick="window.print()">🖨 Drucken (80mm)</button>
