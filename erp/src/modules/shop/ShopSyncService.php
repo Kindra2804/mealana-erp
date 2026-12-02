@@ -1760,7 +1760,11 @@ class ShopSyncService
         if (!$hersteller) {
             return;
         }
-        $beschreibung = $this->baueHerstellerBeschreibung($hersteller);
+        // Die Beschreibung erscheint groß oben auf der Hersteller-Archivseite (Menü → Hersteller). Die GPSR-Angaben
+        // stehen schon in den Adressfeldern des Woo-Herstellers (Produktsicherheit auf der Produktseite), darum
+        // bleibt die Beschreibung leer (Jacky 2026-12-02). baueHerstellerBeschreibung() bleibt für den Fall, dass
+        // ein Shop sie wieder braucht. Leer wird aktiv gesendet, damit alte Texte im Shop verschwinden (Migr. 270).
+        $beschreibung = '';
         $zuweisung = $this->repo->findHerstellerShopZuweisung($herstellerId, $shopId);
 
         // Nachziehen nur wenn seit dem letzten Sync tatsächlich etwas an
