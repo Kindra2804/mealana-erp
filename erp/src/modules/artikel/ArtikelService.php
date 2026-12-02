@@ -73,8 +73,19 @@ class ArtikelService
             $this->repo->updateUvp($id, (float) $uvp);
         }
 
+        $this->nadelFilterAusName($id);
         Logger::log('artikel.anlegen', 'artikel', $id, ['name' => $data['name']]);
         return ['erfolg' => true, 'id' => $id];
+    }
+
+    /**
+     * Einzelnadel (Typ NADEL, ohne Varianten): Filter „Nadelstärke (Nadel)“ aus dem Namen („… 3,5 mm“, Migration 271).
+     * Nadeln mit Varianten bekommen ihn in kopiereVaterRelationenZuKindern(). Nichts erkennbar -> Handwert bleibt.
+     */
+    private function nadelFilterAusName(int $artikelId): void
+    {
+        $ns = new NadelstaerkeService();
+        if ($ns->aktiv() && $ns->istNadel($artikelId)) $ns->setzeNadel($artikelId);
     }
 
     /**
@@ -122,6 +133,7 @@ class ArtikelService
             $this->repo->updatePreis((int) $data['id'], (float) $bruttoVk, (float) $nettoVk);
         }
 
+        $this->nadelFilterAusName((int) $data['id']);
         Logger::log('artikel.bearbeiten', 'artikel', $data['id'], ['name' => $data['name']]);
         return ['erfolg' => true];
     }

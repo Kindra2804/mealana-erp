@@ -6,7 +6,8 @@
  *   setzeGarn($id)  – aus den Werten des Merkmals „Nadelstärke“ des Artikels (Aufruf: MerkmalService::bereicheAbleiten)
  *   setzeNadel($id) – Nadel-Vater: aus den Stärke-Achswerten seiner Varianten; Einzelnadel: aus dem Namen
  *                     (Aufruf: ArtikelService::kopiereVaterRelationenZuKindern, scripts/nadelstaerken_setzen.php)
- * Beide ersetzen den bisherigen Filterwert komplett (abgeleitet, nicht von Hand gepflegt).
+ * Ist etwas erkennbar, ersetzt das den bisherigen Filterwert. Ist NICHTS erkennbar (keine Nadelstärke, Set, Zubehör),
+ * bleibt ein von Hand gesetzter Wert stehen (Sonderfälle im Tab Merkmale, Jacky 2026-12-02).
  */
 require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/Nadelstaerke.php';
@@ -39,6 +40,7 @@ class NadelstaerkeService
         $st->execute([$artikelId]);
         $mm = [];
         foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $w) foreach (Nadelstaerke::ausGarnWert((string) $w) as $x) $mm[(string) $x] = $x;
+        if (!$mm) return [];   // nichts erkennbar -> Handwert bleibt
         $this->ersetze($artikelId, 'nadel_garn', array_values($mm));
         return array_values($mm);
     }
@@ -61,6 +63,7 @@ class NadelstaerkeService
             $n->execute([$artikelId]);
             foreach (Nadelstaerke::ausNadelName((string) $n->fetchColumn()) as $x) $mm[(string) $x] = $x;
         }
+        if (!$mm) return [];   // nichts erkennbar -> Handwert bleibt
         ksort($mm, SORT_NUMERIC);
         $this->ersetze($artikelId, 'nadel_nadel', array_values($mm));
         return array_values($mm);
