@@ -6,7 +6,138 @@ function ajax(action, data) {
     }).then(function (r) { return r.json(); });
 }
 
-function reload() { location.reload(); }
+// Neu laden, aber an derselben Stelle bleiben (vorher sprang die Seite nach jeder Aktion nach oben)
+function reload() {
+    try { sessionStorage.setItem('mv_scroll', String(window.scrollY)); } catch (e) {}
+    location.reload();
+}
+(function () {
+    try {
+        var y = sessionStorage.getItem('mv_scroll');
+        if (y !== null) { sessionStorage.removeItem('mv_scroll'); window.scrollTo(0, parseInt(y, 10) || 0); }
+    } catch (e) {}
+})();
+
+// ── Reihenfolge: speichern ohne Neuladen ──────────────────────────
+function werteReihenfolgeSpeichern(merkmalId) {
+    var ids = Array.from(document.querySelectorAll('#werte-' + merkmalId + ' > .mw-zeile'))
+        .map(function (z) { return parseInt(z.dataset.id, 10); });
+    return ajax('werte_reihenfolge', { merkmal_id: merkmalId, ids: ids }).then(function (d) {
+        if (!d.erfolg) alert(d.fehler || 'Reihenfolge konnte nicht gespeichert werden');
+        return d;
+    });
+}
+function merkmaleReihenfolgeSpeichern() {
+    var ids = Array.from(document.querySelectorAll('#merkmal-liste > .mv-karte'))
+        .map(function (k) { return parseInt(k.dataset.id, 10); });
+    ajax('merkmale_reihenfolge', { ids: ids }).then(function (d) {
+        if (!d.erfolg) alert(d.fehler || 'Reihenfolge konnte nicht gespeichert werden');
+    });
+}
+function kurzMarkieren(el) {
+    el.classList.add('mv-gemerkt');
+    setTimeout(function () { el.classList.remove('mv-gemerkt'); }, 1200);
+}
+
+// ── Ziehen mit der Maus (Griff ⠿) – Werte innerhalb ihres Merkmals, Merkmal-Karten untereinander ──
+(function () {
+    var gezogen = null, art = null, ziel = null, oben = false;
+    function aufraeumen() {
+        document.querySelectorAll('.mv-ziel-oben, .mv-ziel-unten').forEach(function (e) { e.classList.remove('mv-ziel-oben', 'mv-ziel-unten'); });
+    }
+    document.addEventListener('dragstart', function (e) {
+        var griff = e.target.closest && e.target.closest('.mv-griff');
+        if (!griff) return;
+        art = griff.classList.contains('mv-griff-wert') ? 'wert' : 'merkmal';
+        gezogen = griff.closest(art === 'wert' ? '.mw-zeile' : '.mv-karte');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', gezogen.id);
+        try { e.dataTransfer.setDragImage(gezogen, 10, 10); } catch (x) {}
+        setTimeout(function () { gezogen && gezogen.classList.add('mv-zieht'); }, 0);
+    });
+    document.addEventListener('dragover', function (e) {
+        if (!gezogen) return;
+        var z = e.target.closest && e.target.closest(art === 'wert' ? '.mw-zeile' : '.mv-karte');
+        if (!z || z === gezogen) return;
+        if (art === 'wert' && z.dataset.merkmal !== gezogen.dataset.merkmal) return;   // nur im selben Merkmal
+        e.preventDefault();
+        var r = z.getBoundingClientRect();
+        oben = (e.clientY - r.top) < r.height / 2;
+        aufraeumen();
+        z.classList.add(oben ? 'mv-ziel-oben' : 'mv-ziel-unten');
+        ziel = z;
+    });
+    document.addEventListener('drop', function (e) {
+        if (!gezogen || !ziel) return;
+        e.preventDefault();
+        ziel.parentNode.insertBefore(gezogen, oben ? ziel : ziel.nextSibling);
+        if (art === 'wert') werteReihenfolgeSpeichern(parseInt(gezogen.dataset.merkmal, 10));
+        else merkmaleReihenfolgeSpeichern();
+        if (art === 'wert') kurzMarkieren(gezogen);
+    });
+    document.addEventListener('dragend', function () {
+        if (gezogen) gezogen.classList.remove('mv-zieht');
+        aufraeumen();
+        gezogen = null; ziel = null;
+    });
+})();
+
+// ── „↕ Verschieben nach …“ ──────────────────────────────────────
+var _vsWert = null;
+function wertVerschieben(id) {
+    var zeile = document.getElementById('wert-' + id);
+    _vsWert = zeile;
+    document.getElementById('vs-wert').textContent = zeile.dataset.wert;
+    var sel = document.getElementById('vs-ziel');
+    sel.innerHTML = '';
+    document.querySelectorAll('#werte-' + zeile.dataset.merkmal + ' > .mw-zeile').forEach(function (z, i) {
+        if (z === zeile) return;
+        var o = document.createElement('option');
+        o.value = z.dataset.id;
+        o.textContent = (i + 1) + '. ' + z.dataset.wert;
+        o.dataset.text = z.dataset.wert.toLowerCase();
+        sel.appendChild(o);
+    });
+    document.getElementById('vs-suche').value = '';
+    document.getElementById('vs-backdrop').style.display = 'flex';
+    document.getElementById('vs-suche').focus();
+}
+function vsFiltern() {
+    var q = document.getElementById('vs-suche').value.trim().toLowerCase(), erster = null;
+    document.querySelectorAll('#vs-ziel option').forEach(function (o) {
+        var passt = !q || o.dataset.text.includes(q);
+        o.hidden = !passt;
+        if (passt && !erster) erster = o;
+    });
+    if (erster) erster.selected = true;
+}
+function vsSchliessen() { document.getElementById('vs-backdrop').style.display = 'none'; }
+function vsAusfuehren(wohin) {
+    var zeile = _vsWert, liste = zeile.parentNode;
+    if (wohin === 'oben') liste.insertBefore(zeile, liste.firstElementChild);
+    else if (wohin === 'unten') liste.appendChild(zeile);
+    else {
+        var sel = document.getElementById('vs-ziel');
+        if (!sel.value) { alert('Bitte einen Wert wählen, nach dem eingereiht wird'); return; }
+        var nach = document.getElementById('wert-' + sel.value);
+        liste.insertBefore(zeile, nach.nextSibling);
+    }
+    vsSchliessen();
+    werteReihenfolgeSpeichern(parseInt(zeile.dataset.merkmal, 10)).then(function () {
+        zeile.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        kurzMarkieren(zeile);
+    });
+}
+
+// ── A–Z: alle Werte eines Merkmals alphabetisch (Zahlen natürlich: 2 vor 10) ──
+function werteAlphabetisch(merkmalId) {
+    if (!confirm('Alle Werte dieses Merkmals alphabetisch sortieren? Die bisherige Reihenfolge geht verloren.')) return;
+    var liste = document.getElementById('werte-' + merkmalId);
+    Array.from(liste.querySelectorAll(':scope > .mw-zeile'))
+        .sort(function (a, b) { return a.dataset.wert.localeCompare(b.dataset.wert, 'de', { numeric: true, sensitivity: 'base' }); })
+        .forEach(function (z) { liste.appendChild(z); });
+    werteReihenfolgeSpeichern(merkmalId);
+}
 
 function merkmalNeu() {
     document.getElementById('mf-id').value       = '';
@@ -61,10 +192,6 @@ function merkmalLoeschen(id, name) {
     ajax('merkmal_loeschen', { id: id }).then(function (d) {
         if (d.erfolg) reload(); else alert(d.fehler);
     });
-}
-
-function merkmalSort(id, richtung) {
-    ajax('merkmal_sort', { id: id, richtung: richtung }).then(function (d) { if (d.erfolg) reload(); });
 }
 
 function wertNeu(merkmalId) {
@@ -147,10 +274,6 @@ function wertLoeschen(id, wert) {
     ajax('wert_loeschen', { id: id }).then(function (d) {
         if (d.erfolg) reload(); else alert(d.fehler);
     });
-}
-
-function wertSort(id, richtung) {
-    ajax('wert_sort', { id: id, richtung: richtung }).then(function (d) { if (d.erfolg) reload(); });
 }
 
 document.getElementById('mf-name').addEventListener('input', function () {

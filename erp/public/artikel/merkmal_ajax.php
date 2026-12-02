@@ -84,6 +84,21 @@ try {
             echo json_encode(['erfolg' => true, 'artikel' => $n]);
             break;
 
+        case 'werte_reihenfolge':     // ganze Reihenfolge der Werte eines Merkmals (Ziehen, Verschieben nach, A–Z)
+            $merkmalId = (int)($input['merkmal_id'] ?? 0);
+            $ids       = $input['ids'] ?? [];
+            if (!$merkmalId || !is_array($ids) || !$ids) throw new Exception('Ungültige Daten');
+            $repo->setzeWerteReihenfolge($merkmalId, $ids);
+            echo json_encode(['erfolg' => true]);
+            break;
+
+        case 'merkmale_reihenfolge':  // ganze Reihenfolge der Merkmale
+            $ids = $input['ids'] ?? [];
+            if (!is_array($ids) || !$ids) throw new Exception('Ungültige Daten');
+            $repo->setzeMerkmaleReihenfolge($ids);
+            echo json_encode(['erfolg' => true]);
+            break;
+
         case 'wert_sort':
             $id  = (int)($input['id'] ?? 0);
             $dir = $input['richtung'] ?? '';

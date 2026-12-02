@@ -153,6 +153,48 @@ class MerkmaleRepository
         $this->db->prepare("DELETE FROM merkmal_werte WHERE id=:id")->execute(['id' => $id]);
     }
 
+    /**
+     * Neue Reihenfolge der Werte eines Merkmals (Ziehen / „Verschieben nach“ / A–Z auf der Merkmal-Seite).
+     * Schreibt sort_order = 10, 20, 30 … in der übergebenen Reihenfolge; fremde IDs werden ignoriert.
+     * Nicht übergebene Werte desselben Merkmals rutschen ans Ende (alte Reihenfolge bleibt dort erhalten).
+     */
+    public function setzeWerteReihenfolge(int $merkmalId, array $wertIds): void
+    {
+        $alle = $this->db->prepare("SELECT id FROM merkmal_werte WHERE merkmal_id = ? ORDER BY sort_order, id");
+        $alle->execute([$merkmalId]);
+        $vorhanden = array_map('intval', $alle->fetchAll(PDO::FETCH_COLUMN));
+        $neu = array_values(array_intersect(array_unique(array_map('intval', $wertIds)), $vorhanden));
+        $reihe = array_merge($neu, array_values(array_diff($vorhanden, $neu)));
+
+        $upd = $this->db->prepare("UPDATE merkmal_werte SET sort_order = ? WHERE id = ? AND merkmal_id = ?");
+        $this->db->beginTransaction();
+        try {
+            foreach ($reihe as $i => $id) $upd->execute([($i + 1) * 10, $id, $merkmalId]);
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
+    /** Neue Reihenfolge der (aktiven) Merkmale, wie setzeWerteReihenfolge() */
+    public function setzeMerkmaleReihenfolge(array $merkmalIds): void
+    {
+        $vorhanden = array_map('intval', $this->db->query("SELECT id FROM merkmale WHERE aktiv = 1 ORDER BY sort_order, id")->fetchAll(PDO::FETCH_COLUMN));
+        $neu = array_values(array_intersect(array_unique(array_map('intval', $merkmalIds)), $vorhanden));
+        $reihe = array_merge($neu, array_values(array_diff($vorhanden, $neu)));
+
+        $upd = $this->db->prepare("UPDATE merkmale SET sort_order = ? WHERE id = ?");
+        $this->db->beginTransaction();
+        try {
+            foreach ($reihe as $i => $id) $upd->execute([($i + 1) * 10, $id]);
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
+
     public function sortMerkmal(int $id, string $richtung): void
     {
         $this->tauschSort('merkmale', $id, $richtung, null, null);

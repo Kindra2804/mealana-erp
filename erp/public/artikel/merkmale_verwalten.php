@@ -31,10 +31,18 @@ require_once __DIR__ . '/../includes/shell_top.php';
         </div>
     <?php endif; ?>
 
+    <?php if (count($merkmale) > 1): ?>
+        <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:var(--space-sm)">
+            Reihenfolge ändern: am Griff <span class="mv-griff-hinweis">⠿</span> ziehen (Merkmale und Werte) oder bei einem Wert auf <strong>↕</strong> → Ziel wählen. Wird sofort gespeichert.
+        </div>
+    <?php endif; ?>
+
+    <div id="merkmal-liste">
     <?php foreach ($merkmale as $mi => $m): ?>
-        <div class="card" style="margin-bottom:var(--space-sm)" id="merkmal-<?= $m['id'] ?>">
+        <div class="card mv-karte" style="margin-bottom:var(--space-sm)" id="merkmal-<?= $m['id'] ?>" data-id="<?= $m['id'] ?>">
 
             <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap">
+                <span class="mv-griff mv-griff-merkmal" draggable="true" title="Ziehen zum Verschieben">⠿</span>
                 <strong style="font-size:14px;flex:1"><?= htmlspecialchars($m['name']) ?></strong>
 
                 <?php if ($m['slug']): ?>
@@ -60,11 +68,8 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <?php endif; ?>
 
                 <div style="display:flex;gap:4px;margin-left:auto">
-                    <?php if ($mi > 0): ?>
-                        <button class="btn btn-secondary btn-xs" onclick="merkmalSort(<?= $m['id'] ?>, 'hoch')" title="Nach oben">▲</button>
-                    <?php endif; ?>
-                    <?php if ($mi < count($merkmale) - 1): ?>
-                        <button class="btn btn-secondary btn-xs" onclick="merkmalSort(<?= $m['id'] ?>, 'runter')" title="Nach unten">▼</button>
+                    <?php if (count($m['werte']) > 2): ?>
+                        <button class="btn btn-secondary btn-xs" onclick="werteAlphabetisch(<?= $m['id'] ?>)" title="Alle Werte alphabetisch sortieren">A–Z</button>
                     <?php endif; ?>
                     <button class="btn btn-secondary btn-xs" onclick="merkmalBearbeiten(<?= $m['id'] ?>, <?= htmlspecialchars(json_encode($m)) ?>)">Bearb.</button>
                     <button class="btn btn-danger btn-xs" onclick="merkmalLoeschen(<?= $m['id'] ?>, <?= htmlspecialchars(json_encode($m['name'])) ?>)">Löschen</button>
@@ -76,19 +81,17 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <?php if (count($m['werte']) > 12): ?>
                     <input type="text" class="erp-input" style="width:100%;margin-bottom:6px" placeholder="<?= count($m['werte']) ?> Werte durchsuchen…" oninput="werteFiltern(<?= $m['id'] ?>, this.value)">
                 <?php endif; ?>
-                <div id="werte-<?= $m['id'] ?>">
+                <div id="werte-<?= $m['id'] ?>" class="mw-liste" data-merkmal="<?= $m['id'] ?>">
                     <?php foreach ($m['werte'] as $wi => $w): ?>
                         <?php $n = (int)($nutzung[$w['id']] ?? 0); ?>
-                        <div class="mw-zeile" id="wert-<?= $w['id'] ?>" data-merkmal="<?= $m['id'] ?>" data-wert="<?= htmlspecialchars($w['wert']) ?>" data-n="<?= $n ?>" style="display:flex;align-items:center;gap:var(--space-sm);padding:3px 0">
+                        <div class="mw-zeile" id="wert-<?= $w['id'] ?>" data-id="<?= $w['id'] ?>" data-merkmal="<?= $m['id'] ?>" data-wert="<?= htmlspecialchars($w['wert']) ?>" data-n="<?= $n ?>" style="display:flex;align-items:center;gap:var(--space-sm);padding:3px 0">
+                            <?php if (count($m['werte']) > 1): ?><span class="mv-griff mv-griff-wert" draggable="true" title="Ziehen zum Verschieben">⠿</span><?php endif; ?>
                             <span style="font-size:13px;flex:1"><?= htmlspecialchars($w['wert']) ?>
                                 <span style="font-size:11px;color:<?= $n ? 'var(--color-text-muted)' : '#d97706' ?>;margin-left:6px"><?= $n ? $n . ' Artikel' : 'unbenutzt' ?></span>
                             </span>
                             <div style="display:flex;gap:2px">
-                                <?php if ($wi > 0): ?>
-                                    <button class="btn btn-secondary btn-xs" onclick="wertSort(<?= $w['id'] ?>, 'hoch')">▲</button>
-                                <?php endif; ?>
-                                <?php if ($wi < count($m['werte']) - 1): ?>
-                                    <button class="btn btn-secondary btn-xs" onclick="wertSort(<?= $w['id'] ?>, 'runter')">▼</button>
+                                <?php if (count($m['werte']) > 1): ?>
+                                    <button class="btn btn-secondary btn-xs" title="Verschieben nach …" onclick="wertVerschieben(<?= $w['id'] ?>)">↕</button>
                                 <?php endif; ?>
                                 <button class="btn btn-secondary btn-xs" onclick="wertBearbeiten(<?= $w['id'] ?>, <?= htmlspecialchars(json_encode($w['wert'])) ?>)">✏️</button>
                                 <?php if (count($m['werte']) > 1): ?>
@@ -107,7 +110,38 @@ require_once __DIR__ . '/../includes/shell_top.php';
             </div>
         </div>
     <?php endforeach; ?>
+    </div>
 
+</div>
+
+<style>
+.mv-griff{cursor:grab;color:var(--color-text-muted);font-size:16px;line-height:1;padding:0 2px;user-select:none}
+.mv-griff:hover{color:var(--color-primary,#2b6cb0)}
+.mv-griff-hinweis{font-size:14px}
+.mw-zeile.mv-zieht,.mv-karte.mv-zieht{opacity:.4}
+.mw-zeile.mv-ziel-oben{box-shadow:0 -2px 0 var(--color-primary,#2b6cb0)}
+.mw-zeile.mv-ziel-unten{box-shadow:0 2px 0 var(--color-primary,#2b6cb0)}
+.mv-karte.mv-ziel-oben{box-shadow:0 -3px 0 var(--color-primary,#2b6cb0)}
+.mv-karte.mv-ziel-unten{box-shadow:0 3px 0 var(--color-primary,#2b6cb0)}
+.mw-zeile.mv-gemerkt{background:#fefcbf;transition:background 1.5s}
+</style>
+
+<!-- Modal: Wert verschieben nach … -->
+<div id="vs-backdrop" class="modal-backdrop" style="display:none" onclick="vsSchliessen()">
+    <div class="modal" style="max-width:480px" onclick="event.stopPropagation()">
+        <div class="modal-header">„<span id="vs-wert"></span>“ verschieben</div>
+        <div style="display:flex;gap:var(--space-sm);margin:var(--space-sm) 0">
+            <button class="btn btn-secondary btn-sm" onclick="vsAusfuehren('oben')">⤒ ganz nach oben</button>
+            <button class="btn btn-secondary btn-sm" onclick="vsAusfuehren('unten')">⤓ ganz nach unten</button>
+        </div>
+        <p style="font-size:13px;margin:var(--space-sm) 0 4px">… oder <strong>nach</strong> diesem Wert einreihen:</p>
+        <input type="text" id="vs-suche" class="erp-input" style="width:100%;margin-bottom:6px" placeholder="Wert suchen…" oninput="vsFiltern()">
+        <select id="vs-ziel" class="erp-select" size="10" style="width:100%;height:220px" ondblclick="vsAusfuehren('nach')"></select>
+        <div style="display:flex;gap:var(--space-sm);justify-content:flex-end;margin-top:var(--space-sm)">
+            <button class="btn btn-secondary" onclick="vsSchliessen()">Abbrechen</button>
+            <button class="btn btn-primary" onclick="vsAusfuehren('nach')">Hierhin verschieben</button>
+        </div>
+    </div>
 </div>
 
 <!-- Modal: Merkmal anlegen / bearbeiten -->
