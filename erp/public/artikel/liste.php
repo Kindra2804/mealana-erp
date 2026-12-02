@@ -19,8 +19,10 @@ if (empty($_GET) && !empty($_SESSION['artikel_liste_state'])) {
     exit;
 }
 // GET-Parameter vorhanden → aktuellen Zustand speichern
-if (!empty($_GET)) {
+if (!empty($_GET) && !isset($_GET['nur_ids'])) {
     $_SESSION['artikel_liste_state'] = $_GET;
+    // „alle auf einer Seite“ nicht merken – sonst lädt jeder spätere Aufruf der Liste lange
+    if (($_GET['pro_seite'] ?? '') === 'alle') unset($_SESSION['artikel_liste_state']['pro_seite']);
 }
 
 // Flash-Banner (Massenaktionen aus massenupdate.php schreiben hierher, siehe unten) --
@@ -361,7 +363,9 @@ foreach ((new LagerService())->getAlleLagerplaetze(0, 1) as $lpOpt) {
 }
 
 $seite = (int)($_GET['seite'] ?? 1);
-$proSeite = (int)($_GET['pro_seite'] ?? 12);
+// „alle“ = eine lange Seite (für Massenaktionen über große Gruppen) – Ladezeit bewusst in Kauf genommen
+$alleAufEinerSeite = ($_GET['pro_seite'] ?? '') === 'alle';
+$proSeite = $alleAufEinerSeite ? 1000000 : max(1, (int)($_GET['pro_seite'] ?? 12));
 
 $offset = ($seite - 1) * $proSeite;
 
@@ -991,6 +995,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
         <div class="">
             Hauptartikel/Seite:
             <select name="pro_seite" onchange="
+            if (this.value === 'alle' && <?= (int)$gesamt ?> > 300 && !confirm('<?= (int)$gesamt ?> Hauptartikel auf einer Seite – das Laden kann eine Weile dauern. Weiter?')) { this.value = '<?= $alleAufEinerSeite ? 'alle' : (int)$proSeite ?>'; return; }
             document.getElementById('page-loader').style.display='flex';
             var p = new URLSearchParams(window.location.search);
             p.set('pro_seite', this.value);
@@ -1001,6 +1006,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <option value="25" <?= $proSeite == 25 ? 'selected' : '' ?>>25</option>
                 <option value="50" <?= $proSeite == 50 ? 'selected' : '' ?>>50</option>
                 <option value="100" <?= $proSeite == 100 ? 'selected' : '' ?>>100</option>
+                <option value="alle" <?= $alleAufEinerSeite ? 'selected' : '' ?> title="Alle Treffer auf einer Seite – kann länger laden">alle</option>
             </select>
         </div>
     </div>
@@ -1148,6 +1154,14 @@ require_once __DIR__ . '/../includes/shell_top.php';
         if (aktion === '') {
             alert('Bitte Aktion wählen');
             return;
+        }
+        // Sicherheitsfrage bei großen Mengen (vor allem „alle Treffer“ über alle Seiten) – ein Fehlklick trifft sonst tausende Artikel
+        if (alleTrefferIds || ids.length > 100) {
+            const aktText = document.getElementById('massen-aktion').selectedOptions[0].textContent.trim();
+            if (!confirm('„' + aktText + '“ für ' + ids.length.toLocaleString('de-AT') + ' Artikel'
+                    + (alleTrefferIds ? ' auf allen Seiten (inkl. Varianten)' : '') + ' ausführen?')) {
+                return;
+            }
         }
 
         if (aktion === 'kategorie_zuweisen') {
