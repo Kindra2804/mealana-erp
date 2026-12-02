@@ -1,4 +1,4 @@
-﻿# CLAUDE.md
+# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -564,6 +564,17 @@ $result = $service->wareneingang([
 // lagerbestand: Updated stock + charge info
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
+
+## Update 2026-12-02: Auslauf-Fix, Lang-Import, Farbfamilie + Nadelstärke-Filter, Shop-Filter in allen 3 Shops – 1.0.35/1.0.36 LIVE, 1.0.37 gebaut
+
+Details in `.claude/memory/bug_auslauf_vater_speichern.md`, `project_lang_import.md`, `project_shop_anzeige_merkmale.md`. Migrationen **269–271**, nächste **272**.
+- **1.0.35 (LIVE):** Vater speichern setzte die Auslauf-Markierung ALLER Kinder auf den Vaterwert (`propagateAuslaufZuKindern`). Jetzt nur bei Änderung am Vater über `setAuslaufKinder/removeAuslaufKinder` (auslauf_mit_vater). `scripts/auslauf_wiederherstellen.php --quelle=<db>` holt Markierungen aus einer Sicherung – Live: 175 Farben aus 30.11. zurück.
+- **1.0.36 (LIVE) Lang-Import:** Auslauf-Farben bekommen Lief.-Nr. + EK; Lang immer Standard-Lieferant (andere bleiben Alternative); Väter mit Zusatz in der Nummer (`LY-1030 TC`) über gleichen Namen erkannt (vorher Duplikat); Kategorie je neuem Garn/Buch im Probelauf; fehlende Merkmale bei vorhandenen Garnen ergänzen (`MerkmalService::hatMerkmal/fehlendeAnKinder`); Pflegesymbole aus Langs Codes (`LangImportService::PFLEGE_CODES`, an Lang-Seiten abgelesen); Auszeichnung „mulesingfrei“. VPE bewusst nicht (keine Spalte).
+- **Farbfamilie** (Migr. 269): `Farbfamilie.php` (Stichwörter → 14 Familien, ab 3 → bunt) + `FarbfamilieService` (Farbname aus Farb-Achse), automatisch bei neuen Varianten (`kopiereVaterRelationenZuKindern`), Lang aus Farbe_DE, nie vom Vater vererbt (`MerkmalService::NUR_KIND`), Shop-Produkt bekommt Familien aller aktiven Farben (Prüfwert `MERKMALE_HASH_AUSDRUCK` erweitert, ohne Massen-Abgleich). Bestand: `scripts/farbfamilien_setzen.php`.
+- **Hersteller-Archivseite ohne GPSR-Block** (Migr. 270): Beschreibung leer, GPSR bleibt in formatted_address.
+- **1.0.37 (gebaut, nicht live):** Merkmale/Werte per Ziehen ⠿, „↕ Verschieben nach“, A–Z (ganze Reihenfolge speichern, Seite springt nicht). Filter **Nadelstärke (Garn)** (Bereiche aufgefächert) + **Nadelstärke (Nadel)** (aus Stärke-Achsen/Name, 258 Schreibweisen) – Migr. 271, `Nadelstaerke.php` + `NadelstaerkeService`, Bestand `scripts/nadelstaerken_setzen.php`; Handwerte bleiben, wenn nichts erkennbar.
+- **Shops:** Connector **1.11.3** in SOW, bio-wolle, indra-design: Filter-Seitenleiste (klassische Woo-Widgets, Blocksy `woo_categories_has_sidebar`), Knopf „Filter“ am Handy (Fenster), Gruppen eingeklappt, Spalte am Computer ein-/ausblendbar (Standard aus), Preis-Regler sichtbar + 1-€-Schritte. Einrichten weiterer Shops: `.claude-browser-tools/filter_einrichten.js` + `connector_111.js`.
+- **Offen:** 1.0.37 am Live einspielen + `scripts/nadelstaerken_setzen.php --ausfuehren`; nicht erkannte Farbnamen (`storage/farbfamilien_nicht_erkannt.csv`) nachpflegen; SOFTHAIR-Pflege von Hand; MeaLana-Shop später genauso.
 
 ## Update 2026-12-01: Messe-Verbesserungen + Chargen-Fix, „Wieder verfügbar“, Kundenansprache du/Sie – 1.0.32 + 1.0.33 LIVE
 
