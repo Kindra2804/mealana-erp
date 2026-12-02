@@ -159,6 +159,33 @@ class MerkmalService
         return $g > 0 ? round($m * 100 / $g, 1) : null;
     }
 
+    /** Hat der Artikel bei diesem Merkmal (slug) schon mindestens einen Wert? */
+    public function hatMerkmal(int $artikelId, string $slug): bool
+    {
+        $st = $this->db->prepare("SELECT 1 FROM artikel_merkmale am JOIN merkmale m ON m.id = am.merkmal_id
+                                  WHERE am.artikel_id = ? AND m.slug = ? LIMIT 1");
+        $st->execute([$artikelId, $slug]);
+        return (bool) $st->fetchColumn();
+    }
+
+    /**
+     * Gibt den Kindern die Merkmale des Vaters, die ihnen noch ganz fehlen (je Merkmal).
+     * Anders als anKinderVererben(): Vorhandene Werte der Kinder bleiben unangetastet.
+     * @return int Anzahl eingefügter Zuordnungen
+     */
+    public function fehlendeAnKinder(int $vaterId): int
+    {
+        $st = $this->db->prepare("
+            INSERT IGNORE INTO artikel_merkmale (artikel_id, merkmal_id, merkmal_wert_id)
+            SELECT k.id, am.merkmal_id, am.merkmal_wert_id
+            FROM artikel k
+            JOIN artikel_merkmale am ON am.artikel_id = k.vaterartikel_id
+            WHERE k.vaterartikel_id = ?
+              AND NOT EXISTS (SELECT 1 FROM artikel_merkmale x WHERE x.artikel_id = k.id AND x.merkmal_id = am.merkmal_id)");
+        $st->execute([$vaterId]);
+        return $st->rowCount();
+    }
+
     /** Kopiert alle Merkmale eines Vaters 1:1 auf seine Kinder. Liefert die Anzahl Kinder. */
     public function anKinderVererben(int $vaterId): int
     {

@@ -34,6 +34,7 @@ class LangImportService
     public const AUSLAUF_STATUS = ['35', '40', '55', '61'];
     public const HAUPTGRUPPEN   = ['10' => 'garn', '30' => 'buch'];
     public const PRAEFIX        = 'LY-';
+    public const MULESINGFREI   = 'mulesingfrei';   // Wert beim Merkmal „Auszeichnung“ (Jacky 2026-12-02)
 
     // Vorgaben für neue Artikel (wie die vorhandenen Lang-Artikel)
     private const GARN = ['artikeltyp_id' => 1, 'steuerklasse_id' => 1, 'artikel_gruppe_id' => 1, 'einheit_id' => 1, 'satz' => 20.0];
@@ -440,7 +441,7 @@ class LangImportService
                     $this->repo->setzeDropshipping($vaterId, $lieferantId, 1);
                     $vk = self::haeufigsterPreis($neue);
                     if ($vk > 0) $this->repo->setzeBasisPreis($vaterId, $vk, round($vk / 1.2, 2));
-                    $this->setzeMerkmale($vaterId, $v);
+                    $this->setzeMerkmale($vaterId, $v, array_column($plan['kinder'], 'zeile'), false);
                     if ($kategorie) $this->repo->kategorieZuweisen($vaterId, $kategorie);   // Farben erben sie (copyKategorien)
                     Logger::log('artikel.anlegen', 'artikel', $vaterId, ['artikelnummer' => $plan['vater']['nr'], 'quelle' => 'lang_import'], $benutzerId);
                     $erg['vaeter_neu']++;
@@ -455,6 +456,12 @@ class LangImportService
                 $kind1 = $plan['kinder'][0]['zeile'];
                 $this->repo->setzeLieferantZeile($vaterId, $lieferantId, $plan['vnr'], $this->ek($kind1, $v), null);
                 if ($plan['typ'] === 'garn') $this->repo->setzeDropshipping($vaterId, $lieferantId, 1);
+                // Fehlende Merkmale auffüllen (Gesetztes bleibt), dann an die Farben, die sie noch nicht haben
+                $this->setzeMerkmale($vaterId, $v, array_column($plan['kinder'], 'zeile'), true);
+                $this->merkmale->fehlendeAnKinder($vaterId);
+            }
+            if ($vaterId && self::mulesingfrei($v, array_column($plan['kinder'], 'zeile'))) {
+                foreach ($this->repo->kinderIds($vaterId) as $kid) $this->merkmale->wertHinzufuegen($kid, 'auszeichnung', self::MULESINGFREI);
             }
         }
 
@@ -571,11 +578,18 @@ class LangImportService
         ];
     }
 
-    private function setzeMerkmale(int $artikelId, array $v): void
+    /**
+     * Merkmale eines Garns aus der Lang-Zeile des Vaters. $nurLeere = vorhandenes Garn: nur Merkmale setzen,
+     * die der Artikel noch gar nicht hat (von Hand Gepflegtes bleibt). „mulesingfrei“ kommt immer dazu.
+     */
+    private function setzeMerkmale(int $artikelId, array $v, array $kinderZeilen, bool $nurLeere): void
     {
-        $set = function (string $slug, string $wert) use ($artikelId) {
-            if ($wert !== '' && $this->merkmale->merkmalId($slug)) $this->merkmale->setzeMerkmal($artikelId, $slug, [$wert]);
+        $set = function (string $slug, string $wert) use ($artikelId, $nurLeere) {
+            if ($wert === '' || !$this->merkmale->merkmalId($slug)) return;
+            if ($nurLeere && $this->merkmale->hatMerkmal($artikelId, $slug)) return;
+            $this->merkmale->setzeMerkmal($artikelId, $slug, [$wert]);
         };
+        if (self::mulesingfrei($v, $kinderZeilen)) $this->merkmale->wertHinzufuegen($artikelId, 'auszeichnung', self::MULESINGFREI);
         $zus = preg_replace('/(\d)\s+%/u', '$1%', $v['Zusammensetzung_D']);
         $set('zusammensetzung', preg_replace('/\s*,\s*/u', ', ', $zus));
 
@@ -645,6 +659,15 @@ class LangImportService
         if ($ep <= 0) return null;
         $gw = self::zahl($kind['KnGWEDI'] !== '' ? $kind['KnGWEDI'] : ($vater['KnGWEDI'] ?? ''));
         return round($gw > 0 && $gw < 5 ? $ep * $gw : $ep, 2);
+    }
+
+    /** „no mulesing“ in der Spalte SheepFriendly37DE – beim Vater oder einer seiner Farben */
+    private static function mulesingfrei(array $v, array $kinderZeilen): bool
+    {
+        foreach (array_merge([$v], $kinderZeilen) as $z) {
+            if (stripos((string) ($z['SheepFriendly37DE'] ?? ''), 'mulesing') !== false) return true;
+        }
+        return false;
     }
 
     private function kindName(string $typ, string $vaterName, string $knr, array $k): string

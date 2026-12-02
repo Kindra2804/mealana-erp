@@ -202,6 +202,14 @@ class LangImportRepository
         return (int) $st->fetchColumn();
     }
 
+    /** @return int[] */
+    public function kinderIds(int $vaterId): array
+    {
+        $st = $this->db->prepare("SELECT id FROM artikel WHERE vaterartikel_id = ?");
+        $st->execute([$vaterId]);
+        return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+    }
+
     public function zaehleKinder(int $vaterId): int
     {
         $st = $this->db->prepare("SELECT COUNT(*) FROM artikel WHERE vaterartikel_id = ?");
