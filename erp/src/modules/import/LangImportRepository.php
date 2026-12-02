@@ -87,16 +87,15 @@ class LangImportRepository
                     aktiv = 1
                 WHERE id = :id
             ")->execute(['nr' => $nr, 'ek' => $ek, 'vpe' => $vpeEan, 'id' => $id]);
-            return;
+        } else {
+            $this->db->prepare("
+                INSERT INTO artikel_lieferanten (artikel_id, lieferant_id, artikelnummer_lieferant, netto_ek, waehrung, vpe_ean, standard_lieferant, aktiv)
+                VALUES (?, ?, ?, ?, 'EUR', ?, 0, 1)
+            ")->execute([$artikelId, $lieferantId, $nr, $ek, $vpeEan]);
         }
-        // Erster Lieferant des Artikels wird Standard-Lieferant
-        $st = $this->db->prepare("SELECT COUNT(*) FROM artikel_lieferanten WHERE artikel_id = ? AND standard_lieferant = 1");
-        $st->execute([$artikelId]);
-        $standard = (int) $st->fetchColumn() === 0 ? 1 : 0;
-        $this->db->prepare("
-            INSERT INTO artikel_lieferanten (artikel_id, lieferant_id, artikelnummer_lieferant, netto_ek, waehrung, vpe_ean, standard_lieferant, aktiv)
-            VALUES (?, ?, ?, ?, 'EUR', ?, ?, 1)
-        ")->execute([$artikelId, $lieferantId, $nr, $ek, $vpeEan, $standard]);
+        // Lang ist immer Standard-Lieferant; andere (z. B. Langendorf & Keller, plus H) bleiben als Alternative (Jacky 2026-12-02)
+        $this->db->prepare("UPDATE artikel_lieferanten SET standard_lieferant = (lieferant_id = ?) WHERE artikel_id = ?")
+                 ->execute([$lieferantId, $artikelId]);
     }
 
     public function hatGtin(int $artikelId): bool
