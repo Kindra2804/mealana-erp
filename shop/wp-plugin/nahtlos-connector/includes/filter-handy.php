@@ -1,6 +1,6 @@
 <?php
 /**
- * Filter am Handy/Tablet (1.11.0, Jacky/Babsi 2026-12-02).
+ * Filter-Seitenleiste: Gruppen einklappen (1.11.1) + Knopf „Filter“ am Handy/Tablet (1.11.0, Jacky/Babsi 2026-12-02).
  *
  * Blocksy blendet die Seitenleiste (aside#sidebar mit den Woo-Filtern) unter 1000 px ganz aus.
  * Dieses Modul setzt dort über die Produktliste einen Knopf „Filter“ (mit Anzahl aktiver Filter), der genau
@@ -11,9 +11,34 @@
  */
 if (!defined('ABSPATH')) exit;
 
+/**
+ * Filtergruppen einklappen (1.11.1, Jacky 2026-12-02): In der Seitenleiste ist jede Filtergruppe zu und zeigt nur ihre
+ * Überschrift mit Pfeil; Klick klappt auf. Offen bleiben: „Aktive Filter“, Gruppen mit einer Auswahl (li.chosen bzw.
+ * Preis gesetzt) und Gruppen, die man in dieser Sitzung aufgeklappt hat (sessionStorage).
+ * Die Regel steht im <head> (kein Aufblitzen) und greift nur mit JavaScript (html.nahtlos-js) – ohne JS bleibt alles offen.
+ */
+function nahtlos_filter_seite(): bool
+{
+    return function_exists('is_shop') && (is_shop() || is_product_taxonomy()) && is_active_sidebar('sidebar-woocommerce');
+}
+
+add_action('wp_head', function () {
+    if (!nahtlos_filter_seite()) return;
+    ?>
+<script>document.documentElement.classList.add('nahtlos-js');</script>
+<style id="nahtlos-filter-klappen">
+html.nahtlos-js aside#sidebar .ct-widget:not(.widget_layered_nav_filters):not(.nahtlos-auf) > :not(.widget-title){display:none}
+aside#sidebar .ct-widget:not(.widget_layered_nav_filters) > .widget-title{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+aside#sidebar .ct-widget:not(.widget_layered_nav_filters) > .widget-title::after{content:'';width:8px;height:8px;flex:none;margin-right:4px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.6}
+aside#sidebar .ct-widget.nahtlos-auf > .widget-title::after{transform:rotate(-135deg)}
+html.nahtlos-js aside#sidebar .ct-widget:not(.widget_layered_nav_filters):not(.nahtlos-auf){margin-bottom:14px}
+</style>
+    <?php
+}, 50);
+
 add_action('wp_footer', function () {
-    if (!function_exists('is_shop') || !(is_shop() || is_product_taxonomy())) return;
-    if (!is_active_sidebar('sidebar-woocommerce')) return;
+    if (!nahtlos_filter_seite()) return;
     ?>
 <style id="nahtlos-filter-handy">
 .nahtlos-filter-knopf{display:none}
@@ -43,6 +68,30 @@ add_action('wp_footer', function () {
 <div class="nahtlos-filter-schatten" aria-hidden="true"></div>
 <div class="nahtlos-filter-kopf"><span>Filter</span><button type="button" aria-label="Filter schließen">&times;</button></div>
 <div class="nahtlos-filter-fuss"><button type="button">Ergebnisse anzeigen</button></div>
+<script id="nahtlos-filter-klappen-js">
+(function () {
+  var MERK = 'nahtlos_filter_offen', offen = {};
+  try { offen = JSON.parse(sessionStorage.getItem(MERK) || '{}'); } catch (e) {}
+  var preisAktiv = /[?&](min|max)_price=/.test(location.search);
+  document.querySelectorAll('aside#sidebar .ct-widget:not(.widget_layered_nav_filters)').forEach(function (w) {
+    var titel = w.querySelector(':scope > .widget-title');
+    if (!titel) { w.classList.add('nahtlos-auf'); return; }
+    var gewaehlt = w.querySelector('.chosen, .woocommerce-widget-layered-nav-list__item--chosen')
+      || (preisAktiv && w.classList.contains('widget_price_filter'));
+    if (gewaehlt || offen[w.id]) w.classList.add('nahtlos-auf');
+    titel.setAttribute('role', 'button');
+    titel.setAttribute('tabindex', '0');
+    titel.setAttribute('aria-expanded', w.classList.contains('nahtlos-auf') ? 'true' : 'false');
+    var umschalten = function () {
+      var auf = w.classList.toggle('nahtlos-auf');
+      titel.setAttribute('aria-expanded', auf ? 'true' : 'false');
+      if (w.id) { if (auf) offen[w.id] = 1; else delete offen[w.id]; try { sessionStorage.setItem(MERK, JSON.stringify(offen)); } catch (e) {} }
+    };
+    titel.addEventListener('click', umschalten);
+    titel.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(); } });
+  });
+})();
+</script>
 <script id="nahtlos-filter-handy-js">
 (function () {
   var seitenleiste = document.querySelector('aside#sidebar');
