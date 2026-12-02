@@ -393,7 +393,7 @@ require_once __DIR__ . '/includes/shell_top.php';
                 <li>Status 99 = Vater; <code>749.0003</code> → <code>LY-749-0003</code>, Originalnummer = Lief-Art.-Nr., Achse „Farbe“.</li>
                 <li>Status 35/40/55/61: gar nicht importieren; nur schon vorhandene → <strong>Auslaufartikel</strong> (ohne Bestand gleich inaktiv, keine Strecke), Lief-Art.-Nr. + EK werden trotzdem übernommen.</li>
                 <li><strong>Lang ist immer Standard-Lieferant</strong>, andere Lieferanten bleiben als Alternative.</li>
-                <li><strong>Merkmale:</strong> neue Garne komplett, vorhandene nur fehlende ergänzen (Gepflegtes bleibt); „no mulesing“ → Auszeichnung <strong>mulesingfrei</strong>.</li>
+                <li><strong>Merkmale:</strong> neue Garne komplett, vorhandene nur fehlende ergänzen (Gepflegtes bleibt); „no mulesing“ → Auszeichnung <strong>mulesingfrei</strong>. <strong>Pflegesymbole</strong> aus Langs Pflegecodes (nur wenn alle Codes bekannt sind).</li>
                 <li>Väter mit <strong>Zusatz in der Nummer</strong> (aus JTL, z.B. <code>LY-1030 TC</code>) werden erkannt, wenn der Name gleich ist wie bei Lang; ihre Farben behalten ihre Nummern.</li>
                 <li><strong>EK</strong> (EP/kg × Knäuelgewicht), EAN, Zolltarifnummer aus der Datei; bestehende Verkaufspreise bleiben, neue Artikel bekommen den Lang-VP. Keine UVP.</li>
                 <li><strong>Strecke nur noch für Garne aus der Liste:</strong> der Import stellt beim Lieferanten „für alle Artikel“ aus, markiert die Garne, nimmt nicht mehr gelisteten das „ja“.</li>

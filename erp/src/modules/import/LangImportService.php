@@ -36,6 +36,20 @@ class LangImportService
     public const PRAEFIX        = 'LY-';
     public const MULESINGFREI   = 'mulesingfrei';   // Wert beim Merkmal „Auszeichnung“ (Jacky 2026-12-02)
 
+    /**
+     * Lang-Pflegecodes (Spalten PFMW/PFMC/PFMT/PFMB/PFMR) => Symbol-Schlüssel unserer Pflegewerte (merkmal_werte.symbol).
+     * Abgelesen an den Lang-Produktseiten von FIRE, JAWOLL, BABY COTTON, TISSA COLOR, ALPACA SOXX, ASTRA (2026-12-02).
+     * W_15 = 30 °C mit zwei Strichen (Wolle) und W_07 = 60 °C mit Strich: nächstes vorhandenes Symbol.
+     * Unbekannter Code bei einem Garn -> keine Pflegesymbole für dieses Garn (lieber leer als halb).
+     */
+    public const PFLEGE_CODES = [
+        'W_06' => 'wasch60', 'W_07' => 'wasch60', 'W_11' => 'wasch40_schon', 'W_15' => 'wasch30_schon', 'W_16' => 'handwaesche',
+        'C_36' => 'nicht_bleichen',
+        'T_58' => 'trockner_niedrig', 'T_59' => 'kein_trockner',
+        'B_39' => 'buegeln2', 'B_40' => 'buegeln1', 'B_41' => 'nicht_buegeln',
+        'R_44' => 'reinigung_p',
+    ];
+
     // Vorgaben für neue Artikel (wie die vorhandenen Lang-Artikel)
     private const GARN = ['artikeltyp_id' => 1, 'steuerklasse_id' => 1, 'artikel_gruppe_id' => 1, 'einheit_id' => 1, 'satz' => 20.0];
     private const BUCH = ['artikeltyp_id' => 6, 'steuerklasse_id' => 2, 'artikel_gruppe_id' => 8, 'einheit_id' => 4, 'satz' => 10.0];
@@ -52,6 +66,7 @@ class LangImportService
     private array $lyMap  = [];
     private array $eanMap = [];
     private array $ausschluss = [];   // abgewählte Lang-Väter (Migration 254)
+    private ?array $pflegeTexte = null;   // symbol => wert der Pflege-Merkmalwerte (Cache)
     private array $kategorien = [];   // Lang-Vaternummer => kategorie_id für NEUE Garne/Bücher (Auswahl im Probelauf)
     private ?int $farbAchseId = null;
 
@@ -603,6 +618,11 @@ class LangImportService
         if ((int) $v['Maschen'] > 0 && (int) $v['Reihen'] > 0) {
             $set('maschenprobe', '10 x 10 cm = ' . (int) $v['Maschen'] . ' M x ' . (int) $v['Reihen'] . ' R');
         }
+
+        $pflege = $this->pflegeWerte($v, $kinderZeilen);
+        if ($pflege && !($nurLeere && $this->merkmale->hatMerkmal($artikelId, 'pflege'))) {
+            $this->merkmale->setzeMerkmal($artikelId, 'pflege', $pflege);
+        }
         $this->merkmale->bereicheAbleiten($artikelId);
     }
 
@@ -659,6 +679,31 @@ class LangImportService
         if ($ep <= 0) return null;
         $gw = self::zahl($kind['KnGWEDI'] !== '' ? $kind['KnGWEDI'] : ($vater['KnGWEDI'] ?? ''));
         return round($gw > 0 && $gw < 5 ? $ep * $gw : $ep, 2);
+    }
+
+    /**
+     * Pflegewerte (Texte unserer Pflege-Merkmalwerte) aus den Lang-Codes des Vaters, sonst der ersten Farbe mit Codes.
+     * @return string[] leer, wenn keine Codes da sind oder einer unbekannt ist
+     */
+    private function pflegeWerte(array $v, array $kinderZeilen): array
+    {
+        $codes = [];
+        foreach (array_merge([$v], $kinderZeilen) as $z) {
+            $codes = array_filter(array_map(fn($s) => trim((string) ($z[$s] ?? '')), ['PFMW', 'PFMC', 'PFMT', 'PFMB', 'PFMR']));
+            if ($codes) break;
+        }
+        if (!$codes) return [];
+        if ($this->pflegeTexte === null) {
+            $this->pflegeTexte = $this->db->query("SELECT w.symbol, w.wert FROM merkmal_werte w JOIN merkmale m ON m.id = w.merkmal_id
+                                                   WHERE m.slug = 'pflege' AND w.symbol IS NOT NULL")->fetchAll(PDO::FETCH_KEY_PAIR);
+        }
+        $werte = [];
+        foreach ($codes as $c) {
+            $symbol = self::PFLEGE_CODES[$c] ?? null;
+            if (!$symbol || !isset($this->pflegeTexte[$symbol])) return [];
+            $werte[] = $this->pflegeTexte[$symbol];
+        }
+        return array_values(array_unique($werte));
     }
 
     /** „no mulesing“ in der Spalte SheepFriendly37DE – beim Vater oder einer seiner Farben */
