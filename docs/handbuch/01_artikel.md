@@ -153,6 +153,28 @@ Für viele gleich aufgebaute Artikel (z.B. Untersetzer in Kork / Kunstleder / Sc
 - Hat ein Artikel noch eigenen Bestand (war bisher ohne Varianten), muss in der Vorschau gewählt werden, welche Variante ihn übernimmt.
 - Inaktive Varianten des Masters gehören nicht zum Muster.
 
+### Einzelartikel an einen Vater hängen
+
+Liegt eine Farbe als eigener Artikel neben ihrem Vater (z.B. `LY-698-0096` neben `LY-698`, aus JTL so übernommen oder versehentlich einzeln angelegt):
+
+1. Artikelliste → die Einzelartikel anhaken
+2. Aktion **🔗 An Vater hängen** → Ausführen (öffnet neuen Tab)
+3. Vorschau prüfen: Vater (aus der Nummer erkannt), Farbwert (z.B. `0096 grasgrün`), neue Nummer + Name. Fehlt der Farbname, eintragen und **Vorschau aktualisieren** (oder Enter)
+4. **Anhängen**
+
+- Der Artikel bleibt derselbe: Bestand, Chargen, Bilder, EAN, Preis und Verkäufe bleiben.
+- Der Farbwert kommt beim Vater dazu, Nummer und Name werden nach dem Schema gesetzt (wie beim Erstellen von Varianten).
+- War der Artikel als eigenes Produkt im Shop, wird es dort gelöscht – er kommt als Farbe des Vaters wieder (in den Shops des Vaters).
+- Gesperrt: schon eine Variante, selbst ein Vater, B-Ware, Väter mit mehreren Achsen und Farben, die der Vater schon als Kind hat (dann ist der Artikel wohl doppelt → deaktivieren).
+
+### Massenaktionen über mehrere Seiten
+
+- Oben links „alle“ anhaken → neben „Ausgewählt“ erscheint **→ alle N Treffer auswählen (inkl. Varianten)**. Damit gilt die Aktion für alles, was der Filter findet, auf allen Seiten. „× nur diese Seite“ oder ein einzelnes Häkchen nimmt das wieder zurück.
+- Unten bei **Hauptartikel/Seite** gibt es auch **alle** (eine lange Liste, lädt länger; wird nicht gemerkt).
+- Bei mehr als 100 Artikeln oder „alle Treffer“ fragt das ERP vor dem Ausführen nach.
+- **Überverkauf erlauben / nicht erlauben** gibt es als Massenaktion (gilt auch für die Varianten eines Vaters).
+- Kanal in der Legende unter dem Kategoriebaum wählen setzt auch den Kanal-Filter der Liste (und umgekehrt).
+
 ---
 
 ## Bilder

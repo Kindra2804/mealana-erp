@@ -315,6 +315,16 @@ require_once __DIR__ . '/includes/shell_top.php';
             <div class="ba-step"><div class="ba-step-nr">3</div><div>Master wählen → <strong>Vorschau</strong> (je Artikel „neu“ / „schon da“ / „Nummer belegt“) → <strong>Übernehmen</strong></div></div>
             <p>Es wird <strong>nur ergänzt</strong>, nie gelöscht — vorhandene Varianten bleiben samt Bestand. Nummer/Name = eigene Nummer bzw. eigener Name + Kürzel der Master-Variante. Preis = eigener Preis + Aufschlag der Master-Variante (Schiefer beim Master +3 € → überall +3 €). Neue Varianten sind aktiv, ohne Bestand und EAN, in denselben Shops wie ihr Vater. Hat ein Artikel noch eigenen Bestand, wird in der Vorschau gefragt, welche Variante ihn übernimmt. Inaktive Varianten des Masters gehören nicht zum Muster.</p>
 
+            <h4 id="artikel-an-vater-haengen">Einzelartikel an einen Vater hängen</h4>
+            <p>Liegt eine Farbe als eigener Artikel neben ihrem Vater (z.B. <code>LY-698-0096</code> neben <code>LY-698</code>):</p>
+            <div class="ba-step"><div class="ba-step-nr">1</div><div>Artikelliste → die Einzelartikel anhaken → Aktion <strong>🔗 An Vater hängen</strong> → Ausführen (neuer Tab)</div></div>
+            <div class="ba-step"><div class="ba-step-nr">2</div><div>Vorschau prüfen: Vater, Farbwert (z.B. „0096 grasgrün“), neue Nummer + Name. Fehlt der Farbname → eintragen und <strong>Vorschau aktualisieren</strong> (oder Enter)</div></div>
+            <div class="ba-step"><div class="ba-step-nr">3</div><div><strong>Anhängen</strong></div></div>
+            <p>Der Artikel bleibt derselbe (Bestand, Chargen, Bilder, EAN, Preis, Verkäufe). War er als eigenes Produkt im Shop, wird es dort gelöscht – er kommt als Farbe des Vaters wieder. Gesperrt: schon eine Variante, selbst ein Vater, B-Ware, Väter mit mehreren Achsen und Farben, die der Vater schon hat (dann ist der Artikel wohl doppelt → deaktivieren).</p>
+
+            <h4 id="artikel-massen-alle-seiten">Massenaktionen über mehrere Seiten</h4>
+            <p>Oben links <strong>„alle“</strong> anhaken → neben „Ausgewählt“ erscheint <strong>→ alle N Treffer auswählen (inkl. Varianten)</strong>: die Aktion gilt dann für alles, was der Filter findet. Unten bei <strong>Hauptartikel/Seite</strong> gibt es auch <strong>alle</strong> (lädt länger, wird nicht gemerkt). Bei mehr als 100 Artikeln fragt das ERP vor dem Ausführen nach. Neu als Massenaktion: <strong>Überverkauf erlauben / nicht erlauben</strong> (inkl. Varianten). Ein Kanal in der Legende unter dem Kategoriebaum setzt auch den Kanal-Filter der Liste (und umgekehrt).</p>
+
             <h4>Was wird vom Vater an die Kinder weitergegeben?</h4>
             <table class="ba-table">
                 <thead><tr><th>Feld</th><th>Vererbt?</th></tr></thead>
