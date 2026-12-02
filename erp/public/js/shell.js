@@ -62,8 +62,33 @@
     var SHOP_FILTER_KEY = 'mealana_kat_shopfilter';
     var aktiverShopFilter = null;
 
-    window.katShopFilterToggle = function (code) {
+    // Gemerkte Artikel-Tabs (js/artikel_detail.js, localStorage artikel_tab_<id>) vergessen, sobald im Baum oder
+    // im Listenfilter etwas geändert wird – sonst öffnet ein Artikel Tage später noch im Tab Bilder/Merkmale (Jacky 2026-12-02)
+    window.artikelTabsVergessen = function () {
+        try {
+            Object.keys(localStorage).filter(function (k) { return k.indexOf('artikel_tab_') === 0; })
+                .forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+    };
+    var IST_ARTIKELLISTE = /\/artikel\/liste\.php$/.test(location.pathname);
+
+    // ohneNavigation = true: nur den Baum umschalten (beim Laden der Seite), sonst in der Artikelliste
+    // auch den Kanal-Filter oben setzen/entfernen (Jacky 2026-12-02: Baum S3 gewählt, Liste zeigte trotzdem alle Kanäle)
+    window.katShopFilterToggle = function (code, ohneNavigation) {
         aktiverShopFilter = (aktiverShopFilter === code) ? null : code;
+        if (!ohneNavigation) {
+            window.artikelTabsVergessen();
+            if (IST_ARTIKELLISTE) {
+                var q = new URLSearchParams(location.search);
+                if (aktiverShopFilter) q.set('kanal_filter', aktiverShopFilter.slice(1)); else q.delete('kanal_filter');
+                q.delete('seite');
+                try { if (aktiverShopFilter) sessionStorage.setItem(SHOP_FILTER_KEY, aktiverShopFilter); else sessionStorage.removeItem(SHOP_FILTER_KEY); } catch (e) {}
+                var loader = document.getElementById('page-loader');
+                if (loader) loader.style.display = 'flex';
+                location.href = 'liste.php?' + q.toString();
+                return;
+            }
+        }
         try {
             if (aktiverShopFilter) sessionStorage.setItem(SHOP_FILTER_KEY, aktiverShopFilter);
             else sessionStorage.removeItem(SHOP_FILTER_KEY);
@@ -84,12 +109,38 @@
         if (aktiverShopFilter) window.katShopFilterToggle(aktiverShopFilter);
     };
 
-    // Gemerkten Filter nach dem Neuladen wieder anwenden (nur, wenn es den Kanal noch gibt)
+    // Gemerkten Filter nach dem Neuladen wieder anwenden (nur, wenn es den Kanal noch gibt).
+    // In der Artikelliste gilt der Kanal-Filter oben (URL) – so passen Baum und Liste immer zusammen.
     var gemerkt = null;
     try { gemerkt = sessionStorage.getItem(SHOP_FILTER_KEY); } catch (e) {}
-    if (gemerkt && document.getElementById('kat-shopfilter-zeile-' + gemerkt)) {
-        window.katShopFilterToggle(gemerkt);
+    if (IST_ARTIKELLISTE) {
+        var kf = new URLSearchParams(location.search).get('kanal_filter');
+        gemerkt = kf ? 'S' + kf : null;
+        try { if (gemerkt) sessionStorage.setItem(SHOP_FILTER_KEY, gemerkt); else sessionStorage.removeItem(SHOP_FILTER_KEY); } catch (e) {}
     }
+    if (gemerkt && document.getElementById('kat-shopfilter-zeile-' + gemerkt)) {
+        window.katShopFilterToggle(gemerkt, true);
+    }
+
+    // Klick auf eine Kategorie im Baum: Tabs vergessen + gewählten Kanal in die Liste mitnehmen
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a.kat-zeile');
+        if (!link || e.target.closest('.kat-toggle')) return;
+        window.artikelTabsVergessen();
+        if (aktiverShopFilter && aktiverShopFilter.charAt(0) === 'S') {
+            var url = new URL(link.href, location.href);
+            url.searchParams.set('kanal_filter', aktiverShopFilter.slice(1));
+            link.href = url.toString();
+        }
+    });
+
+    // Artikelliste: Filter oben geändert oder Reset → Tabs vergessen
+    document.addEventListener('submit', function (e) {
+        if (e.target.matches && e.target.matches('form.filter-bar')) window.artikelTabsVergessen();
+    });
+    document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a[href*="fresh=1"]')) window.artikelTabsVergessen();
+    });
 })();
 
 window.erpNavMoreToggle = function () {
