@@ -159,6 +159,18 @@ class MerkmalService
         return $g > 0 ? round($m * 100 / $g, 1) : null;
     }
 
+    /** Merkmale, die zur einzelnen Farbe gehören und nie vom Vater vererbt werden (Farbfamilie, Migration 269) */
+    public const NUR_KIND = ['farbfamilie'];
+
+    /** @return int[] */
+    private function nurKindMerkmalIds(): array
+    {
+        $ph = implode(',', array_fill(0, count(self::NUR_KIND), '?'));
+        $st = $this->db->prepare("SELECT id FROM merkmale WHERE slug IN ($ph)");
+        $st->execute(self::NUR_KIND);
+        return array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+    }
+
     /** Hat der Artikel bei diesem Merkmal (slug) schon mindestens einen Wert? */
     public function hatMerkmal(int $artikelId, string $slug): bool
     {
@@ -175,12 +187,13 @@ class MerkmalService
      */
     public function fehlendeAnKinder(int $vaterId): int
     {
+        $eigen = implode(',', $this->nurKindMerkmalIds()) ?: '0';
         $st = $this->db->prepare("
             INSERT IGNORE INTO artikel_merkmale (artikel_id, merkmal_id, merkmal_wert_id)
             SELECT k.id, am.merkmal_id, am.merkmal_wert_id
             FROM artikel k
             JOIN artikel_merkmale am ON am.artikel_id = k.vaterartikel_id
-            WHERE k.vaterartikel_id = ?
+            WHERE k.vaterartikel_id = ? AND am.merkmal_id NOT IN ($eigen)
               AND NOT EXISTS (SELECT 1 FROM artikel_merkmale x WHERE x.artikel_id = k.id AND x.merkmal_id = am.merkmal_id)");
         $st->execute([$vaterId]);
         return $st->rowCount();
@@ -195,12 +208,14 @@ class MerkmalService
         if (!$kinder) return 0;
 
         $in = implode(',', array_map('intval', $kinder));
-        $this->db->exec("DELETE FROM artikel_merkmale WHERE artikel_id IN ($in)");
+        // Merkmale je Farbe (Farbfamilie) bleiben beim Kind und kommen nicht vom Vater
+        $eigen = implode(',', $this->nurKindMerkmalIds()) ?: '0';
+        $this->db->exec("DELETE FROM artikel_merkmale WHERE artikel_id IN ($in) AND merkmal_id NOT IN ($eigen)");
         $this->db->prepare("
             INSERT INTO artikel_merkmale (artikel_id, merkmal_id, merkmal_wert_id)
             SELECT k.id, am.merkmal_id, am.merkmal_wert_id
             FROM artikel_merkmale am JOIN artikel k ON k.vaterartikel_id = am.artikel_id
-            WHERE am.artikel_id = ?")->execute([$vaterId]);
+            WHERE am.artikel_id = ? AND am.merkmal_id NOT IN ($eigen)")->execute([$vaterId]);
         return count($kinder);
     }
 

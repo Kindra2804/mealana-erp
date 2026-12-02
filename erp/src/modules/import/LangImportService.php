@@ -27,6 +27,7 @@ require_once __DIR__ . '/../artikel/ArtikelService.php';
 require_once __DIR__ . '/../varianten/VariantenService.php';
 require_once __DIR__ . '/../varianten/VariantenRepository.php';
 require_once __DIR__ . '/../merkmale/MerkmalService.php';
+require_once __DIR__ . '/../merkmale/FarbfamilieService.php';
 require_once __DIR__ . '/../lager/LagerService.php';
 
 class LangImportService
@@ -43,7 +44,10 @@ class LangImportService
      * Unbekannter Code bei einem Garn -> keine Pflegesymbole für dieses Garn (lieber leer als halb).
      */
     public const PFLEGE_CODES = [
-        'W_06' => 'wasch60', 'W_07' => 'wasch60', 'W_11' => 'wasch40_schon', 'W_15' => 'wasch30_schon', 'W_16' => 'handwaesche',
+        // Lang-Schema: je Temperatur ohne / ein / zwei Striche (60: 06,07 · 40: 11,12 · 30: 13,14,15 · 16 Hand).
+        // W_14 an MERINO 120 bestätigt; W_12 + W_13 aus dem Schema abgeleitet.
+        'W_06' => 'wasch60', 'W_07' => 'wasch60', 'W_11' => 'wasch40_schon', 'W_12' => 'wasch40_schon',
+        'W_13' => 'wasch30', 'W_14' => 'wasch30_schon', 'W_15' => 'wasch30_schon', 'W_16' => 'handwaesche',
         'C_36' => 'nicht_bleichen',
         'T_58' => 'trockner_niedrig', 'T_59' => 'kein_trockner',
         'B_39' => 'buegeln2', 'B_40' => 'buegeln1', 'B_41' => 'nicht_buegeln',
@@ -66,6 +70,7 @@ class LangImportService
     private array $lyMap  = [];
     private array $eanMap = [];
     private array $ausschluss = [];   // abgewählte Lang-Väter (Migration 254)
+    private FarbfamilieService $farbfamilie;
     private ?array $pflegeTexte = null;   // symbol => wert der Pflege-Merkmalwerte (Cache)
     private array $kategorien = [];   // Lang-Vaternummer => kategorie_id für NEUE Garne/Bücher (Auswahl im Probelauf)
     private ?int $farbAchseId = null;
@@ -80,6 +85,7 @@ class LangImportService
         $this->variantenRepo    = new VariantenRepository();
         $this->merkmale         = new MerkmalService();
         $this->lager            = new LagerService();
+        $this->farbfamilie      = new FarbfamilieService();
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -543,7 +549,11 @@ class LangImportService
         $z   = $k['zeile'];
         $vpe = self::ean($z['EAN_Verp']);
         $this->repo->setzeLieferantZeile($artikelId, $lieferantId, $k['orig'], $this->ek($z, null), $vpe);
-        if ($typ === 'garn') $this->repo->setzeDropshipping($artikelId, $lieferantId, 1);   // Strecke möglich (Jacky)
+        if ($typ === 'garn') {
+            $this->repo->setzeDropshipping($artikelId, $lieferantId, 1);   // Strecke möglich (Jacky)
+            // Farbfamilie aus Langs deutschem Farbnamen; neue Farben überschreiben die Ableitung aus dem Achswert
+            if (trim((string) ($z['Farbe_DE'] ?? '')) !== '') $this->farbfamilie->setze($artikelId, $z['Farbe_DE'], $istNeu);
+        }
 
         $vk = $k['vk'];
         if ($istNeu && $vk > 0) {

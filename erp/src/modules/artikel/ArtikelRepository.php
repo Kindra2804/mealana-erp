@@ -1603,6 +1603,12 @@ class ArtikelRepository
         return $stmt->rowCount() > 0;
     }
 
+    /** Alle Werte eines Merkmals bei einem Artikel entfernen */
+    public function entferneMerkmal(int $artikelId, int $merkmalId): void
+    {
+        $this->db->prepare("DELETE FROM artikel_merkmale WHERE artikel_id = ? AND merkmal_id = ?")->execute([$artikelId, $merkmalId]);
+    }
+
     public function copyMerkmale(int $quellId, int $neueId)
     {
         $stmt = $this->db->prepare("

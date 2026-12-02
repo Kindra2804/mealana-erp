@@ -18,7 +18,12 @@ class ShopSyncRepository
      * Fingerabdruck der Artikel-Merkmale (Migr. 266) -- gleiche Formel für die Fälligkeit und für das
      * Merken nach erfolgreichem Abgleich. Keine Merkmale = NULL (MD5(NULL)), darum überall COALESCE.
      */
-    private const MERKMALE_HASH_AUSDRUCK = "MD5(GROUP_CONCAT(am_h.merkmal_wert_id ORDER BY am_h.merkmal_wert_id)) FROM artikel_merkmale am_h WHERE am_h.artikel_id = a.id";
+    // Merkmale des Artikels + Farbfamilien seiner aktiven Farben (Migration 269, gehen gesammelt ans Produkt).
+    // NULLIF/CONCAT_WS: ohne Farbfamilien ergibt sich exakt der bisherige Wert (kein Massen-Neuabgleich).
+    private const MERKMALE_HASH_AUSDRUCK = "MD5(NULLIF(CONCAT_WS('|', GROUP_CONCAT(am_h.merkmal_wert_id ORDER BY am_h.merkmal_wert_id), "
+        . "(SELECT GROUP_CONCAT(DISTINCT am_k.merkmal_wert_id ORDER BY am_k.merkmal_wert_id) FROM artikel k_h "
+        . "JOIN artikel_merkmale am_k ON am_k.artikel_id = k_h.id JOIN merkmale m_k ON m_k.id = am_k.merkmal_id AND m_k.slug = 'farbfamilie' "
+        . "WHERE k_h.vaterartikel_id = a.id AND k_h.aktiv = 1)), '')) FROM artikel_merkmale am_h WHERE am_h.artikel_id = a.id";
     private const MERKMALE_HASH_SQL = "(SELECT " . self::MERKMALE_HASH_AUSDRUCK . ")";
 
     /** Merkmale, die NIE in den Shop gehen: Farbe ist dort eine Varianten-Achse, ohne Slug = Altlast */
@@ -1195,6 +1200,7 @@ class ShopSyncRepository
     public function findMerkmaleFuerShop(int $artikelId): array
     {
         $platzhalter = implode(',', array_fill(0, count(self::MERKMALE_NICHT_IM_SHOP), '?'));
+        // Eigene Merkmale + Farbfamilien aller aktiven Farben (bei einem Vater) – Filter „Farbfamilie“ am Produkt
         $stmt = $this->db->prepare("
             SELECT m.id AS merkmal_id, m.name, m.slug, m.sort_order AS merkmal_sort,
                    w.id AS wert_id, w.wert, w.symbol, w.sort_order AS wert_sort
@@ -1202,9 +1208,16 @@ class ShopSyncRepository
             JOIN merkmale m ON m.id = am.merkmal_id AND m.aktiv = 1
             JOIN merkmal_werte w ON w.id = am.merkmal_wert_id
             WHERE am.artikel_id = ? AND m.slug NOT IN ($platzhalter)
-            ORDER BY m.sort_order, m.id, w.sort_order, w.wert
+            UNION
+            SELECT m.id, m.name, m.slug, m.sort_order, w.id, w.wert, w.symbol, w.sort_order
+            FROM artikel k
+            JOIN artikel_merkmale am ON am.artikel_id = k.id
+            JOIN merkmale m ON m.id = am.merkmal_id AND m.aktiv = 1 AND m.slug = 'farbfamilie'
+            JOIN merkmal_werte w ON w.id = am.merkmal_wert_id
+            WHERE k.vaterartikel_id = ? AND k.aktiv = 1
+            ORDER BY merkmal_sort, merkmal_id, wert_sort, wert
         ");
-        $stmt->execute(array_merge([$artikelId], self::MERKMALE_NICHT_IM_SHOP));
+        $stmt->execute(array_merge([$artikelId], self::MERKMALE_NICHT_IM_SHOP, [$artikelId]));
         return $stmt->fetchAll();
     }
 

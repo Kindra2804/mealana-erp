@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../core/Logger.php';
 require_once __DIR__ . '/ArtikelRepository.php';
 require_once __DIR__ . '/KategorieRepository.php';
 require_once __DIR__ . '/EinheitenRepository.php';
+require_once __DIR__ . '/../merkmale/FarbfamilieService.php';
 
 /**
  * ArtikelService – Business-Logik für Artikel, Kategorien und Vater-Kind-Vererbung
@@ -477,9 +478,15 @@ class ArtikelService
      */
     public function kopiereVaterRelationenZuKindern(int $vaterId, array $kindIds, array $preisAnpassungen = []): void
     {
+        $farbfamilie = new FarbfamilieService();
         foreach ($kindIds as $kindId) {
             $this->repo->copyKategorien($vaterId, $kindId);
             $this->repo->copyMerkmale($vaterId, $kindId);
+            // Farbfamilie gehört zur einzelnen Farbe: nicht vom Vater übernehmen, sondern aus dem Farbnamen ableiten
+            if ($farbfamilie->aktiv()) {
+                $this->repo->entferneMerkmal($kindId, (int) $farbfamilie->merkmalId());
+                $farbfamilie->setze($kindId);
+            }
             $this->repo->copyLieferanten($vaterId, $kindId);
             $this->repo->copyPreise($vaterId, $kindId);
             if (isset($preisAnpassungen[$kindId])) {

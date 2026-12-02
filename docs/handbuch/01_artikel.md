@@ -220,6 +220,8 @@ Merkmale sind zusätzliche Eigenschaften eines Artikels. Bei Garnen kommen sie a
 
 > Beim **Vater-Artikel** gespeichert, übernehmen alle Farben (Kind-Artikel) dieselben Merkmale. Am besten immer beim Vater pflegen.
 
+**Farbfamilie (Filter „nach Farbe“ im Shop):** Jede Farbe (Kind-Artikel) bekommt automatisch eine oder mehrere Farbfamilien – weiß, beige/natur, braun, grau, schwarz, rot, rosa/pink, lila, blau, türkis, grün, gelb, orange, bunt – abgeleitet aus dem Farbnamen (z.B. „0213 dunkelblau mélange“ → blau, „blau/grau“ → blau + grau, ab drei Farben → bunt). Das passiert bei neuen Varianten (Generator, JTL-, Lang-Import) von selbst; für den Bestand einmal `php scripts/farbfamilien_setzen.php` (erst Probelauf, dann `--ausfuehren`). Nicht erkannte Namen (reine Nummern, Fantasienamen) stehen in `storage/farbfamilien_nicht_erkannt.csv` → per Massenaktion „Merkmal setzen“ nachtragen. Die Farbfamilie gehört zur einzelnen Farbe und wird **nicht** vom Vater vererbt; im Shop bekommt das Produkt die Farbfamilien aller seiner aktiven Farben (nur als Filter).
+
 **Viele Artikel auf einmal (z.B. Pflegesymbole):** Artikelliste → Garnqualitäten (Väter) anhaken → Aktion **„Merkmal setzen (z.B. Pflege)“** → Ausführen. Im Fenster das Merkmal wählen (Pflege ist vorgewählt), Werte anhaken (Suchfeld hilft) und:
 - **hinzufügen**: ergänzt die Werte, vorhandene bleiben
 - **ersetzen**: nur noch die gewählten Werte
