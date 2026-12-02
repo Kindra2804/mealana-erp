@@ -1247,6 +1247,22 @@ class ArtikelRepository
         $stmt->execute(['id' => $id]);
     }
 
+    /**
+     * Überverkauf für einen Artikel samt seinen Kindern ein-/ausschalten (Massenaktion).
+     * Kinder mit, weil ein Vater die Einstellung sonst beim nächsten Speichern ohnehin vererbt.
+     * Ändert nur Zeilen mit anderem Wert → aktualisiert_am springt nur dort, der Shop-Abgleich holt sie.
+     * @return int Anzahl geänderter Artikel
+     */
+    public function setUeberverkauf(int $id, bool $erlaubt): int
+    {
+        $stmt = $this->db->prepare("
+            UPDATE artikel SET ueberverkauf_erlaubt = :wert
+            WHERE (id = :id OR vaterartikel_id = :vid) AND ueberverkauf_erlaubt <> :wert2
+        ");
+        $stmt->execute(['wert' => (int)$erlaubt, 'id' => $id, 'vid' => $id, 'wert2' => (int)$erlaubt]);
+        return $stmt->rowCount();
+    }
+
     public function setAuslaufKinder(int $vaterId): void
     {
         $stmt = $this->db->prepare("

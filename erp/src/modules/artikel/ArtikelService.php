@@ -344,6 +344,16 @@ class ArtikelService
         return ['erfolg' => true];
     }
 
+    /** Massenaktion „ÜV erlauben / nicht erlauben“ – gilt für den Artikel und seine Kinder. Liefert Anzahl geänderter Artikel. */
+    public function ueberverkaufSetzen(array $ids, bool $erlaubt): int
+    {
+        $anzahl = 0;
+        foreach ($ids as $id) {
+            $anzahl += $this->repo->setUeberverkauf((int)$id, $erlaubt);
+        }
+        return $anzahl;
+    }
+
     public function auslaufEntfernen(int $id): array
     {
         if ($this->repo->findById($id) === false) {

@@ -56,6 +56,16 @@ if ($aktion === 'kein_auslaufartikel') {
     exit;
 }
 
+if ($aktion === 'uv_erlauben' || $aktion === 'uv_verbieten') {
+    $erlaubt = $aktion === 'uv_erlauben';
+    $anzahl  = $service->ueberverkaufSetzen($ids, $erlaubt);
+    Logger::log('artikel.masse.ueberverkauf_' . ($erlaubt ? 'erlauben' : 'verbieten'), 'artikel', 0, ['ids' => $ids, 'geaendert' => $anzahl]);
+    $_SESSION['erfolg'] = 'Überverkauf ' . ($erlaubt ? 'erlaubt' : 'nicht mehr erlaubt') . ': ' . $anzahl
+                        . ' Artikel geändert (inkl. Varianten). Die Shops übernehmen es beim nächsten Abgleich.';
+    echo json_encode(['erfolg' => true]);
+    exit;
+}
+
 if ($aktion === 'kanal_neu_synchronisieren') {
     $shopRepo = new ShopSyncRepository();
     $anzahl = $shopRepo->markiereFuerErneutenSync($ids);
