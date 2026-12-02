@@ -246,6 +246,7 @@ Gewählte Väter nehmen alle ihre Farben mit, die übrigen Merkmale bleiben unbe
 1. Datei wählen, Lieferant „Lang Garn & Wolle GmbH“ steht schon da → **Hochladen + Probelauf**. Der Probelauf ändert noch nichts.
 2. Kacheln und Listen prüfen:
    - **Neue Garne und Bücher – auswählen:** je Garn Zusammensetzung, Lauflänge, Nadel, VK. **Häkchen weg = nicht importieren** (z.B. Zusammensetzung passt nicht). Die Abwahl bleibt gespeichert, auch für den nächsten Lang-Import; Häkchen wieder setzen hebt sie auf. Vorhandene Artikel werden trotzdem aktualisiert.
+     **Kategorie:** je neuem Garn/Buch wählen, oder oben eine Kategorie wählen → „bei allen leeren eintragen“. Die Farben bekommen die Kategorie des Vaters; neue Farben eines vorhandenen Garns erben die Kategorien ihres Vaters.
    - **⚑ Preisänderungen:** EK alt → neu (▲ rot = teurer, ▼ grün = billiger) je Garn, dazu unser VK und der Lang-VP, wenn er abweicht (gelb). Der EK wird übernommen, **unser VK bleibt** – bei Bedarf danach „💶 Preise ändern“. ⬇ als CSV.
    - **⚑ Über die EAN gefunden:** Artikel stehen im ERP unter einer anderen Nummer → auf die Lang-Nummer ausbessern, damit alle Garne gleich aussehen. ⬇ als CSV.
    - Auslauf, Übersprungen, nicht mehr in der Datei.
@@ -254,7 +255,8 @@ Gewählte Väter nehmen alle ihre Farben mit, die übrigen Merkmale bleiben unbe
 **Regeln:**
 - Nur **Garne** (Lang-Hauptgruppe 10) und **Bücher/Anleitungen** (30). Nadeln, RAW und Deco nicht.
 - Status **99** = Vater. Kinder heißen in der Datei `749.0003` → bei uns `LY-749-0003`, Name „Vatername 0003 Farbe“, Achse „Farbe“. Die Originalnummer wird **Lief-Art.-Nr.**
-- Status **35, 40, 55, 61** werden gar nicht importiert; nur wenn schon vorhanden, werden sie **Auslaufartikel** (ohne Bestand gleich inaktiv, keine Strecke mehr). Sind alle Farben im Auslauf, auch der Vater.
+- Status **35, 40, 55, 61** werden gar nicht importiert; nur wenn schon vorhanden, werden sie **Auslaufartikel** (ohne Bestand gleich inaktiv, keine Strecke mehr) und bekommen trotzdem Lief-Art.-Nr. und EK. Sind alle Farben im Auslauf, auch der Vater.
+- Vorhandene Väter mit **Zusatz in der Nummer** (aus JTL, z.B. `LY-1030 TC` = TISSA COLOR) werden erkannt, wenn der Name gleich ist wie bei Lang; ihre Farben behalten ihre Nummern (`LY-1030 TC-0218`).
 - **EK** = EP/kg × Knäuelgewicht (ohne Gewicht = Stückpreis), dazu EAN (falls noch keine) und Zolltarifnummer (8-stellig, falls leer). Bestehende **Verkaufspreise bleiben**; neue Artikel bekommen den Lang-VP als Verkaufspreis. Die **UVP wird nicht übernommen**.
 - **Strecke nur noch für Garne aus der Liste:** der Import schaltet beim Lieferanten „Strecke für alle Artikel“ aus, markiert die Garne einzeln als „Strecke möglich“ und nimmt Lang-Artikeln, die nicht mehr in der Liste stehen, ihr „Strecke ja“. Alles andere gibt es nur aus unserem Lager.
 - Neue Artikel sind **aktiv, aber in keinem Shop** – Shop per Massenaktion zuteilen. Kategorien vergeben (neue Lang-Artikel haben noch keine).

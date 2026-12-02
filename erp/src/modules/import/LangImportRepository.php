@@ -154,6 +154,29 @@ class LangImportRepository
     }
 
     /** Nummer schon bei einem ANDEREN Artikel? (Vergleich ohne Groß/klein, wie die DB) */
+    /** Aktive Kategorien mit vollem Pfad („Garne › Sockenwolle“), sortiert – für die Auswahl im Probelauf. id => Pfad */
+    public function kategoriePfade(): array
+    {
+        $alle = $this->db->query("SELECT id, parent_id, name FROM kategorien WHERE aktiv = 1")->fetchAll(PDO::FETCH_ASSOC);
+        $nachId = array_column($alle, null, 'id');
+        $pfade = [];
+        foreach ($alle as $k) {
+            $teile = []; $akt = $k; $schutz = 0;
+            while ($akt && $schutz++ < 20) {
+                array_unshift($teile, $akt['name']);
+                $akt = $akt['parent_id'] ? ($nachId[$akt['parent_id']] ?? null) : null;
+            }
+            $pfade[(int) $k['id']] = implode(' › ', $teile);
+        }
+        natcasesort($pfade);
+        return $pfade;
+    }
+
+    public function kategorieZuweisen(int $artikelId, int $kategorieId): void
+    {
+        $this->db->prepare("INSERT IGNORE INTO artikel_kategorien (artikel_id, kategorie_id) VALUES (?, ?)")->execute([$artikelId, $kategorieId]);
+    }
+
     public function nummerVergeben(string $nr, int $ausserId = 0): bool
     {
         $st = $this->db->prepare("SELECT 1 FROM artikel WHERE artikelnummer = ? AND id <> ? LIMIT 1");

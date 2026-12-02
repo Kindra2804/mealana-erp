@@ -32,7 +32,8 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
         if (($in['aktion'] ?? '') !== 'ausfuehren') throw new RuntimeException('Unbekannte Aktion');
         @set_time_limit(300);
         echo json_encode((new LangImportService())->ausfuehren(
-            $pfad, (int) ($in['lieferant_id'] ?? 0), max(0, (int) ($in['von'] ?? 0)), 20, $_SESSION['benutzer']['id'] ?? null
+            $pfad, (int) ($in['lieferant_id'] ?? 0), max(0, (int) ($in['von'] ?? 0)), 20, $_SESSION['benutzer']['id'] ?? null,
+            is_array($in['kategorien'] ?? null) ? $in['kategorien'] : []
         ));
     } catch (Throwable $e) {
         echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
@@ -69,6 +70,7 @@ if (!$lieferantId) {
 // ── Probelauf ───────────────────────────────────────────────────────
 $token = (string) ($_GET['datei'] ?? '');
 $plan  = null;
+$kategoriePfade = [];
 if ($token !== '') {
     $pfad = $pfadZu($token);
     if (!$pfad) {
@@ -76,6 +78,7 @@ if ($token !== '') {
     } else {
         try {
             $plan = $svc->plan($pfad, $lieferantId);
+            $kategoriePfade = $repo->kategoriePfade();
         } catch (Throwable $e) {
             $fehler = $e->getMessage();
         }
@@ -199,8 +202,18 @@ require_once __DIR__ . '/../includes/shell_top.php';
         Betrifft nur neue Artikel – Vorhandenes wird trotzdem aktualisiert.
         <span id="li-abgewaehlt-info"><?= $s['abgewaehlt'] ? $s['abgewaehlt'] . ' Artikel abgewählt.' : '' ?></span>
     </div>
+    <?php
+    $katOptionen = '<option value="">— ohne Kategorie —</option>';
+    foreach ($kategoriePfade as $kid => $pfadText) $katOptionen .= '<option value="' . (int) $kid . '">' . $h($pfadText) . '</option>';
+    ?>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0 10px">
+        <strong>Kategorie</strong> für neue Garne und Bücher:
+        <select id="li-kat-alle" class="erp-select" style="max-width:380px"><?= $katOptionen ?></select>
+        <button type="button" id="li-kat-uebernehmen" class="btn btn-secondary btn-sm">bei allen leeren eintragen</button>
+        <span style="color:var(--color-text-muted)">Neue Farben eines vorhandenen Garns bekommen die Kategorien ihres Vaters.</span>
+    </div>
     <div style="max-height:520px;overflow:auto"><table class="erp-table"><thead><tr>
-        <th style="width:30px"></th><th>Nummer</th><th>Name</th><th>Neu</th><th>Zusammensetzung</th><th>Lauflänge</th><th>Nadel</th><th>VK</th>
+        <th style="width:30px"></th><th>Nummer</th><th>Name</th><th>Neu</th><th>Kategorie</th><th>Zusammensetzung</th><th>Lauflänge</th><th>Nadel</th><th>VK</th>
     </tr></thead><tbody>
     <?php foreach ($plan['auswahl'] as $a): ?>
         <tr class="li-wahl" data-vnr="<?= $h($a['vnr']) ?>" data-name="<?= $h($a['name']) ?>" data-anzahl="<?= (int) $a['neu'] ?>"
@@ -211,6 +224,11 @@ require_once __DIR__ . '/../includes/shell_top.php';
             <td style="font-size:12px"><strong><?= $h($a['name']) ?></strong>
                 <?php if ($a['vorhanden']): ?><span class="chip" style="font-size:10px">vorhanden</span><?php endif; ?></td>
             <td style="font-size:12px;white-space:nowrap"><?= (int) $a['neu'] ?> <?= $a['typ'] === 'buch' ? 'Buch' : ($a['neu'] === 1 ? 'Farbe' : 'Farben') ?></td>
+            <td style="font-size:12px">
+                <?php if ($a['typ'] === 'buch' || !$a['vorhanden']): ?>
+                    <select class="erp-select li-kat" style="max-width:260px;font-size:12px"><?= $katOptionen ?></select>
+                <?php else: ?><span style="color:var(--color-text-muted)">wie der Vater</span><?php endif; ?>
+            </td>
             <td style="font-size:12px"><?= $h($a['zusammensetzung']) ?></td>
             <td style="font-size:12px;white-space:nowrap"><?= $h($a['lauflaenge']) ?></td>
             <td style="font-size:12px;white-space:nowrap"><?= $h($a['nadel']) ?></td>

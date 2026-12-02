@@ -51,6 +51,7 @@ class LangImportService
     private array $lyMap  = [];
     private array $eanMap = [];
     private array $ausschluss = [];   // abgewählte Lang-Väter (Migration 254)
+    private array $kategorien = [];   // Lang-Vaternummer => kategorie_id für NEUE Garne/Bücher (Auswahl im Probelauf)
     private ?int $farbAchseId = null;
 
     public function __construct()
@@ -261,10 +262,16 @@ class LangImportService
         $typ  = self::HAUPTGRUPPEN[$v['HGrp']];
         $vLy  = self::lyNummer($vnr);
         $vErp = $typ === 'garn' ? ($this->lyMap[$vLy] ?? null) : null;
+        // Vater mit Zusatz in der Nummer (aus JTL, z. B. „LY-1030 TC“ = TISSA COLOR, „LY-1014a“ = SUNSHINE):
+        // gilt als derselbe Vater, wenn der Name gleich ist. Seine Farben heißen dann „LY-1030 TC-0218“.
+        $vaterKey = $vLy;
+        if ($typ === 'garn' && !$vErp) {
+            [$vaterKey, $vErp] = $this->vaterMitZusatz((string) $vnr, $v['Bez_1']) ?? [$vLy, null];
+        }
 
         $plan = [
             'vnr' => $vnr, 'typ' => $typ, 'zeile' => $v,
-            'vater' => ['nr' => $vLy, 'id' => $vErp ? (int) $vErp['id'] : null, 'aktion' => $typ === 'buch' ? 'keiner' : ($vErp ? 'vorhanden' : 'neu'),
+            'vater' => ['nr' => $vaterKey !== $vLy ? $vErp['artikelnummer'] : $vLy, 'id' => $vErp ? (int) $vErp['id'] : null, 'aktion' => $typ === 'buch' ? 'keiner' : ($vErp ? 'vorhanden' : 'neu'),
                         'name' => $vErp['name'] ?? $v['Bez_1']],
             'kinder' => [],
         ];
@@ -283,6 +290,9 @@ class LangImportService
         foreach ($datei['kinder'][$vnr] as $knr => $k) {
             $ly   = self::lyNummer($knr);
             $erp  = $this->lyMap[$ly] ?? null;
+            if (!$erp && $vaterKey !== $vLy) {
+                $erp = $this->lyMap[$vaterKey . '-' . substr((string) $knr, strpos((string) $knr, '.') + 1)] ?? null;
+            }
             $eanTreffer = false;
             $ean  = self::ean($k['EAN_Artikel']);
             $eanUmzug = null;
@@ -305,7 +315,8 @@ class LangImportService
             $aus  = in_array($k['Status'], self::AUSLAUF_STATUS, true);
             $vk   = self::zahl($k['VP/KN']);
             $kind = [
-                'nr' => $ly, 'orig' => $knr, 'zeile' => $k, 'status' => $k['Status'] . ' ' . $k['StatusBez'],
+                'nr' => $vaterKey !== $vLy ? $vErp['artikelnummer'] . '-' . substr((string) $knr, strpos((string) $knr, '.') + 1) : $ly,
+                'orig' => $knr, 'zeile' => $k, 'status' => $k['Status'] . ' ' . $k['StatusBez'],
                 'id' => $erp ? (int) $erp['id'] : null, 'erp_nr' => $erp['artikelnummer'] ?? null, 'erp_name' => $erp['name'] ?? null,
                 'bestand' => $erp['bestand'] ?? 0, 'ean_treffer' => $eanTreffer, 'vk' => $vk,
                 'name' => $this->kindName($typ, $plan['vater']['name'], $knr, $k), 'neue_nummer' => null, 'grund' => null,
@@ -317,7 +328,8 @@ class LangImportService
                     $kind['aktion'] = (int) $erp['ist_auslaufartikel'] ? 'schon_auslauf' : 'auslauf';
                 } else {
                     $kind['aktion'] = 'aktualisieren';
-                    if (!$eanTreffer && $erp['artikelnummer'] !== $ly && !$this->repo->nummerVergeben($ly, (int) $erp['id'])) $kind['neue_nummer'] = $ly;
+                    // Nummer auf das LY-Schema bereinigen – nicht bei einem Vater mit Zusatz (Farben passen zu seiner Nummer)
+                    if (!$eanTreffer && $vaterKey === $vLy && $erp['artikelnummer'] !== $ly && !$this->repo->nummerVergeben($ly, (int) $erp['id'])) $kind['neue_nummer'] = $ly;
                 }
             } elseif ($aus) {
                 $kind['aktion'] = 'nichts';
@@ -353,9 +365,11 @@ class LangImportService
      * Verarbeitet die Väter $von .. $von+$anzahl-1 der vaterListe().
      * @return array{erfolg: bool, gesamt: int, bis: int, ergebnis: array, fehler: array}
      */
-    public function ausfuehren(string $pfad, int $lieferantId, int $von, int $anzahl, ?int $benutzerId): array
+    public function ausfuehren(string $pfad, int $lieferantId, int $von, int $anzahl, ?int $benutzerId, array $kategorien = []): array
     {
         if ($lieferantId <= 0) throw new RuntimeException('Bitte den Lieferanten wählen.');
+        $this->kategorien = [];
+        foreach ($kategorien as $vnr => $kat) if ((int) $kat > 0) $this->kategorien[(string) $vnr] = (int) $kat;
         $datei = $this->lies($pfad);
         $liste = $this->vaterListe($datei);
         $this->ladeMaps();
@@ -398,11 +412,13 @@ class LangImportService
         $v       = $plan['zeile'];
         $neue    = array_values(array_filter($plan['kinder'], fn($k) => $k['aktion'] === 'neu'));
         $vaterId = $plan['vater']['id'];
+        $kategorie = $this->kategorien[(string) $plan['vnr']] ?? 0;   // nur für neu angelegte Väter/Bücher
 
         // ── Bücher: deutsche Fassungen als Einzelartikel ──
         if ($plan['typ'] === 'buch') {
             foreach ($neue as $k) {
                 $id = $this->artikelRepo->insert($this->stammDaten('buch', $k['nr'], $k['name'], $v, $k['zeile'], null));
+                if ($kategorie) $this->repo->kategorieZuweisen($id, $kategorie);
                 $this->nachbearbeiten($id, $k, $lieferantId, 'buch', true);
                 $erg['einzel_neu']++;
             }
@@ -425,6 +441,7 @@ class LangImportService
                     $vk = self::haeufigsterPreis($neue);
                     if ($vk > 0) $this->repo->setzeBasisPreis($vaterId, $vk, round($vk / 1.2, 2));
                     $this->setzeMerkmale($vaterId, $v);
+                    if ($kategorie) $this->repo->kategorieZuweisen($vaterId, $kategorie);   // Farben erben sie (copyKategorien)
                     Logger::log('artikel.anlegen', 'artikel', $vaterId, ['artikelnummer' => $plan['vater']['nr'], 'quelle' => 'lang_import'], $benutzerId);
                     $erg['vaeter_neu']++;
                 } else {
@@ -584,6 +601,21 @@ class LangImportService
         $this->lyMap      = $this->repo->ladeLyArtikel();
         $this->eanMap     = $this->repo->ladeEanMap();
         $this->ausschluss = $this->repo->ladeAusschluss('lang');
+    }
+
+    /**
+     * Vorhandener Vater „LY-<nr><Zusatz>“ (Buchstaben, ohne Bindestrich) mit gleichem Namen wie bei Lang.
+     * @return array{0: string, 1: array}|null [Schlüssel in lyMap, Artikel] – nur bei genau einem Treffer
+     */
+    private function vaterMitZusatz(string $vnr, string $langName): ?array
+    {
+        $name = mb_strtolower(trim($langName));
+        $treffer = [];
+        foreach ($this->lyMap as $key => $a) {
+            if ($a['vaterartikel_id'] || !preg_match('/^LY-' . preg_quote($vnr, '/') . '[A-Z]+$/', (string) $key)) continue;
+            if (mb_strtolower(trim((string) $a['name'])) === $name) $treffer[] = [(string) $key, $a];
+        }
+        return count($treffer) === 1 ? $treffer[0] : null;
     }
 
     private function farbAchse(): int

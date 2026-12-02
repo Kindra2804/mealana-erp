@@ -38,22 +38,42 @@
         });
     });
 
-    function abschnitt(von) {
+    // ── Kategorie für neue Garne/Bücher: oben wählen -> in alle leeren Zeilen eintragen ──
+    document.getElementById('li-kat-uebernehmen')?.addEventListener('click', function () {
+        const wert = document.getElementById('li-kat-alle').value;
+        if (!wert) return;
+        document.querySelectorAll('.li-kat').forEach(s => { if (!s.value) s.value = wert; });
+    });
+    function kategorien() {
+        const k = {};
+        document.querySelectorAll('.li-wahl').forEach(function (tr) {
+            const s = tr.querySelector('.li-kat');
+            if (s && s.value) k[tr.dataset.vnr] = parseInt(s.value, 10);
+        });
+        return k;
+    }
+
+    function abschnitt(von, kat) {
         return fetch(window.BASE_PATH + '/artikel/lang_import.php', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ aktion: 'ausfuehren', datei: window.LI_DATEI, lieferant_id: window.LI_LIEFERANT, von: von })
+            body: JSON.stringify({ aktion: 'ausfuehren', datei: window.LI_DATEI, lieferant_id: window.LI_LIEFERANT, von: von, kategorien: kat })
         }).then(r => r.json());
     }
 
     start.addEventListener('click', async function () {
-        if (!confirm('Import jetzt starten? Vorher eine Datenbank-Sicherung machen!')) return;
+        const kat = kategorien();
+        const ohne = [...document.querySelectorAll('.li-wahl')]
+            .filter(tr => tr.querySelector('.li-kat') && !tr.querySelector('.li-kat').value && tr.querySelector('.li-wahl-cb').checked).length;
+        const frage = 'Import jetzt starten? Vorher eine Datenbank-Sicherung machen!'
+            + (ohne ? `\n\n${ohne} neue Garne/Bücher haben noch keine Kategorie.` : '');
+        if (!confirm(frage)) return;
         start.disabled = true;
         box.style.display = 'block';
         const summe = {}; const fehler = [];
         let von = 0, gesamt = 1;
         try {
             while (von < gesamt) {
-                const d = await abschnitt(von);
+                const d = await abschnitt(von, kat);
                 if (!d.erfolg) throw new Error(d.fehler || 'Fehler');
                 gesamt = d.gesamt;
                 von = d.bis;

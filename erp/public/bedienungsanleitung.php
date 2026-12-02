@@ -391,13 +391,14 @@ require_once __DIR__ . '/includes/shell_top.php';
             <ul>
                 <li>Nur <strong>Garne</strong> (Hauptgruppe 10) und <strong>Bücher</strong> (30, nur deutsche Fassungen, als Einzelartikel mit 10 %).</li>
                 <li>Status 99 = Vater; <code>749.0003</code> → <code>LY-749-0003</code>, Originalnummer = Lief-Art.-Nr., Achse „Farbe“.</li>
-                <li>Status 35/40/55/61: gar nicht importieren; nur schon vorhandene → <strong>Auslaufartikel</strong> (ohne Bestand gleich inaktiv, keine Strecke).</li>
+                <li>Status 35/40/55/61: gar nicht importieren; nur schon vorhandene → <strong>Auslaufartikel</strong> (ohne Bestand gleich inaktiv, keine Strecke), Lief-Art.-Nr. + EK werden trotzdem übernommen.</li>
+                <li>Väter mit <strong>Zusatz in der Nummer</strong> (aus JTL, z.B. <code>LY-1030 TC</code>) werden erkannt, wenn der Name gleich ist wie bei Lang; ihre Farben behalten ihre Nummern.</li>
                 <li><strong>EK</strong> (EP/kg × Knäuelgewicht), EAN, Zolltarifnummer aus der Datei; bestehende Verkaufspreise bleiben, neue Artikel bekommen den Lang-VP. Keine UVP.</li>
                 <li><strong>Strecke nur noch für Garne aus der Liste:</strong> der Import stellt beim Lieferanten „für alle Artikel“ aus, markiert die Garne, nimmt nicht mehr gelisteten das „ja“.</li>
                 <li><strong>Neue Garne auswählen:</strong> Häkchen weg = nicht importieren (z.B. Zusammensetzung passt nicht) – bleibt gespeichert, auch für den nächsten Import.</li>
                 <li><strong>⚑ Preisänderungen</strong> (EK ▲/▼ je Garn, unser VK, abweichender Lang-VP) und <strong>⚑ über die EAN gefunden</strong> (Nummer ausbessern) sind markiert, beide als CSV.</li>
                 <li><strong>⚑ EAN zieht um:</strong> Steht die EAN im ERP bei einem <em>anderen</em> Lang-Garn (z.B. LUSSO statt MILLE COLORI BABY), ist sie dort falsch: Der Artikel wird wie in der Lang-Liste angelegt und bekommt die EAN, beim alten wird nur die EAN entfernt. Mit Bestand: Ware am Etikett prüfen.</li>
-                <li>Neue Artikel: aktiv, <strong>in keinem Shop</strong>, noch ohne Kategorie; Vater mit Beschreibung, Pflege und Merkmalen.</li>
+                <li>Neue Artikel: aktiv, <strong>in keinem Shop</strong>; Vater mit Beschreibung, Pflege und Merkmalen. <strong>Kategorie</strong> im Probelauf je neuem Garn/Buch wählen (oder oben einmal → „bei allen leeren eintragen“), die Farben erben sie.</li>
                 <li><strong>Nicht mehr in der Datei</strong>: werden nicht verändert, nur zum Prüfen (⬇ CSV).</li>
             </ul>
 
