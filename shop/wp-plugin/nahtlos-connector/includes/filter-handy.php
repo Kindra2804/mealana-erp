@@ -1,6 +1,11 @@
 <?php
 /**
- * Filter-Seitenleiste: Gruppen einklappen (1.11.1) + Knopf „Filter“ am Handy/Tablet (1.11.0, Jacky/Babsi 2026-12-02).
+ * Filter-Seitenleiste: Gruppen einklappen (1.11.1), am Computer ein-/ausblendbar (1.11.2) + Knopf „Filter“ am Handy/Tablet
+ * (1.11.0, Jacky/Babsi 2026-12-02).
+ *
+ * Computer (ab 1000 px, 1.11.2): Knopf über den Artikeln blendet die Filter-Spalte aus/ein; ausgeblendet bekommen die
+ * Artikel die volle Breite. Standard = ausgeblendet; ist ein Filter aktiv, wird sie gezeigt. Die Wahl des Kunden merkt
+ * sich der Browser (localStorage nahtlos_filter_spalte = auf|zu). Zustand wird schon im <head> gesetzt (kein Springen).
  *
  * Blocksy blendet die Seitenleiste (aside#sidebar mit den Woo-Filtern) unter 1000 px ganz aus.
  * Dieses Modul setzt dort über die Produktliste einen Knopf „Filter“ (mit Anzahl aktiver Filter), der genau
@@ -25,14 +30,26 @@ function nahtlos_filter_seite(): bool
 add_action('wp_head', function () {
     if (!nahtlos_filter_seite()) return;
     ?>
-<script>document.documentElement.classList.add('nahtlos-js');</script>
+<script>(function () {
+  var h = document.documentElement, p = null;
+  h.classList.add('nahtlos-js');
+  try { p = localStorage.getItem('nahtlos_filter_spalte'); } catch (e) {}
+  var aktiv = /[?&](filter_[^=&]+|min_price|max_price)=/.test(location.search);
+  if (!aktiv && p !== 'auf') h.classList.add('nahtlos-filter-zu');
+})();</script>
 <style id="nahtlos-filter-klappen">
 html.nahtlos-js aside#sidebar .ct-widget:not(.widget_layered_nav_filters):not(.nahtlos-auf) > :not(.widget-title){display:none}
 aside#sidebar .ct-widget:not(.widget_layered_nav_filters) > .widget-title{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
 aside#sidebar .ct-widget:not(.widget_layered_nav_filters) > .widget-title::after{content:'';width:8px;height:8px;flex:none;margin-right:4px;
-  border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.6}
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.6}
+html.nahtlos-klappen-bereit aside#sidebar .ct-widget > .widget-title::after{transition:transform .2s}
 aside#sidebar .ct-widget.nahtlos-auf > .widget-title::after{transform:rotate(-135deg)}
 html.nahtlos-js aside#sidebar .ct-widget:not(.widget_layered_nav_filters):not(.nahtlos-auf){margin-bottom:14px}
+@media (min-width:1000px){
+  html.nahtlos-filter-zu .ct-container[data-sidebar]{grid-template-columns:minmax(0,1fr)!important}
+  html.nahtlos-filter-zu .ct-container[data-sidebar] > aside#sidebar{display:none!important}
+  html.nahtlos-filter-zu .ct-container[data-sidebar] > section{grid-column:1/-1!important}
+}
 </style>
     <?php
 }, 50);
@@ -42,6 +59,14 @@ add_action('wp_footer', function () {
     ?>
 <style id="nahtlos-filter-handy">
 .nahtlos-filter-knopf{display:none}
+@media (min-width:1000px){
+  .nahtlos-filter-knopf{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 16px;border:1px solid var(--theme-palette-color-1,#333);
+    border-radius:999px;background:transparent;color:var(--theme-palette-color-1,#333);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .nahtlos-filter-knopf:hover{background:var(--theme-palette-color-1,#333);color:#fff}
+  .nahtlos-filter-knopf svg{width:16px;height:16px}
+  .nahtlos-filter-knopf .nahtlos-filter-zahl{background:var(--theme-palette-color-1,#333);color:#fff;border-radius:999px;min-width:20px;
+    padding:0 6px;font-size:12px;line-height:20px;text-align:center}
+}
 @media (max-width:999.98px){
   .nahtlos-filter-knopf{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 18px;border:0;border-radius:999px;
     background:var(--theme-palette-color-1,#333);color:#fff;font:inherit;font-weight:600;cursor:pointer}
@@ -90,6 +115,8 @@ add_action('wp_footer', function () {
     titel.addEventListener('click', umschalten);
     titel.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(); } });
   });
+  // Pfeil-Animation erst nach dem Anfangszustand einschalten (sonst dreht er sich beim Laden sichtbar)
+  setTimeout(function () { document.documentElement.classList.add('nahtlos-klappen-bereit'); }, 50);
 })();
 </script>
 <script id="nahtlos-filter-handy-js">
@@ -108,7 +135,17 @@ add_action('wp_footer', function () {
   knopf.className = 'nahtlos-filter-knopf';
   knopf.setAttribute('aria-controls', 'sidebar');
   knopf.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>'
-    + '<span>Filter</span>' + (aktiv ? '<span class="nahtlos-filter-zahl">' + aktiv + '</span>' : '');
+    + '<span class="nahtlos-filter-text">Filter</span>' + (aktiv ? '<span class="nahtlos-filter-zahl">' + aktiv + '</span>' : '');
+  var gross = window.matchMedia('(min-width:1000px)'), html = document.documentElement;
+  var beschriften = function () {
+    var t = knopf.querySelector('.nahtlos-filter-text');
+    if (!gross.matches) { t.textContent = 'Filter'; knopf.removeAttribute('aria-expanded'); return; }
+    var zu = html.classList.contains('nahtlos-filter-zu');
+    t.textContent = zu ? 'Filter anzeigen' : 'Filter ausblenden';
+    knopf.setAttribute('aria-expanded', zu ? 'false' : 'true');
+  };
+  beschriften();
+  if (gross.addEventListener) gross.addEventListener('change', beschriften);
   var ziel = document.querySelector('.woo-listing-top') || document.querySelector('.woocommerce-result-count') || document.querySelector('ul.products');
   if (!ziel) return;
   ziel.parentNode.insertBefore(knopf, ziel);
@@ -125,7 +162,12 @@ add_action('wp_footer', function () {
     document.body.classList.remove('nahtlos-filter-offen');
     platz.parentNode.insertBefore(seitenleiste, platz.nextSibling);
   };
-  knopf.addEventListener('click', auf);
+  knopf.addEventListener('click', function () {
+    if (!gross.matches) { auf(); return; }   // Handy/Tablet: Fenster
+    var zu = html.classList.toggle('nahtlos-filter-zu');   // Computer: Spalte ein-/ausblenden
+    try { localStorage.setItem('nahtlos_filter_spalte', zu ? 'zu' : 'auf'); } catch (e) {}
+    beschriften();
+  });
   document.querySelector('.nahtlos-filter-schatten').addEventListener('click', zu);
   document.querySelector('.nahtlos-filter-kopf button').addEventListener('click', zu);
   document.querySelector('.nahtlos-filter-fuss button').addEventListener('click', zu);
