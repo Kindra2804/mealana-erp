@@ -78,7 +78,7 @@ class ArtikelService
     /**
      * Aktualisiert einen bestehenden Artikel.
      * Nach dem Stammdaten-Update propagiert propagiereZuKindern() die gemeinsamen Felder
-     * und propagateAuslaufZuKindern() synchronisiert das Auslauf-Flag auf alle Kinder.
+     * Das Auslauf-Flag geht nur bei einer Änderung am Vater an die Kinder (set/removeAuslaufKinder).
      */
     public function update(array $data): array
     {
@@ -93,12 +93,24 @@ class ArtikelService
         $eanGtin13 = $data['ean_gtin13'] ?? null;
         unset($data['brutto_vk'], $data['netto_vk'], $data['ean_gtin13']);
 
+        $vorher = $this->repo->findById((int) $data['id']);
+        $auslaufVorher = (int) ($vorher['ist_auslaufartikel'] ?? 0);
+        $auslaufNeu    = (int) ($data['ist_auslaufartikel'] ?? 0);
+
         $this->repo->update($data);
         $this->repo->syncGutscheinFlag((int) $data['id']);
-
-        // Auslauf-Flag auf alle Kinder propagieren (betrifft Vater-Artikel, bei Kindern trifft UPDATE 0 Zeilen)
         $this->repo->propagiereZuKindern((int) $data['id']);
-        $this->repo->propagateAuslaufZuKindern((int) $data['id'], (int) ($data['ist_auslaufartikel'] ?? 0));
+
+        // Auslauf an die Kinder nur, wenn sich die Markierung des Vaters ÄNDERT.
+        // Einzeln markierte Kinder bleiben erhalten: entfernt werden nur Markierungen,
+        // die vom Vater kamen (auslauf_mit_vater = 1). Bei Kindern trifft das 0 Zeilen.
+        if ($auslaufNeu !== $auslaufVorher) {
+            if ($auslaufNeu === 1) {
+                $this->repo->setAuslaufKinder((int) $data['id']);
+            } else {
+                $this->repo->removeAuslaufKinder((int) $data['id']);
+            }
+        }
 
         $this->repo->deleteCodesByArtikelIdAndType($data['id'], 'GTIN13');
         if ($eanGtin13) {
