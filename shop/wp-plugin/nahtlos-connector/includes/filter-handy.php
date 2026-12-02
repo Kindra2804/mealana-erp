@@ -1,0 +1,87 @@
+<?php
+/**
+ * Filter am Handy/Tablet (1.11.0, Jacky/Babsi 2026-12-02).
+ *
+ * Blocksy blendet die Seitenleiste (aside#sidebar mit den Woo-Filtern) unter 1000 px ganz aus.
+ * Dieses Modul setzt dort über die Produktliste einen Knopf „Filter“ (mit Anzahl aktiver Filter), der genau
+ * diese Seitenleiste als Fenster von links einblendet – ohne Filter doppelt zu pflegen. Ein Klick auf einen
+ * Filter lädt die Seite neu (klassische Woo-Filter), das Fenster ist dann wieder zu.
+ * Nur auf Shop-/Kategorie-/Attributseiten und nur, wenn die Seitenleiste Widgets enthält.
+ * Farben: Blocksy-Palette (--theme-palette-color-1 …), Rückfall auf neutrale Werte.
+ */
+if (!defined('ABSPATH')) exit;
+
+add_action('wp_footer', function () {
+    if (!function_exists('is_shop') || !(is_shop() || is_product_taxonomy())) return;
+    if (!is_active_sidebar('sidebar-woocommerce')) return;
+    ?>
+<style id="nahtlos-filter-handy">
+.nahtlos-filter-knopf{display:none}
+@media (max-width:999.98px){
+  .nahtlos-filter-knopf{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 18px;border:0;border-radius:999px;
+    background:var(--theme-palette-color-1,#333);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .nahtlos-filter-knopf svg{width:18px;height:18px}
+  .nahtlos-filter-knopf .nahtlos-filter-zahl{background:#fff;color:var(--theme-palette-color-1,#333);border-radius:999px;min-width:20px;
+    padding:0 6px;font-size:12px;line-height:20px;text-align:center}
+  body.nahtlos-filter-offen aside#sidebar.ct-hidden-sm,body.nahtlos-filter-offen aside#sidebar.ct-hidden-md,body.nahtlos-filter-offen aside#sidebar{
+    display:block!important;position:fixed!important;top:0;left:0;bottom:0;width:min(360px,88vw);max-width:none;z-index:100000;
+    margin:0;padding:64px 22px 96px;overflow-y:auto;background:var(--theme-palette-color-8,#fff);box-shadow:4px 0 24px rgba(0,0,0,.25)}
+  .nahtlos-filter-schatten{display:none}
+  body.nahtlos-filter-offen .nahtlos-filter-schatten{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99999}
+  body.nahtlos-filter-offen{overflow:hidden}
+  .nahtlos-filter-kopf{display:none}
+  body.nahtlos-filter-offen .nahtlos-filter-kopf{display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;
+    width:min(360px,88vw);z-index:100001;padding:14px 22px;background:var(--theme-palette-color-8,#fff);border-bottom:1px solid rgba(0,0,0,.08);
+    font-weight:700;font-size:18px;box-sizing:border-box}
+  .nahtlos-filter-kopf button{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:inherit;padding:0 4px}
+  .nahtlos-filter-fuss{display:none}
+  body.nahtlos-filter-offen .nahtlos-filter-fuss{display:block;position:fixed;bottom:0;left:0;width:min(360px,88vw);z-index:100001;
+    padding:14px 22px;background:var(--theme-palette-color-8,#fff);border-top:1px solid rgba(0,0,0,.08);box-sizing:border-box}
+  .nahtlos-filter-fuss button{width:100%;padding:12px;border:0;border-radius:999px;background:var(--theme-palette-color-1,#333);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+}
+</style>
+<div class="nahtlos-filter-schatten" aria-hidden="true"></div>
+<div class="nahtlos-filter-kopf"><span>Filter</span><button type="button" aria-label="Filter schließen">&times;</button></div>
+<div class="nahtlos-filter-fuss"><button type="button">Ergebnisse anzeigen</button></div>
+<script id="nahtlos-filter-handy-js">
+(function () {
+  var seitenleiste = document.querySelector('aside#sidebar');
+  if (!seitenleiste || !seitenleiste.querySelector('.widget, [class*="widget"]')) return;
+  // Anzahl aktiver Filter aus der Adresse (filter_farbfamilie=ff_blau,ff_rot … + Preis)
+  var q = new URLSearchParams(location.search), aktiv = 0;
+  q.forEach(function (wert, name) {
+    if (name.indexOf('filter_') === 0) aktiv += wert.split(',').filter(Boolean).length;
+    if (name === 'min_price' || name === 'max_price') aktiv += 0.5;
+  });
+  aktiv = Math.ceil(aktiv);
+  var knopf = document.createElement('button');
+  knopf.type = 'button';
+  knopf.className = 'nahtlos-filter-knopf';
+  knopf.setAttribute('aria-controls', 'sidebar');
+  knopf.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>'
+    + '<span>Filter</span>' + (aktiv ? '<span class="nahtlos-filter-zahl">' + aktiv + '</span>' : '');
+  var ziel = document.querySelector('.woo-listing-top') || document.querySelector('.woocommerce-result-count') || document.querySelector('ul.products');
+  if (!ziel) return;
+  ziel.parentNode.insertBefore(knopf, ziel);
+  // Blocksy-Container bilden eine eigene Ebene (z-index wirkt nur darin) -> Seitenleiste beim Öffnen direkt an <body>
+  // hängen, beim Schließen an ihren Platz zurück (Platzhalter merkt sich die Stelle)
+  var platz = document.createComment('nahtlos-filter-platz');
+  seitenleiste.parentNode.insertBefore(platz, seitenleiste);
+  var auf = function () {
+    document.body.appendChild(seitenleiste);
+    document.body.classList.add('nahtlos-filter-offen');
+    seitenleiste.scrollTop = 0;
+  };
+  var zu = function () {
+    document.body.classList.remove('nahtlos-filter-offen');
+    platz.parentNode.insertBefore(seitenleiste, platz.nextSibling);
+  };
+  knopf.addEventListener('click', auf);
+  document.querySelector('.nahtlos-filter-schatten').addEventListener('click', zu);
+  document.querySelector('.nahtlos-filter-kopf button').addEventListener('click', zu);
+  document.querySelector('.nahtlos-filter-fuss button').addEventListener('click', zu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
+})();
+</script>
+    <?php
+}, 50);
