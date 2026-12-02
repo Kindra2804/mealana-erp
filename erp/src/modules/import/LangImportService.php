@@ -45,12 +45,14 @@ class LangImportService
      */
     public const PFLEGE_CODES = [
         // Lang-Schema: je Temperatur ohne / ein / zwei Striche (60: 06,07 · 40: 11,12 · 30: 13,14,15 · 16 Hand).
-        // W_14 an MERINO 120 bestätigt; W_12 + W_13 aus dem Schema abgeleitet.
+        // W_14 an MERINO 120, W_12 an SUPER SOXX TWEED bestätigt; W_13 aus dem Schema abgeleitet.
+        // B_37 = Bügeleisen ohne Punkt (nur MERINO 50) – haben wir nicht, vorsichtig „bis 110 °C“.
+        // C_16 (SUPER SOXX TWEED 4-fach) unbekannt – Bild fehlt auch auf der Lang-Seite.
         'W_06' => 'wasch60', 'W_07' => 'wasch60', 'W_11' => 'wasch40_schon', 'W_12' => 'wasch40_schon',
         'W_13' => 'wasch30', 'W_14' => 'wasch30_schon', 'W_15' => 'wasch30_schon', 'W_16' => 'handwaesche',
         'C_36' => 'nicht_bleichen',
         'T_58' => 'trockner_niedrig', 'T_59' => 'kein_trockner',
-        'B_39' => 'buegeln2', 'B_40' => 'buegeln1', 'B_41' => 'nicht_buegeln',
+        'B_37' => 'buegeln1', 'B_39' => 'buegeln2', 'B_40' => 'buegeln1', 'B_41' => 'nicht_buegeln',
         'R_44' => 'reinigung_p',
     ];
 
