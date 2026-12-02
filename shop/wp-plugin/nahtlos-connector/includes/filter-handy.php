@@ -22,6 +22,9 @@ if (!defined('ABSPATH')) exit;
  * Preis gesetzt) und Gruppen, die man in dieser Sitzung aufgeklappt hat (sessionStorage).
  * Die Regel steht im <head> (kein Aufblitzen) und greift nur mit JavaScript (html.nahtlos-js) – ohne JS bleibt alles offen.
  */
+// Preisfilter in 1-€-Schritten statt Woo-Standard 10 € (Garne kosten meist 3–10 €, 1.11.3)
+add_filter('woocommerce_price_filter_widget_step', fn() => 1);
+
 function nahtlos_filter_seite(): bool
 {
     return function_exists('is_shop') && (is_shop() || is_product_taxonomy()) && is_active_sidebar('sidebar-woocommerce');
@@ -45,6 +48,16 @@ aside#sidebar .ct-widget:not(.widget_layered_nav_filters) > .widget-title::after
 html.nahtlos-klappen-bereit aside#sidebar .ct-widget > .widget-title::after{transition:transform .2s}
 aside#sidebar .ct-widget.nahtlos-auf > .widget-title::after{transform:rotate(-135deg)}
 html.nahtlos-js aside#sidebar .ct-widget:not(.widget_layered_nav_filters):not(.nahtlos-auf){margin-bottom:14px}
+/* Preis-Schieberegler (1.11.3): Blocksy lädt die Woo-Standardoptik nicht -> Regler war 0 px hoch und unsichtbar */
+aside#sidebar .price_slider{position:relative;height:4px;margin:18px 10px 22px;border:0;border-radius:2px;background:rgba(0,0,0,.12)}
+aside#sidebar .price_slider .ui-slider-range{position:absolute;top:0;height:100%;border-radius:2px;background:var(--theme-palette-color-1,#333)}
+aside#sidebar .price_slider .ui-slider-handle{position:absolute;top:50%;z-index:2;width:20px;height:20px;margin-left:-10px;transform:translateY(-50%);
+  border:2px solid var(--theme-palette-color-1,#333);border-radius:50%;background:#fff;cursor:grab;outline:none;touch-action:none;box-sizing:border-box}
+aside#sidebar .price_slider .ui-slider-handle:focus-visible{box-shadow:0 0 0 3px rgba(0,0,0,.15)}
+aside#sidebar .price_slider .ui-slider-handle.ui-state-active{cursor:grabbing}
+aside#sidebar .price_slider_amount{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+aside#sidebar .price_slider_amount .price_label{order:-1;width:100%;font-size:14px}
+aside#sidebar .price_slider_amount .clear{display:none}
 @media (min-width:1000px){
   html.nahtlos-filter-zu .ct-container[data-sidebar]{grid-template-columns:minmax(0,1fr)!important}
   html.nahtlos-filter-zu .ct-container[data-sidebar] > aside#sidebar{display:none!important}
