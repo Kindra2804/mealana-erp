@@ -342,6 +342,13 @@ $filter = [
     'dir'             => $aktDir,
 ];
 
+// „Alle Treffer auswählen“: nur die IDs aller Seiten als JSON (Massenaktionen über die Seitengrenze hinweg)
+if (isset($_GET['nur_ids'])) {
+    header('Content-Type: application/json');
+    echo json_encode(['ids' => $service->findeAlleTrefferIds($filter)]);
+    exit;
+}
+
 $kategorienBaum = $service->getKategorienBaum();
 
 // Lagerplätze für Massenaktion "Lagerplatz zuweisen" + Filter-Hinweis
@@ -567,6 +574,7 @@ $actionBarContent = <<<HTML
 <div class="actionbar-right">
     <span style="color:var(--color-text-muted);font-size:13px">Ausgewählt:</span>
     <span id="ausgewaehlt-count" style="color:var(--color-text-muted);font-size:13px">0</span>
+    <a href="#" id="alle-treffer" style="display:none;font-size:13px" title="Auch die Artikel auf den anderen Seiten (gleicher Filter) – inkl. Varianten"></a>
     <select id="massen-aktion" class="btn btn-secondary btn-sm">
         <option value="">Aktion ▼</option>
         <option value="aktivieren">Aktivieren</option>
@@ -1082,27 +1090,56 @@ require_once __DIR__ . '/../includes/shell_top.php';
 
 
 
+    // „Alle Treffer auswählen“ (über alle Seiten): IDs kommen vom Server (liste.php?…&nur_ids=1), null = nur angehakte
+    let alleTrefferIds = null;
+    const alleTrefferLink = document.getElementById('alle-treffer');
+    const GESAMT_TREFFER = <?= (int)$gesamt ?>;
+    const SEITEN_ANZAHL  = <?= (int)$seitenAnzahl ?>;
+
     function zaehlerAktualisieren() {
         var checkedSum = 0;
         document.querySelectorAll('.zeile-cb').forEach(cb => {
             if (cb.checked) checkedSum++;
         })
-        document.getElementById('ausgewaehlt-count').innerText = checkedSum;
+        document.getElementById('ausgewaehlt-count').innerText = alleTrefferIds ? alleTrefferIds.length + ' (alle Seiten)' : checkedSum;
+        if (alleTrefferIds) {
+            alleTrefferLink.style.display = '';
+            alleTrefferLink.textContent = '× nur diese Seite';
+        } else if (SEITEN_ANZAHL > 1 && document.getElementById('alle-auswaehlen').checked) {
+            alleTrefferLink.style.display = '';
+            alleTrefferLink.textContent = '→ alle ' + GESAMT_TREFFER.toLocaleString('de-AT') + ' Treffer auswählen (inkl. Varianten)';
+        } else {
+            alleTrefferLink.style.display = 'none';
+        }
     }
+
+    alleTrefferLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (alleTrefferIds) { alleTrefferIds = null; zaehlerAktualisieren(); return; }
+        const q = new URLSearchParams(window.location.search);
+        q.delete('seite'); q.set('nur_ids', '1');
+        alleTrefferLink.textContent = '… lädt';
+        fetch('liste.php?' + q.toString())
+            .then(r => r.json())
+            .then(d => { alleTrefferIds = (d.ids || []).map(String); zaehlerAktualisieren(); })
+            .catch(() => { alert('Treffer konnten nicht geladen werden'); zaehlerAktualisieren(); });
+    });
 
     document.querySelectorAll('.zeile-cb').forEach(cb => {
         cb.addEventListener('change', function() {
+            alleTrefferIds = null;   // einzelne Änderung → wieder nur die angehakten
             zaehlerAktualisieren();
         });
     });
 
     document.getElementById('alle-auswaehlen').addEventListener('change', function() {
         document.querySelectorAll('.zeile-cb').forEach(cb => cb.checked = this.checked);
+        alleTrefferIds = null;
         zaehlerAktualisieren();
     });
 
     document.getElementById('massen-ausfuehren').addEventListener('click', function() {
-        const ids = [...document.querySelectorAll('.zeile-cb:checked')].map(cb => cb.value);
+        const ids = alleTrefferIds || [...document.querySelectorAll('.zeile-cb:checked')].map(cb => cb.value);
         const aktion = document.getElementById('massen-aktion').value;
         if (ids.length === 0) {
             alert('Bitte Artikel auswählen');
@@ -1147,7 +1184,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // eigene Seite im neuen Tab: Einstellungen → Vorschau alt/neu → Übernehmen (artikel/preise_massen.php)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + '/artikel/preise_massen.php'; f.target = '_blank';
-            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids'; i.value = ids.join(','); f.appendChild(i); }   // ein Feld statt ids[] – sonst kappt max_input_vars bei „alle Treffer“
             document.body.appendChild(f); f.submit(); f.remove();
             return;
         }
@@ -1156,7 +1193,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // eigene Seite im neuen Tab: Vorschau → Datei herunterladen (artikel/mietfach_export.php)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + '/artikel/mietfach_export.php'; f.target = '_blank';
-            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids'; i.value = ids.join(','); f.appendChild(i); }   // ein Feld statt ids[] – sonst kappt max_input_vars bei „alle Treffer“
             document.body.appendChild(f); f.submit(); f.remove();
             return;
         }
@@ -1165,7 +1202,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // eigene Seite im neuen Tab: Vorschau (Vater + Farbwert) → Anhängen (artikel/an_vater_haengen.php)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + '/artikel/an_vater_haengen.php'; f.target = '_blank';
-            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids'; i.value = ids.join(','); f.appendChild(i); }   // ein Feld statt ids[] – sonst kappt max_input_vars bei „alle Treffer“
             document.body.appendChild(f); f.submit(); f.remove();
             return;
         }
@@ -1174,7 +1211,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // eigene Seite im neuen Tab: Master wählen → Vorschau → Übernehmen (artikel/varianten_muster.php)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + '/artikel/varianten_muster.php'; f.target = '_blank';
-            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids'; i.value = ids.join(','); f.appendChild(i); }   // ein Feld statt ids[] – sonst kappt max_input_vars bei „alle Treffer“
             document.body.appendChild(f); f.submit(); f.remove();
             return;
         }
@@ -1183,7 +1220,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // Auswahlseite im neuen Tab (Preisschilder: Farben -> Garnqualität; Kassen-Liste: jede Variante einzeln)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + (aktion === 'kassenliste' ? '/schilder/kassenliste.php' : '/schilder/auswahl.php'); f.target = '_blank';
-            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids'; i.value = ids.join(','); f.appendChild(i); }   // ein Feld statt ids[] – sonst kappt max_input_vars bei „alle Treffer“
             document.body.appendChild(f); f.submit(); f.remove();
             return;
         }

@@ -1263,6 +1263,20 @@ class ArtikelRepository
         return $stmt->rowCount();
     }
 
+    /** Nur die IDs der Kinder dieser Väter (Massenaktion „alle Treffer auswählen“) – ohne die schweren Listen-Spalten. */
+    public function findKindIds(array $vaterIds, bool $mitInaktiven): array
+    {
+        if (!$vaterIds) return [];
+        $ids = [];
+        foreach (array_chunk(array_map('intval', $vaterIds), 1000) as $teil) {
+            $ph = implode(',', array_fill(0, count($teil), '?'));
+            $st = $this->db->prepare("SELECT id FROM artikel WHERE vaterartikel_id IN ($ph)" . ($mitInaktiven ? '' : ' AND aktiv = 1'));
+            $st->execute($teil);
+            $ids = array_merge($ids, array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+        }
+        return $ids;
+    }
+
     public function setAuslaufKinder(int $vaterId): void
     {
         $stmt = $this->db->prepare("

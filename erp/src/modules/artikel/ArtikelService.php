@@ -494,6 +494,16 @@ class ArtikelService
         $this->repo->insertCode($artikelId, $typ, $code);
     }
 
+    /**
+     * Alle Treffer eines Listen-Filters als IDs – Hauptartikel + ihre Kinder (wie „alle auswählen“ auf einer Seite,
+     * nur über alle Seiten). Zustandsartikel (B-Ware) bewusst nicht.
+     */
+    public function findeAlleTrefferIds(array $filter): array
+    {
+        $haupt = array_map('intval', array_column($this->repo->findAll($filter, 1000000, 0), 'id'));
+        return array_values(array_unique(array_merge($haupt, $this->repo->findKindIds($haupt, !empty($filter['mitInaktiven'])))));
+    }
+
     public function getKinderFuerListe(array $vaterIds, string $sortSpalte = 'a.artikelnummer', string $sortDir = 'ASC'): array
     {
         return $this->repo->findKinderFuerListe($vaterIds, $sortSpalte, $sortDir);
