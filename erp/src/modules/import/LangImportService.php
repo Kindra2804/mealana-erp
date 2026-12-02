@@ -446,9 +446,12 @@ class LangImportService
             if ($k['aktion'] === 'aktualisieren') {
                 $this->nachbearbeiten($k['id'], $k, $lieferantId, $plan['typ'], false);
                 $erg['aktualisiert']++;
-            } elseif ($k['aktion'] === 'auslauf') {
+            } elseif ($k['aktion'] === 'auslauf' || $k['aktion'] === 'schon_auslauf') {
+                // Auch auslaufende Farben bekommen Lief.-Nr. + EK (Lagerwert des Restbestands), aber keine Strecke
+                $this->repo->setzeLieferantZeile($k['id'], $lieferantId, $k['orig'], $this->ek($k['zeile'], $v), self::ean($k['zeile']['EAN_Verp']));
+                $this->repo->setzeDropshipping($k['id'], $lieferantId, 0);
+                if ($k['aktion'] === 'schon_auslauf') continue;
                 $this->repo->setzeAuslauf($k['id']);
-                $this->repo->setzeDropshipping($k['id'], $lieferantId, 0);   // Lang liefert nicht mehr per Strecke
                 $this->lager->pruefAuslaufartikelStatus($k['id'], (float) $k['bestand']);   // ohne Bestand -> inaktiv
                 Logger::log('artikel.auslauf.setzen', 'artikel', $k['id'], ['quelle' => 'lang_import', 'status' => $k['status']], $benutzerId);
                 $erg['auslauf']++;
