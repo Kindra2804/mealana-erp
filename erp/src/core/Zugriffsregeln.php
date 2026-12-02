@@ -46,6 +46,7 @@ final class Zugriffsregeln
             'varkombi_erstellen.php'        => 'artikel.anlegen',
             'bestand_an_variante.php'       => 'inventur.anlegen',
             'varianten_muster.php'          => 'artikel.anlegen',
+            'an_vater_haengen.php'          => 'artikel.bearbeiten',
 
             'bearbeiten.php'                => 'artikel.bearbeiten',
             'aktualisieren.php'             => 'artikel.bearbeiten',

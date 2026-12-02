@@ -581,6 +581,7 @@ $actionBarContent = <<<HTML
         <option value="merkmal_setzen">Merkmal setzen (z.B. Pflege)</option>
         <option value="preise_aendern">💶 Preise ändern</option>
         <option value="varianten_muster">🧬 Varianten-Muster übernehmen</option>
+        <option value="an_vater_haengen">🔗 An Vater hängen</option>
         <option value="mengen_aktion">🛒 Zu Mengen-Aktion hinzufügen</option>
         <option value="preisschilder">🏷 Preisschilder drucken</option>
         <option value="kuvert_etikett">🖨 Kuvert-Etiketten drucken</option>
@@ -1153,6 +1154,15 @@ require_once __DIR__ . '/../includes/shell_top.php';
             // eigene Seite im neuen Tab: Vorschau → Datei herunterladen (artikel/mietfach_export.php)
             const f = document.createElement('form');
             f.method = 'post'; f.action = window.BASE_PATH + '/artikel/mietfach_export.php'; f.target = '_blank';
+            ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
+            document.body.appendChild(f); f.submit(); f.remove();
+            return;
+        }
+
+        if (aktion === 'an_vater_haengen') {
+            // eigene Seite im neuen Tab: Vorschau (Vater + Farbwert) → Anhängen (artikel/an_vater_haengen.php)
+            const f = document.createElement('form');
+            f.method = 'post'; f.action = window.BASE_PATH + '/artikel/an_vater_haengen.php'; f.target = '_blank';
             ids.forEach(function (id) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; f.appendChild(i); });
             document.body.appendChild(f); f.submit(); f.remove();
             return;
