@@ -4,6 +4,7 @@ require_once __DIR__ . '/ArtikelRepository.php';
 require_once __DIR__ . '/KategorieRepository.php';
 require_once __DIR__ . '/EinheitenRepository.php';
 require_once __DIR__ . '/../merkmale/FarbfamilieService.php';
+require_once __DIR__ . '/../merkmale/NadelstaerkeService.php';
 
 /**
  * ArtikelService – Business-Logik für Artikel, Kategorien und Vater-Kind-Vererbung
@@ -494,6 +495,9 @@ class ArtikelService
                 $this->repo->passeKindPreiseAn($kindId, $vaterId, $pa['modus'], $pa['preis_wert']);
             }
         }
+        // Nadeln: Filter „Nadelstärke (Nadel)“ am Vater aus den Stärken aller Varianten (Migration 271)
+        $nadelstaerke = new NadelstaerkeService();
+        if ($kindIds && $nadelstaerke->aktiv() && $nadelstaerke->istNadel($vaterId)) $nadelstaerke->setzeNadel($vaterId);
     }
 
     public function bulkAddKategorie(array $artikelIds, int $kategorieId): void

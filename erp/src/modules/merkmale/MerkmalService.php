@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../core/Database.php';
+require_once __DIR__ . '/NadelstaerkeService.php';
 
 /**
  * MerkmalService – Merkmale eines Artikels speichern, an die Kinder vererben, Werte zusammenführen
@@ -26,6 +27,7 @@ class MerkmalService
 
     private PDO $db;
     private array $idCache = [];
+    private ?NadelstaerkeService $nadelstaerke = null;
 
     public function __construct()
     {
@@ -117,6 +119,9 @@ class MerkmalService
             self::meterJe100g(...), self::LAUFLAENGE_BEREICHE, 'lb_mehr');
         $this->bereichSetzen($artikelId, 'maschenprobe', 'maschenprobe_10cm',
             self::maschenJe10cm(...), self::MASCHEN_BEREICHE, 'mp_mehr');
+        // Filter „Nadelstärke (Garn)“: „2,5-3,5“ -> 2,5 / 3 / 3,5 mm (Migration 271)
+        $this->nadelstaerke ??= new NadelstaerkeService();
+        $this->nadelstaerke->setzeGarn($artikelId);
     }
 
     private function bereichSetzen(int $artikelId, string $quellSlug, string $zielSlug, callable $zahl, array $bereiche, string $sonst): void
@@ -160,7 +165,7 @@ class MerkmalService
     }
 
     /** Merkmale, die zur einzelnen Farbe gehören und nie vom Vater vererbt werden (Farbfamilie, Migration 269) */
-    public const NUR_KIND = ['farbfamilie'];
+    public const NUR_KIND = ['farbfamilie', 'nadel_nadel'];   // nadel_nadel sitzt am Nadel-Vater (Migr. 271)
 
     /** @return int[] */
     private function nurKindMerkmalIds(): array
@@ -294,7 +299,7 @@ class MerkmalService
                 $ins = $this->db->prepare("INSERT IGNORE INTO artikel_merkmale (artikel_id, merkmal_id, merkmal_wert_id) VALUES (?, ?, ?)");
                 foreach ($ziele as $a) foreach ($wertIds as $w) $ins->execute([(int) $a, $merkmalId, $w]);
             }
-            if (in_array($merkmal['slug'], ['gewicht_laenge', 'maschenprobe'], true)) {
+            if (in_array($merkmal['slug'], ['gewicht_laenge', 'maschenprobe', 'nadelstaerke'], true)) {
                 foreach ($ziele as $a) $this->bereicheAbleiten((int) $a);
             }
             if ($eigeneTx) $this->db->commit();
