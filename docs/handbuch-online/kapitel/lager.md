@@ -14,6 +14,8 @@ Klicken Sie im Hauptmenü auf **Lager**. Die Übersicht listet alle Artikel mit 
 
 ![Lagerübersicht: Bestand je Farbe, Lager und Charge](lager_uebersicht.png)
 
+Oben suchen Sie nach Artikelname, Artikelnummer oder Charge und schränken auf ein Lager ein. Passt der Vater-Artikel, sehen Sie alle seine Farben; passt nur eine Farbe oder Charge, nur diese.
+
 !!! tipp "Einen Artikel schnell nachschauen"
     Für einen einzelnen Artikel ist der Reiter **Lager** am Artikel übersichtlicher (siehe unten). Oder Sie nutzen links die **Chargen-Suche**.
 

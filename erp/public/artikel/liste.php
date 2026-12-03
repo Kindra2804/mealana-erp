@@ -560,6 +560,10 @@ $exportParams = $_GET;
 unset($exportParams['seite']);
 $queryOhneSeite = htmlspecialchars(http_build_query($exportParams));
 
+$jtlImportLinks = Firma::jtlUebernahme()
+    ? '<a href="jtl_import.php">JTL Vater+Kind-Import</a><a href="jtl_bilder_import.php">JTL Bilder-Import</a>'
+    : '';
+$jtlBenennungLink = Firma::jtlUebernahme() ? '<a href="jtl_benennung.php">JTL: neue Nummern (Vorschau)</a>' : '';
 $actionBarContent = <<<HTML
 <a href="neu.php" class="btn btn-primary btn-sm">+ Neu</a>
 <button class="btn btn-secondary btn-sm">Kopieren</button>
@@ -568,10 +572,9 @@ $actionBarContent = <<<HTML
     <summary class="btn btn-secondary btn-sm">⬇ Import ▾</summary>
     <div class="actionbar-menue-liste">
         <a href="import.php">CSV-Import</a>
-        <a href="jtl_import.php">JTL Vater+Kind-Import</a>
-        <a href="jtl_bilder_import.php">JTL Bilder-Import</a>
+        {$jtlImportLinks}
         <a href="lang_import.php">Lang-Yarns-Import</a>
-        <a href="jtl_benennung.php">JTL: neue Nummern (Vorschau)</a>
+        {$jtlBenennungLink}
     </div>
 </details>
 <a href="liste_export.php?{$queryOhneSeite}" class="btn btn-secondary btn-sm" title="Kontrollliste als CSV (Typ/Gruppe/Einheit/Hersteller)">⬆ Export</a>
@@ -675,6 +678,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <option value="fehlbest" <?= $statusFilter === 'fehlbest' ? 'selected' : '' ?>>Fehlbestand / Unterdeckung</option>
                 <option value="inaktiv" <?= $statusFilter === 'inaktiv'  ? 'selected' : '' ?>>Inaktiv</option>
                 <option value="ohnekat" <?= $statusFilter === 'ohnekat'  ? 'selected' : '' ?>>Ohne Kategorie</option>
+                <option value="system" <?= $statusFilter === 'system'  ? 'selected' : '' ?>>Systemartikel (Diverses, Fachmiete)</option>
             </optgroup>
             <optgroup label="Qualitätsprüfung">
                 <option value="keine_ean" <?= $statusFilter === 'keine_ean'    ? 'selected' : '' ?>>Keine EAN</option>
@@ -778,7 +782,9 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     // Fehlbest. nur wenn Reservierungen den physischen Bestand übersteigen
                     if ($a['aktiv'] && (float)($a['reserviert'] ?? 0) > (float)$a['gesamtbestand'])
                         $statusChips .= '<span class="sc sc-fehlbest" title="Reserviert: ' . (int)($a['reserviert'] ?? 0) . ' / Bestand: ' . (int)$a['gesamtbestand'] . '">Fehlbest.</span>';
-                    if ((int)($a['kat_anzahl'] ?? 1) === 0)
+                    if (!empty($a['ist_systemartikel']))
+                        $statusChips .= '<span class="sc" style="background:#e5e7eb;color:#4b5563" title="Hilfsartikel, den das Programm braucht (z. B. freier Verkauf an der Kasse) – nicht löschen">System</span>';
+                    elseif ((int)($a['kat_anzahl'] ?? 1) === 0)
                         $statusChips .= '<span class="sc sc-ohnekat" title="Kein Kategorie-Eintrag – Artikel erscheint in keinem Shop">Kein Kat.</span>';
                     // Preis-Aktions-Chips
                     $ps = $preisStatus[$a['id']] ?? null;

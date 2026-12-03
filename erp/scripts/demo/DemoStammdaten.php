@@ -48,6 +48,7 @@ class DemoStammdaten
             'beleg_bilder_kassenbon_a4' => '1', 'beleg_bilder_mail_auftragsbestaetigung' => '1',
             'preisanzeige_auftrag' => 'beides',
             'gutschein_vorsilbe'   => 'GS',     // Gutscheincodes GS-XXXX-XXXX-XXXX (Migration 272)
+            'jtl_uebernahme_aktiv' => '0',      // keine JTL-Menüpunkte in der Demo (Migration 273)
             // Einrichtungs-Assistent als erledigt markieren
             OnboardingService::FLAG['superadmin'] => '1',
             OnboardingService::FLAG['steuer']     => '1',

@@ -94,6 +94,8 @@ Kommt eine Lieferung, buchen Sie sie unter **Einkauf → Wareneingang zur Bestel
 
 ![Wareneingang: Scanfeld und alle offenen Bestellungen](einkauf_wareneingang.png)
 
+Jede Karte zeigt Bestellnummer, Lieferant, wann und von wem bestellt wurde und das erwartete Lieferdatum (rot, wenn es schon vorbei ist).
+
 1. Wählen Sie die Bestellung: Klicken Sie auf ihre Karte – oder scannen Sie einen Barcode aus der Lieferung ins Feld **EAN scannen oder eingeben**. NAHTLOS sucht dann die offene Bestellung mit diesem Artikel.
 2. Prüfen Sie oben das **Ziellager** – dorthin kommt die Ware.
 3. Scannen Sie jeden Artikel oder tragen Sie die gelieferte **Menge** je Position ein.

@@ -49,7 +49,7 @@ require_once __DIR__ . '/../shell_top.php';
                         <div style="font-size:13px;color:#aaa;margin-top:4px">
                             <?= htmlspecialchars($b['lieferant_name'] ?? '—') ?>
                             &nbsp;·&nbsp;
-                            <?= date('d.m.Y', strtotime($b['bestelldatum'])) ?>
+                            <?= date('d.m.Y', strtotime($b['bestelldatum'])) ?><?= !empty($b['bestellt_von']) ? ' · bestellt von ' . htmlspecialchars($b['bestellt_von']) : '' ?>
                         </div>
                     </div>
                     <div style="display:flex;gap:12px;align-items:center">

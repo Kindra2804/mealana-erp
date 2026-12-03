@@ -163,6 +163,10 @@ class ArtikelRepository
         }
 
         $sf = $filter['status_filter'] ?? '';
+        // Systemartikel (Diverses Kasse, Fachmiete) nur mit Filter „Systemartikel“ oder bei einer Suche zeigen
+        if ($sf !== 'system' && empty($filter['q'])) {
+            $conditions[] = "a.ist_systemartikel = 0";
+        }
         if ($sf === 'auslauf') {
             // Zeigt Väter die selbst Auslauf sind ODER mindestens ein Kind das ist
             $conditions[] = "(a.ist_auslaufartikel = 1 OR EXISTS (SELECT 1 FROM artikel k WHERE k.vaterartikel_id = a.id AND k.ist_auslaufartikel = 1))";
@@ -172,6 +176,8 @@ class ArtikelRepository
             $having = 'HAVING reserviert > gesamtbestand';
         } elseif ($sf === 'inaktiv') {
             $conditions[] = "a.aktiv = 0";
+        } elseif ($sf === 'system') {
+            $conditions[] = "a.ist_systemartikel = 1";
         } elseif ($z = $this->zustandFilterBedingung($sf)) {
             $conditions[] = $z;
         }
@@ -276,6 +282,7 @@ class ArtikelRepository
                 a.aktiv,
                 a.charge_pflicht,
                 a.ist_auslaufartikel,
+                a.ist_systemartikel,
                 a.ueberverkauf_erlaubt,
                 a.letzte_inventur_am,
                 a.geaendert_am,
@@ -383,6 +390,10 @@ class ArtikelRepository
         }
 
         $sf = $filter['status_filter'] ?? '';
+        // Systemartikel (Diverses Kasse, Fachmiete) nur mit Filter „Systemartikel“ oder bei einer Suche zeigen
+        if ($sf !== 'system' && empty($filter['q'])) {
+            $conditions[] = "a.ist_systemartikel = 0";
+        }
         if ($sf === 'auslauf') {
             // Zeigt Väter die selbst Auslauf sind ODER mindestens ein Kind das ist
             $conditions[] = "(a.ist_auslaufartikel = 1 OR EXISTS (SELECT 1 FROM artikel k WHERE k.vaterartikel_id = a.id AND k.ist_auslaufartikel = 1))";
@@ -392,6 +403,8 @@ class ArtikelRepository
             $having = 'HAVING reserviert > gesamtbestand';
         } elseif ($sf === 'inaktiv') {
             $conditions[] = "a.aktiv = 0";
+        } elseif ($sf === 'system') {
+            $conditions[] = "a.ist_systemartikel = 1";
         } elseif ($z = $this->zustandFilterBedingung($sf)) {
             $conditions[] = $z;
         }

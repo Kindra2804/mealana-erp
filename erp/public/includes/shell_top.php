@@ -54,7 +54,7 @@ $sidebarItems = match ($activeModule ?? '') {
         ['icon' => '🗄️', 'label' => 'Lagerverwaltung',    'href' => BASE_PATH . '/lager/verwaltung.php'],
         ['icon' => '📍', 'label' => 'Lagerplätze',         'href' => BASE_PATH . '/lager/lagerplaetze.php'],
         ['icon' => '🔢', 'label' => 'Inventur',            'href' => BASE_PATH . '/inventur/liste.php'],
-        ['icon' => '🔁', 'label' => 'JTL-Abgleich',        'href' => BASE_PATH . '/lager/jtl_abgleich.php'],
+        ['icon' => '🔁', 'label' => 'JTL-Abgleich',        'href' => BASE_PATH . '/lager/jtl_abgleich.php', 'nur_jtl' => true],
         ['icon' => '💶', 'label' => 'Lagerwert',           'href' => BASE_PATH . '/lager/lagerwert.php', 'recht' => 'buchhaltung.anzeigen'],
     ],
     'verkauf' => [
@@ -107,7 +107,7 @@ $sidebarItems = match ($activeModule ?? '') {
     'kunden' => [
         ['icon' => '📋', 'label' => 'Liste',        'href' => BASE_PATH . '/kunden/liste.php'],
         ['icon' => '➕', 'label' => 'Neuer Kunde',  'href' => BASE_PATH . '/kunden/neu.php'],
-        ['icon' => '⬇', 'label' => 'JTL-Import',   'href' => BASE_PATH . '/kunden/jtl_import.php', 'recht' => 'kunden.anlegen'],
+        ['icon' => '⬇', 'label' => 'JTL-Import',   'href' => BASE_PATH . '/kunden/jtl_import.php', 'recht' => 'kunden.anlegen', 'nur_jtl' => true],
         ['icon' => '📧', 'label' => 'Newsletter-Empfänger', 'href' => BASE_PATH . '/newsletter/empfaenger.php'],
         ['icon' => '✉️', 'label' => 'Newsletter verfassen', 'href' => BASE_PATH . '/newsletter/liste.php'],
     ],
@@ -135,11 +135,17 @@ $sidebarItems = match ($activeModule ?? '') {
         ['icon' => '🔍', 'label' => 'Zahlungs-Kontrolle', 'href' => BASE_PATH . '/buchhaltung/zahlungskontrolle.php'],
     ],
     'einstellungen' => [
-        ['icon' => '🏢', 'label' => 'Firma',       'href' => BASE_PATH . '/einstellungen/index.php?tab=firma'],
-        ['icon' => '🛍', 'label' => 'Kanäle',      'href' => BASE_PATH . '/einstellungen/index.php?tab=kanaele'],
-        ['icon' => '✉️', 'label' => 'Mail / SMTP', 'href' => BASE_PATH . '/einstellungen/index.php?tab=mail'],
-        ['icon' => '⚙️', 'label' => 'System',      'href' => BASE_PATH . '/einstellungen/index.php?tab=system'],
-        ['icon' => '🖨️', 'label' => 'Kassen',      'href' => BASE_PATH . '/einstellungen/index.php?tab=kassen'],
+        // gleiche Reihenfolge wie die Reiter oben in einstellungen/index.php
+        ['icon' => '🏢', 'label' => 'Firma',                 'href' => BASE_PATH . '/einstellungen/index.php?tab=firma'],
+        ['icon' => '📍', 'label' => 'Abholorte',             'href' => BASE_PATH . '/einstellungen/index.php?tab=abholorte'],
+        ['icon' => '🛍', 'label' => 'Kanäle',                'href' => BASE_PATH . '/einstellungen/index.php?tab=kanaele'],
+        ['icon' => '🔄', 'label' => 'Shop-Synchronisierung', 'href' => BASE_PATH . '/einstellungen/index.php?tab=shopsync'],
+        ['icon' => '✉️', 'label' => 'Mail / SMTP',           'href' => BASE_PATH . '/einstellungen/index.php?tab=mail'],
+        ['icon' => '⚙️', 'label' => 'System',                'href' => BASE_PATH . '/einstellungen/index.php?tab=system'],
+        ['icon' => '🖨️', 'label' => 'Kassen',                'href' => BASE_PATH . '/einstellungen/index.php?tab=kassen'],
+        ['icon' => '🔢', 'label' => 'Nummernkreise',         'href' => BASE_PATH . '/einstellungen/index.php?tab=nummernkreise'],
+        ['icon' => '📏', 'label' => 'Einheiten',             'href' => BASE_PATH . '/einstellungen/index.php?tab=einheiten'],
+        ['icon' => '✂️', 'label' => 'Mindestabnahme',        'href' => BASE_PATH . '/einstellungen/index.php?tab=mindestabnahme'],
     ],
     default => [],
 };
@@ -244,10 +250,11 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                 ?>
                 <?php foreach ($sidebarItems as $item): ?>
                     <?php if (!empty($item['recht']) && !Auth::kann($item['recht'])) continue; ?>
+                    <?php if (!empty($item['nur_jtl']) && !Firma::jtlUebernahme()) continue; ?>
                     <?php $typ = $item['type'] ?? 'nav'; ?>
                     <?php if ($typ === 'gruppe'): ?>
                         <?php
-                        $sbGruppePunkte = array_values(array_filter($item['items'], fn($k) => empty($k['recht']) || Auth::kann($k['recht'])));
+                        $sbGruppePunkte = array_values(array_filter($item['items'], fn($k) => (empty($k['recht']) || Auth::kann($k['recht'])) && (empty($k['nur_jtl']) || Firma::jtlUebernahme())));
                         if (!$sbGruppePunkte) continue;
                         $sbGruppeAktiv = (bool)array_filter($sbGruppePunkte, fn($k) => $currentPath === $k['href']);
                         ?>

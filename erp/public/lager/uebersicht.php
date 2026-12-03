@@ -15,6 +15,31 @@ foreach ($lagerinhalt as $row) {
     }
 }
 
+// Suche + Lager-Filter (Handbuch-Durchsicht #15). Die Übersicht lädt ohnehin alles,
+// darum wird hier gefiltert: Treffer im Kopf (Name/Nummer) zeigt alle Zeilen,
+// sonst nur die passenden Varianten-/Chargenzeilen.
+$suche       = trim($_GET['q'] ?? '');
+$lagerFilter = trim($_GET['lager'] ?? '');
+$alleLager   = [];
+foreach ($lagerinhalt as $row) {
+    if (!empty($row['lager_name'])) $alleLager[$row['lager_name']] = true;
+}
+ksort($alleLager);
+$enthaelt = fn(?string $text): bool => $suche === '' || ($text !== null && mb_stripos($text, $suche) !== false);
+$lagerPasst = fn(array $z): bool => $lagerFilter === '' || ($z['lager_name'] ?? '') === $lagerFilter;
+if ($suche !== '' || $lagerFilter !== '') {
+    foreach ($grouped as $id => $g) {
+        $kopf = $g['kopf'] ?? null;
+        if (!$kopf) { unset($grouped[$id]); continue; }
+        $kopfTreffer = $enthaelt($kopf['vater_artikelnummer']) || $enthaelt($kopf['artikel_name']);
+        $kinder = array_values(array_filter($g['kinder'] ?? [], fn($k) => $lagerPasst($k)
+            && ($kopfTreffer || $enthaelt($k['varianten_artikelnummer']) || $enthaelt($k['farbe']) || $enthaelt($k['charge']))));
+        if (!$kinder) { unset($grouped[$id]); continue; }
+        $grouped[$id]['kinder'] = $kinder;
+        $grouped[$id]['kopf']['bestand'] = array_sum(array_map(fn($k) => (float)$k['bestand'], $kinder));
+    }
+}
+
 // Charge-Status nur zeigen, wenn es eine Charge gibt oder eine nachzutragen ist –
 // normale Artikel ohne Chargen bekommen "–" statt "unbekannt".
 $chargeStatusText = fn(array $z): string => (!empty($z['charge']) || ($z['charge_status'] ?? '') === 'nachzutragen')
@@ -31,8 +56,23 @@ require_once __DIR__ . '/../includes/shell_top.php';
 ?>
 
 <div class="card">
+    <form method="get" class="filter-bar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <input type="search" name="q" class="erp-input" style="width:280px" placeholder="Artikel, Nummer oder Charge …"
+               value="<?= htmlspecialchars($suche) ?>" autofocus>
+        <select name="lager" class="erp-select" onchange="this.form.submit()">
+            <option value="">– alle Lager –</option>
+            <?php foreach (array_keys($alleLager) as $ln): ?>
+                <option value="<?= htmlspecialchars($ln) ?>" <?= $lagerFilter === $ln ? 'selected' : '' ?>><?= htmlspecialchars($ln) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="btn btn-secondary btn-sm">Suchen</button>
+        <?php if ($suche !== '' || $lagerFilter !== ''): ?>
+            <a href="uebersicht.php" class="btn btn-secondary btn-sm">✕ Zurücksetzen</a>
+        <?php endif; ?>
+        <span style="font-size:12px;color:var(--color-text-muted)"><?= count($grouped) ?> Artikel</span>
+    </form>
     <?php if (empty($grouped)): ?>
-        <p style="color:var(--color-text-muted);padding:24px 0">Noch kein Lagerbestand erfasst.</p>
+        <p style="color:var(--color-text-muted);padding:24px 0"><?= ($suche !== '' || $lagerFilter !== '') ? 'Nichts gefunden.' : 'Noch kein Lagerbestand erfasst.' ?></p>
     <?php else: ?>
     <table class="erp-table">
         <thead>

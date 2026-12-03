@@ -844,7 +844,7 @@ body {
     <button class="ph-dd-item" onclick="gutscheinAbfrageDialog()">🔍 Gutschein abfragen</button>
     <button class="ph-dd-item" onclick="rechnungZahlenDialog()">💶 Rechnung bezahlen</button>
     <?php // Nur bei JTL-Übernahme (MeaLana): Kunden zahlen im Laden eine Rechnung, die noch aus JTL stammt (Migr. 263)
-    if (Database::getInstance()->query("SELECT 1 FROM import_ausschluss WHERE quelle = 'jtl' UNION SELECT 1 FROM artikel_externe_referenzen WHERE datenquelle = 'jtl_nr' LIMIT 1")->fetchColumn()): ?>
+    if (Firma::jtlUebernahme()): ?>
     <button class="ph-dd-item" onclick="jtlZahlungDialog()">🧾 JTL-Rechnung bezahlen</button>
     <?php endif; ?>
     <button class="ph-dd-item" onclick="freitextRetourDialog()">↩ Freitext-Retour</button>

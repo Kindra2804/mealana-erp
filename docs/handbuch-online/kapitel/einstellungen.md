@@ -20,6 +20,8 @@ Name, Adresse, Telefon, E-Mail, Website, UID-Nummer, Steuernummer, Bankverbindun
 !!! wichtig "Vor der ersten Rechnung ausfüllen"
     Eine Rechnung zeigt die Firmendaten, die beim Erstellen eingetragen waren. Füllen Sie diesen Reiter vollständig aus, bevor Sie die erste Rechnung schreiben.
 
+**Umstieg von einem anderen Programm:** Das Häkchen **Daten aus JTL-Wawi übernehmen** blendet die JTL-Importe (Artikel, Bilder, Kunden und Aufträge), den Abgleich unter Lager und an der Kasse „JTL-Rechnung bezahlen“ ein. Wer nicht von JTL kommt, lässt es aus.
+
 ## Abholorte
 
 Wo Kundinnen bei **Selbstabholung** ihre Bestellung abholen – mit Adresse, Telefon, Öffnungszeiten und einem Hinweis für die Mail.

@@ -10,7 +10,7 @@ Klicken Sie im Hauptmenü auf **Artikel**. Sie sehen alle aktiven Artikel.
 
 1. **Suche** – Artikelnummer, Name oder Barcode (EAN) eintippen und [[Enter]] drücken.
 2. **Hersteller** – nur Artikel eines Herstellers zeigen.
-3. **Status / Qualität** – z. B. nur Auslaufartikel, nur inaktive, oder Prüflisten wie „Keine EAN“, „Keine Bilder“, „Kein Einkaufspreis“.
+3. **Status / Qualität** – z. B. nur Auslaufartikel, nur inaktive, oder Prüflisten wie „Keine EAN“, „Keine Bilder“, „Kein Einkaufspreis“. Die Systemartikel „Diverses (Kasse)“ und „Fachmiete“ (Chip **System**) sind ausgeblendet; Sie finden sie hier unter „Systemartikel“ oder über die Suche.
 4. **Kanal** – nur Artikel, die in einem bestimmten Online-Shop sind.
 5. **Farben aufklappen** – Artikel mit Farben (Varianten) haben vorne ein ▸. Ein Klick zeigt alle Farben mit eigenem Bestand und Preis.
 6. **Aktion** – Massenaktionen für alle angehakten Artikel (siehe [Viele Artikel auf einmal ändern](#viele-artikel-auf-einmal-aendern)).

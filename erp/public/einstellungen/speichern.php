@@ -81,6 +81,8 @@ if ($tab === 'firma') {
     foreach ($felder as $feld) {
         setSetting($db, $feld, trim($_POST[$feld] ?? ''));
     }
+    // Schalter „Übernahme aus JTL-Wawi“ (Migration 273): JTL-Abgleich, JTL-Importe, „JTL-Rechnung bezahlen“
+    setSetting($db, 'jtl_uebernahme_aktiv', !empty($_POST['jtl_uebernahme_aktiv']) ? '1' : '0');
 
     // Hauptlogo (Kasse, Laden-Belege, Kanäle ohne eigenes Logo). Jeder Fehlercode
     // außer "keine Datei ausgewählt" muss gemeldet werden, sonst scheitert der

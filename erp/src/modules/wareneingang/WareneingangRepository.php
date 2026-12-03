@@ -41,14 +41,16 @@ class WareneingangRepository
                 b.bestelldatum,
                 b.erwartet_am,
                 l.name                                                                          AS lieferant_name,
+                u.formularname                                                                  AS bestellt_von,
                 COUNT(bp.id)                                                                    AS anzahl_positionen,
                 SUM(CASE WHEN bp.menge_eingegangen >= bp.menge_bestellt THEN 1 ELSE 0 END)     AS positionen_erledigt
             FROM bestellungen b
             JOIN  lieferanten l ON l.id = b.lieferant_id
+            LEFT JOIN benutzer u ON u.id = b.benutzer_id
             LEFT JOIN bestellung_positionen bp ON bp.bestellung_id = b.id AND bp.gestrichen = 0
             WHERE b.status IN ('offen', 'teilgeliefert')
               AND b.typ = 'normal'   -- Dropship-Bestellungen kommen nie ins Lager
-            GROUP BY b.id, b.status, b.bestelldatum, b.erwartet_am, l.name
+            GROUP BY b.id, b.status, b.bestelldatum, b.erwartet_am, l.name, u.formularname
             ORDER BY b.bestelldatum ASC
         ");
         return $stmt->fetchAll();

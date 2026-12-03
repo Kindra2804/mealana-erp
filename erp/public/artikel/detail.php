@@ -175,7 +175,23 @@ foreach ($kundengruppenPreise as $kp) {
 }
 $effektiverPreis = $standardKgId ? $preisService->getEffektiverPreis($id, $standardKgId) : null;
 
-// Marge berechnen
+// Marge berechnen. Vater ohne eigenen Lieferanten: EK der ersten Farbe mit Standard-Lieferant
+// (Handbuch-Durchsicht #41 – die Lieferanten hängen bei Garnen an den Farben)
+$margeQuelle = null;
+if (!$stdLieferant && !empty($kinder)) {
+    $stMarge = Database::getInstance()->prepare("
+        SELECT al.netto_ek, k.artikelnummer
+        FROM artikel_lieferanten al
+        JOIN artikel k ON k.id = al.artikel_id
+        WHERE k.vaterartikel_id = :id AND al.standard_lieferant = 1 AND al.netto_ek > 0
+        ORDER BY k.aktiv DESC, k.artikelnummer
+        LIMIT 1");
+    $stMarge->execute(['id' => $id]);
+    if ($mz = $stMarge->fetch(PDO::FETCH_ASSOC)) {
+        $stdLieferant = ['netto_ek' => $mz['netto_ek']];
+        $margeQuelle  = $mz['artikelnummer'];
+    }
+}
 $margeInfo = null;
 if ($stdLieferant && (float)$stdLieferant['netto_ek'] > 0 && $kgEndkunde && (float)$kgEndkunde['netto_vk'] > 0) {
     $nEk = (float)$stdLieferant['netto_ek'];
@@ -1249,7 +1265,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                             <?= number_format($margeInfo['prozent'], 1, ',', '.') ?> %
                         </div>
                         <div style="font-size:11px;color:var(--color-text-muted);margin-top:2px">
-                            <?= number_format($margeInfo['absolut'], 4, ',', '.') ?> € netto pro Stk.
+                            <?= number_format($margeInfo['absolut'], 2, ',', '.') ?> € netto pro Stk.<?= $margeQuelle ? ' · EK von ' . htmlspecialchars($margeQuelle) : '' ?>
                         </div>
                     <?php elseif (!$stdLieferant): ?>
                         <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--color-text-muted)">

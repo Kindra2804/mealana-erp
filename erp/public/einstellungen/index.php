@@ -113,6 +113,17 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
         </div>
 
         <div class="card" style="margin-bottom:12px">
+            <div class="card-header">Umstieg von einem anderen Programm</div>
+            <div style="padding:16px">
+                <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">
+                    <input type="checkbox" name="jtl_uebernahme_aktiv" value="1" <?= $s('jtl_uebernahme_aktiv') === '1' ? 'checked' : '' ?> style="margin-top:3px">
+                    <span><strong>Daten aus JTL-Wawi übernehmen</strong><br>
+                        <span style="font-size:12px;color:var(--color-text-muted)">Zeigt die JTL-Importe (Artikel, Bilder, Kunden + Aufträge), den Lager → JTL-Abgleich und an der Kasse „JTL-Rechnung bezahlen“. Ohne JTL ausgeschaltet lassen.</span></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
             <div class="card-header">Steuer &amp; Bank</div>
             <div class="firma-raster" style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
                 <div class="form-group">
