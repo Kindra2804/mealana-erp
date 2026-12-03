@@ -2,6 +2,8 @@
 
 require_once __DIR__ . '/DemoKatalog.php';
 require_once __DIR__ . '/DemoBilder.php';
+require_once __DIR__ . '/../../src/modules/merkmale/NadelstaerkeService.php';
+require_once __DIR__ . '/../../src/modules/merkmale/FarbfamilieService.php';
 
 /**
  * Demo-Teil 2: Warengruppen, Kategorien, Hersteller/Lieferanten, Achsen und das Sortiment
@@ -15,6 +17,12 @@ class DemoArtikel
     private int $eanZaehler = 100000;
     private array $merkmalIds = [];
     private array $wertIds = [];
+
+    /** Typische Maschenprobe (glatt rechts) je Maschenprobe-Bereich */
+    private const MASCHENPROBE = [
+        'mp_mehr' => '32 M × 44 R = 10 × 10 cm', 'mp_30' => '28 M × 40 R = 10 × 10 cm', 'mp_25' => '23 M × 30 R = 10 × 10 cm',
+        'mp_20' => '18 M × 24 R = 10 × 10 cm', 'mp_16' => '14 M × 18 R = 10 × 10 cm', 'mp_10' => '9 M × 12 R = 10 × 10 cm',
+    ];
 
     public function __construct(private DemoBasis $b) {}
 
@@ -32,6 +40,7 @@ class DemoArtikel
         foreach (DemoKatalog::buecher() as $bu)  $this->buch($bu);
 
         $this->schnellwahl();
+        $this->filterMerkmale();
         $n = (int)$this->b->db->query("SELECT COUNT(*) FROM artikel WHERE artikelnummer NOT IN ('99-9999')")->fetchColumn();
         $this->b->log("Artikel: $n (inkl. Varianten), " . count($this->b->ids['verkauf']) . ' verkaufbar');
     }
@@ -45,7 +54,21 @@ class DemoArtikel
                 'konto_nr' => $konto, 'name' => $name, 'aktiv' => 1, 'an_kasse_waehlbar' => 1,
                 'standard_steuer_prozent' => $ust, 'sortierung' => 10 + $i,
             ]);
-        }
+        }        // Versandkosten mit eigenem Erlöskonto, sonst landen Versand-Rechnungen im Export bei „manuell buchen“
+        $versand = $this->b->ins('artikel_gruppen', ['konto_nr' => '4090', 'name' => 'Versandkosten', 'aktiv' => 1,
+            'an_kasse_waehlbar' => 0, 'standard_steuer_prozent' => 20, 'sortierung' => 30]);
+        $this->b->db->prepare("UPDATE versandklassen SET artikel_gruppe_id = ?")->execute([$versand]);
+        // Gutschein-Artikel (0 %, Konto 3230 Verbindlichkeit) – sonst kann die Demo-Kasse keine Gutscheine verkaufen
+        $db = $this->b->db;
+        $gs = $this->b->ins('artikel_gruppen', ['konto_nr' => '3230', 'name' => 'Gutscheine', 'aktiv' => 1,
+            'an_kasse_waehlbar' => 0, 'sortierung' => 100]);
+        $this->b->ids['gutschein_artikel'] = $this->artikel([
+            'artikelnummer' => 'GUTSCHEIN', 'name' => 'Gutschein', 'ist_gutschein' => 1, 'artikel_gruppe_id' => $gs,
+            'artikeltyp_id' => (int)$db->query("SELECT id FROM artikel_typen WHERE code = 'GUTSCHEIN'")->fetchColumn(),
+            'steuerklasse_id' => (int)$db->query("SELECT id FROM steuerklassen WHERE satz = 0 ORDER BY id LIMIT 1")->fetchColumn(),
+            'einheit_id' => (int)$db->query("SELECT id FROM einheiten WHERE kuerzel = 'Stk' LIMIT 1")->fetchColumn(),
+            'kurzbeschreibung' => 'Geschenkgutschein – Betrag frei wählbar',
+        ]);
     }
 
     private function kategorien(): void
@@ -107,6 +130,19 @@ class DemoArtikel
         foreach ($this->b->db->query("SELECT id, symbol FROM merkmal_werte WHERE symbol IS NOT NULL") as $w) $this->wertIds[$w['symbol']] = (int)$w['id'];
     }
 
+    /** Shop-Filter wie im echten Betrieb: Nadelstärke (Garn/Nadel) und Farbfamilie über die ERP-Dienste setzen */
+    private function filterMerkmale(): void
+    {
+        $db = $this->b->db;
+        $ns = new NadelstaerkeService();
+        foreach ($db->query("SELECT DISTINCT am.artikel_id FROM artikel_merkmale am JOIN merkmale m ON m.id = am.merkmal_id AND m.slug = 'nadelstaerke'")
+                    ->fetchAll(PDO::FETCH_COLUMN) as $id) $ns->setzeGarn((int)$id);
+        foreach ($db->query("SELECT a.id FROM artikel a JOIN artikel_typen t ON t.id = a.artikeltyp_id AND t.code = 'NADEL' WHERE a.vaterartikel_id IS NULL")
+                    ->fetchAll(PDO::FETCH_COLUMN) as $id) $ns->setzeNadel((int)$id);
+        $ff = new FarbfamilieService();
+        foreach ($db->query("SELECT id FROM artikel WHERE vaterartikel_id IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN) as $id) $ff->setze((int)$id);
+    }
+
     /** Wert-ID eines Text-Merkmals (legt den Wert bei Bedarf an) */
     private function textWert(string $slug, string $text): int
     {
@@ -150,6 +186,7 @@ class DemoArtikel
         $merkmale = [
             $this->textWert('wollqualitaet', $g['quali']), $this->textWert('zusammensetzung', $g['zus']),
             $this->textWert('gewicht_laenge', $g['gr'] . ' g = ' . $g['m'] . ' m'), $this->textWert('nadelstaerke', $g['nadel'] . ' mm'),
+            $this->textWert('maschenprobe', self::MASCHENPROBE[$g['mp']] ?? '22 M × 30 R = 10 × 10 cm'),
             $this->wertIds[$g['lb']], $this->wertIds[$g['mp']], $this->wertIds[$g['gg']],
         ];
         foreach ($g['auszeichnung'] ?? [] as $a) $merkmale[] = $this->wertIds[$a];

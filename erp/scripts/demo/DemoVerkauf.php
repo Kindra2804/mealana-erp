@@ -33,6 +33,7 @@ class DemoVerkauf
     private array $z = ['online' => 0, 'kasse' => 0, 'manuell' => 0, 'bestellung' => 0, 'widerruf' => 0];
     private int $widerrufBeantragt = 0;
     private int $shopNr = 1000;
+    private float $kasseBar = 200.0;      // Bargeld in der Lade (für die Abschöpfung am Abend)
     private int $kassierer, $buero, $jarvis;
     private float $jetzt;
 
@@ -180,6 +181,19 @@ class DemoVerkauf
                 'haendler' => $this->rechnungsAuftrag($e[1], $monat, $e[2], true),
             };
         }
+        if ($wt <= 6 && $tag > 0) $this->abschoepfen($datum, $wt);
+    }
+
+    /** Ladenschluss: Bargeld bis auf das Wechselgeld abschöpfen (Entnahme → Bank), wie im echten Laden */
+    private function abschoepfen(string $datum, int $wt): void
+    {
+        $bleibt = mt_rand(25, 40) * 10;
+        $betrag = floor(($this->kasseBar - $bleibt) / 10) * 10;
+        if ($betrag < 100) return;
+        $this->b->ins('kassenbuch', ['typ' => 'entnahme', 'betrag' => -$betrag, 'notiz' => 'Abschöpfung – Einzahlung Bank',
+            'kasse_id' => $this->b->ids['kasse'], 'benutzer_id' => $this->kassierer,
+            'erstellt_am' => $datum . ($wt === 6 ? ' 13:20:00' : ' 18:20:00')]);
+        $this->kasseBar -= $betrag;
     }
 
     // ── Online-Shop ───────────────────────────────────────────────────────
@@ -313,6 +327,7 @@ class DemoVerkauf
         $bar = $this->b->chance(52);
         $gegeben = $bar ? $this->gegeben($brutto) : null;
 
+        if ($bar) $this->kasseBar += $brutto;
         $bonId = $this->b->ins('kassen_bons', [
             'bon_nr' => $bonNr, 'typ' => 'verkauf', 'kasse_id' => $this->b->ids['kasse'], 'kunden_id' => $kunde['id'] ?? null,
             'zahlungsart' => $bar ? 'bar' : 'karte_extern', 'bruttobetrag' => $brutto, 'fremd_betrag' => 0, 'spende_betrag' => 0, 'spende_bar' => 0,
@@ -380,11 +395,16 @@ class DemoVerkauf
                 $ziel *= $a['renner'];
                 if ($ist < $min * $a['renner']) {
                     $liefer = (int)$this->b->db->query("SELECT lieferant_id FROM artikel_lieferanten WHERE artikel_id = $id")->fetchColumn();
-                    $jeLieferant[$liefer][] = ['id' => $id, 'lager' => $lagerId, 'menge' => $stoff ? (int)ceil(($ziel - $ist) / 100) * 100 : (int)($ziel - $ist)];
+                    $menge = $stoff ? (int)ceil(($ziel - $ist) / 100) * 100 : (int)($ziel - $ist);
+                    // je Artikel nur EINE Bestellzeile, die Aufteilung auf die Lager passiert beim Wareneingang
+                    $jeLieferant[$liefer][$id]['id'] = $id;
+                    $jeLieferant[$liefer][$id]['menge'] = ($jeLieferant[$liefer][$id]['menge'] ?? 0) + $menge;
+                    $jeLieferant[$liefer][$id]['teile'][$lagerId] = $menge;
                 }
             }
         }
         foreach ($jeLieferant as $lieferant => $zeilen) {
+            $zeilen = array_values($zeilen);
             $ankunft = date('Y-m-d', strtotime($datum) + mt_rand(4, 9) * 86400);
             $kommt = strtotime($ankunft) <= strtotime('today');
             $bestId = $this->b->ins('bestellungen', ['lieferant_id' => $lieferant, 'typ' => 'normal',
@@ -409,15 +429,17 @@ class DemoVerkauf
         $zeit = $datum . ' 10:' . str_pad((string)mt_rand(0, 59), 2, '0', STR_PAD_LEFT) . ':00';
         foreach ($best['zeilen'] as $z) {
             $a = $this->artikel[$z['id']];
-            $charge = $a['charge_pflicht'] ? 'C' . mt_rand(1000, 9899) : null;
-            $vorher = $this->summeCharge($z['id'], $z['lager'], $charge);
-            $this->bestand[$z['id']][$z['lager']][] = [$charge, (float)$z['menge']];
-            $bewId = $this->b->ins('lager_bewegungen', ['artikel_id' => $z['id'], 'lager_id' => $z['lager'], 'lieferant_id' => $best['lieferant'],
-                'ek_preis' => $a['ek'], 'charge' => $charge, 'bewegungstyp' => 'eingang', 'menge' => $z['menge'],
-                'bestand_vorher' => $vorher, 'bestand_nachher' => $vorher + $z['menge'], 'referenz' => 'Bestellung #' . $best['id'],
-                'erstellt_am' => $zeit, 'benutzer_id' => $this->b->ids['mitarbeiter'][2]]);
-            $this->b->ins('bestellung_eingaenge', ['position_id' => $z['pos'], 'bewegung_id' => $bewId, 'menge' => $z['menge'],
-                'charge' => $charge, 'lager_id' => $z['lager'], 'benutzer_id' => $this->b->ids['mitarbeiter'][2], 'erstellt_am' => $zeit]);
+            $charge = $a['charge_pflicht'] ? 'C' . mt_rand(1000, 9899) : null;   // eine Lieferung = eine Charge
+            foreach ($z['teile'] as $lagerId => $menge) {
+                $vorher = $this->summeCharge($z['id'], $lagerId, $charge);
+                $this->bestand[$z['id']][$lagerId][] = [$charge, (float)$menge];
+                $bewId = $this->b->ins('lager_bewegungen', ['artikel_id' => $z['id'], 'lager_id' => $lagerId, 'lieferant_id' => $best['lieferant'],
+                    'ek_preis' => $a['ek'], 'charge' => $charge, 'bewegungstyp' => 'eingang', 'menge' => $menge,
+                    'bestand_vorher' => $vorher, 'bestand_nachher' => $vorher + $menge, 'referenz' => 'Bestellung #' . $best['id'],
+                    'erstellt_am' => $zeit, 'benutzer_id' => $this->b->ids['mitarbeiter'][2]]);
+                $this->b->ins('bestellung_eingaenge', ['position_id' => $z['pos'], 'bewegung_id' => $bewId, 'menge' => $menge,
+                    'charge' => $charge, 'lager_id' => $lagerId, 'benutzer_id' => $this->b->ids['mitarbeiter'][2], 'erstellt_am' => $zeit]);
+            }
             $this->b->db->prepare("UPDATE bestellung_positionen SET menge_eingegangen = ? WHERE id = ?")->execute([$z['menge'], $z['pos']]);
         }
         $betrag = round($best['summe'] * 1.2, 2);

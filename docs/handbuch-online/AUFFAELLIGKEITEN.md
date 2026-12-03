@@ -9,7 +9,7 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 1 | Kasse → Bon-Journal | Betragsspalte in sehr hellem Grau, kaum lesbar | Optik ✅ 1.0.39 |
 | 2 | Kasse → Kassenbuch | „Einlage“ / „Entnahme“ in der Liste fast unsichtbar | Optik ✅ 1.0.39 |
 | 3 | Auftrag → Bereich Dokumente | Knöpfe sehen ungestaltet aus (wie rohe Browser-Knöpfe) | Optik ✅ 1.0.39 |
-| 4 | Demo → Kassenstand | ca. 98.800 € in der Lade – Generator bucht nie Entnahmen | Demo |
+| 4 | Demo → Kassenstand | ca. 98.800 € in der Lade – Generator bucht nie Entnahmen | Demo ✅ Generator |
 | 5 | Statuszeile unten | zeigt v1.0.23 – `erp/VERSION` im Repo nicht nachgezogen | Fehler ✅ 1.0.39 (9e74bb3) |
 | 6 | Dashboard → Umsatz-Vergleich | Monatsname „December“ auf Englisch (Kachel + Balken) | Text ✅ 1.0.39 |
 | 7 | Dashboard | „Kunden-Rechnungen: 31 offene Rechnungen“ und „Offene Rechnungen: 9 Rechnungen“ nebeneinander – zählen Verschiedenes (offene Aufträge vs. offene Rechnungsbelege), für Laien verwirrend | Text ✅ 1.0.39 |
@@ -18,7 +18,7 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 10 | Artikel (Vater) Kopf | Vater zeigt „Bestand: 0“ in Rot, obwohl die Farben zusammen 1.498 haben (Liste zeigt 1.498) | Fehler ✅ 1.0.39 (47edb6f) |
 | 11 | Artikel → Preise | Grundpreis „13,00 € / 100 g“ – bei Garn soll laut Preisauszeichnung je kg gezeigt werden (Shop + Schild tun das) | Text ✅ 1.0.39 |
 | 12 | Artikel → Preise | Überschrift „SALE-Override“ – Fachwort, für Laien unklar (Vorschlag: „Sale-Preis“) | Text ✅ 1.0.39 |
-| 13 | Demo → Merkmale | „Nadelstärke (Garn)“ und „Maschenprobe“ leer, aber „Maschenprobe/10 cm“ gesetzt – Generator setzt sie nicht | Demo |
+| 13 | Demo → Merkmale | „Nadelstärke (Garn)“ und „Maschenprobe“ leer, aber „Maschenprobe/10 cm“ gesetzt – Generator setzt sie nicht | Demo ✅ Generator |
 | 14 | Lager → Übersicht | Bestand mit 3 Nachkommastellen: „7.000“, „585.000“ – liest sich wie sieben- bzw. fünfhundertfünfundachtzigtausend | Fehler ✅ 1.0.39 (56a2f48) |
 | 15 | Lager → Übersicht | keine Suche/kein Filter (bei vielen Artikeln sehr lange Liste) | Idee ✅ 1.0.39 |
 | 16 | Einkauf → Bestellungen | Status „ERLEDIGT“ in Rot – Rot wirkt wie ein Problem; offene Mengen „(1,453 offen)“ / „(18,200 offen)“ mit Kommastellen | Optik ✅ 1.0.39 |
@@ -34,18 +34,18 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 26 | Gutscheine (Code, Kasse „Gutschein abfragen“) | Gutscheincodes beginnen fest mit **„MEA-“** (`GutscheinService.php`, Zeile ~516) – auch in der Demo und bei jeder anderen Firma; Platzhalter an der Kasse ebenso. In den Handbuch-Bildern ausgeblendet | Fehler ✅ 1.0.39 (5b4143e, Migr. 272) |
 | 27 | Buchhaltung → DATEV-Einstellungen | Platzhalter Mandanten-Nr. „z.B. MEA25“ (MeaLana-Kürzel) | Text ✅ 1.0.39 |
 | 28 | Shop-Slider → Neue Slide | Platzhalter „z. B. UNTERSETZER MIT AUGENZWINKERN“ (Indra-Design-Text) – bei anderen Firmen fremd | Text ✅ 1.0.39 |
-| 29 | Demo → Kasse | kein Gutschein-Artikel angelegt → „Gutschein verkaufen“ an der Demo-Kasse meldet nur einen Fehler | Demo |
+| 29 | Demo → Kasse | kein Gutschein-Artikel angelegt → „Gutschein verkaufen“ an der Demo-Kasse meldet nur einen Fehler | Demo ✅ Generator |
 | 30 | Demo | keine Preis-Aktionen, keine Mengen-Aktionen, keine Lagerplätze, keine Newsletter/Empfänger, kein Shop-Menü – leere Seiten | Demo |
 | 31 | Lager-Seitenleiste, Kunden-Seitenleiste | „JTL-Abgleich“ bzw. „JTL-Import“ für alle sichtbar – für Firmen ohne JTL verwirrend (nur einblenden, wenn gebraucht?) | Idee ✅ 1.0.39 |
 | 32 | Lager → Chargen-Suche | Kopf zeigt „Art.-Nr. GS-1101“ (Vater) statt der gesuchten Farbe GS-1101-04 | Fehler ✅ 1.0.39 (8574680) |
 | 33 | Inventur → Zählliste | Zeilen zeigen „Merino Soft (GS-1101)“ statt der Farbe „Merino Soft 04 Rost (GS-1101-04)“ – beim Zählen sieht man nicht, welche Farbe | Fehler ✅ 1.0.39 |
 | 34 | Einkauf → Bestellung / Wareneingang | Statusspalte zeigt nur ein lila Kästchen ohne Erklärung; EK-Preis mit 4 Nachkommastellen „4,4000 €“; Knopf „Bestellung abschliessen“ ohne ß | Optik ✅ 1.0.39 |
-| 35 | Demo → Bestellung BE-2026-0253 | dieselbe Farbe (Highland Tweed 04 Distel) zweimal in einer Bestellung | Demo |
+| 35 | Demo → Bestellung BE-2026-0253 | dieselbe Farbe (Highland Tweed 04 Distel) zweimal in einer Bestellung | Demo ✅ Generator |
 | 36 | Packplatz, Kasse (Startseite) | Fußzeile zeigt ebenfalls „v1.0.23“ (siehe #5) | Fehler ✅ 1.0.39 (9e74bb3) |
-| 37 | Buchhaltung → Export (Demo) | 11 Rechnungen „Versandkosten ohne Erlöskonto – manuell buchen“ – Versandklassen der Demo ohne Artikelgruppe | Demo |
+| 37 | Buchhaltung → Export (Demo) | 11 Rechnungen „Versandkosten ohne Erlöskonto – manuell buchen“ – Versandklassen der Demo ohne Artikelgruppe | Demo ✅ Generator |
 | 38 | Rollen & Rechte | Rechte heißen technisch („artikel.anlegen“, „api.zugriff“) – für Laien schwer lesbar (Vorschlag: Klartext + Gruppenüberschrift) | Text ✅ 1.0.39 |
 | 39 | Rollen (Vorgabe) | Rolle „Praktikant“ darf Artikel anlegen und bearbeiten, „Kassier“ darf keine Aufträge sehen (Abholung an der Kasse?) – Vorgaben prüfen | Idee ✅ 1.0.39 (Kassier + Aufträge ansehen, Migr. 274) |
-| 40 | Gutschein neu | Formular hat keine Felder für Empfänger/E-Mail, obwohl die Liste eine Spalte „Empfänger“ hat (nur bei Versandart Mail?) | Idee – Formular hat die Felder (Versandart „versenden“); offen: E-Mail-Feld an der Kasse? |
+| 40 | Gutschein neu | Formular hat keine Felder für Empfänger/E-Mail, obwohl die Liste eine Spalte „Empfänger“ hat (nur bei Versandart Mail?) | Idee – Formular hat die Felder; E-Mail-Feld an der Kasse ⏸ kommt mit den Gutschein-Vorlagen (Babsi) |
 | 41 | Artikel → Preise | „Marge: Kein Standard-Lieferant“ beim Vater, obwohl die Farben Lieferanten haben | Idee ✅ 1.0.39 |
 | 42 | Benutzerverwaltung | Knöpfe ✉️ und 🗑️ fast unsichtbar (blasse Kästchen), nur ✎ erkennbar | Farbe ✅ 1.0.39 |
 | 43 | Benutzerliste | Rollen technisch klein („superadmin“, „kassier“); Demo: Anna Berger ohne Rolle („–“) | Text/Demo ✅ 1.0.39 (Rollennamen; Demo: Anna ohne Rolle offen → Gruppe E) |
