@@ -457,7 +457,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <div style="margin:6px 0;padding:8px 10px;background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;font-size:12px">
                     <div style="font-weight:600;color:#1e40af;margin-bottom:4px">Retoure offen — noch zu erledigen:</div>
                     <?php foreach ($retoureDetails['korrektur'] as $k): ?>
-                        <div>• <?= $k['menge'] ?>× <?= htmlspecialchars($k['bezeichnung']) ?> zurück — <strong>Rechnungskorrektur</strong> fehlt (<?= number_format($k['betrag'], 2, ',', '.') ?> €)</div>
+                        <div>• <?= Menge::text($k['menge']) ?>× <?= htmlspecialchars($k['bezeichnung']) ?> zurück — <strong>Rechnungskorrektur</strong> fehlt (<?= number_format($k['betrag'], 2, ',', '.') ?> €)</div>
                     <?php endforeach; ?>
                     <?php foreach ($retoureDetails['ruecklagerung'] as $r): ?>
                         <div>• <?= (int)$r['menge'] ?>× <?= htmlspecialchars($r['bezeichnung']) ?> — am Packplatz noch <strong>einzubuchen</strong> (Rücklagerungen<?= $r['quelle'] ? ', ' . htmlspecialchars($r['quelle']) : '' ?>)</div>

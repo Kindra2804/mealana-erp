@@ -1178,7 +1178,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                                         <td><?= htmlspecialchars($k['name']) ?></td>
                                         <td><?= htmlspecialchars($k['gtin'] ?? '–') ?></td>
                                         <td><?= $k['brutto_vk'] ? number_format($k['brutto_vk'], 2, ',', '.') . ' €' : '–' ?></td>
-                                        <td><?= $k['gesamtbestand'] ?></td>
+                                        <td><?= Menge::text($k['gesamtbestand']) ?></td>
                                         <td><?= $k['aktiv'] ? '<span class="chip chip-aktiv">Aktiv</span>' : '<span class="chip chip-inaktiv">Inaktiv</span>' ?></td>
                                     </tr>
                                 <?php endforeach; ?>

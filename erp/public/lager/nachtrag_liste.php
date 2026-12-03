@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                         <td><?= htmlspecialchars($zeile['vater_nr']) ?></td>
                         <td><?= htmlspecialchars($zeile['artikel_name']) ?></td>
                         <td><?= htmlspecialchars($zeile['lager_name']) ?></td>
-                        <td style="text-align:right"><?= $zeile['bestand'] ?></td>
+                        <td style="text-align:right"><?= Menge::text($zeile['bestand']) ?></td>
                         <td>
                             <input type="number" name="menge" class="erp-input" style="width:100px"
                                    min="0.001" step="0.001" max="<?= $zeile['bestand'] ?>" placeholder="Menge">

@@ -136,7 +136,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                             <br><small style="color:#dc2626;">bereits <?= $bereitsRetourniert ?>× korrigiert/erstattet<?= $maxGutschrift <= 0 ? ' — nichts mehr zu korrigieren' : '' ?></small>
                         <?php endif; ?>
                     </td>
-                    <td style="text-align:right;"><?= $pos['menge'] ?></td>
+                    <td style="text-align:right;"><?= Menge::text($pos['menge']) ?></td>
                     <td style="text-align:right;">
                         <input type="number" name="positionen[<?= $i ?>][menge]"
                                class="erp-input gs-menge" data-idx="<?= $i ?>"

@@ -65,7 +65,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                         <td><?= htmlspecialchars($b['lieferant_name']) ?></td>
                         <td><?= date('d.m.Y', strtotime($b['bestelldatum'])) ?></td>
                         <td><?= $b['erwartet_am'] ? date('d.m.Y', strtotime($b['erwartet_am'])) : ($b['lieferzeit_text'] ? htmlspecialchars($b['lieferzeit_text']) : '—') ?></td>
-                        <td><?= (int)$b['anzahl_positionen'] ?> Pos. <?= $offen > 0 ? '<span style="color:var(--color-warning);font-size:12px">(' . number_format($offen, 0) . ' offen)</span>' : '' ?></td>
+                        <td><?= (int)$b['anzahl_positionen'] ?> Pos. <?= $offen > 0 ? '<span style="color:var(--color-warning);font-size:12px">(' . Menge::text($offen) . ' offen)</span>' : '' ?></td>
                         <td><?= $b['gesamt_ek'] !== null ? number_format((float)$b['gesamt_ek'], 2, ',', '.') . ' €' : '—' ?></td>
                         <td><span class="chip <?= $sl['class'] ?>"><?= $sl['label'] ?></span></td>
                         <td>

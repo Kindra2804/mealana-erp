@@ -54,7 +54,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <td><strong><?= htmlspecialchars($kopf['vater_artikelnummer']) ?></strong></td>
                 <td><strong><?= htmlspecialchars($kopf['artikel_name']) ?></strong></td>
                 <td><?= $kopf['zeilentyp'] === 'standalone' ? htmlspecialchars($kopf['lager_name']) : '' ?></td>
-                <td style="text-align:right"><strong><?= $kopf['bestand'] ?></strong></td>
+                <td style="text-align:right"><strong><?= Menge::text($kopf['bestand']) ?></strong></td>
                 <td><?= $kopf['zeilentyp'] === 'standalone' ? htmlspecialchars($kopf['charge'] ?? '–') : '' ?></td>
                 <td><?= $kopf['zeilentyp'] === 'standalone' ? htmlspecialchars($chargeStatusText($kopf)) : '' ?></td>
             </tr>
@@ -64,7 +64,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     <td style="padding-left:28px;color:var(--color-text-muted)"><?= htmlspecialchars($kind['varianten_artikelnummer']) ?></td>
                     <td style="padding-left:28px"><?= htmlspecialchars($kind['farbe'] ?? '–') ?></td>
                     <td><?= htmlspecialchars($kind['lager_name']) ?></td>
-                    <td style="text-align:right"><?= $kind['bestand'] ?></td>
+                    <td style="text-align:right"><?= Menge::text($kind['bestand']) ?></td>
                     <td><?= htmlspecialchars($kind['charge'] ?? '–') ?></td>
                     <td><?= htmlspecialchars($chargeStatusText($kind)) ?></td>
                 </tr>
