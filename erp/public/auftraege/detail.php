@@ -857,7 +857,7 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
         Dieser Auftrag wurde an der Kasse erstellt. Der Kassenbon ist der steuerliche Beleg —
         eine zusätzliche Rechnung würde zur Doppelbesteuerung führen und ist daher gesperrt.
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
         <?php if ($kasseBon): ?>
             <a href="<?= BASE_PATH ?>/kasse/bon_druck.php?id=<?= $kasseBon['id'] ?>" target="_blank"
                class="btn btn-secondary btn-sm">
@@ -874,10 +874,10 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
 
     <?php else: ?>
     <!-- Erzeugen-Buttons (normale Aufträge) -->
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
         <?php foreach ($rechnungenAlle as $re): ?>
-            <span style="display:inline-flex; align-items:center; gap:6px; padding:6px 10px;
-                         border:1px solid #ccc; border-radius:4px; font-size:0.9em; color:<?= $re['storniert'] ? '#aaa' : '#555' ?>;"
+            <span style="display:inline-flex; align-items:center; gap:6px; padding:3px 8px;
+                         border:1px solid #ccc; border-radius:4px; font-size:12px; line-height:inherit; color:<?= $re['storniert'] ? '#aaa' : '#555' ?>;"
                   title="<?= $re['storniert'] ? 'storniert' : 'Erstellt ' . date('d.m.Y', strtotime($re['erstellt_am'])) ?>">
                 <?= $re['storniert'] ? '&#10007;' : '&#10003;' ?> <?= htmlspecialchars($re['rechnung_nr']) ?>
                 · <?= number_format((float)$re['bruttobetrag'], 2, ',', '.') ?> €

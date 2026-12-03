@@ -91,9 +91,9 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <a href="<?= BASE_PATH ?>/wareneingang/detail.php?bestellung_id=<?= $b['id'] ?>" style="text-decoration:none;color:inherit">
                     <div class="card" style="cursor:pointer;transition:box-shadow .15s;border:1px solid <?= $istTeil ? 'var(--color-warning)' : 'var(--color-border)' ?>" onmouseover="this.style.boxShadow='0 2px 12px rgba(0,0,0,.12)'" onmouseout="this.style.boxShadow=''">
                         <div style="font-size:12px;font-weight:700;color:var(--color-nav);font-family:monospace;margin-bottom:2px"><?= htmlspecialchars(BestellungService::bestellnummer((int)$b['id'], $b['bestelldatum'])) ?></div>
-                        <div style="font-weight:600;font-size:13px;margin-bottom:4px" title="Lieferant"><?= htmlspecialchars($b['lieferant_name']) ?></div>
+                        <div style="font-size:13px;margin-bottom:4px" title="Lieferant"><span style="font-size:12px;color:var(--color-text-muted)">bestellt bei</span> <strong><?= htmlspecialchars($b['lieferant_name']) ?></strong></div>
                         <div style="font-size:12px;color:var(--color-text-muted)">
-                            bestellt <?= date('d.m.Y', strtotime($b['bestelldatum'])) ?><?= !empty($b['bestellt_von']) ? ' von ' . htmlspecialchars($b['bestellt_von']) : '' ?>
+                            am <?= date('d.m.Y', strtotime($b['bestelldatum'])) ?><?= !empty($b['bestellt_von']) ? ' von ' . htmlspecialchars($b['bestellt_von']) : '' ?>
                         </div>
                         <?php if (!empty($b['erwartet_am'])): ?>
                             <div style="font-size:12px;color:<?= strtotime($b['erwartet_am']) < strtotime('today') ? 'var(--color-danger)' : 'var(--color-text-muted)' ?>">erwartet <?= date('d.m.Y', strtotime($b['erwartet_am'])) ?></div>

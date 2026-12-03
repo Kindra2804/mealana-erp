@@ -44,7 +44,7 @@ KAPITEL = [
     {'slug': 'kasse',          'titel': 'Kasse',                   'symbol': '🛒', 'kurz': 'Verkaufen, bezahlen, Belege, Abholung, Rückgabe und Tagesabschluss', 'datei': 'kasse.md',
      'modul': ['kasse'], 'rollen': ['Kassier', 'Manager+'], 'sehen': []},
     {'slug': 'auftraege',      'titel': 'Aufträge',                'symbol': '📋', 'kurz': 'Bestellungen aus Shop und Telefon, Zahlungen, Rechnungen und Mahnungen', 'datei': 'auftraege.md',
-     'modul': [], 'rollen': ['Manager+'], 'sehen': ['Nur lesen']},
+     'modul': [], 'rollen': ['Manager+'], 'sehen': ['Kassier', 'Nur lesen']},
     {'slug': 'artikel',        'titel': 'Artikel',                 'symbol': '🧶', 'kurz': 'Artikel anlegen, Farben/Varianten, Bilder, Merkmale, Kategorien', 'datei': 'artikel.md',
      'modul': [], 'rollen': ['Praktikant', 'Manager+'], 'sehen': ['Kassier', 'Lager', 'Packplatz', 'Nur lesen']},
     {'slug': 'preise',         'titel': 'Preise & Aktionen',       'symbol': '🏷️', 'kurz': 'Preise ändern, Sale, Mengen-Aktionen wie „3 für 2“, Preisschilder', 'datei': 'preise.md',

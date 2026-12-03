@@ -44,7 +44,7 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 36 | Packplatz, Kasse (Startseite) | Fußzeile zeigt ebenfalls „v1.0.23“ (siehe #5) | Fehler ✅ 1.0.39 (9e74bb3) |
 | 37 | Buchhaltung → Export (Demo) | 11 Rechnungen „Versandkosten ohne Erlöskonto – manuell buchen“ – Versandklassen der Demo ohne Artikelgruppe | Demo |
 | 38 | Rollen & Rechte | Rechte heißen technisch („artikel.anlegen“, „api.zugriff“) – für Laien schwer lesbar (Vorschlag: Klartext + Gruppenüberschrift) | Text ✅ 1.0.39 |
-| 39 | Rollen (Vorgabe) | Rolle „Praktikant“ darf Artikel anlegen und bearbeiten, „Kassier“ darf keine Aufträge sehen (Abholung an der Kasse?) – Vorgaben prüfen | Idee – Kasse ändert Aufträge schon über „An der Kasse verkaufen“; offen: nur „Aufträge ansehen“ dazu? |
+| 39 | Rollen (Vorgabe) | Rolle „Praktikant“ darf Artikel anlegen und bearbeiten, „Kassier“ darf keine Aufträge sehen (Abholung an der Kasse?) – Vorgaben prüfen | Idee ✅ 1.0.39 (Kassier + Aufträge ansehen, Migr. 274) |
 | 40 | Gutschein neu | Formular hat keine Felder für Empfänger/E-Mail, obwohl die Liste eine Spalte „Empfänger“ hat (nur bei Versandart Mail?) | Idee – Formular hat die Felder (Versandart „versenden“); offen: E-Mail-Feld an der Kasse? |
 | 41 | Artikel → Preise | „Marge: Kein Standard-Lieferant“ beim Vater, obwohl die Farben Lieferanten haben | Idee ✅ 1.0.39 |
 | 42 | Benutzerverwaltung | Knöpfe ✉️ und 🗑️ fast unsichtbar (blasse Kästchen), nur ✎ erkennbar | Farbe ✅ 1.0.39 |

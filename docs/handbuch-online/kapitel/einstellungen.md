@@ -139,7 +139,7 @@ Jeder Benutzer hat genau **eine Rolle**. Die Rolle bestimmt, was er sehen und tu
 | {{rolle:Admin}} | Geschäftsleitung |
 | {{rolle:Manager}} | Filialleitung; darf mit seiner PIN Ausnahmen freigeben |
 | {{rolle:Assistent}} | Büro |
-| {{rolle:Kassier}} | Verkauf an der Kasse |
+| {{rolle:Kassier}} | Verkauf an der Kasse (inkl. Abholung und Retoure von Aufträgen), Aufträge im ERP ansehen |
 | {{rolle:Lager}} {{rolle:Packplatz}} | Lager und Versand |
 | {{rolle:Praktikant}} {{rolle-sehen:Nur lesen}} | eingeschränkter Zugriff |
 
