@@ -195,6 +195,9 @@ if (
 }
 
 $lagerGesamtBestand = array_sum(array_column($lagerGruppen, 'gesamt'));
+// Kopfzeile beim Vater: Summe der Varianten (sind oben schon samt Bestand geladen, kostet keine Abfrage)
+$kopfBestand     = !empty($kinder) ? array_sum(array_map(fn($k) => (float)$k['gesamtbestand'], $kinder)) : $lagerGesamtBestand;
+$kopfBestandText = !empty($kinder) ? ' <span style="font-weight:400;color:var(--color-text-muted)">(alle Varianten)</span>' : '';
 $lagerAnzahlLager   = count($lagerGruppen);
 $lagerAnzahlChargen = array_sum(array_map(fn($lg) => count($lg['chargen']), $lagerGruppen));
 
@@ -465,7 +468,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 </span>
             <?php endif; ?>
             <span>
-                Bestand: <strong style="<?= $lagerGesamtBestand <= 0 ? 'color:var(--color-danger)' : '' ?>"><?= formatBestand($lagerGesamtBestand) ?></strong>
+                Bestand: <strong style="<?= $kopfBestand <= 0 ? 'color:var(--color-danger)' : '' ?>"><?= formatBestand($kopfBestand) ?></strong><?= $kopfBestandText ?>
             </span>
         </div>
     </div>
