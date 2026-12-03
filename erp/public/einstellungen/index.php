@@ -877,6 +877,21 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
         </div>
 
         <div class="card" style="margin-bottom:12px">
+            <div class="card-header">Gutscheine</div>
+            <div style="padding:16px">
+                <div class="form-group">
+                    <label class="form-label">Vorsilbe der Gutscheincodes</label>
+                    <input type="text" name="gutschein_vorsilbe" class="erp-input" style="max-width:120px;text-transform:uppercase"
+                           maxlength="5" pattern="[A-Za-z0-9]{1,5}" value="<?= htmlspecialchars($rows['gutschein_vorsilbe'] ?? 'GS') ?>">
+                    <div style="color:var(--color-text-muted);font-size:12px;margin-top:4px">
+                        Neue Gutscheine bekommen Codes wie <strong><?= htmlspecialchars($rows['gutschein_vorsilbe'] ?? 'GS') ?>-XXXX-XXXX-XXXX</strong> (1–5 Buchstaben oder Ziffern).
+                        Schon ausgegebene Gutscheine behalten ihren Code und werden an der Kasse weiter erkannt.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
             <div class="card-header">Steuerrecht</div>
             <div style="padding:16px">
                 <label style="font-size:13px;cursor:pointer;display:flex;align-items:flex-start;gap:10px">

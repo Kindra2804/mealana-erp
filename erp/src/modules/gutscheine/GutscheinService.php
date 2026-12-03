@@ -502,6 +502,22 @@ class GutscheinService
         return ['warnungen' => $warnungen, 'neue_codes' => $neueCodes];
     }
 
+    /** Vorsilbe neuer Codes (Einstellungen → System → Gutscheine, Migration 272), z. B. „GS“ → GS-XXXX-XXXX-XXXX. */
+    public static function vorsilbe(): string
+    {
+        $wert = Database::getInstance()->query("SELECT wert FROM system_einstellungen WHERE schluessel = 'gutschein_vorsilbe'")->fetchColumn();
+        $wert = strtoupper(trim((string)$wert));
+        return preg_match('/^[A-Z0-9]{1,5}$/', $wert) ? $wert : 'GS';
+    }
+
+    /** Alle Vorsilben, die die Kasse beim Scannen als Gutschein erkennen soll: aktuelle + alle schon vergebenen. */
+    public static function alleVorsilben(): array
+    {
+        $vorhandene = Database::getInstance()->query("SELECT DISTINCT SUBSTRING_INDEX(code, '-', 1) FROM gutscheine")->fetchAll(PDO::FETCH_COLUMN);
+        $alle = array_merge([self::vorsilbe()], $vorhandene);
+        return array_values(array_unique(array_filter($alle, fn($v) => preg_match('/^[A-Z0-9]{1,5}$/', (string)$v))));
+    }
+
     public function generiereEindeutigenCode(): string
     {
         do {
@@ -513,7 +529,7 @@ class GutscheinService
                 }
                 $gruppen[] = $gruppe;
             }
-            $code = 'MEA-' . implode('-', $gruppen);
+            $code = self::vorsilbe() . '-' . implode('-', $gruppen);
         } while ($this->repo->codeExistiert($code));
 
         return $code;

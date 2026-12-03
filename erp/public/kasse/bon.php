@@ -26,6 +26,9 @@ $modus     = $kasseInfo['modus']               ?? 'online';
 // Paperless: „Beleg per QR“ nur mit Lizenz + eingerichteter Belegseite (offline/Messe immer Druck)
 require_once __DIR__ . '/../../src/modules/kasse/PaperlessService.php';
 require_once __DIR__ . '/../../src/modules/aktionen/MengenAktionService.php';
+require_once __DIR__ . '/../../src/modules/gutscheine/GutscheinService.php';
+$gsVorsilben  = GutscheinService::alleVorsilben();   // Scan erkennt alte + neue Vorsilben (Migration 272)
+$gsPlatzhalter = GutscheinService::vorsilbe() . '-XXXX-XXXX-XXXX';
 $mengenRegeln = (new MengenAktionService())->aktiveRegeln('kasse');   // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise)
 $paperless = $modus !== 'offline' && PaperlessService::verfuegbar();
 
@@ -1068,7 +1071,7 @@ require __DIR__ . '/_hinweise.php'; ?>
     <div class="ov-total" id="gs-total">€ 0,00</div>
     <div class="ov-label">Gutschein-Code</div>
     <div style="display:flex;gap:8px">
-      <input class="ov-input-sm" type="text" id="gs-code" placeholder="MEA-XXXX-XXXX-XXXX"
+      <input class="ov-input-sm" type="text" id="gs-code" placeholder="<?= htmlspecialchars($gsPlatzhalter) ?>"
              style="font-size:20px;flex:1;text-transform:uppercase" oninput="gsCodeGeaendert()"
              onkeydown="if(event.key==='Enter')gsPruefen()">
       <button class="ov-btn ov-btn-sec" style="width:auto;padding:0 18px" onclick="gsPruefen()">Prüfen</button>
@@ -1189,7 +1192,7 @@ require __DIR__ . '/_hinweise.php'; ?>
     <div class="ov-title">🔍 Gutschein abfragen</div>
     <div class="ov-label">Gutschein-Code</div>
     <div style="display:flex;gap:8px">
-      <input class="ov-input-sm" type="text" id="gsa-code" placeholder="MEA-XXXX-XXXX-XXXX"
+      <input class="ov-input-sm" type="text" id="gsa-code" placeholder="<?= htmlspecialchars($gsPlatzhalter) ?>"
              style="font-size:20px;flex:1;text-transform:uppercase"
              onkeydown="if(event.key==='Enter')gutscheinAbfragen()">
       <button class="ov-btn ov-btn-sec" style="width:auto;padding:0 18px" onclick="gutscheinAbfragen()">Abfragen</button>
@@ -1797,11 +1800,12 @@ function scannenOK() {
     if (!raw) return;
     scanInput.value = '';
 
-    // Gutschein-Barcode (MEA-XXXX-XXXX-XXXX) im Artikel-Scanfeld: volle Kasse -> direkt
+    // Gutschein-Barcode (<Vorsilbe>-XXXX-XXXX-XXXX) im Artikel-Scanfeld: volle Kasse -> direkt
     // mit Gutschein bezahlen, leere Kasse -> Gutschein abfragen. "ß" statt "-" kommt von
     // Scannern mit US-Tastaturbelegung an einem deutschen PC (Server korrigiert auch Y/Z).
     var gsScan = raw.replace(/ß/g, '-').toUpperCase();
-    if (/^MEA-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(gsScan)) {
+    var gsMuster = new RegExp('^(' + <?= json_encode($gsVorsilben) ?>.join('|') + ')-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$');
+    if (gsMuster.test(gsScan)) {
         if (warenkorb.length > 0 && getGesamt() > 0) {
             zahlenGutschein();
             document.getElementById('gs-code').value = gsScan;

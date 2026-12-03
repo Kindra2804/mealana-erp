@@ -331,6 +331,11 @@ if ($tab === 'system') {
     setSetting($db, 'preisanzeige_auftrag', $preisanzeige);
     setSetting($db, 'kleinunternehmer',     $kleinunternehmer);
     setSetting($db, 'kunden_anrede', ($_POST['kunden_anrede'] ?? 'sie') === 'du' ? 'du' : 'sie');
+    // Gutschein-Vorsilbe (Migration 272): nur Buchstaben/Ziffern, ungültige Eingabe ändert nichts
+    $gsVorsilbe = strtoupper(trim($_POST['gutschein_vorsilbe'] ?? ''));
+    if (preg_match('/^[A-Z0-9]{1,5}$/', $gsVorsilbe)) {
+        setSetting($db, 'gutschein_vorsilbe', $gsVorsilbe);
+    }
     setSetting($db, 'kundenanzeige_willkommenstext', $kdWillkommen);
     setSetting($db, 'kundenanzeige_qr_aktiv',        $kdQrAktiv);
     setSetting($db, 'lieferschein_charge_anzeigen',  $lsChargeAnzeigen);

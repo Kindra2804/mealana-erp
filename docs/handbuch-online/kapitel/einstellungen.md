@@ -74,6 +74,7 @@ Damit NAHTLOS E-Mails verschicken kann (Auftragsbestätigung, Rechnung, Versand,
 |---|---|
 | **Preisanzeige** | ob Aufträge zuerst brutto oder netto zeigen |
 | **Kundenansprache** | „du“ oder „Sie“ in allen Texten an Kundinnen: Mails, Belege, Bon, Kundenanzeige |
+| **Gutscheine** | Vorsilbe der Gutscheincodes, z. B. `GS` → `GS-XXXX-XXXX-XXXX`. Schon ausgegebene Codes bleiben gültig. |
 | **Kleinunternehmer** | Rechnungen ohne Umsatzsteuer, mit dem gesetzlichen Hinweis |
 | **Artikelbilder auf Belegen** | kleines Bild bei jeder Zeile – je Beleg und Mail einschaltbar |
 | **Mahnwesen** | Erinnerungen und Mahnungen, Fristen und Gebühren |

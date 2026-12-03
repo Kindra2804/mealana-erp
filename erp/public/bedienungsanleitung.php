@@ -1000,7 +1000,7 @@ require_once __DIR__ . '/includes/shell_top.php';
 
             <!-- GUTSCHEINE -->
             <h2 id="gutscheine">Gutscheine <span class="ba-badge ba-badge-fertig">Fertig</span></h2>
-            <p>Jeder Gutschein hat einen eigenen Code (<code>MEA-XXXX-XXXX-XXXX</code>), ist standardmäßig 10 Jahre gültig und beim Verkauf <strong>steuerfrei</strong> (Mehrzweckgutschein — die Umsatzsteuer fällt erst beim Einkauf damit an). Bei einer <strong>Teileinlösung</strong> wird der alte Code ungültig und der Kunde bekommt für den Rest einen neuen Code. Gutscheine sind an der Kasse und im Online-Shop einlösbar (siehe <a href="#gutscheine-shop">Online-Shop</a>).</p>
+            <p>Jeder Gutschein hat einen eigenen Code (<code>VORSILBE-XXXX-XXXX-XXXX</code>, Vorsilbe unter Einstellungen → System → Gutscheine; alte Codes bleiben gültig), ist standardmäßig 10 Jahre gültig und beim Verkauf <strong>steuerfrei</strong> (Mehrzweckgutschein — die Umsatzsteuer fällt erst beim Einkauf damit an). Bei einer <strong>Teileinlösung</strong> wird der alte Code ungültig und der Kunde bekommt für den Rest einen neuen Code. Gutscheine sind an der Kasse und im Online-Shop einlösbar (siehe <a href="#gutscheine-shop">Online-Shop</a>).</p>
             <p><strong>Einmalig einrichten:</strong> Artikel mit <strong>Artikeltyp "Gutschein"</strong> und <strong>Artikelgruppe "4700 – Gutscheine"</strong> anlegen. Die Steuerklasse wird beim Speichern automatisch auf steuerfrei gesetzt, ein Preis ist nicht nötig.</p>
 
             <h3 id="gutscheine-verkaufen">An der Kasse verkaufen</h3>

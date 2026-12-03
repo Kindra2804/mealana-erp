@@ -5,7 +5,7 @@
 
 ## Grundprinzip
 
-- Jeder Gutschein hat einen eigenen Code im Format **MEA-XXXX-XXXX-XXXX** (keine verwechselbaren Zeichen wie 0/O oder 1/I).
+- Jeder Gutschein hat einen eigenen Code im Format **VORSILBE-XXXX-XXXX-XXXX** (keine verwechselbaren Zeichen wie 0/O oder 1/I). Die Vorsilbe (z. B. `MEA` oder `GS`) steht unter Einstellungen → System → Gutscheine; schon ausgegebene Codes bleiben gültig, wenn sie geändert wird.
 - Gültigkeit standardmäßig **10 Jahre** (Einstellung `gutschein_gueltigkeit_tage`).
 - Gutscheine sind beim Verkauf **steuerfrei** (Mehrzweckgutschein) — die Umsatzsteuer fällt erst an, wenn damit Ware gekauft wird.
 - **Teileinlösung:** Wird nur ein Teil des Guthabens verbraucht, wird der alte Code ungültig und der Kunde bekommt für den Rest einen **neuen Code**. So kann ein Code nie doppelt verwendet werden.
@@ -69,7 +69,7 @@
 
 Sobald die Bestellung **bezahlt** ist, legt das ERP beim nächsten Shop-Abgleich den Gutschein an und verschickt PDF + Mail (bei gewähltem Zustelldatum an diesem Tag). Der Gutschein-Artikel ist virtuell (kein Versand) und steuerfrei.
 
-**Gutschein einlösen:** Jeder Gutschein — egal ob an der Kasse, im ERP oder online gekauft — ist im Shop als Gutschein-Code einlösbar. Er wird wie ein Zahlungsmittel **nach der Steuer** abgezogen (Ware bleibt voll versteuert) und deckt auch die **Versandkosten**. Im Warenkorb steht er als "Gutschein MEA-…".
+**Gutschein einlösen:** Jeder Gutschein — egal ob an der Kasse, im ERP oder online gekauft — ist im Shop als Gutschein-Code einlösbar. Er wird wie ein Zahlungsmittel **nach der Steuer** abgezogen (Ware bleibt voll versteuert) und deckt auch die **Versandkosten**. Im Warenkorb steht er als "Gutschein MEA-…" (mit Ihrer Vorsilbe).
 
 - **Teileinlösung:** Ist der Gutschein mehr wert als die Bestellung, steht im Warenkorb "Rest … kommt per E-Mail als neuer Code". Nach der Bestellung bekommt der Kunde den Restbetrag als neuen Code zugeschickt.
 - An der Kasse eingelöste oder stornierte Gutscheine werden im Shop beim nächsten Abgleich (spätestens nach 15 Minuten) ungültig gemacht.
