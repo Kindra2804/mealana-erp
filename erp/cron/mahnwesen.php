@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Mahnwesen-Cronjob
  *
@@ -18,6 +19,7 @@
  *   Rechnung (ab Fälligkeit der Rechnung, Fristen unter Einstellungen → System → Mahnwesen):
  *     Erinnerung automatisch (Vorgabe 7 Tage), 1. und 2. Mahnung nur als VORSCHLAG
  *     (je 14 Tage nach der Vorstufe) — Freigabe auf Verkauf → Mahnwesen. Kein Auto-Storno.
+ *   JTL-Archiv-Aufträge werden nie gemahnt !
  *
  * Dieselbe Logik (MahnwesenService) wird auch vom manuellen "Erinnerung senden"/
  * "Stornieren?"-Button im Dashboard verwendet (public/auftraege/mahnung_manuell_ajax.php).
@@ -53,6 +55,7 @@ $offene = $db->query("
     WHERE a.zahlungsart = 'vorkasse'
       AND a.zahlungsstatus IN ('ausstehend', 'teilbezahlt')
       AND a.lieferstatus NOT IN ('storniert', 'abgeschlossen')
+      AND a.kanal != 'jtl_archiv'
     ORDER BY a.erstellt_am ASC
 ")->fetchAll(PDO::FETCH_ASSOC);
 

@@ -40,10 +40,18 @@ class AuftragRepository
         ?string $von = null,
         ?string $bis = null,
         string $belegFilter = '',
-        ?array $nurIds = null
+        ?array $nurIds = null,
+        string $alter = ''
     ): array {
         $where  = ['1=1'];
         $params = [];
+
+        // Alter ab Bestelldatum -- gleiche Grenzen wie die Dashboard-Chips "14+ Tage" / "30+ Tage"
+        if ($alter === '14bis29') {
+            $where[] = 'DATEDIFF(CURDATE(), a.erstellt_am) BETWEEN 14 AND 29';
+        } elseif ($alter === 'ab30') {
+            $where[] = 'DATEDIFF(CURDATE(), a.erstellt_am) >= 30';
+        }
 
         // Vorab ermittelte Auftrags-IDs (z.B. Dropshipping-Filter "Strecke bereit")
         if ($nurIds !== null) {
@@ -76,7 +84,14 @@ class AuftragRepository
             $where[] = "NOT (a.lieferstatus = 'storniert' AND a.zahlungsstatus IN ('storniert', 'erstattet'))";
         }
 
-        if ($zahlungsstatus === 'ueberbezahlt') {
+        if ($zahlungsstatus === 'offen') {
+            // Sammelfilter "Offen" = dieselben Bedingungen wie die Dashboard-Kachel
+            // "Offene Kundenrechnungen" (dashboard.php $forderungenAnzahl), damit die Zahlen gleich sind
+            $where[] = "a.zahlungsstatus IN ('ausstehend', 'teilbezahlt') AND a.lieferstatus != 'storniert'
+                        AND a.bruttobetrag - (SELECT COALESCE(SUM(az.betrag),0) FROM auftrag_zahlungen az WHERE az.auftrag_id = a.id) > 0.01";
+            // JTL-Archiv wird nie gemahnt und fehlt auch im Dashboard -- nur bei ausdrücklichem Kanal "Archiv" zeigen
+            if ($kanal !== 'jtl_archiv') $where[] = "a.kanal != 'jtl_archiv'";
+        } elseif ($zahlungsstatus === 'ueberbezahlt') {
             // Kassenbons mit Gutschrift (negativer Betrag, keine Zahlungszeilen) sind nicht überbezahlt
             $where[] = "a.zahlungsstatus = 'bezahlt' AND a.bruttobetrag >= 0 AND (SELECT COALESCE(SUM(az.betrag),0) FROM auftrag_zahlungen az WHERE az.auftrag_id = a.id) > a.bruttobetrag";
         } elseif ($zahlungsstatus !== '') {

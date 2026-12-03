@@ -40,9 +40,10 @@ class AuftragService
         ?string $von = null,
         ?string $bis = null,
         string $belegFilter = '',
-        ?array $nurIds = null
+        ?array $nurIds = null,
+        string $alter = ''
     ): array {
-        return $this->repo->findAll($zahlungsstatus, $lieferstatus, $kanal, $suche, $mitAbgeschlossenen, $von, $bis, $belegFilter, $nurIds);
+        return $this->repo->findAll($zahlungsstatus, $lieferstatus, $kanal, $suche, $mitAbgeschlossenen, $von, $bis, $belegFilter, $nurIds, $alter);
     }
 
     /** Belege (AB/LS/RG/GS/AZ/Bon) + "geliefert, nicht verrechnet" für die Auftragsliste. */

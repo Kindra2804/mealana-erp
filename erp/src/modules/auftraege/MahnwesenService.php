@@ -48,7 +48,7 @@ class MahnwesenService
     {
         $snapshot  = !empty($auftrag['kunden_snapshot']) ? json_decode($auftrag['kunden_snapshot'], true) : [];
         $kundeName = trim(($snapshot['vorname'] ?? '') . ' ' . ($snapshot['nachname'] ?? ''));
-        if (!$kundeName) $kundeName = $snapshot['firma'] ?? 'Kunde';
+        if (!$kundeName) $kundeName = ($snapshot['firma'] ?? '') ?: ($snapshot['name'] ?? '') ?: 'Kunde';
         return ['name' => $kundeName, 'email' => $snapshot['email'] ?? ''];
     }
 
@@ -56,7 +56,7 @@ class MahnwesenService
     public function einstellungen(): array
     {
         $e = $this->db->query("SELECT schluessel, wert FROM system_einstellungen WHERE schluessel LIKE 'mahnung\\_%'")
-                      ->fetchAll(PDO::FETCH_KEY_PAIR);
+            ->fetchAll(PDO::FETCH_KEY_PAIR);
         return [
             'erinnerung_tage' => (int)($e['mahnung_erinnerung_tage'] ?? 7),
             'stufe1_tage'     => (int)($e['mahnung_stufe1_tage'] ?? 14),
@@ -82,7 +82,10 @@ class MahnwesenService
         $dok = new DokumentService();
         $rechnung = end($alle);
         foreach ($alle as $re) {
-            if ($dok->zahlungsInfo((int)$re['id'])['offen'] > 0.004) { $rechnung = $re; break; }
+            if ($dok->zahlungsInfo((int)$re['id'])['offen'] > 0.004) {
+                $rechnung = $re;
+                break;
+            }
         }
 
         $gebuehren = $this->auftragRepo->getOffeneMahngebuehren($auftragId);
@@ -205,19 +208,22 @@ class MahnwesenService
             WHERE id = ?
         ")->execute([$email, $stand['offen'], $gebuehr, $frist, $pdf['dateiname'], $benutzerId, $mahnungId]);
         $this->db->prepare("UPDATE auftraege SET mahnung_stufe = ?, mahnung_gesendet_am = NOW() WHERE id = ?")
-                 ->execute([$m['typ'] === 'mahnung2' ? 2 : 1, $m['auftrag_id']]);
+            ->execute([$m['typ'] === 'mahnung2' ? 2 : 1, $m['auftrag_id']]);
 
         $titel = $m['typ'] === 'mahnung2' ? '2. Mahnung' : '1. Mahnung';
-        $this->auftragRepo->logStatus((int)$m['auftrag_id'], [],
+        $this->auftragRepo->logStatus(
+            (int)$m['auftrag_id'],
+            [],
             "$titel versendet (Mahngebühr " . number_format($gebuehr, 2, ',', '.') . ' €, Frist ' . date('d.m.Y', strtotime($frist)) . ')',
-            $benutzerId);
+            $benutzerId
+        );
 
         $mailFehler = null;
         if ($email) {
             try {
                 $this->mailer((int)$m['auftrag_id'])->sendeTemplate(
-                    empfaenger:   $email,
-                    betreff:      "$titel zu Rechnung " . $stand['rechnung']['rechnung_nr'],
+                    empfaenger: $email,
+                    betreff: "$titel zu Rechnung " . $stand['rechnung']['rechnung_nr'],
                     templatePfad: 'mails/mahnwesen/mahnung.html.twig',
                     variablen: [
                         'kunde_name'  => $kundeName,
@@ -234,11 +240,22 @@ class MahnwesenService
             }
         }
 
-        Logger::log('mahnwesen.' . $m['typ'], 'auftraege', (int)$m['auftrag_id'],
-            ['nummer' => $auftrag['auftrag_nr'], 'gebuehr' => $gebuehr, 'mail' => $email && !$mailFehler], $benutzerId);
+        Logger::log(
+            'mahnwesen.' . $m['typ'],
+            'auftraege',
+            (int)$m['auftrag_id'],
+            ['nummer' => $auftrag['auftrag_nr'], 'gebuehr' => $gebuehr, 'mail' => $email && !$mailFehler],
+            $benutzerId
+        );
 
-        return ['erfolg' => true, 'mail_gesendet' => $email && !$mailFehler, 'mail_fehler' => $mailFehler,
-                'ohne_email' => !$email, 'dateiname' => $pdf['dateiname'], 'auftrag_id' => (int)$m['auftrag_id']];
+        return [
+            'erfolg' => true,
+            'mail_gesendet' => $email && !$mailFehler,
+            'mail_fehler' => $mailFehler,
+            'ohne_email' => !$email,
+            'dateiname' => $pdf['dateiname'],
+            'auftrag_id' => (int)$m['auftrag_id']
+        ];
     }
 
     public function verwerfen(int $mahnungId, int $benutzerId): array
@@ -260,9 +277,13 @@ class MahnwesenService
             return ['erfolg' => false, 'fehler' => 'Keine offene Mahngebühr zu dieser Mahnung'];
         }
         $this->db->prepare("UPDATE mahnungen SET gebuehr_erlassen_am = NOW(), bearbeitet_von = ? WHERE id = ?")
-                 ->execute([$benutzerId, $mahnungId]);
-        $this->auftragRepo->logStatus((int)$m['auftrag_id'], [],
-            'Mahngebühr ' . number_format((float)$m['gebuehr'], 2, ',', '.') . ' € erlassen', $benutzerId);
+            ->execute([$benutzerId, $mahnungId]);
+        $this->auftragRepo->logStatus(
+            (int)$m['auftrag_id'],
+            [],
+            'Mahngebühr ' . number_format((float)$m['gebuehr'], 2, ',', '.') . ' € erlassen',
+            $benutzerId
+        );
 
         require_once __DIR__ . '/AuftragService.php';
         (new AuftragService())->zahlungsstatusNachGebuehrErlass((int)$m['auftrag_id'], $benutzerId);
@@ -289,7 +310,7 @@ class MahnwesenService
     private function setzeStatus(int $mahnungId, string $status, int $benutzerId): void
     {
         $this->db->prepare("UPDATE mahnungen SET status = ?, bearbeitet_von = ? WHERE id = ?")
-                 ->execute([$status, $benutzerId, $mahnungId]);
+            ->execute([$status, $benutzerId, $mahnungId]);
     }
 
     // ── Listen für Verkauf → Mahnwesen ─────────────────────────────────────
@@ -311,7 +332,7 @@ class MahnwesenService
         foreach ($rows as &$r) {
             $r['kunde_name'] = $this->kundenDaten($r)['name'];
             $r['offen']      = round(max(0, $dok->offenerRechnungsbetrag((int)$r['auftrag_id'])
-                                        - $this->auftragRepo->getOffeneMahngebuehren((int)$r['auftrag_id'])), 2);
+                - $this->auftragRepo->getOffeneMahngebuehren((int)$r['auftrag_id'])), 2);
         }
         return $rows;
     }
@@ -381,12 +402,12 @@ class MahnwesenService
         if ($email) {
             try {
                 $this->mailer($auftragId)->sendeTemplate(
-                    empfaenger:  $email,
-                    betreff:     'Zahlungserinnerung: Auftrag ' . $auftrag['auftrag_nr'],
+                    empfaenger: $email,
+                    betreff: 'Zahlungserinnerung: Auftrag ' . $auftrag['auftrag_nr'],
                     templatePfad: 'mails/mahnwesen/erinnerung.html.twig',
                     variablen: [
                         'kunde_name'    => $kundeName,
-                        'auftrag_nummer'=> $auftrag['auftrag_nr'],
+                        'auftrag_nummer' => $auftrag['auftrag_nr'],
                         'auftrag_datum' => date('d.m.Y', strtotime($auftrag['erstellt_am'])),
                         'betrag'        => number_format($betrag, 2, ',', '.'),
                         'zahlungsart'   => $istRechnung ? 'Rechnung' : 'Vorkasse',
@@ -399,8 +420,13 @@ class MahnwesenService
             }
         }
 
-        Logger::log('mahnwesen.erinnerung', 'auftraege', $auftragId,
-            ['nummer' => $auftrag['auftrag_nr'], 'ausloeser' => $ausloeser], $benutzerId);
+        Logger::log(
+            'mahnwesen.erinnerung',
+            'auftraege',
+            $auftragId,
+            ['nummer' => $auftrag['auftrag_nr'], 'ausloeser' => $ausloeser],
+            $benutzerId
+        );
 
         return ['erfolg' => true, 'mail_gesendet' => $email && !$mailFehler, 'mail_fehler' => $mailFehler];
     }
@@ -463,12 +489,12 @@ class MahnwesenService
         if ($email) {
             try {
                 $this->mailer($auftragId)->sendeTemplate(
-                    empfaenger:  $email,
-                    betreff:     Anrede::t('Dein Auftrag ', 'Ihr Auftrag ') . $auftrag['auftrag_nr'] . ' wurde storniert',
+                    empfaenger: $email,
+                    betreff: Anrede::t('Dein Auftrag ', 'Ihr Auftrag ') . $auftrag['auftrag_nr'] . ' wurde storniert',
                     templatePfad: 'mails/mahnwesen/stornierung.html.twig',
                     variablen: [
                         'kunde_name'    => $kundeName,
-                        'auftrag_nummer'=> $auftrag['auftrag_nr'],
+                        'auftrag_nummer' => $auftrag['auftrag_nr'],
                         'auftrag_datum' => date('d.m.Y', strtotime($auftrag['erstellt_am'])),
                         'betrag'        => number_format((float)$auftrag['bruttobetrag'], 2, ',', '.'),
                         'firma_email'   => $firma['email'] ?? '',
@@ -479,10 +505,14 @@ class MahnwesenService
             }
         }
 
-        Logger::log('mahnwesen.stornierung', 'auftraege', $auftragId,
-            ['nummer' => $auftrag['auftrag_nr'], 'ausloeser' => $ausloeser], $benutzerId);
+        Logger::log(
+            'mahnwesen.stornierung',
+            'auftraege',
+            $auftragId,
+            ['nummer' => $auftrag['auftrag_nr'], 'ausloeser' => $ausloeser],
+            $benutzerId
+        );
 
         return ['erfolg' => true, 'mail_gesendet' => $email && !$mailFehler, 'mail_fehler' => $mailFehler];
     }
-
 }

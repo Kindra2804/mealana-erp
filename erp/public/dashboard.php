@@ -244,6 +244,7 @@ $forderungenRows = $db->query("
     LEFT JOIN rechnungen r ON r.auftrag_id = a.id AND r.storniert = 0
     WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt')
       AND a.lieferstatus != 'storniert'
+      AND a.kanal != 'jtl_archiv'
     GROUP BY a.id, r.faellig_am
     HAVING (a.bruttobetrag + mahngebuehren - bezahlt) > 0.01
     ORDER BY alter_tage DESC
@@ -255,14 +256,14 @@ $forderungenGesamt = (float)$db->query("
     FROM auftraege a
     LEFT JOIN (SELECT auftrag_id, SUM(betrag) AS bezahlt FROM auftrag_zahlungen GROUP BY auftrag_id) z
            ON z.auftrag_id = a.id
-    WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt') AND a.lieferstatus != 'storniert'
+    WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt') AND a.lieferstatus != 'storniert' AND a.kanal != 'jtl_archiv'
 ")->fetchColumn();
 
 $forderungenAnzahl = (int)$db->query("
     SELECT COUNT(*) FROM auftraege a
     LEFT JOIN (SELECT auftrag_id, SUM(betrag) AS bezahlt FROM auftrag_zahlungen GROUP BY auftrag_id) z
            ON z.auftrag_id = a.id
-    WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt') AND a.lieferstatus != 'storniert'
+    WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt') AND a.lieferstatus != 'storniert' AND a.kanal != 'jtl_archiv'
       AND (a.bruttobetrag - COALESCE(z.bezahlt,0)) > 0.01
 ")->fetchColumn();
 
@@ -275,6 +276,7 @@ $forderungenUeberfaellig30 = (int)$db->query("
            ON z.auftrag_id = a.id
     WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt')
       AND a.lieferstatus != 'storniert'
+      AND a.kanal != 'jtl_archiv'
       AND (a.bruttobetrag - COALESCE(z.bezahlt,0)) > 0.01
       AND DATEDIFF(CURDATE(), a.erstellt_am) >= 30
 ")->fetchColumn();
@@ -285,6 +287,7 @@ $forderungen14bis29 = (int)$db->query("
            ON z.auftrag_id = a.id
     WHERE a.zahlungsstatus IN ('ausstehend','teilbezahlt')
       AND a.lieferstatus != 'storniert'
+      AND a.kanal != 'jtl_archiv'
       AND (a.bruttobetrag - COALESCE(z.bezahlt,0)) > 0.01
       AND DATEDIFF(CURDATE(), a.erstellt_am) BETWEEN 14 AND 29
 ")->fetchColumn();
@@ -352,30 +355,46 @@ $logEintraege = $db->query("
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 // ── Hilfsfunktionen ──────────────────────────────────────────────────────────
-function kundenName(?string $snapshot, string $fallback = '— Laufkunde —'): string {
+function kundenName(?string $snapshot, string $fallback = '— Laufkunde —'): string
+{
     if (!$snapshot) return $fallback;
     $d = json_decode($snapshot, true);
     if (!$d) return $fallback;
     if (!empty($d['firmenname'])) return $d['firmenname'];
+    if (!empty($d['firma'])) return $d['firma'];
     $name = trim(($d['vorname'] ?? '') . ' ' . ($d['nachname'] ?? ''));
-    return $name ?: $fallback;
+    return $name ?: ($d['name'] ?? '') ?: $fallback;
 }
 
-function eur(float $betrag): string {
+function eur(float $betrag): string
+{
     return '€ ' . number_format($betrag, 2, ',', '.');
 }
 
-function trendChip(?float $pct): string {
+function trendChip(?float $pct): string
+{
     if ($pct === null) return '<span style="color:#94a3b8;font-size:12px">— kein Vergleich</span>';
     $farbe = $pct >= 0 ? '#16a34a' : '#dc2626';
     $bg    = $pct >= 0 ? '#f0fdf4' : '#fef2f2';
     $pfeil = $pct >= 0 ? '↑' : '↓';
     return '<span style="background:' . $bg . ';color:' . $farbe . ';padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600">'
-         . $pfeil . ' ' . abs($pct) . '%</span>';
+        . $pfeil . ' ' . abs($pct) . '%</span>';
 }
 
-$monatsNamenDE = ['Januar','Februar','März','April','Mai','Juni',
-                  'Juli','August','September','Oktober','November','Dezember'];
+$monatsNamenDE = [
+    'Januar',
+    'Februar',
+    'März',
+    'April',
+    'Mai',
+    'Juni',
+    'Juli',
+    'August',
+    'September',
+    'Oktober',
+    'November',
+    'Dezember'
+];
 $aktuellerMonat = $monatsNamenDE[(int)date('n') - 1] . ' ' . date('Y');
 $vormonatName   = $monatsNamenDE[(int)date('n', strtotime('-1 month')) - 1];
 
@@ -393,86 +412,306 @@ $activeModule = 'dashboard';
 require_once __DIR__ . '/includes/shell_top.php';
 ?>
 <style>
-.db-grid-kpi { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:16px; }
-.db-grid-mid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
-.db-grid-bot { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
-.db-card {
-    background:white; border:1px solid #e2e8f0; border-radius:8px;
-    padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.06);
-}
-.db-card-label {
-    font-size:10px; font-weight:700; letter-spacing:.7px;
-    color:#64748b; text-transform:uppercase; margin-bottom:6px;
-}
-.db-card-value {
-    font-size:28px; font-weight:800; color:#1e3a5f; line-height:1.1;
-}
-.db-card-sub { font-size:12px; color:#64748b; margin-top:4px; }
-.db-sep { border:none; border-top:1px solid #f1f5f9; margin:10px 0; }
-.db-chip {
-    display:inline-block; padding:2px 10px; border-radius:10px;
-    font-size:11px; font-weight:600;
-}
-.db-chip-red   { background:#fef2f2; color:#dc2626; border:1px solid #fca5a5; }
-.db-chip-amber { background:#fff7ed; color:#f59e0b; border:1px solid #fcd34d; }
-.db-chip-green { background:#f0fdf4; color:#16a34a; border:1px solid #86efac; }
-.db-chip-blue  { background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; }
-.db-chip-gray  { background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; }
-/* Platzhalter Card */
-.db-card-placeholder {
-    background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px;
-    padding:16px; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; min-height:140px; gap:8px;
-}
-/* Kanal-Balken */
-.db-bar-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.db-bar-label { width:140px; font-size:12px; color:#475569; flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.db-bar-track { flex:1; height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden; }
-.db-bar-fill  { height:100%; border-radius:6px; }
-.db-bar-amt   { width:80px; text-align:right; font-size:12px; font-weight:600; color:#1e3a5f; flex-shrink:0; }
-/* Monat-Balken */
-.db-mbar-row  { display:grid; grid-template-columns:80px 1fr 90px; gap:8px; align-items:center; margin-bottom:10px; }
-.db-mbar-name { font-size:12px; color:#64748b; }
-.db-mbar-fill { height:18px; border-radius:4px; }
-.db-mbar-val  { font-size:12px; font-weight:600; color:#1e3a5f; }
-/* Tabellen */
-.db-table { width:100%; border-collapse:collapse; font-size:12px; }
-.db-table th { background:#f8fafc; color:#64748b; font-size:10px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; padding:6px 8px; text-align:left; border-bottom:1px solid #e2e8f0; }
-.db-table td { padding:8px 8px; border-bottom:1px solid #f1f5f9; color:#1e3a5f; vertical-align:middle; }
-.db-table tr:last-child td { border-bottom:none; }
-.db-table tr:hover td { background:#f8fafc; }
-/* Mahnwesen-Aktionen */
-.db-aktion-btn { border:none; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap; }
-.db-aktion-rot { background:#fee2e2; color:#dc2626; }
-.db-aktion-rot:hover { background:#fecaca; }
-.db-aktion-orange { background:#ffedd5; color:#c2410c; }
-.db-aktion-orange:hover { background:#fed7aa; }
-.db-aktion-erledigt { color:#16a34a; font-size:11px; font-weight:600; white-space:nowrap; }
-.db-aktion-btn:disabled { opacity:.5; cursor:default; }
-/* Aging-Balken */
-.db-aging-track { display:inline-block; width:120px; height:8px; background:#e2e8f0; border-radius:4px; vertical-align:middle; overflow:hidden; }
-.db-aging-fill  { height:100%; border-radius:4px; display:block; }
-/* Warning strip */
-.db-warn-strip {
-    background:#fffbeb; border:1px solid #fcd34d; border-radius:6px;
-    padding:8px 14px; margin-bottom:14px;
-    display:flex; align-items:center; gap:10px; font-size:13px;
-}
-/* Log bar */
-.db-log-bar {
-    background:#1e293b; border-radius:6px; padding:8px 14px;
-    display:flex; align-items:center; gap:16px; font-size:11px; font-family:Consolas,monospace;
-}
+    .db-grid-kpi {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .db-grid-mid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .db-grid-bot {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .db-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+    }
+
+    .db-card-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .7px;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .db-card-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1e3a5f;
+        line-height: 1.1;
+    }
+
+    .db-card-sub {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 4px;
+    }
+
+    .db-sep {
+        border: none;
+        border-top: 1px solid #f1f5f9;
+        margin: 10px 0;
+    }
+
+    .db-chip {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .db-chip-red {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fca5a5;
+    }
+
+    .db-chip-amber {
+        background: #fff7ed;
+        color: #f59e0b;
+        border: 1px solid #fcd34d;
+    }
+
+    .db-chip-green {
+        background: #f0fdf4;
+        color: #16a34a;
+        border: 1px solid #86efac;
+    }
+
+    .db-chip-blue {
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+    }
+
+    .db-chip-gray {
+        background: #f1f5f9;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* Platzhalter Card */
+    .db-card-placeholder {
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 8px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 140px;
+        gap: 8px;
+    }
+
+    /* Kanal-Balken */
+    .db-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .db-bar-label {
+        width: 140px;
+        font-size: 12px;
+        color: #475569;
+        flex-shrink: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .db-bar-track {
+        flex: 1;
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .db-bar-fill {
+        height: 100%;
+        border-radius: 6px;
+    }
+
+    .db-bar-amt {
+        width: 80px;
+        text-align: right;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1e3a5f;
+        flex-shrink: 0;
+    }
+
+    /* Monat-Balken */
+    .db-mbar-row {
+        display: grid;
+        grid-template-columns: 80px 1fr 90px;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .db-mbar-name {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    .db-mbar-fill {
+        height: 18px;
+        border-radius: 4px;
+    }
+
+    .db-mbar-val {
+        font-size: 12px;
+        font-weight: 600;
+        color: #1e3a5f;
+    }
+
+    /* Tabellen */
+    .db-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .db-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+        padding: 6px 8px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .db-table td {
+        padding: 8px 8px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e3a5f;
+        vertical-align: middle;
+    }
+
+    .db-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .db-table tr:hover td {
+        background: #f8fafc;
+    }
+
+    /* Mahnwesen-Aktionen */
+    .db-aktion-btn {
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .db-aktion-rot {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .db-aktion-rot:hover {
+        background: #fecaca;
+    }
+
+    .db-aktion-orange {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+    .db-aktion-orange:hover {
+        background: #fed7aa;
+    }
+
+    .db-aktion-erledigt {
+        color: #16a34a;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .db-aktion-btn:disabled {
+        opacity: .5;
+        cursor: default;
+    }
+
+    /* Aging-Balken */
+    .db-aging-track {
+        display: inline-block;
+        width: 120px;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 4px;
+        vertical-align: middle;
+        overflow: hidden;
+    }
+
+    .db-aging-fill {
+        height: 100%;
+        border-radius: 4px;
+        display: block;
+    }
+
+    /* Warning strip */
+    .db-warn-strip {
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-radius: 6px;
+        padding: 8px 14px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    /* Log bar */
+    .db-log-bar {
+        background: #1e293b;
+        border-radius: 6px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 11px;
+        font-family: Consolas, monospace;
+    }
 </style>
 
 <?php if ($bestandsWarnungen > 0): ?>
-<div class="db-warn-strip">
-    <span style="font-size:16px">⚠</span>
-    <span style="color:#92400e">
-        <strong><?= $bestandsWarnungen ?> Artikel</strong> unter Mindestbestand —
-        <a href="<?= BASE_PATH ?>/lager/uebersicht.php" style="color:#b45309">Details im Lager →</a>
-    </span>
-</div>
+    <div class="db-warn-strip">
+        <span style="font-size:16px">⚠</span>
+        <span style="color:#92400e">
+            <strong><?= $bestandsWarnungen ?> Artikel</strong> unter Mindestbestand —
+            <a href="<?= BASE_PATH ?>/lager/uebersicht.php" style="color:#b45309">Details im Lager →</a>
+        </span>
+    </div>
 <?php endif; ?>
 
 <!-- ── KPI KARTEN ──────────────────────────────────────────────────────────── -->
@@ -491,18 +730,18 @@ require_once __DIR__ . '/includes/shell_top.php';
             Picklisten offen: <strong style="color:#f59e0b"><?= $picklistenOffen ?></strong>
         </div>
         <?php if ($fehlbestandAuftraege > 0): ?>
-        <div style="margin-bottom:5px">
-            <a href="<?= BASE_PATH ?>/lager/picklisten.php" style="text-decoration:none">
-                <span class="db-chip db-chip-red">⚠ Fehlbestand: <?= $fehlbestandAuftraege ?> →</span>
-            </a>
-        </div>
+            <div style="margin-bottom:5px">
+                <a href="<?= BASE_PATH ?>/lager/picklisten.php" style="text-decoration:none">
+                    <span class="db-chip db-chip-red">⚠ Fehlbestand: <?= $fehlbestandAuftraege ?> →</span>
+                </a>
+            </div>
         <?php endif; ?>
         <?php if ($bestandsWarnungen > 0): ?>
-        <div style="margin-bottom:5px">
-            <a href="<?= BASE_PATH ?>/lager/uebersicht.php" style="text-decoration:none">
-                <span class="db-chip db-chip-amber">⚠ Bestandswarn.: <?= $bestandsWarnungen ?> →</span>
-            </a>
-        </div>
+            <div style="margin-bottom:5px">
+                <a href="<?= BASE_PATH ?>/lager/uebersicht.php" style="text-decoration:none">
+                    <span class="db-chip db-chip-amber">⚠ Bestandswarn.: <?= $bestandsWarnungen ?> →</span>
+                </a>
+            </div>
         <?php endif; ?>
         <div style="margin-top:6px">
             <a href="<?= BASE_PATH ?>/auftraege/liste.php" style="font-size:11px;color:#2563eb">→ Alle Aufträge</a>
@@ -523,29 +762,30 @@ require_once __DIR__ . '/includes/shell_top.php';
         <?php foreach ($kassenumsatzHeuteRows as $row):
             $pct = $maxKasseUmsatz > 0 ? round($row['umsatz_heute'] / $maxKasseUmsatz * 100) : 0;
         ?>
-        <div class="db-bar-row">
-            <div class="db-bar-label" title="<?= htmlspecialchars($row['name']) ?>">
-                🛒 <?= htmlspecialchars($row['name']) ?>
+            <div class="db-bar-row">
+                <div class="db-bar-label" title="<?= htmlspecialchars($row['name']) ?>">
+                    🛒 <?= htmlspecialchars($row['name']) ?>
+                </div>
+                <div class="db-bar-track">
+                    <div class="db-bar-fill" style="width:<?= $pct ?>%;background:<?= $row['aktiv'] ? '#2563eb' : '#cbd5e1' ?>"></div>
+                </div>
+                <div class="db-bar-amt"><?= eur((float)$row['umsatz_heute']) ?></div>
             </div>
-            <div class="db-bar-track">
-                <div class="db-bar-fill" style="width:<?= $pct ?>%;background:<?= $row['aktiv'] ? '#2563eb' : '#cbd5e1' ?>"></div>
-            </div>
-            <div class="db-bar-amt"><?= eur((float)$row['umsatz_heute']) ?></div>
-        </div>
         <?php endforeach; ?>
         <?php foreach ($onlineUmsatzHeuteRows as $row):
             $pct = $maxKasseUmsatz > 0 ? round($row['umsatz_heute'] / $maxKasseUmsatz * 100) : 0;
         ?>
-        <div class="db-bar-row">
-            <div class="db-bar-label" title="<?= htmlspecialchars($row['name']) ?>">
-                🌐 <?= htmlspecialchars($row['name']) ?>
+            <div class="db-bar-row">
+                <div class="db-bar-label" title="<?= htmlspecialchars($row['name']) ?>">
+                    🌐 <?= htmlspecialchars($row['name']) ?>
+                </div>
+                <div class="db-bar-track">
+                    <div class="db-bar-fill" style="width:<?= $pct ?>%;background:#16a34a"></div>
+                </div>
+                <div class="db-bar-amt"><?= eur((float)$row['umsatz_heute']) ?><?php if ((float)$row['fremd_heute'] > 0): ?>
+                    <div style="font-size:10px;color:#64748b;font-weight:400" title="Partner-Aufträge, kein eigener Umsatz">+ <?= eur((float)$row['fremd_heute']) ?> Fremd</div><?php endif; ?>
+                </div>
             </div>
-            <div class="db-bar-track">
-                <div class="db-bar-fill" style="width:<?= $pct ?>%;background:#16a34a"></div>
-            </div>
-            <div class="db-bar-amt"><?= eur((float)$row['umsatz_heute']) ?><?php if ((float)$row['fremd_heute'] > 0): ?>
-                <div style="font-size:10px;color:#64748b;font-weight:400" title="Partner-Aufträge, kein eigener Umsatz">+ <?= eur((float)$row['fremd_heute']) ?> Fremd</div><?php endif; ?></div>
-        </div>
         <?php endforeach; ?>
         <?php $pctManuell = $maxKasseUmsatz > 0 ? round($manuellUmsatzHeute / $maxKasseUmsatz * 100) : 0; ?>
         <div class="db-bar-row">
@@ -595,22 +835,22 @@ require_once __DIR__ . '/includes/shell_top.php';
         <div class="db-card-sub"><?= $forderungenAnzahl ?> offene Rechnungen</div>
         <hr class="db-sep">
         <?php if ($forderungenUeberfaellig30 > 0): ?>
-        <div style="margin-bottom:4px">
-            <span class="db-chip db-chip-red">⚠ <?= $forderungenUeberfaellig30 ?> × &gt;30 Tage</span>
-        </div>
+            <div style="margin-bottom:4px">
+                <span class="db-chip db-chip-red">⚠ <?= $forderungenUeberfaellig30 ?> × &gt;30 Tage</span>
+            </div>
         <?php endif; ?>
         <?php if ($mahnungenAktiv > 0): ?>
-        <div style="margin-bottom:4px">
-            <a href="<?= BASE_PATH ?>/auftraege/mahnwesen.php" class="db-chip db-chip-amber" style="text-decoration:none">✉ Mahnungen zur Freigabe: <?= $mahnungenAktiv ?></a>
-        </div>
+            <div style="margin-bottom:4px">
+                <a href="<?= BASE_PATH ?>/auftraege/mahnwesen.php" class="db-chip db-chip-amber" style="text-decoration:none">✉ Mahnungen zur Freigabe: <?= $mahnungenAktiv ?></a>
+            </div>
         <?php endif; ?>
         <?php if ($widerrufeOffen > 0): ?>
-        <div style="margin-bottom:4px">
-            <a href="<?= BASE_PATH ?>/auftraege/widerrufe.php" class="db-chip db-chip-red" style="text-decoration:none">↩ Widerrufe offen: <?= $widerrufeOffen ?></a>
-        </div>
+            <div style="margin-bottom:4px">
+                <a href="<?= BASE_PATH ?>/auftraege/widerrufe.php" class="db-chip db-chip-red" style="text-decoration:none">↩ Widerrufe offen: <?= $widerrufeOffen ?></a>
+            </div>
         <?php endif; ?>
         <div style="margin-top:8px">
-            <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=ausstehend" style="font-size:11px;color:#2563eb">→ Unbezahlte Aufträge</a>
+            <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=offen" style="font-size:11px;color:#2563eb">→ Unbezahlte Aufträge</a>
         </div>
     </div>
 
@@ -621,9 +861,9 @@ require_once __DIR__ . '/includes/shell_top.php';
         <div class="db-card-sub"><?= $lieferRechnungenAnzahl ?> offene Rechnungen</div>
         <hr class="db-sep">
         <?php if ($lieferRechnungenUeberfaellig > 0): ?>
-        <div style="margin-bottom:4px">
-            <span class="db-chip db-chip-red">⚠ <?= $lieferRechnungenUeberfaellig ?> überfällig</span>
-        </div>
+            <div style="margin-bottom:4px">
+                <span class="db-chip db-chip-red">⚠ <?= $lieferRechnungenUeberfaellig ?> überfällig</span>
+            </div>
         <?php endif; ?>
         <div style="margin-top:8px">
             <a href="<?= BASE_PATH ?>/buchhaltung/lieferantenrechnungen.php" style="font-size:11px;color:#2563eb">→ Kreditoren-Übersicht</a>
@@ -633,17 +873,23 @@ require_once __DIR__ . '/includes/shell_top.php';
 </div><!-- /db-grid-kpi -->
 
 <!-- ── MITTLERE REIHE: Kanal-Umsatz + Monatsvergleich ──────────────────────── -->
-<?php $offeneWerteKompakt = true; require __DIR__ . '/includes/offene_werte_kacheln.php'; ?>
+<?php $offeneWerteKompakt = true;
+require __DIR__ . '/includes/offene_werte_kacheln.php'; ?>
 
 <?php // Preisschilder, die nicht mehr stimmen (10 Min. zwischengespeichert)
 if (Auth::kann('artikel.anzeigen')) {
     require_once __DIR__ . '/../src/modules/schilder/PreisschildService.php';
-    try { $schilderVeraltet = (new PreisschildService())->anzahlVeraltetGemerkt(); } catch (Throwable $e) { $schilderVeraltet = 0; }
+    try {
+        $schilderVeraltet = (new PreisschildService())->anzahlVeraltetGemerkt();
+    } catch (Throwable $e) {
+        $schilderVeraltet = 0;
+    }
     if ($schilderVeraltet > 0): ?>
-    <a href="<?= BASE_PATH ?>/schilder/veraltet.php" class="db-card" style="display:block;margin-bottom:16px;text-decoration:none;font-size:13px;color:#b45309">
-        🔁 <strong><?= $schilderVeraltet ?> Preisschild<?= $schilderVeraltet === 1 ? '' : 'er' ?></strong> im Laden stimm<?= $schilderVeraltet === 1 ? 't' : 'en' ?> nicht mehr (Preis, Aktion oder Badges geändert) → nachdrucken
-    </a>
-<?php endif; } ?>
+        <a href="<?= BASE_PATH ?>/schilder/veraltet.php" class="db-card" style="display:block;margin-bottom:16px;text-decoration:none;font-size:13px;color:#b45309">
+            🔁 <strong><?= $schilderVeraltet ?> Preisschild<?= $schilderVeraltet === 1 ? '' : 'er' ?></strong> im Laden stimm<?= $schilderVeraltet === 1 ? 't' : 'en' ?> nicht mehr (Preis, Aktion oder Badges geändert) → nachdrucken
+        </a>
+<?php endif;
+} ?>
 
 <div class="db-grid-mid">
 
@@ -657,29 +903,30 @@ if (Auth::kann('artikel.anzeigen')) {
             $pct = $maxKasseUmsatz > 0 ? round((float)$row['umsatz_heute'] / $maxKasseUmsatz * 100) : 0;
             $farbe = $row['aktiv'] ? '#1e3a5f' : '#94a3b8';
         ?>
-        <div class="db-bar-row" style="margin-bottom:12px">
-            <div class="db-bar-label" style="width:160px;font-size:13px">
-                🛒 <?= htmlspecialchars($row['name']) ?>
+            <div class="db-bar-row" style="margin-bottom:12px">
+                <div class="db-bar-label" style="width:160px;font-size:13px">
+                    🛒 <?= htmlspecialchars($row['name']) ?>
+                </div>
+                <div class="db-bar-track" style="height:16px">
+                    <div class="db-bar-fill" style="width:<?= $pct ?>%;background:<?= $farbe ?>"></div>
+                </div>
+                <div class="db-bar-amt" style="font-size:13px"><?= eur((float)$row['umsatz_heute']) ?></div>
             </div>
-            <div class="db-bar-track" style="height:16px">
-                <div class="db-bar-fill" style="width:<?= $pct ?>%;background:<?= $farbe ?>"></div>
-            </div>
-            <div class="db-bar-amt" style="font-size:13px"><?= eur((float)$row['umsatz_heute']) ?></div>
-        </div>
         <?php endforeach; ?>
         <?php foreach ($onlineUmsatzHeuteRows as $row):
             $pct = $maxKasseUmsatz > 0 ? round((float)$row['umsatz_heute'] / $maxKasseUmsatz * 100) : 0;
         ?>
-        <div class="db-bar-row" style="margin-bottom:12px">
-            <div class="db-bar-label" style="width:160px;font-size:13px">
-                🌐 <?= htmlspecialchars($row['name']) ?>
+            <div class="db-bar-row" style="margin-bottom:12px">
+                <div class="db-bar-label" style="width:160px;font-size:13px">
+                    🌐 <?= htmlspecialchars($row['name']) ?>
+                </div>
+                <div class="db-bar-track" style="height:16px">
+                    <div class="db-bar-fill" style="width:<?= $pct ?>%;background:#16a34a"></div>
+                </div>
+                <div class="db-bar-amt" style="font-size:13px"><?= eur((float)$row['umsatz_heute']) ?><?php if ((float)$row['fremd_heute'] > 0): ?>
+                    <div style="font-size:11px;color:#64748b;font-weight:400" title="Partner-Aufträge, kein eigener Umsatz">+ <?= eur((float)$row['fremd_heute']) ?> Fremd</div><?php endif; ?>
+                </div>
             </div>
-            <div class="db-bar-track" style="height:16px">
-                <div class="db-bar-fill" style="width:<?= $pct ?>%;background:#16a34a"></div>
-            </div>
-            <div class="db-bar-amt" style="font-size:13px"><?= eur((float)$row['umsatz_heute']) ?><?php if ((float)$row['fremd_heute'] > 0): ?>
-                <div style="font-size:11px;color:#64748b;font-weight:400" title="Partner-Aufträge, kein eigener Umsatz">+ <?= eur((float)$row['fremd_heute']) ?> Fremd</div><?php endif; ?></div>
-        </div>
         <?php endforeach; ?>
         <?php $pctManuellDetail = $maxKasseUmsatz > 0 ? round($manuellUmsatzHeute / $maxKasseUmsatz * 100) : 0; ?>
         <div class="db-bar-row" style="margin-bottom:12px">
@@ -704,14 +951,14 @@ if (Auth::kann('artikel.anzeigen')) {
             <div class="db-mbar-row" style="grid-template-columns:90px 1fr 110px;margin-bottom:8px">
                 <div class="db-mbar-name"><?= $vormonatName ?></div>
                 <div style="background:#e2e8f0;border-radius:4px;height:22px;overflow:hidden">
-                    <div style="width:<?= round($umsatzVormonatGesamt/$maxMon2*100) ?>%;height:100%;background:#7ec8e3;border-radius:4px"></div>
+                    <div style="width:<?= round($umsatzVormonatGesamt / $maxMon2 * 100) ?>%;height:100%;background:#7ec8e3;border-radius:4px"></div>
                 </div>
                 <div class="db-mbar-val"><?= eur($umsatzVormonatGesamt) ?></div>
             </div>
             <div class="db-mbar-row" style="grid-template-columns:90px 1fr 110px">
                 <div class="db-mbar-name" style="font-weight:700;color:#1e3a5f"><?= date('F') ?></div>
                 <div style="background:#e2e8f0;border-radius:4px;height:22px;overflow:hidden">
-                    <div style="width:<?= round($umsatzMonatGesamt/$maxMon2*100) ?>%;height:100%;background:#1e3a5f;border-radius:4px"></div>
+                    <div style="width:<?= round($umsatzMonatGesamt / $maxMon2 * 100) ?>%;height:100%;background:#1e3a5f;border-radius:4px"></div>
                 </div>
                 <div class="db-mbar-val"><?= eur($umsatzMonatGesamt) ?></div>
             </div>
@@ -742,33 +989,35 @@ if (Auth::kann('artikel.anzeigen')) {
                 </tr>
             </thead>
             <tbody>
-            <?php foreach ($letzteAuftraege as $a):
-                $zStatus = match($a['zahlungsstatus']) {
-                    'bezahlt'      => ['label' => 'bezahlt',    'class' => 'db-chip-green'],
-                    'teilbezahlt'  => ['label' => 'teilbez.',   'class' => 'db-chip-amber'],
-                    'ausstehend'   => ['label' => 'offen',      'class' => 'db-chip-red'],
-                    'storniert'    => ['label' => 'storniert',  'class' => 'db-chip-gray'],
-                    default        => ['label' => $a['zahlungsstatus'], 'class' => 'db-chip-gray'],
-                };
-            ?>
-            <tr>
-                <td><a href="<?= BASE_PATH ?>/auftraege/detail.php?id=<?= $a['id'] ?? '' ?>" style="color:#2563eb;font-weight:600;text-decoration:none">
-                    <?= htmlspecialchars($a['auftrag_nr']) ?>
-                </a></td>
-                <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-                    <?php if ($a['kanal'] === 'kasse'): ?>
-                        <span style="color:#94a3b8">🛒 Kasse</span>
-                    <?php else: ?>
-                        <?= htmlspecialchars(kundenName($a['kunden_snapshot'])) ?>
-                    <?php endif; ?>
-                </td>
-                <td style="text-align:right;font-weight:600"><?= eur((float)$a['bruttobetrag']) ?></td>
-                <td><span class="db-chip <?= $zStatus['class'] ?>"><?= $zStatus['label'] ?></span></td>
-            </tr>
-            <?php endforeach; ?>
-            <?php if (empty($letzteAuftraege)): ?>
-            <tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:20px">Keine offenen Aufträge</td></tr>
-            <?php endif; ?>
+                <?php foreach ($letzteAuftraege as $a):
+                    $zStatus = match ($a['zahlungsstatus']) {
+                        'bezahlt'      => ['label' => 'bezahlt',    'class' => 'db-chip-green'],
+                        'teilbezahlt'  => ['label' => 'teilbez.',   'class' => 'db-chip-amber'],
+                        'ausstehend'   => ['label' => 'offen',      'class' => 'db-chip-red'],
+                        'storniert'    => ['label' => 'storniert',  'class' => 'db-chip-gray'],
+                        default        => ['label' => $a['zahlungsstatus'], 'class' => 'db-chip-gray'],
+                    };
+                ?>
+                    <tr>
+                        <td><a href="<?= BASE_PATH ?>/auftraege/detail.php?id=<?= $a['id'] ?? '' ?>" style="color:#2563eb;font-weight:600;text-decoration:none">
+                                <?= htmlspecialchars($a['auftrag_nr']) ?>
+                            </a></td>
+                        <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                            <?php if ($a['kanal'] === 'kasse'): ?>
+                                <span style="color:#94a3b8">🛒 Kasse</span>
+                            <?php else: ?>
+                                <?= htmlspecialchars(kundenName($a['kunden_snapshot'])) ?>
+                            <?php endif; ?>
+                        </td>
+                        <td style="text-align:right;font-weight:600"><?= eur((float)$a['bruttobetrag']) ?></td>
+                        <td><span class="db-chip <?= $zStatus['class'] ?>"><?= $zStatus['label'] ?></span></td>
+                    </tr>
+                <?php endforeach; ?>
+                <?php if (empty($letzteAuftraege)): ?>
+                    <tr>
+                        <td colspan="4" style="text-align:center;color:#94a3b8;padding:20px">Keine offenen Aufträge</td>
+                    </tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </div>
@@ -779,12 +1028,12 @@ if (Auth::kann('artikel.anzeigen')) {
             <div style="font-weight:700;font-size:13px;color:#1e3a5f">Offene Kundenrechnungen</div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                 <?php if ($forderungen14bis29 > 0): ?>
-                <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=ausstehend" class="db-chip db-chip-amber" style="text-decoration:none">14+ Tage: <?= $forderungen14bis29 ?> Stk.</a>
+                    <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=offen&amp;alter=14bis29" class="db-chip db-chip-amber" style="text-decoration:none">14+ Tage: <?= $forderungen14bis29 ?> Stk.</a>
                 <?php endif; ?>
                 <?php if ($forderungenUeberfaellig30 > 0): ?>
-                <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=ausstehend" class="db-chip db-chip-red" style="text-decoration:none">30+ Tage: <?= $forderungenUeberfaellig30 ?> Stk.</a>
+                    <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=offen&amp;alter=ab30" class="db-chip db-chip-red" style="text-decoration:none">30+ Tage: <?= $forderungenUeberfaellig30 ?> Stk.</a>
                 <?php endif; ?>
-                <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=ausstehend" style="font-size:11px;color:#2563eb;line-height:20px">alle (<?= $forderungenAnzahl ?>) →</a>
+                <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=offen" style="font-size:11px;color:#2563eb;line-height:20px">alle (<?= $forderungenAnzahl ?>) →</a>
             </div>
         </div>
         <table class="db-table">
@@ -798,70 +1047,76 @@ if (Auth::kann('artikel.anzeigen')) {
                 </tr>
             </thead>
             <tbody>
-            <?php foreach ($forderungenRows as $f):
-                // Alter_tage = echtes Bestellalter — dieselbe Kennzahl, die auch
-                // cron/mahnwesen.php für die 14-/30-Tage-Schwellen verwendet (Erinnerung/
-                // Storno hängen dort NICHT an r.faellig_am, sondern rein am Bestelldatum).
-                // Ampelfarbe richtet sich deshalb nach denselben Schwellen, damit die
-                // Dashboard-Anzeige vorwegnimmt, was der Cronjob als Nächstes tun wird.
-                $tage = (int)$f['alter_tage'];
-                // Rechnung: Mahnwesen rechnet ab Fälligkeit (MahnwesenService) — Tage = Tage nach
-                // Fälligkeit, Ampel nach Mahnstufe statt nach Bestellalter
-                $istRechnung = $f['zahlungsart'] === 'rechnung';
-                if ($istRechnung) $tage = (int)$f['tage_ueberfaellig'];
-                if ($istRechnung) {
-                    $stufe = (int)$f['mahnstufe'];
-                    [$agingFarbe, $agingPct] = $stufe >= 2 ? ['#dc2626', 100] : ($stufe === 1 ? ['#f59e0b', 66]
-                        : ($f['erinnerung_gesendet'] > 0 ? ['#fb923c', 33] : ($tage > 0 ? ['#fb923c', 20] : ['#86efac', 10])));
-                } elseif ($tage >= 30) {
-                    $agingFarbe = '#dc2626'; $agingPct = min(100, 33 + $tage);
-                } elseif ($tage >= 14) {
-                    $agingFarbe = '#f59e0b'; $agingPct = 50;
-                } elseif ($tage >= 7) {
-                    $agingFarbe = '#fb923c'; $agingPct = 25;
-                } else {
-                    $agingFarbe = '#86efac'; $agingPct = 10;
-                }
-                $offen = (float)$f['bruttobetrag'] + (float)$f['mahngebuehren'] - (float)$f['bezahlt'];
-            ?>
-            <tr>
-                <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-                    <?= htmlspecialchars(kundenName($f['kunden_snapshot'], 'Unbekannt')) ?>
-                </td>
-                <td style="text-align:right;font-weight:600"><?= eur($offen) ?></td>
-                <td style="text-align:center;font-weight:700;color:<?= $istRechnung ? $agingFarbe : ($tage >= 30 ? '#dc2626' : ($tage >= 14 ? '#f59e0b' : '#64748b')) ?>"
-                    <?= $istRechnung ? 'title="Tage nach Fälligkeit der Rechnung"' : '' ?>>
-                    <?= $istRechnung && $tage <= 0 ? '–' : $tage ?>
-                </td>
-                <td>
-                    <span class="db-aging-track">
-                        <span class="db-aging-fill" style="width:<?= min(100,$agingPct) ?>%;background:<?= $agingFarbe ?>"></span>
-                    </span>
-                </td>
-                <td>
-                    <?php if ($istRechnung): ?>
-                        <?php if ($f['mahnung_vorschlag'] > 0): ?>
-                            <a href="<?= BASE_PATH ?>/auftraege/mahnwesen.php" class="db-aktion-btn db-aktion-orange" style="text-decoration:none">→ Mahnung freigeben</a>
-                        <?php elseif ($f['mahnstufe']): ?>
-                            <span class="db-aktion-erledigt">✓ <?= (int)$f['mahnstufe'] ?>. Mahnung</span>
-                        <?php elseif ($f['erinnerung_gesendet'] > 0): ?>
-                            <span class="db-aktion-erledigt">✓ Erinnerung</span>
-                        <?php elseif ($tage > 0): ?>
-                            <button type="button" class="db-aktion-btn db-aktion-orange" data-auftrag-id="<?= $f['id'] ?>" data-aktion="erinnerung">→ Erinnerung senden</button>
-                        <?php endif; ?>
-                    <?php elseif ($tage >= 30): ?>
-                        <button type="button" class="db-aktion-btn db-aktion-rot" data-auftrag-id="<?= $f['id'] ?>" data-aktion="stornierung">⚠ Stornieren?</button>
-                    <?php elseif ($tage >= 14 && $f['erinnerung_gesendet'] > 0): ?>
-                        <span class="db-aktion-erledigt">✓ Mail gesendet</span>
-                    <?php elseif ($tage >= 14): ?>
-                        <button type="button" class="db-aktion-btn db-aktion-orange" data-auftrag-id="<?= $f['id'] ?>" data-aktion="erinnerung">→ Erinnerung senden</button>
-                    <?php endif; ?>
-                </td>
-            </tr>
-            <?php endforeach; ?>
-            <?php if (empty($forderungenRows)): ?>
-            <tr><td colspan="5" style="text-align:center;color:#16a34a;padding:20px">✓ Alle Rechnungen beglichen</td></tr>
-            <?php endif; ?>
+                <?php foreach ($forderungenRows as $f):
+                    // Alter_tage = echtes Bestellalter — dieselbe Kennzahl, die auch
+                    // cron/mahnwesen.php für die 14-/30-Tage-Schwellen verwendet (Erinnerung/
+                    // Storno hängen dort NICHT an r.faellig_am, sondern rein am Bestelldatum).
+                    // Ampelfarbe richtet sich deshalb nach denselben Schwellen, damit die
+                    // Dashboard-Anzeige vorwegnimmt, was der Cronjob als Nächstes tun wird.
+                    $tage = (int)$f['alter_tage'];
+                    // Rechnung: Mahnwesen rechnet ab Fälligkeit (MahnwesenService) — Tage = Tage nach
+                    // Fälligkeit, Ampel nach Mahnstufe statt nach Bestellalter
+                    $istRechnung = $f['zahlungsart'] === 'rechnung';
+                    if ($istRechnung) $tage = (int)$f['tage_ueberfaellig'];
+                    if ($istRechnung) {
+                        $stufe = (int)$f['mahnstufe'];
+                        [$agingFarbe, $agingPct] = $stufe >= 2 ? ['#dc2626', 100] : ($stufe === 1 ? ['#f59e0b', 66]
+                            : ($f['erinnerung_gesendet'] > 0 ? ['#fb923c', 33] : ($tage > 0 ? ['#fb923c', 20] : ['#86efac', 10])));
+                    } elseif ($tage >= 30) {
+                        $agingFarbe = '#dc2626';
+                        $agingPct = min(100, 33 + $tage);
+                    } elseif ($tage >= 14) {
+                        $agingFarbe = '#f59e0b';
+                        $agingPct = 50;
+                    } elseif ($tage >= 7) {
+                        $agingFarbe = '#fb923c';
+                        $agingPct = 25;
+                    } else {
+                        $agingFarbe = '#86efac';
+                        $agingPct = 10;
+                    }
+                    $offen = (float)$f['bruttobetrag'] + (float)$f['mahngebuehren'] - (float)$f['bezahlt'];
+                ?>
+                    <tr>
+                        <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                            <?= htmlspecialchars(kundenName($f['kunden_snapshot'], 'Unbekannt')) ?>
+                        </td>
+                        <td style="text-align:right;font-weight:600"><?= eur($offen) ?></td>
+                        <td style="text-align:center;font-weight:700;color:<?= $istRechnung ? $agingFarbe : ($tage >= 30 ? '#dc2626' : ($tage >= 14 ? '#f59e0b' : '#64748b')) ?>"
+                            <?= $istRechnung ? 'title="Tage nach Fälligkeit der Rechnung"' : '' ?>>
+                            <?= $istRechnung && $tage <= 0 ? '–' : $tage ?>
+                        </td>
+                        <td>
+                            <span class="db-aging-track">
+                                <span class="db-aging-fill" style="width:<?= min(100, $agingPct) ?>%;background:<?= $agingFarbe ?>"></span>
+                            </span>
+                        </td>
+                        <td>
+                            <?php if ($istRechnung): ?>
+                                <?php if ($f['mahnung_vorschlag'] > 0): ?>
+                                    <a href="<?= BASE_PATH ?>/auftraege/mahnwesen.php" class="db-aktion-btn db-aktion-orange" style="text-decoration:none">→ Mahnung freigeben</a>
+                                <?php elseif ($f['mahnstufe']): ?>
+                                    <span class="db-aktion-erledigt">✓ <?= (int)$f['mahnstufe'] ?>. Mahnung</span>
+                                <?php elseif ($f['erinnerung_gesendet'] > 0): ?>
+                                    <span class="db-aktion-erledigt">✓ Erinnerung</span>
+                                <?php elseif ($tage > 0): ?>
+                                    <button type="button" class="db-aktion-btn db-aktion-orange" data-auftrag-id="<?= $f['id'] ?>" data-aktion="erinnerung">→ Erinnerung senden</button>
+                                <?php endif; ?>
+                            <?php elseif ($tage >= 30): ?>
+                                <button type="button" class="db-aktion-btn db-aktion-rot" data-auftrag-id="<?= $f['id'] ?>" data-aktion="stornierung">⚠ Stornieren?</button>
+                            <?php elseif ($tage >= 14 && $f['erinnerung_gesendet'] > 0): ?>
+                                <span class="db-aktion-erledigt">✓ Mail gesendet</span>
+                            <?php elseif ($tage >= 14): ?>
+                                <button type="button" class="db-aktion-btn db-aktion-orange" data-auftrag-id="<?= $f['id'] ?>" data-aktion="erinnerung">→ Erinnerung senden</button>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                <?php if (empty($forderungenRows)): ?>
+                    <tr>
+                        <td colspan="5" style="text-align:center;color:#16a34a;padding:20px">✓ Alle Rechnungen beglichen</td>
+                    </tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </div>
@@ -874,17 +1129,17 @@ if (Auth::kann('artikel.anzeigen')) {
     <?php foreach ($logEintraege as $log):
         $aktion = $log['aktion'] ?? '';
         $farbe  = str_contains($aktion, 'loeschen') ? '#f87171'
-                : (str_contains($aktion, 'anlegen')  ? '#4ade80' : '#60a5fa');
+            : (str_contains($aktion, 'anlegen')  ? '#4ade80' : '#60a5fa');
     ?>
-    <span>
-        <span style="color:<?= $farbe ?>">●</span>
-        <span style="color:#64748b"><?= date('H:i', strtotime($log['erstellt_am'])) ?></span>
-        <span style="color:#a0aec0"><?= htmlspecialchars($aktion) ?></span>
-        <span style="color:#64748b">(<?= htmlspecialchars($log['benutzer'] ?? '—') ?>)</span>
-    </span>
+        <span>
+            <span style="color:<?= $farbe ?>">●</span>
+            <span style="color:#64748b"><?= date('H:i', strtotime($log['erstellt_am'])) ?></span>
+            <span style="color:#a0aec0"><?= htmlspecialchars($aktion) ?></span>
+            <span style="color:#64748b">(<?= htmlspecialchars($log['benutzer'] ?? '—') ?>)</span>
+        </span>
     <?php endforeach; ?>
     <?php if (empty($logEintraege)): ?>
-    <span style="color:#4a5568">Keine Aktivitäten</span>
+        <span style="color:#4a5568">Keine Aktivitäten</span>
     <?php endif; ?>
 </div>
 

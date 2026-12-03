@@ -17,6 +17,12 @@ $belegFilterLabels = [
     'rechnung_offen'   => 'Offene Rechnungen — verrechnet, noch nicht bezahlt',
 ];
 $belegFilter = isset($belegFilterLabels[$_GET['belege'] ?? '']) ? $_GET['belege'] : '';
+// Alters-Filter aus den Dashboard-Chips "14+ Tage" / "30+ Tage" (gleiche Grenzen wie dort)
+$alterFilterLabels = [
+    '14bis29' => '14 bis 29 Tage alt',
+    'ab30'    => '30 Tage und älter',
+];
+$alterFilter = isset($alterFilterLabels[$_GET['alter'] ?? '']) ? $_GET['alter'] : '';
 
 // ── Zeitraum-Filter (Presets analog auftraege/statistik.php, plus Quartal/6-Monate/
 //    Jahr-Monat-Auswahl -- wichtig geworden, seit der JTL-Archiv-Import Aufträge
@@ -73,7 +79,7 @@ if (in_array($filterLieferung, ['strecke_bereit', 'strecke_bestellt'], true)) {
     $dsService = new DropshippingService();
     $nurIds = $filterLieferung === 'strecke_bereit' ? $dsService->streckeBereitIds() : $dsService->streckeBestelltIds();
 }
-$auftraege = $service->getAll($filterZahlung, $nurIds === null ? $filterLieferung : '', $filterKanal, $suche, $mitAbgeschlossenen, $von, $bis, $belegFilter, $nurIds);
+$auftraege = $service->getAll($filterZahlung, $nurIds === null ? $filterLieferung : '', $filterKanal, $suche, $mitAbgeschlossenen, $von, $bis, $belegFilter, $nurIds, $alterFilter);
 // JTL-Archiv hat keine Belege im ERP -> nicht abfragen (bei "Alle Zeiträume" ~39.000 Aufträge)
 $belege    = $service->getBelegeFuerAuftraege(array_column(array_filter($auftraege, fn($a) => $a['kanal'] !== 'jtl_archiv'), 'id'));
 
@@ -148,6 +154,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
         onkeydown="if(event.key==='Enter') applyFilter()">
     <select class="erp-select" style="font-size:13px" id="filter-zahlung">
         <option value="">Alle Zahlung</option>
+        <option value="offen"        <?= $filterZahlung === 'offen'        ? 'selected' : '' ?>>Offen (ausstehend + teilbezahlt)</option>
         <option value="ausstehend"   <?= $filterZahlung === 'ausstehend'   ? 'selected' : '' ?>>Ausstehend</option>
         <option value="teilbezahlt"  <?= $filterZahlung === 'teilbezahlt'  ? 'selected' : '' ?>>Teilbezahlt</option>
         <option value="bezahlt"      <?= $filterZahlung === 'bezahlt'      ? 'selected' : '' ?>>Bezahlt</option>
@@ -258,6 +265,12 @@ require_once __DIR__ . '/../includes/shell_top.php';
 <div class="card" style="margin-bottom:10px;padding:8px 14px;background:#eff6ff;border-left:3px solid #2563eb">
     Gefiltert: <strong><?= htmlspecialchars($belegFilterLabels[$belegFilter]) ?></strong>
     · <a href="<?= BASE_PATH ?>/auftraege/liste.php">✕ Filter entfernen</a>
+</div>
+<?php endif; ?>
+<?php if ($alterFilter): ?>
+<div class="card" style="margin-bottom:10px;padding:8px 14px;background:#eff6ff;border-left:3px solid #2563eb">
+    Nur Aufträge <strong><?= htmlspecialchars($alterFilterLabels[$alterFilter]) ?></strong> (ab Bestelldatum)
+    · <a href="<?= BASE_PATH ?>/auftraege/liste.php<?= $filterZahlung !== '' ? '?zahlung=' . urlencode($filterZahlung) : '' ?>">✕ Filter entfernen</a>
 </div>
 <?php endif; ?>
 
