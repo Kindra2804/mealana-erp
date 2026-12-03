@@ -33,9 +33,9 @@ $where = implode(' AND ', $whereParts);
 $stmt = $db->prepare("
     SELECT
         a.id,
-        COALESCE(vater.name, a.name) AS name,
-        CASE WHEN a.vaterartikel_id IS NOT NULL THEN a.name END AS variante_name,
-        COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer
+        a.name,                       -- Varianten tragen den vollen Namen („Merino Soft 04 Rost“)
+        NULL AS variante_name,
+        a.artikelnummer               -- die gesuchte Farbe (GS-1101-04), nicht der Vater (#32 Auffälligkeiten)
     FROM artikel a
     LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
     WHERE (a.ist_vater = 0 OR a.ist_vater IS NULL)
