@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITEL}}</title>
+<meta name="description" content="{{BESCHREIBUNG}}">
+{{ROBOTS}}
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="{{SEITE}}">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    {{SEITENLEISTE}}
+  </aside>
+  <main class="inhalt" id="inhalt">
+    {{INHALT}}
+  </main>
+  <aside class="rechts">
+    {{RECHTS}}
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

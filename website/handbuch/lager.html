@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lager &amp; Wareneingang – NAHTLOS Handbuch</title>
+<meta name="description" content="Bestand, Chargen, Wareneingang, Umlagern">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="lager">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html" class=aktiv>📦 Lager &amp; Wareneingang</a>
+<ul class="abschnitt-liste"><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Lager &amp; Wareneingang</div><h1 id="lager">Lager</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Lager</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>NAHTLOS weiß jederzeit, wie viel von jedem Artikel in welchem Lager liegt – bei Garn sogar je Charge (Färbepartie). Jeder Verkauf, jeder Wareneingang und jede Korrektur wird gebucht und protokolliert. Sie sehen also nicht nur den Bestand, sondern auch, wie er zustande kam.</p>
+<h2 id="lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</h2>
+<ul>
+<li><strong>Lager</strong> sind Orte, an denen Ware liegt, z. B. <em>Ladengeschäft</em>, <em>Zentrallager</em>, <em>Messestand</em>. Die Kasse verkauft aus dem Lager, das ihr zugeordnet ist. Online-Bestellungen werden aus allen eigenen Lagern bedient (außer Messe).</li>
+<li><strong>Bestand</strong> ist, was physisch da ist. <strong>Reserviert</strong> ist, was schon verkauft, aber noch nicht verschickt ist. <strong>Verfügbar</strong> ist der Rest – das sieht auch der Online-Shop.</li>
+<li><strong>Charge</strong> ist die Färbepartie eines Garns (steht auf der Banderole, z. B. „C8729“). Knäuel derselben Farbe aus verschiedenen Chargen können sich leicht unterscheiden. Darum führt NAHTLOS den Bestand je Charge, und an Kasse und Packplatz wählen Sie die Charge aus.</li>
+</ul>
+<h2 id="bestandsuebersicht">Bestandsübersicht</h2>
+<p>Klicken Sie im Hauptmenü auf <strong>Lager</strong>. Die Übersicht listet alle Artikel mit Bestand, je Lager und Charge. Die fett gedruckte Zeile ist der Vater-Artikel mit der Summe aller Farben.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_uebersicht.png" alt="Lagerübersicht: Bestand je Farbe, Lager und Charge" width="1440" height="900" loading="lazy"></button><figcaption>Lagerübersicht: Bestand je Farbe, Lager und Charge</figcaption></figure>
+<div class="admonition tipp">
+<p class="admonition-title">Einen Artikel schnell nachschauen</p>
+<p>Für einen einzelnen Artikel ist der Reiter <strong>Lager</strong> am Artikel übersichtlicher (siehe unten). Oder Sie nutzen links die <strong>Chargen-Suche</strong>.</p>
+</div>
+<h2 id="bestand-eines-artikels">Bestand eines Artikels</h2>
+<p>Öffnen Sie einen Artikel (bei Garn: die einzelne Farbe) und klicken Sie auf den Reiter <strong>Lager</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_artikel.png" alt="Reiter Lager: Lagerplatz, Bestand je Lager mit aufgeklappten Chargen" width="1440" height="900" loading="lazy"></button><figcaption>Reiter Lager: Lagerplatz, Bestand je Lager mit aufgeklappten Chargen</figcaption></figure>
+<ul>
+<li><strong>Lagerplatz</strong> – Stammplatz (das Verkaufsfach) und Nachfüllplatz (wo der Vorrat liegt).</li>
+<li><strong>Lagerbestand</strong> – je Lager die Gesamtmenge. Mit <kbd class="knopf">▲ Chargen</kbd> klappen Sie die Chargen auf.</li>
+<li>Oben rechts drei Knöpfe:<ul>
+<li><kbd class="knopf">Umlagerung →</kbd> – Ware von einem Lager ins andere bringen, z. B. vom Zentrallager in den Laden.</li>
+<li><kbd class="knopf">± Bestand korrigieren</kbd> – den Bestand richtigstellen (siehe nächster Abschnitt).</li>
+<li><kbd class="knopf">+ Wareneingang buchen</kbd> – Ware ohne Bestellung einbuchen.</li>
+</ul>
+</li>
+<li>Ganz unten: <strong>Letzte Lagerbewegungen</strong> – jede Buchung mit Datum, Art, Menge, vorher → nachher, Charge, Lager, Beleg und Person. Über das Auswahlfeld „Charge“ sehen Sie die ganze Geschichte einer einzelnen Charge.</li>
+</ul>
+<h2 id="bestand-korrigieren">Bestand korrigieren</h2>
+<p>Ein Knäuel ist kaputt, etwas wurde falsch eingebucht oder ist nicht auffindbar? Dann korrigieren Sie den Bestand – ohne eine ganze Inventur.</p>
+<ol>
+<li>Artikel öffnen → Reiter <strong>Lager</strong> → <kbd class="knopf">± Bestand korrigieren</kbd>.</li>
+<li><strong>Lager</strong> und – falls vorhanden – <strong>Charge</strong> wählen. Daneben steht der bisherige Bestand.</li>
+<li>Den <strong>neuen Bestand</strong> eintragen (also die Menge, die wirklich da ist – nicht die Differenz).</li>
+<li>Einen <strong>Grund</strong> wählen: Fehlbuchung, Schwund / nicht auffindbar, Bruch / beschädigt, Eigenverbrauch / Muster, Gefunden / Mehrbestand oder Sonstiges.</li>
+<li>Optional eine Notiz. Dann <kbd class="knopf">Korrektur buchen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_korrigieren.png" alt="Bestand korrigieren" width="1440" height="900" loading="lazy"></button><figcaption>Bestand korrigieren</figcaption></figure>
+<p>Die Korrektur steht danach in den Lagerbewegungen, mit Grund und Ihrem Namen. Der Online-Shop bekommt den neuen Bestand automatisch.</p>
+<div class="admonition info">
+<p class="admonition-title">Wer darf korrigieren?</p>
+<p>Nur wer das Recht hat, eine Inventur anzulegen. Fehlt Ihnen der Knopf, fragen Sie Ihre Vorgesetzte bzw. Ihren Vorgesetzten.</p>
+</div>
+<h2 id="ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</h2>
+<p>Für Ware, die ohne Bestellung kommt (Geschenk, Rücksendung vom Lieferanten, Muster): links <strong>Wareneingang</strong>.</p>
+<ol>
+<li>Artikel suchen – Barcode scannen, Nummer oder Name eintippen, <kbd class="knopf">Suchen</kbd>.</li>
+<li><strong>Lager</strong> und <strong>Menge</strong> eintragen.</li>
+<li>Optional: Lieferant, Einkaufspreis, <strong>Charge</strong> (bei Garn mit Chargenpflicht Pflicht), Lieferscheinnummer, Notiz.</li>
+<li><kbd class="knopf">Wareneingang buchen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_wareneingang.png" alt="Wareneingang ohne Bestellung" width="1440" height="900" loading="lazy"></button><figcaption>Wareneingang ohne Bestellung</figcaption></figure>
+<div class="admonition tipp">
+<p class="admonition-title">Ware zu einer Bestellung?</p>
+<p>Kommt die Lieferung zu einer Bestellung, buchen Sie sie über <strong>Einkauf → Wareneingang</strong> ein. Dann wird die Bestellung gleich mit abgehakt (siehe <a href="einkauf.html#ware-einbuchen">Einkauf</a>).</p>
+</div>
+<h2 id="charge-nachtragen-und-suchen">Charge nachtragen und suchen</h2>
+<ul>
+<li><strong>Chargen-Nachtrag</strong>: Wurde Ware ohne Charge eingebucht („unbekannt“ oder „nachzutragen“), steht sie hier. Tragen Sie die Charge nach, sobald Sie sie wissen.</li>
+<li><strong>Chargen-Suche</strong>: Artikel eintippen und aus der Liste wählen. Sie sehen alle Bewegungen dieses Artikels, auf Wunsch nur für eine Charge – z. B. wenn eine Kundin fragt, ob Sie noch Knäuel aus ihrer Partie haben.</li>
+</ul>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_chargen.png" alt="Chargen-Suche: alle Bewegungen eines Artikels" width="1440" height="900" loading="lazy"></button><figcaption>Chargen-Suche: alle Bewegungen eines Artikels</figcaption></figure>
+<h2 id="lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</h2>
+<p><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Lagerplätze &amp; Profi-Inventur</a></p>
+<p>Mit Lagerplätzen wissen auch Aushilfen, wo ein Artikel liegt. Der Platz steht auf der Pickliste und am Packplatz, die Liste ist nach Laufweg sortiert.</p>
+<ol>
+<li>Links <strong>Lagerplätze</strong> → <kbd class="knopf">+ Regal mit Fächern</kbd>.</li>
+<li>Lager wählen, Regal-Nummer eintragen (optional einen Bereich wie „K“ für Keller) und die Fächer von–bis.</li>
+<li><kbd class="knopf">Anlegen</kbd>. Die Fächer heißen dann z. B. <code>R3-F12</code> (Regal 3, Fach 12).</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_lagerplaetze.png" alt="Ein ganzes Regal auf einmal anlegen" width="1440" height="900" loading="lazy"></button><figcaption>Ein ganzes Regal auf einmal anlegen</figcaption></figure>
+<p>Artikel zuordnen:</p>
+<ul>
+<li>einzeln: Artikel → Reiter <strong>Lager</strong> → Stammplatz und Nachfüllplatz wählen → <kbd class="knopf">Speichern</kbd>. Beim Vater geht das für alle Farben auf einmal.</li>
+<li>viele: Artikelliste → anhaken → Aktion „Lagerplatz zuweisen“.</li>
+</ul>
+<p>Mit <kbd class="knopf">🏷 Etiketten drucken</kbd> drucken Sie Fach-Etiketten mit QR-Code (A4-Bogen, 3 × 8 Stück). Der QR-Code öffnet die Zählung dieses Fachs bei der Inventur.</p>
+<div class="admonition info">
+<p class="admonition-title">Bestand je Lager, nicht je Fach</p>
+<p>Der Lagerplatz zeigt nur, <em>wo</em> etwas liegt. Gezählt wird der Bestand weiterhin je Lager. Beim Verkaufen müssen Sie also nie ein Fach angeben.</p>
+</div>
+<h2 id="lagerwert">Lagerwert</h2>
+<p>Unter <strong>Lager → Lagerwert</strong> sehen Sie, was Ihr Lager zu Einkaufspreisen (netto) wert ist – gesamt, je Lager und bei Händlern. Am Monatsende sowie beim Start und Abschluss jeder Inventur wird der Wert festgehalten. Zu jedem Stichtag gibt es eine CSV-Datei für die Steuerberatung.</p>
+<p>Artikel ohne Einkaufspreis zählen mit 0 €. Die Kachel „Artikel ohne EK“ führt direkt zur Liste zum Nachpflegen.</p>
+<p>Diese Seite sieht nur, wer Buchhaltungsdaten sehen darf.</p>
+<h2 id="weitere-seiten-unter-lager">Weitere Seiten unter Lager</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Wofür</th>
+<th>Mehr dazu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Picklisten</td>
+<td>Sammelliste zum Zusammensuchen der Online-Bestellungen</td>
+<td><a href="packplatz.html#picklisten-ware-zusammensuchen">Packplatz</a></td>
+</tr>
+<tr>
+<td>Lagerverwaltung</td>
+<td>Lager anlegen und benennen (meist nur bei der Einrichtung)</td>
+<td><a href="einstellungen.html">Einstellungen</a></td>
+</tr>
+<tr>
+<td>Inventur</td>
+<td>Bestände zählen</td>
+<td><a href="inventur.html">Inventur</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Warum ist der Online-Shop-Bestand kleiner als die Ware im Laden?</strong>
+Der Shop zeigt nur, was verfügbar ist: Bestand minus reserviert, ohne Messe-Lager.</p>
+<p><strong>Ich habe Ware im falschen Lager eingebucht.</strong>
+Artikel → Reiter Lager → <kbd class="knopf">Umlagerung →</kbd> ins richtige Lager.</p>
+<p><strong>Ich weiß die Charge nicht.</strong>
+Buchen Sie mit „unbekannt“ ein und tragen Sie die Charge später unter <strong>Chargen-Nachtrag</strong> nach.</p>
+<p><strong>Woher weiß ich, warum der Bestand so ist?</strong>
+Reiter Lager → <strong>Letzte Lagerbewegungen</strong>. Jede Buchung steht dort mit Beleg und Person.</p><nav class="blaettern"><a class="zurueck" href="preise.html"><small>Zurück</small>🏷️ Preise &amp; Aktionen</a><a class="weiter" href="packplatz.html"><small>Weiter</small>📮 Packplatz &amp; Versand</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

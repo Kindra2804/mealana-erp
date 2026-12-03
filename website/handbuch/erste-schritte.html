@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erste Schritte – NAHTLOS Handbuch</title>
+<meta name="description" content="Anmelden, Aufbau der Oberfläche, wichtige Begriffe">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="erste-schritte">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html" class=aktiv>👋 Erste Schritte</a>
+<ul class="abschnitt-liste"><li><a href="#anmelden">Anmelden</a></li><li><a href="#die-oberflaeche-auf-einen-blick">Die Oberfläche auf einen Blick</a></li><li><a href="#die-startseite-dashboard">Die Startseite (Dashboard)</a></li><li><a href="#ihr-profil-und-passwort">Ihr Profil und Passwort</a></li><li><a href="#die-wichtigsten-ablaeufe">Die wichtigsten Abläufe</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Erste Schritte</div><h1 id="erste-schritte">Erste Schritte</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 alle Rollen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>NAHTLOS läuft im Browser. Sie brauchen nichts zu installieren: Adresse öffnen, anmelden, loslegen. Dieses Kapitel zeigt, wie die Oberfläche aufgebaut ist und wo Sie was finden. Lesen Sie es einmal ganz durch, bevor Sie mit einem anderen Kapitel weitermachen.</p>
+<h2 id="anmelden">Anmelden</h2>
+<ol>
+<li>Öffnen Sie im Browser die Adresse von NAHTLOS. Meist ist sie als Lesezeichen gespeichert – fragen Sie sonst die Person, die NAHTLOS bei Ihnen betreut.</li>
+<li>Geben Sie Ihren <strong>Benutzernamen</strong> und Ihr <strong>Passwort</strong> ein.</li>
+<li>Klicken Sie auf <kbd class="knopf">Anmelden</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/start_login.png" alt="Die Anmeldeseite (hier in der Demo mit Hinweis)" width="1440" height="900" loading="lazy"></button><figcaption>Die Anmeldeseite (hier in der Demo mit Hinweis)</figcaption></figure>
+<p>Haben Sie das Passwort vergessen, klicken Sie auf <strong>Passwort vergessen?</strong>. Sie bekommen dann eine E-Mail mit einem Link, über den Sie ein neues Passwort setzen. Der Link gilt 24 Stunden.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Geteilter Computer?</p>
+<p>Lassen Sie den Browser das Passwort nur auf Ihrem eigenen Gerät speichern. Melden Sie sich an einem gemeinsamen Computer am Ende immer ab (oben rechts <kbd class="knopf">Abmelden</kbd>).</p>
+</div>
+<h2 id="die-oberflaeche-auf-einen-blick">Die Oberfläche auf einen Blick</h2>
+<p>Jede Seite ist gleich aufgebaut. Wenn Sie das einmal kennen, finden Sie sich überall zurecht.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/start_oberflaeche.png" alt="Die Artikelliste als Beispiel für den Aufbau jeder Seite" width="1440" height="900" loading="lazy"></button><figcaption>Die Artikelliste als Beispiel für den Aufbau jeder Seite</figcaption></figure>
+<ol>
+<li><strong>Startseite</strong> – das Logo bzw. das Häuschen bringt Sie zur Übersicht (Dashboard).</li>
+<li><strong>Hauptmenü</strong> – die großen Bereiche: Artikel, Kunden, Verkauf, Lager, Versand, Retouren, Einkauf, Partner, Buchhaltung. Der Bereich, in dem Sie gerade sind, ist hervorgehoben.</li>
+<li><strong>Handbuch, Einstellungen, weitere Funktionen</strong> – 📖 öffnet die Kurzanleitung im Programm, ⚙ die Einstellungen, <strong>···</strong> weitere Werkzeuge (z. B. Einrichtung, Updates). Ganz rechts stehen Ihr Name und <kbd class="knopf">Abmelden</kbd>.</li>
+<li><strong>Aktionsleiste</strong> – die Knöpfe für die aktuelle Seite, z. B. <kbd class="knopf">+ Neu</kbd>, <kbd class="knopf">Speichern</kbd> oder Export. Rechts davon oft das Auswahlfeld für Massenaktionen.</li>
+<li><strong>Seitenleiste</strong> – die Unterpunkte des Bereichs. Gruppen mit ▸ klappen Sie mit einem Klick auf.</li>
+<li><strong>Kategorien</strong> – nur bei den Artikeln: Ein Klick auf eine Kategorie zeigt nur deren Artikel. Die farbigen Kästchen (1, 2, 3) zeigen, in welchen Online-Shops die Kategorie vorkommt.</li>
+<li><strong>Suche und Filter</strong> – grenzen die Liste ein.</li>
+<li><strong>Liste</strong> – ein Klick auf eine unterstrichene Nummer öffnet den Datensatz. Ein Klick auf eine Spaltenüberschrift sortiert.</li>
+</ol>
+<h3 id="rueckmeldungen-des-programms">Rückmeldungen des Programms</h3>
+<p>Nach jedem Speichern meldet NAHTLOS kurz, ob es geklappt hat:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Anzeige</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grüner Balken</td>
+<td>Gespeichert. Er verschwindet nach ein paar Sekunden von selbst.</td>
+</tr>
+<tr>
+<td>Roter Balken</td>
+<td>Etwas fehlt oder ist falsch. Lesen Sie den Text – er sagt, was zu tun ist. Ihre Eingaben bleiben erhalten.</td>
+</tr>
+<tr>
+<td>Blaues „!“</td>
+<td>Ein Hinweis. Es wurde trotzdem gespeichert.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tastatur">Tastatur</h3>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd class="knopf">Tab</kbd></td>
+<td>ins nächste Feld</td>
+</tr>
+<tr>
+<td><kbd class="knopf">Umschalt</kbd> + <kbd class="knopf">Tab</kbd></td>
+<td>ins vorige Feld</td>
+</tr>
+<tr>
+<td><kbd class="knopf">Enter</kbd></td>
+<td>Suche starten bzw. Formular absenden</td>
+</tr>
+<tr>
+<td><kbd class="knopf">Esc</kbd></td>
+<td>ein geöffnetes Fenster schließen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="die-startseite-dashboard">Die Startseite (Dashboard)</h2>
+<p>Nach dem Anmelden sehen Sie die Übersicht. Sie zeigt auf einen Blick, was heute los ist:</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/start_dashboard.png" alt="Das Dashboard mit Aufträgen, Umsatz, offenen Rechnungen und Listen" width="1440" height="900" loading="lazy"></button><figcaption>Das Dashboard mit Aufträgen, Umsatz, offenen Rechnungen und Listen</figcaption></figure>
+<ul>
+<li><strong>Aufträge</strong> – wie viele noch offen sind und wie viele heute dazugekommen sind.</li>
+<li><strong>Umsatz heute / dieser Monat</strong> – aufgeteilt nach Ladenkasse und Online-Shops, mit Vergleich zu gestern bzw. zum Vormonat.</li>
+<li><strong>Kunden-Rechnungen</strong> – offene Beträge, überfällige Rechnungen und Mahnungen, die auf Ihre Freigabe warten.</li>
+<li><strong>Lieferanten-Rechnungen</strong> – was Sie selbst noch bezahlen müssen.</li>
+<li><strong>Vier farbige Kacheln</strong> – Auftragsbestand (bestellt, noch nicht geliefert), geliefert aber noch nicht verrechnet (sollte immer 0 sein), offene Rechnungen und offene Retouren.</li>
+<li>Darunter Listen der <strong>offenen Aufträge</strong> und <strong>offenen Kundenrechnungen</strong> mit dem Alter in Tagen.</li>
+</ul>
+<p>Fast alles ist anklickbar und führt direkt zur passenden, schon gefilterten Liste.</p>
+<div class="admonition info">
+<p class="admonition-title">Nicht jeder sieht alles</p>
+<p>Was Sie sehen, hängt von Ihrer Rolle ab. Eine Aushilfe an der Kasse sieht z. B. keine Buchhaltung. Fehlt Ihnen ein Bereich, fragen Sie die Person, die die Benutzer verwaltet (siehe <a href="einstellungen.html#benutzer-und-rollen">Einstellungen</a>).</p>
+</div>
+<h2 id="ihr-profil-und-passwort">Ihr Profil und Passwort</h2>
+<p>Klicken Sie oben rechts auf Ihren Namen. Im Profil können Sie:</p>
+<ul>
+<li>Ihren Namen und Ihre E-Mail-Adresse ändern. Der <strong>Formularname</strong> steht auf Belegen und im Programm.</li>
+<li>Ihr <strong>Passwort ändern</strong>: aktuelles Passwort, dann zweimal das neue (mindestens 8 Zeichen).</li>
+<li>als Manager (<span class="chip chip-rolle">👤 Manager und höher</span>) eine <strong>Manager-PIN</strong> setzen (4–6 Ziffern). Damit geben Sie an der Kasse oder am Packplatz Auszahlungen frei, die andere nicht allein dürfen.</li>
+</ul>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/start_profil.png" alt="Mein Profil: Stammdaten, Passwort und Manager-PIN" width="1440" height="900" loading="lazy"></button><figcaption>Mein Profil: Stammdaten, Passwort und Manager-PIN</figcaption></figure>
+<h2 id="die-wichtigsten-ablaeufe">Die wichtigsten Abläufe</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Sie möchten …</th>
+<th>Hier steht es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>im Geschäft verkaufen</td>
+<td><a href="kasse.html">Kasse</a></td>
+</tr>
+<tr>
+<td>eine Online-Bestellung bearbeiten oder einen Auftrag anlegen</td>
+<td><a href="auftraege.html">Aufträge &amp; Rechnungen</a></td>
+</tr>
+<tr>
+<td>Pakete packen und versenden</td>
+<td><a href="packplatz.html">Packplatz &amp; Versand</a></td>
+</tr>
+<tr>
+<td>einen neuen Artikel anlegen</td>
+<td><a href="artikel.html">Artikel</a></td>
+</tr>
+<tr>
+<td>Preise ändern oder eine Aktion starten</td>
+<td><a href="preise.html">Preise &amp; Aktionen</a></td>
+</tr>
+<tr>
+<td>Ware beim Lieferanten bestellen und einbuchen</td>
+<td><a href="einkauf.html">Einkauf</a></td>
+</tr>
+<tr>
+<td>auf einer Messe verkaufen</td>
+<td><a href="messe.html">Messe</a></td>
+</tr>
+<tr>
+<td>Bestände zählen</td>
+<td><a href="inventur.html">Inventur</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Ich wurde plötzlich abgemeldet.</strong>
+Nach einer längeren Pause kann die Anmeldung ablaufen. Melden Sie sich einfach neu an. Nicht gespeicherte Eingaben sind dann leider weg – speichern Sie lieber zwischendurch.</p>
+<p><strong>Eine Seite sagt „Kein Zugriff“.</strong>
+Ihre Rolle hat für diesen Bereich kein Recht. Das ist kein Fehler. Fragen Sie bei Bedarf nach.</p>
+<p><strong>Kann ich NAHTLOS auf dem Tablet oder Handy benutzen?</strong>
+Ja, im Browser. Für Kasse und Packplatz gibt es eigene, große Oberflächen für Touch-Bildschirme.</p>
+<p><strong>Wo sehe ich, welche Version ich habe?</strong>
+Unten in der Statuszeile steht die Versionsnummer. Neue Versionen spielt die Person ein, die NAHTLOS bei Ihnen betreut (··· → Updates).</p><nav class="blaettern"><a class="zurueck" href="index.html"><small>Zurück</small>🏠 Übersicht</a><a class="weiter" href="module.html"><small>Weiter</small>🔑 Module &amp; Rollen</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#anmelden">Anmelden</a></li><li><a href="#die-oberflaeche-auf-einen-blick">Die Oberfläche auf einen Blick</a></li><li><a href="#die-startseite-dashboard">Die Startseite (Dashboard)</a></li><li><a href="#ihr-profil-und-passwort">Ihr Profil und Passwort</a></li><li><a href="#die-wichtigsten-ablaeufe">Die wichtigsten Abläufe</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

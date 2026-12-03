@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse – NAHTLOS Handbuch</title>
+<meta name="description" content="Verkaufen, bezahlen, Belege, Abholung, Rückgabe und Tagesabschluss">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="kasse">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html" class=aktiv>🛒 Kasse</a>
+<ul class="abschnitt-liste"><li><a href="#die-kasse-oeffnen">Die Kasse öffnen</a></li><li><a href="#der-kassenbildschirm-auf-einen-blick">Der Kassenbildschirm auf einen Blick</a></li><li><a href="#ein-ganz-normaler-verkauf">Ein ganz normaler Verkauf</a></li><li><a href="#artikel-finden">Artikel finden</a></li><li><a href="#menge-preis-und-rabatt-aendern">Menge, Preis und Rabatt ändern</a></li><li><a href="#freier-artikel-ware-ohne-artikelnummer">Freier Artikel (Ware ohne Artikelnummer)</a></li><li><a href="#bezahlen">Bezahlen</a></li><li><a href="#beleg-ausgeben">Beleg ausgeben</a></li><li><a href="#kunde-parken-und-mitgeben">Kunde, Parken und Mitgeben</a></li><li><a href="#online-bestellung-abholen">Online-Bestellung abholen</a></li><li><a href="#offene-rechnung-im-geschaeft-bezahlen">Offene Rechnung im Geschäft bezahlen</a></li><li><a href="#rueckgabe-retoure">Rückgabe (Retoure)</a></li><li><a href="#gutscheine-verkaufen-und-abfragen">Gutscheine verkaufen und abfragen</a></li><li><a href="#bon-stornieren">Bon stornieren</a></li><li><a href="#kassenbuch-geld-einlegen-und-entnehmen">Kassenbuch: Geld einlegen und entnehmen</a></li><li><a href="#tagesabschluss-z-bon">Tagesabschluss (Z-Bon)</a></li><li><a href="#wenn-die-signatur-gerade-nicht-funktioniert">Wenn die Signatur gerade nicht funktioniert</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Kasse</div><h1 id="kasse">Kasse</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Kasse</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Kassier</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Mit der Kasse verkaufen Sie im Geschäft: Artikel scannen, bezahlen lassen, Beleg ausgeben. Der Lagerbestand wird dabei automatisch abgebucht.</p>
+<div class="admonition info">
+<p class="admonition-title">Registrierkassenpflicht (RKSV)</p>
+<p>Ist Ihr Betrieb registrierkassenpflichtig und die Kasse dafür angemeldet, wird jeder Bon automatisch nach der österreichischen Registrierkassenpflicht (RKSV) signiert. Sie müssen sich darum nicht kümmern. Ohne Anmeldung arbeitet die Kasse genauso, nur ohne Signatur. Die Anmeldung steht im Kapitel <a href="einstellungen.html#kassen">Einstellungen</a>.</p>
+</div>
+<p>Dieses Kapitel führt Sie vom ersten Verkauf bis zum Tagesabschluss. Wenn Sie nur etwas Bestimmtes suchen, nutzen Sie die Suche oben oder die Liste „Auf dieser Seite“.</p>
+<h2 id="die-kasse-oeffnen">Die Kasse öffnen</h2>
+<ol>
+<li>Klicken Sie im Programm oben auf das Kassen-Symbol oder öffnen Sie die Kassen-Adresse, die Ihnen eingerichtet wurde (meist als Lesezeichen gespeichert).</li>
+<li>Es erscheint die Startseite der Kasse mit großen Kacheln.</li>
+<li>Tippen Sie auf <kbd class="knopf">Kassieren</kbd>, um zu verkaufen.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_start.png" alt="Die Startseite der Kasse: Von hier erreichen Sie Kassieren, Kassenbuch, Kassenstand und das Bon-Journal" width="1440" height="900" loading="lazy"></button><figcaption>Die Startseite der Kasse: Von hier erreichen Sie Kassieren, Kassenbuch, Kassenstand und das Bon-Journal</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Kachel</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kassieren</strong></td>
+<td>Der eigentliche Verkauf (Scannen, Bezahlen, Beleg)</td>
+</tr>
+<tr>
+<td><strong>Mitgeben</strong></td>
+<td>Ware zur Ansicht mitgeben, z. B. zum Farbvergleich zu Hause</td>
+</tr>
+<tr>
+<td><strong>Kassenbuch</strong></td>
+<td>Geld in die Kasse legen oder herausnehmen</td>
+</tr>
+<tr>
+<td><strong>Kassenstand</strong></td>
+<td>Zwischenstand (X-Bon) und Tagesabschluss (Z-Bon)</td>
+</tr>
+<tr>
+<td><strong>Bon-Journal</strong></td>
+<td>Alle Bons eines Tages – nachdrucken oder stornieren</td>
+</tr>
+<tr>
+<td><strong>Einstellungen</strong></td>
+<td>Wie der Beleg ausgegeben wird (80-mm-Drucker, A4, QR-Code)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title">Welche Kasse bin ich?</p>
+<p>Oben links steht, an welcher Kasse Sie arbeiten (z. B. „K1“) und aus welchem Lager verkauft wird. Eine Kasse mit Signatur ist fest an ein Gerät gebunden. Wenn das Programm meldet, dass die Kasse zu einem anderen Gerät gehört, wenden Sie sich an die Person, die NAHTLOS bei Ihnen betreut.</p>
+</div>
+<h2 id="der-kassenbildschirm-auf-einen-blick">Der Kassenbildschirm auf einen Blick</h2>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_bildschirm.png" alt="Der Kassenbildschirm mit drei Artikeln im Warenkorb" width="1440" height="900" loading="lazy"></button><figcaption>Der Kassenbildschirm mit drei Artikeln im Warenkorb</figcaption></figure>
+<ol>
+<li><strong>Kunde</strong> – normalerweise „Laufkunde“. Mit <kbd class="knopf">+ Kunde suchen</kbd> hängen Sie einen Stammkunden an den Bon (dann steht sein Name auf der Rechnung).</li>
+<li><strong>Warenkorb</strong> – alles, was der Kunde kauft, mit Menge, Einzelpreis und Summe.</li>
+<li><strong>Scan-Feld</strong> – hier landet der Barcode-Scanner. Sie können auch eine Artikelnummer eintippen und <kbd class="knopf">Enter</kbd> drücken.</li>
+<li><strong>Lupe</strong> – Artikel nach Namen suchen, wenn er keinen Barcode hat.</li>
+<li><strong>Schnellwahl</strong> – Tasten für Artikel, die Sie oft verkaufen, und gelbe Tasten für freie Beträge (z. B. „Div. Garne“).</li>
+<li><strong>Ziffernblock</strong> – für Mengen, Rabatte und Preise.</li>
+<li><kbd class="knopf">BEZAHLEN ▶</kbd> – schließt den Verkauf ab. Darüber steht der Gesamtbetrag.</li>
+<li><kbd class="knopf">⚙ Menü</kbd> – weitere Funktionen wie Gutscheine, Rechnung bezahlen, Retoure, Kassenbuch.</li>
+</ol>
+<h2 id="ein-ganz-normaler-verkauf">Ein ganz normaler Verkauf</h2>
+<p>So läuft ein Verkauf im Alltag ab:</p>
+<ol>
+<li><strong>Artikel scannen.</strong> Halten Sie den Scanner auf den Barcode. Der Artikel erscheint sofort im Warenkorb, rechts oben sehen Sie Preis und Bestand.</li>
+<li><strong>Weitere Artikel scannen.</strong> Scannen Sie denselben Artikel zweimal, steht er mit Menge 2 im Warenkorb.</li>
+<li>Tippen Sie auf <kbd class="knopf">BEZAHLEN ▶</kbd>.</li>
+<li>Wählen Sie, wie der Kunde zahlt: <kbd class="knopf">💶 Bar</kbd>, <kbd class="knopf">💳 Karte</kbd>, <kbd class="knopf">🎁 Gutschein</kbd> oder <kbd class="knopf">💱 Kombi</kbd>.</li>
+<li>Bei <strong>Bar</strong>: Tippen Sie auf die Scheine, die Sie bekommen haben (z. B. <kbd class="knopf">€ 50</kbd>). Das Rückgeld wird groß angezeigt. Dann <kbd class="knopf">✓ Abschließen</kbd>.</li>
+<li>Geben Sie den Beleg aus: <kbd class="knopf">🖨 80mm Bon drucken</kbd> (Kassenzettel) oder <kbd class="knopf">📄 A4 Rechnung öffnen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_bezahlen.png" alt="Zahlungsart wählen" width="528" height="410" loading="lazy"></button><figcaption>Zahlungsart wählen</figcaption></figure>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_bar.png" alt="Barzahlung: Scheine antippen, das Rückgeld rechnet die Kasse aus" width="548" height="490" loading="lazy"></button><figcaption>Barzahlung: Scheine antippen, das Rückgeld rechnet die Kasse aus</figcaption></figure>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_beleg.png" alt="Der Bon ist gespeichert – jetzt den Beleg ausgeben" width="448" height="345" loading="lazy"></button><figcaption>Der Bon ist gespeichert – jetzt den Beleg ausgeben</figcaption></figure>
+<div class="admonition tipp">
+<p class="admonition-title">Ware und Geld sind sofort gebucht</p>
+<p>Mit dem Abschließen ist alles erledigt: Der Bestand ist abgebucht, der Bon steht im Bon-Journal (und ist signiert, wenn die Kasse für die RKSV angemeldet ist). Sie müssen nichts nachtragen.</p>
+</div>
+<div class="admonition wichtig">
+<p class="admonition-title">Jeder Kunde bekommt einen Beleg</p>
+<p>In Österreich gilt die Belegerteilungspflicht. Darum gibt es keinen Knopf „ohne Beleg“. Will der Kunde kein Papier, können Sie den Beleg als QR-Code anzeigen (siehe <a href="#beleg-per-qr-code">Beleg per QR-Code</a>).</p>
+</div>
+<h2 id="artikel-finden">Artikel finden</h2>
+<h3 id="mit-dem-scanner">Mit dem Scanner</h3>
+<p>Der übliche Weg. Das Scan-Feld ist immer bereit – Sie müssen nicht erst hineinklicken. Hat ein Artikel keinen Barcode, tippen Sie die <strong>Artikelnummer</strong> ins Scan-Feld und drücken <kbd class="knopf">Enter</kbd>.</p>
+<h3 id="nach-namen-suchen">Nach Namen suchen</h3>
+<ol>
+<li>Tippen Sie auf die <strong>Lupe</strong> neben dem Scan-Feld.</li>
+<li>Geben Sie einen Teil des Namens ein, z. B. „merino“.</li>
+<li>Tippen Sie auf den passenden Artikel in der Liste.</li>
+</ol>
+<h3 id="artikel-mit-farben-varianten">Artikel mit Farben (Varianten)</h3>
+<p>Scannen oder suchen Sie einen Artikel, den es in mehreren Farben gibt, fragt die Kasse nach der Farbe. Unter jeder Farbe stehen Preis und Bestand – <strong>rot</strong> heißt: laut Programm keiner mehr da.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_varianten.png" alt="Farbe wählen: Bei jeder Farbe stehen Preis und Bestand" width="628" height="643" loading="lazy"></button><figcaption>Farbe wählen: Bei jeder Farbe stehen Preis und Bestand</figcaption></figure>
+<h3 id="garn-mit-charge-faerbepartie">Garn mit Charge (Färbepartie)</h3>
+<p>Bei Garnen achten wir auf die <strong>Charge</strong>: Wolle aus verschiedenen Färbepartien kann leicht unterschiedlich aussehen. Darum fragt die Kasse bei solchen Artikeln, aus welcher Charge verkauft wird.</p>
+<ol>
+<li>Die Kasse zeigt alle Chargen mit Bestand.</li>
+<li>Stellen Sie mit <kbd class="knopf">−</kbd> und <kbd class="knopf">+</kbd> ein, wie viele Knäuel aus welcher Charge kommen. Unten steht „Benötigt“ und „Gewählt“ – beide Zahlen müssen gleich sein.</li>
+<li>Tippen Sie auf <kbd class="knopf">✓ Bestätigen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_charge.png" alt="Charge wählen: Die Nummer steht auf der Banderole des Knäuels" width="588" height="358" loading="lazy"></button><figcaption>Charge wählen: Die Nummer steht auf der Banderole des Knäuels</figcaption></figure>
+<div class="admonition tipp">
+<p class="admonition-title">Wo steht die Charge?</p>
+<p>Auf der Banderole (dem Papierstreifen um das Knäuel), meist als „Lot“, „Partie“ oder „Charge“. Kauft ein Kunde mehrere Knäuel für ein Projekt, sollten alle aus derselben Charge sein.</p>
+</div>
+<h3 id="schnellwahl-tasten">Schnellwahl-Tasten</h3>
+<p>Die blauen Tasten sind Artikel, die oft verkauft werden – einmal antippen genügt. Die <strong>gelben</strong> Tasten sind für Ware ohne eigenen Artikel (z. B. „Div. Garne“): Sie öffnen gleich das Fenster für einen freien Artikel mit der richtigen Warengruppe. Welche Tasten dort liegen, stellt man mit dem kleinen ⚙ neben „SCHNELLWAHL“ ein (nur mit Berechtigung).</p>
+<h2 id="menge-preis-und-rabatt-aendern">Menge, Preis und Rabatt ändern</h2>
+<h3 id="mehrere-stueck-auf-einmal">Mehrere Stück auf einmal</h3>
+<ol>
+<li>Tippen Sie die Menge auf dem Ziffernblock, z. B. <kbd class="knopf">5</kbd>.</li>
+<li>Tippen Sie auf <kbd class="knopf">× Mal</kbd>. Rechts oben steht jetzt „MENGE 5 ×“.</li>
+<li>Scannen Sie den Artikel <strong>einmal</strong> – er kommt mit Menge 5 in den Warenkorb.</li>
+</ol>
+<h3 id="eine-zeile-im-warenkorb-aendern">Eine Zeile im Warenkorb ändern</h3>
+<p>Tippen Sie auf eine Zeile im Warenkorb. Darunter erscheinen Knöpfe:</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_zeile.png" alt="Eine Zeile antippen: Menge mit − und + ändern, Preis überschreiben" width="550" height="850" loading="lazy"></button><figcaption>Eine Zeile antippen: Menge mit − und + ändern, Preis überschreiben</figcaption></figure>
+<ul>
+<li><kbd class="knopf">−</kbd> und <kbd class="knopf">+</kbd> ändern die Menge.</li>
+<li><strong>Preis ändern:</strong> zuerst den neuen Preis auf dem Ziffernblock tippen (z. B. <code>4,50</code>), dann <kbd class="knopf">€ Preis</kbd>.</li>
+<li><strong>Zeile entfernen:</strong> Zeile antippen, dann <kbd class="knopf">STORNO — aktive Zeile</kbd>.</li>
+</ul>
+<h3 id="rabatt">Rabatt</h3>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Was</th>
+<th>So geht's</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rabatt auf <strong>eine</strong> Zeile</td>
+<td>Zeile antippen → Prozent tippen (z. B. <code>10</code>) → <kbd class="knopf">% Rabatt</kbd></td>
+</tr>
+<tr>
+<td>Rabatt auf den <strong>ganzen</strong> Bon</td>
+<td>Ohne Zeile anzutippen: Prozent tippen → <kbd class="knopf">% Rabatt</kbd>. Oder unten links <kbd class="knopf">% Bon-Rabatt</kbd> – dort geht auch ein neuer Gesamtpreis in Euro.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title">Aktionen rechnet die Kasse selbst</p>
+<p>Sale-Preise und Mengen-Aktionen wie „3 für 12 €“ oder „3 für 2“ müssen Sie nicht von Hand eintragen. Die Kasse erkennt sie, zeigt einen Hinweis („Noch 1 Stk“) und druckt die Ersparnis auf den Bon.</p>
+</div>
+<h2 id="freier-artikel-ware-ohne-artikelnummer">Freier Artikel (Ware ohne Artikelnummer)</h2>
+<p>Für Ware, die nicht als Artikel angelegt ist – Restposten, ein Workshop, ein Einzelstück:</p>
+<ol>
+<li>Tippen Sie auf <kbd class="knopf">+ Artikel</kbd> (oder <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">+ Freier Artikel</kbd>, oder eine gelbe Schnellwahl-Taste).</li>
+<li>Wählen Sie oben die <strong>Artikelgruppe</strong>, z. B. „Garne“ oder „Workshops“. Sie bestimmt, wie der Umsatz in der Buchhaltung landet. Bezeichnung und Steuersatz werden passend vorgeschlagen.</li>
+<li>Tippen Sie den <strong>Preis pro Stück</strong> ein.</li>
+<li><kbd class="knopf">✓ Hinzufügen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_freier_artikel.png" alt="Freier Artikel: Gruppe wählen, Preis eintippen" width="808" height="644" loading="lazy"></button><figcaption>Freier Artikel: Gruppe wählen, Preis eintippen</figcaption></figure>
+<div class="admonition achtung">
+<p class="admonition-title">Steuersatz prüfen</p>
+<p>Bücher haben 10 %, die meisten anderen Waren 20 %. Die Gruppe schlägt den richtigen Satz vor – ändern Sie ihn nur, wenn Sie sicher sind.</p>
+</div>
+<h2 id="bezahlen">Bezahlen</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zahlungsart</th>
+<th>Was Sie tun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bar</strong></td>
+<td>Erhaltene Scheine antippen (mehrmals = addieren) oder den Betrag ins Feld „Gegeben“ tippen. Das Rückgeld wird angezeigt. <kbd class="knopf">✓ Abschließen</kbd></td>
+</tr>
+<tr>
+<td><strong>Karte</strong></td>
+<td>Den Betrag am Kartenterminal kassieren. Wenn das Terminal „bezahlt“ meldet: <kbd class="knopf">✓ Terminal bestätigt</kbd></td>
+</tr>
+<tr>
+<td><strong>Gutschein</strong></td>
+<td>Gutschein-Code eintippen oder scannen → <kbd class="knopf">Prüfen</kbd>. Reicht das Guthaben nicht, zahlt der Kunde den Rest bar oder mit Karte.</td>
+</tr>
+<tr>
+<td><strong>Kombi</strong></td>
+<td>Ein Teil mit Karte, der Rest bar – beide Beträge eintragen.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tipp">
+<p class="admonition-title">Kassenlade</p>
+<p>Die Lade öffnet sich bei Barzahlung von selbst. Brauchen Sie sie zwischendurch (z. B. zum Wechseln), tippen Sie auf <kbd class="knopf">⊟ Lade</kbd>.</p>
+</div>
+<h2 id="beleg-ausgeben">Beleg ausgeben</h2>
+<p>Nach dem Bezahlen fragt die Kasse, wie der Beleg ausgegeben wird:</p>
+<ul>
+<li><kbd class="knopf">🖨 80mm Bon drucken</kbd> – der übliche Kassenzettel.</li>
+<li><kbd class="knopf">📄 A4 Rechnung öffnen</kbd> – eine Rechnung auf A4, z. B. für Firmenkunden. Mit Kundenname, wenn Sie vorher einen Kunden gewählt haben.</li>
+</ul>
+<h3 id="beleg-per-qr-code">Beleg per QR-Code</h3>
+<p><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Beleg per QR-Code</a></p>
+<p>Ist das Zusatzmodul <em>Paperless</em> eingerichtet, gibt es zusätzlich <kbd class="knopf">📱 Beleg per QR</kbd>:</p>
+<ol>
+<li>Die Kasse zeigt einen großen QR-Code (auch auf der Kundenanzeige, falls vorhanden).</li>
+<li>Der Kunde scannt ihn mit dem Handy und lädt seinen Beleg als PDF herunter.</li>
+<li>Sobald der Beleg abgerufen ist, schließt sich das Fenster von selbst.</li>
+</ol>
+<p>Will der Kunde doch Papier: <kbd class="knopf">🖨 Trotzdem drucken</kbd>. Scannt niemand den Code, wird der Beleg nach 60 Sekunden aus dem Internet gelöscht – im Programm bleibt er natürlich vollständig erhalten.</p>
+<h2 id="kunde-parken-und-mitgeben">Kunde, Parken und Mitgeben</h2>
+<h3 id="einen-kunden-an-den-bon-haengen">Einen Kunden an den Bon hängen</h3>
+<p>Tippen Sie auf <kbd class="knopf">+ Kunde suchen</kbd> und suchen Sie nach Name oder E-Mail. Der Kauf erscheint dann in der Kundenkartei, und die A4-Rechnung trägt seine Anschrift. Für ganz normale Ladenverkäufe ist das nicht nötig.</p>
+<h3 id="bon-parken">Bon parken</h3>
+<p>Der Kunde will noch schnell etwas holen, und der nächste wartet schon? Tippen Sie oben auf <kbd class="knopf">⏸ Parken</kbd>. Der Warenkorb wird beiseitegelegt, die Kasse ist frei. Zum Weitermachen: <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">⏸ Geparkten Bon abrufen</kbd>.</p>
+<h3 id="ware-mitgeben-zur-ansicht">Ware mitgeben (zur Ansicht)</h3>
+<p>Ein Kunde möchte Wolle zu Hause mit seinem Stoff vergleichen:</p>
+<ol>
+<li>Artikel wie beim Verkauf scannen.</li>
+<li>Oben auf <kbd class="knopf">Mitgeben ▷</kbd> tippen.</li>
+<li>Optional Kundenname und „Rückgabe bis“ eintragen → <kbd class="knopf">↗ Mitgeben</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_mitgeben.png" alt="Ware zur Ansicht mitgeben" width="568" height="421" loading="lazy"></button><figcaption>Ware zur Ansicht mitgeben</figcaption></figure>
+<p>Die Ware ist damit aus dem Lager ausgebucht, aber noch nicht verkauft. Alles Mitgegebene finden Sie unter <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">↗ Offene Auswahl (Mitgegeben)</kbd>. Kommt der Kunde zurück, rechnen Sie dort ab, was er behält – der Rest geht zurück ins Lager.</p>
+<h2 id="online-bestellung-abholen">Online-Bestellung abholen</h2>
+<p>Hat ein Kunde online bestellt und holt im Geschäft ab:</p>
+<ol>
+<li>Tippen Sie auf <kbd class="knopf">📦 Auftrag</kbd>.</li>
+<li>Geben Sie die Auftragsnummer oder den Kundennamen ein. Die Liste zeigt die passenden Aufträge.</li>
+<li>Tippen Sie auf den Auftrag. Seine Artikel erscheinen im Warenkorb.</li>
+<li>Hat derselbe Kunde <strong>weitere</strong> abholbereite Bestellungen, fragt die Kasse, ob sie mitgeladen werden sollen. So holt er alles mit <strong>einem</strong> Bon ab.</li>
+<li><kbd class="knopf">BEZAHLEN ▶</kbd> – kassiert wird nur, was noch nicht bezahlt ist. War alles schon online bezahlt, gibt es nichts zu kassieren, und der Auftrag wird einfach abgeschlossen.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_auftrag_laden.png" alt="Auftrag laden: Nummer oder Namen eintippen" width="668" height="768" loading="lazy"></button><figcaption>Auftrag laden: Nummer oder Namen eintippen</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>So geht's</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kunde nimmt etwas <strong>nicht</strong> mit</td>
+<td>Zeile antippen → <kbd class="knopf">−</kbd>. Beim Bezahlen fragt die Kasse: „holt er später“ (Rest bleibt im Abholfach) oder „will er nicht“ (Ware geht zurück ins Lager, bei bezahlter Ware gibt es Geld zurück).</td>
+</tr>
+<tr>
+<td>Kunde nimmt <strong>mehr</strong> mit</td>
+<td>Einfach zusätzlich scannen.</td>
+</tr>
+<tr>
+<td>Kunde hat zu viel bezahlt (z. B. Versand fällt weg)</td>
+<td>Die Kasse fragt: <strong>bar auszahlen</strong> oder <strong>als Gutschein</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="offene-rechnung-im-geschaeft-bezahlen">Offene Rechnung im Geschäft bezahlen</h2>
+<p>Ein Kunde hat auf Rechnung gekauft und bezahlt jetzt bar oder mit Karte bei Ihnen:</p>
+<ol>
+<li><kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">💶 Rechnung bezahlen</kbd>.</li>
+<li>Rechnungs- oder Auftragsnummer (auch nur ein Teil, z. B. „0045“) oder den Namen eintippen.</li>
+<li>Den Treffer antippen. Der offene Betrag ist schon eingetragen (Teilzahlung geht auch).</li>
+<li><kbd class="knopf">+ Hinzufügen</kbd> → normal bezahlen.</li>
+</ol>
+<p>Der Bon heißt dann <strong>Zahlbeleg</strong>. Die Zahlung wird automatisch beim Auftrag eingetragen – Sie müssen sie dort nicht noch einmal buchen.</p>
+<h2 id="rueckgabe-retoure">Rückgabe (Retoure)</h2>
+<h3 id="ware-aus-einer-online-bestellung">Ware aus einer Online-Bestellung</h3>
+<ol>
+<li><kbd class="knopf">📦 Auftrag</kbd> → den Auftrag suchen und antippen.</li>
+<li>Bei bereits verschickten Aufträgen erscheint links ein Bereich <strong>„↩ Retoure zu …“</strong>. Stellen Sie dort ein, was zurückkommt.</li>
+<li>Bezahlen bzw. auszahlen wie gewohnt.</li>
+</ol>
+<h3 id="ware-ohne-auftrag-im-programm">Ware ohne Auftrag im Programm</h3>
+<p>Für Rückgaben von Käufen, die nicht in NAHTLOS stehen (z. B. aus der Zeit vor der Umstellung):</p>
+<ol>
+<li><kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">↩ Freitext-Retour</kbd>.</li>
+<li>Artikel suchen, Menge und Erstattungsbetrag eintragen.</li>
+<li>Bei Garnen: Charge eintragen <strong>oder</strong> „Charge unbekannt“ anhaken.</li>
+<li><kbd class="knopf">↩ Zurücknehmen</kbd> – die Zeile erscheint rot mit Minus im Warenkorb.</li>
+<li>Weiter mit <kbd class="knopf">BEZAHLEN ▶</kbd>. Bei einer reinen Rückgabe wird der Betrag ausgezahlt.</li>
+</ol>
+<div class="admonition achtung">
+<p class="admonition-title">Die Ware muss noch eingeräumt werden</p>
+<p>Die Kasse bucht nur das Geld zurück. Die zurückgegebene Ware wartet am Packplatz unter <strong>Rücklagerungen</strong> und wird dort ins Lager eingebucht – so wird auch geprüft, ob sie wieder verkauft werden kann.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Auszahlung braucht ggf. eine Freigabe</p>
+<p>Je nach Ihren Rechten fragt die Kasse bei Auszahlungen nach der <strong>Manager-PIN</strong>. Diese gibt eine berechtigte Person ein: <span class="chip chip-rolle">👤 Manager und höher</span>.</p>
+</div>
+<h2 id="gutscheine-verkaufen-und-abfragen">Gutscheine verkaufen und abfragen</h2>
+<p><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Gutscheine</a></p>
+<ul>
+<li><strong>Verkaufen:</strong> <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">🎁 Gutschein verkaufen</kbd>, Betrag wählen, normal bezahlen. Der Gutschein-Code wird gedruckt.</li>
+<li><strong>Restguthaben prüfen:</strong> <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">🔍 Gutschein abfragen</kbd>, Code eintippen oder scannen.</li>
+<li><strong>Einlösen:</strong> beim Bezahlen <kbd class="knopf">🎁 Gutschein</kbd> wählen (siehe <a href="#bezahlen">Bezahlen</a>).</li>
+</ul>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_menue.png" alt="Das Kassen-Menü mit allen weiteren Funktionen" width="252" height="513" loading="lazy"></button><figcaption>Das Kassen-Menü mit allen weiteren Funktionen</figcaption></figure>
+<h2 id="bon-stornieren">Bon stornieren</h2>
+<p>Ein Bon war falsch – z. B. falscher Artikel oder doppelt gebucht:</p>
+<ol>
+<li><kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">📋 Bon-Journal</kbd> (oder Kachel <strong>Bon-Journal</strong> auf der Startseite).</li>
+<li>Den Bon in der Liste suchen (Uhrzeit, Betrag).</li>
+<li><kbd class="knopf">Storno</kbd> tippen und bestätigen.</li>
+</ol>
+<p>Es entsteht ein eigener Storno-Bon mit Minusbeträgen, die Ware kommt automatisch zurück ins Lager. Mit <kbd class="knopf">A4</kbd> oder dem Drucker-Symbol drucken Sie jeden Bon nach.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_journal.png" alt="Das Bon-Journal: alle Bons eines Tages, mit Nachdruck und Storno" width="1440" height="900" loading="lazy"></button><figcaption>Das Bon-Journal: alle Bons eines Tages, mit Nachdruck und Storno</figcaption></figure>
+<div class="admonition wichtig">
+<p class="admonition-title">Stornieren nur am selben Tag</p>
+<p>Ein Bon kann nur storniert werden, solange er <strong>vom selben Tag</strong> ist und noch <strong>kein Tagesabschluss</strong> (Z-Bon) gemacht wurde. Danach ist der Storno-Knopf grau – buchen Sie die Ware dann als <a href="#rueckgabe-retoure">Rückgabe</a>. Das schreibt die Registrierkassenverordnung so vor.</p>
+</div>
+<h2 id="kassenbuch-geld-einlegen-und-entnehmen">Kassenbuch: Geld einlegen und entnehmen</h2>
+<p>Alles Bargeld, das <strong>nicht</strong> aus einem Verkauf kommt, gehört ins Kassenbuch:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Beispiele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Einlage</strong> (Geld in die Kasse)</td>
+<td>Wechselgeld am Morgen, Kasse aufgestockt</td>
+</tr>
+<tr>
+<td><strong>Entnahme</strong> (Geld aus der Kasse)</td>
+<td>Tageseinnahme zur Bank gebracht, Briefmarken bar bezahlt</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Kachel <strong>Kassenbuch</strong> (oder <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">💰 Kassenbuch</kbd>).</li>
+<li><strong>Einlage</strong> oder <strong>Entnahme</strong> wählen.</li>
+<li>Betrag und eine kurze Notiz eintragen (z. B. „Wechselgeld“).</li>
+<li><kbd class="knopf">Einlage buchen</kbd> bzw. <kbd class="knopf">Entnahme buchen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_kassenbuch.png" alt="Kassenbuch: Einlage oder Entnahme buchen" width="1440" height="54" loading="lazy"></button><figcaption>Kassenbuch: Einlage oder Entnahme buchen</figcaption></figure>
+<h2 id="tagesabschluss-z-bon">Tagesabschluss (Z-Bon)</h2>
+<p>Am Ende jedes Verkaufstages machen Sie den Tagesabschluss. Er fasst den Tag zusammen und wird gedruckt.</p>
+<ol>
+<li>Kachel <strong>Kassenstand</strong> (oder <kbd class="knopf">⚙ Menü</kbd> → <kbd class="knopf">📊 Kassenstand / X-Bon</kbd>).</li>
+<li>Oben sehen Sie den rechnerischen Kassenstand, den Umsatz und die Aufteilung nach Bar, Karte und Gutschein.</li>
+<li><strong>Zählen Sie das Bargeld.</strong> Tragen Sie in der <strong>Zählhilfe</strong> ein, wie viele Scheine und Münzen von jeder Sorte in der Lade sind. Die Summe wird darunter angezeigt – sie sollte zum Kassenstand passen.</li>
+<li>Tippen Sie auf <kbd class="knopf">🔒 Z-Bon / Tagesabschluss</kbd>.</li>
+<li>Der Z-Bon wird gedruckt. Heben Sie ihn auf.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kasse_kassenstand.png" alt="Kassenstand mit Zählhilfe, X-Bon und Z-Bon" width="1440" height="900" loading="lazy"></button><figcaption>Kassenstand mit Zählhilfe, X-Bon und Z-Bon</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>X-Bon</th>
+<th>Z-Bon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wofür</td>
+<td>Zwischenstand, z. B. bei Schichtwechsel</td>
+<td>Tagesabschluss</td>
+</tr>
+<tr>
+<td>Schließt den Tag ab</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Wie oft</td>
+<td>so oft Sie wollen</td>
+<td>einmal am Ende des Tages</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tipp">
+<p class="admonition-title">Nach dem Z-Bon</p>
+<p>Lassen Sie das Wechselgeld für morgen in der Lade und nehmen Sie den Rest heraus. Buchen Sie das herausgenommene Geld als <strong>Entnahme</strong> im Kassenbuch – dann stimmt der Kassenstand am nächsten Morgen.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Z-Bon vergessen?</p>
+<p>Kein Problem: Um Mitternacht erstellt das System den fehlenden Z-Bon selbst (ohne Zählung). Kommt nach dem Z-Bon noch ein Kunde, gibt es am selben Tag einfach einen zweiten Z-Bon, der nur die späteren Verkäufe enthält.</p>
+</div>
+<h2 id="wenn-die-signatur-gerade-nicht-funktioniert">Wenn die Signatur gerade nicht funktioniert</h2>
+<p>Jeder Bon wird von einer <strong>Signatureinrichtung</strong> (Karte oder Gerät) unterschrieben. Ist diese kurz nicht erreichbar, verkaufen Sie einfach weiter – auf dem Bon steht dann „Sicherheitseinrichtung ausgefallen“. Das ist gesetzlich erlaubt. Die Kasse holt die Signatur selbstständig nach, sobald die Einrichtung wieder da ist.</p>
+<p>Oben in der Kasse kann eine farbige Leiste erscheinen:</p>
+<ul>
+<li><strong>Gelb:</strong> Das Signatur-Zertifikat läuft in den nächsten 60 Tagen ab. Bitte rechtzeitig eine neue Signaturkarte bestellen.</li>
+<li><strong>Rot:</strong> Das Zertifikat ist abgelaufen oder die Wartung ist abgelaufen. Bitte melden Sie sich bei Ihrer NAHTLOS-Betreuung.</li>
+</ul>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Der Artikel wird beim Scannen nicht gefunden.</strong>
+Ist der Barcode beim Artikel eingetragen? Versuchen Sie die Artikelnummer oder die Namenssuche (Lupe). Findet die Kasse den Artikel gar nicht, ist er vielleicht deaktiviert – verkaufen Sie ihn vorerst als <a href="#freier-artikel-ware-ohne-artikelnummer">freien Artikel</a> und geben Sie im Büro Bescheid.</p>
+<p><strong>Der Bon wird nicht gedruckt.</strong>
+Ist der Bondrucker eingeschaltet und hat Papier? Der 80-mm-Drucker muss am Computer als <strong>Standarddrucker</strong> eingestellt sein. Im Druckfenster des Browsers „Ränder: Keine“ und „Kopf- und Fußzeilen“ aus.</p>
+<p><strong>Ich habe einen falschen Artikel gescannt.</strong>
+Vor dem Bezahlen: Zeile antippen → <kbd class="knopf">STORNO — aktive Zeile</kbd>. Nach dem Bezahlen: <a href="#bon-stornieren">Bon stornieren</a>.</p>
+<p><strong>Der Kunde will die Rechnung mit seinem Namen.</strong>
+Vor dem Bezahlen <kbd class="knopf">+ Kunde suchen</kbd> und den Kunden wählen, danach <kbd class="knopf">📄 A4 Rechnung öffnen</kbd>. Ist der Bon schon fertig: im Bon-Journal <kbd class="knopf">A4</kbd> – dann allerdings ohne Kundenname.</p>
+<p><strong>Der Storno-Knopf ist grau.</strong>
+Der Bon ist von einem früheren Tag oder steht schon auf einem Z-Bon. Buchen Sie die Ware als <a href="#rueckgabe-retoure">Rückgabe</a>.</p>
+<p><strong>Kann ich ohne Internet verkaufen?</strong>
+Die Ladenkasse braucht die Verbindung zum Programm im Geschäft. Für Messen und Märkte gibt es eigene Lösungen (elektronische Messe-Kasse, Handgerät, Papier-Messe) – dazu folgt ein eigenes Kapitel.</p><nav class="blaettern"><a class="zurueck" href="module.html"><small>Zurück</small>🔑 Module &amp; Rollen</a><a class="weiter" href="auftraege.html"><small>Weiter</small>📋 Aufträge</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#die-kasse-oeffnen">Die Kasse öffnen</a></li><li><a href="#der-kassenbildschirm-auf-einen-blick">Der Kassenbildschirm auf einen Blick</a></li><li><a href="#ein-ganz-normaler-verkauf">Ein ganz normaler Verkauf</a></li><li><a href="#artikel-finden">Artikel finden</a></li><li><a href="#menge-preis-und-rabatt-aendern">Menge, Preis und Rabatt ändern</a></li><li><a href="#freier-artikel-ware-ohne-artikelnummer">Freier Artikel (Ware ohne Artikelnummer)</a></li><li><a href="#bezahlen">Bezahlen</a></li><li><a href="#beleg-ausgeben">Beleg ausgeben</a></li><li><a href="#kunde-parken-und-mitgeben">Kunde, Parken und Mitgeben</a></li><li><a href="#online-bestellung-abholen">Online-Bestellung abholen</a></li><li><a href="#offene-rechnung-im-geschaeft-bezahlen">Offene Rechnung im Geschäft bezahlen</a></li><li><a href="#rueckgabe-retoure">Rückgabe (Retoure)</a></li><li><a href="#gutscheine-verkaufen-und-abfragen">Gutscheine verkaufen und abfragen</a></li><li><a href="#bon-stornieren">Bon stornieren</a></li><li><a href="#kassenbuch-geld-einlegen-und-entnehmen">Kassenbuch: Geld einlegen und entnehmen</a></li><li><a href="#tagesabschluss-z-bon">Tagesabschluss (Z-Bon)</a></li><li><a href="#wenn-die-signatur-gerade-nicht-funktioniert">Wenn die Signatur gerade nicht funktioniert</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

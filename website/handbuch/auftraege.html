@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufträge – NAHTLOS Handbuch</title>
+<meta name="description" content="Bestellungen aus Shop und Telefon, Zahlungen, Rechnungen und Mahnungen">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="auftraege">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html" class=aktiv>📋 Aufträge</a>
+<ul class="abschnitt-liste"><li><a href="#zwei-status-zahlung-und-lieferung">Zwei Status: Zahlung und Lieferung</a></li><li><a href="#die-auftragsliste">Die Auftragsliste</a></li><li><a href="#einen-auftrag-oeffnen">Einen Auftrag öffnen</a></li><li><a href="#zahlung-buchen">Zahlung buchen</a></li><li><a href="#dokumente-rechnung-lieferschein-co">Dokumente: Rechnung, Lieferschein &amp; Co.</a></li><li><a href="#auftrag-von-hand-anlegen">Auftrag von Hand anlegen</a></li><li><a href="#auftrag-bearbeiten">Auftrag bearbeiten</a></li><li><a href="#versandart-aendern-abholung-versand">Versandart ändern (Abholung ↔ Versand)</a></li><li><a href="#auftrag-stornieren">Auftrag stornieren</a></li><li><a href="#rueckgabe-retoure">Rückgabe (Retoure)</a></li><li><a href="#widerruf-aus-dem-online-shop">Widerruf aus dem Online-Shop</a></li><li><a href="#zahlungserinnerung-und-mahnungen">Zahlungserinnerung und Mahnungen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Aufträge</div><h1 id="auftraege">Aufträge</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Ein <strong>Auftrag</strong> ist eine Bestellung eines Kunden – egal ob sie aus dem Online-Shop kommt, telefonisch angenommen wurde oder an der Kasse entstanden ist. Am Auftrag hängt alles, was dazugehört: die Artikel, die Zahlungen, die Lieferung und alle Belege (Auftragsbestätigung, Lieferschein, Rechnung).</p>
+<p>Online-Bestellungen kommen automatisch alle 15 Minuten aus Ihren Shops. Sie müssen sie nicht abtippen.</p>
+<h2 id="zwei-status-zahlung-und-lieferung">Zwei Status: Zahlung und Lieferung</h2>
+<p>Jeder Auftrag hat <strong>zwei getrennte</strong> Status. Das ist Absicht: Ein Auftrag kann bezahlt, aber noch nicht verschickt sein – oder verschickt, aber noch nicht bezahlt (Kauf auf Rechnung).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zahlungsstatus</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ausstehend</strong></td>
+<td>Es ist noch kein Geld eingegangen</td>
+</tr>
+<tr>
+<td><strong>teilbezahlt</strong></td>
+<td>Ein Teil ist bezahlt, ein Rest ist offen</td>
+</tr>
+<tr>
+<td><strong>bezahlt</strong></td>
+<td>Alles bezahlt</td>
+</tr>
+<tr>
+<td><strong>erstattet</strong></td>
+<td>Geld wurde zurückgezahlt (z. B. nach einer Rückgabe)</td>
+</tr>
+<tr>
+<td><strong>storniert</strong></td>
+<td>Der Auftrag wurde storniert</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Lieferstatus</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>neu</strong></td>
+<td>Gerade eingegangen</td>
+</tr>
+<tr>
+<td><strong>in Bearbeitung</strong></td>
+<td>Wird gepackt bzw. steht auf einer Pickliste</td>
+</tr>
+<tr>
+<td><strong>versandbereit</strong></td>
+<td>Gepackt, wartet auf die Post – bzw. liegt im Abholfach</td>
+</tr>
+<tr>
+<td><strong>teilgeliefert</strong></td>
+<td>Ein Teil ist verschickt, der Rest kommt später</td>
+</tr>
+<tr>
+<td><strong>versendet</strong></td>
+<td>Alles ist unterwegs</td>
+</tr>
+<tr>
+<td><strong>Retoure offen</strong></td>
+<td>Ware kommt zurück, ist aber noch nicht erledigt</td>
+</tr>
+<tr>
+<td><strong>abgeschlossen</strong></td>
+<td>Alles erledigt</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title">„Abgeschlossen“ setzt das Programm selbst</p>
+<p>Ein Auftrag wird automatisch abgeschlossen, sobald alles geliefert, auf einer Rechnung (oder einem Kassenbon) steht und bezahlt ist. Von Hand lässt sich dieser Status nicht setzen – so bleibt nichts versehentlich offen.</p>
+</div>
+<h2 id="die-auftragsliste">Die Auftragsliste</h2>
+<p>Sie finden alle Aufträge unter <strong>Verkauf → Aufträge</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_liste.png" alt="Die Auftragsliste mit Filtern und der Spalte „Belege“" width="1440" height="900" loading="lazy"></button><figcaption>Die Auftragsliste mit Filtern und der Spalte „Belege“</figcaption></figure>
+<ol>
+<li><strong>Suche</strong> – Auftragsnummer, Kundenname oder E-Mail-Adresse.</li>
+<li><strong>Zahlung</strong> – z. B. nur „ausstehend“ oder „Offen (ausstehend + teilbezahlt)“.</li>
+<li><strong>Lieferung</strong> – z. B. nur „versandbereit“.</li>
+<li><strong>Kanal</strong> – woher der Auftrag kommt: ein bestimmter Online-Shop, Kasse, manuell angelegt.</li>
+<li><strong>Zeitraum</strong> – Standard ist „Dieser Monat“. Sobald Sie suchen oder einen Status wählen, werden automatisch alle Zeiträume durchsucht.</li>
+<li><strong>Belege</strong> – welche Dokumente es zum Auftrag schon gibt (siehe unten).</li>
+</ol>
+<p>Ein Klick auf eine Zeile öffnet den Auftrag.</p>
+<h3 id="die-spalte-belege">Die Spalte „Belege“</h3>
+<p>Jedes Kürzel steht für ein Dokument:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Kürzel</th>
+<th>Dokument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AB</strong></td>
+<td>Auftragsbestätigung</td>
+</tr>
+<tr>
+<td><strong>LS</strong></td>
+<td>Lieferschein</td>
+</tr>
+<tr>
+<td><strong>AZ</strong></td>
+<td>Abholzettel</td>
+</tr>
+<tr>
+<td><strong>RG</strong></td>
+<td>Rechnung</td>
+</tr>
+<tr>
+<td><strong>RK</strong></td>
+<td>Rechnungskorrektur bzw. Stornorechnung</td>
+</tr>
+<tr>
+<td><strong>Bon</strong></td>
+<td>Kassenbon (gilt als Rechnung)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Farbig</strong> = vorhanden, <strong>grau</strong> = noch keiner. Eine kleine Zahl bedeutet „mehrere“ (z. B. Teilrechnungen).</li>
+<li>Ein Klick öffnet das PDF; bei mehreren klappt eine Liste auf.</li>
+<li>Ein <strong>blaues !</strong> heißt: Ware ist geliefert, steht aber noch auf keiner Rechnung. Öffnen Sie den Auftrag und erstellen Sie die Rechnung.</li>
+</ul>
+<div class="admonition tipp">
+<p class="admonition-title">Welche Aufträge sind noch nicht bezahlt?</p>
+<p>Wählen Sie bei <strong>Zahlung</strong> den Eintrag <strong>„Offen (ausstehend + teilbezahlt)“</strong>. Dann sehen Sie alle Aufträge, bei denen noch Geld fehlt – stornierte und bereits ausgeglichene sind nicht dabei.</p>
+</div>
+<h3 id="offene-auftraege-auf-der-startseite">Offene Aufträge auf der Startseite</h3>
+<p>Auf der Startseite (Dashboard) zeigt der Kasten <strong>„Offene Kundenrechnungen“</strong>, wie viele Aufträge noch nicht bezahlt sind, sortiert nach Alter. Ein Klick auf <strong>„14+ Tage“</strong> oder <strong>„30+ Tage“</strong> öffnet die Auftragsliste genau mit diesen Aufträgen. Oben in der Liste steht dann ein blauer Hinweis, welcher Filter aktiv ist – mit <kbd class="knopf">✕ Filter entfernen</kbd> sehen Sie wieder alle offenen.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_dashboard_offen.png" alt="Offene Rechnungen auf der Startseite – ein Klick öffnet die passende Liste" width="302" height="281" loading="lazy"></button><figcaption>Offene Rechnungen auf der Startseite – ein Klick öffnet die passende Liste</figcaption></figure>
+<h2 id="einen-auftrag-oeffnen">Einen Auftrag öffnen</h2>
+<p>In der Auftragsansicht sehen Sie oben Kunde, Adressen, Zahlungsart und Versandart, darunter die Artikel und rechts die wichtigsten Knöpfe.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_detail.png" alt="Die Auftragsansicht" width="1440" height="900" loading="lazy"></button><figcaption>Die Auftragsansicht</figcaption></figure>
+<ol>
+<li><strong>Zahlung buchen</strong> – eine Überweisung oder PayPal-Zahlung eintragen.</li>
+<li><strong>Lieferstatus</strong> – den aktuellen Stand der Lieferung.</li>
+<li><kbd class="knopf">⇄ Versandart ändern</kbd> – von Abholung auf Versand umstellen oder umgekehrt.</li>
+<li><kbd class="knopf">Bearbeiten</kbd> – Artikel, Mengen, Preise oder Adressen ändern.</li>
+<li><kbd class="knopf">Stornieren</kbd> – den ganzen Auftrag zurücknehmen.</li>
+</ol>
+<p>Ganz unten steht der <strong>Verlauf</strong>: Wer hat wann was geändert, welche Mails gingen hinaus. Bei Fragen von Kunden ist das die erste Anlaufstelle.</p>
+<h2 id="zahlung-buchen">Zahlung buchen</h2>
+<p>Eine Überweisung ist auf dem Konto eingegangen, oder PayPal meldet eine Zahlung:</p>
+<ol>
+<li>Auftrag öffnen.</li>
+<li>Im Bereich <strong>Zahlung buchen</strong> ist der offene Betrag schon eingetragen. Ändern Sie ihn, wenn weniger gekommen ist.</li>
+<li><strong>Datum</strong> des Zahlungseingangs und <strong>Zahlungsweg</strong> (Überweisung, PayPal, Nachnahme, Sonstige) wählen.</li>
+<li><kbd class="knopf">Zahlung buchen</kbd>.</li>
+</ol>
+<p>Der Zahlungsstatus springt auf <strong>bezahlt</strong> bzw. <strong>teilbezahlt</strong>, und der Kunde bekommt – wenn eingerichtet – eine Bestätigung per Mail. Bei Vorkasse wird die Ware erst jetzt für den Versand freigegeben.</p>
+<div class="admonition wichtig">
+<p class="admonition-title">Bar oder mit Karte? Dann an der Kasse!</p>
+<p>Zahlt ein Kunde bar oder mit Karte im Geschäft, buchen Sie das <strong>nicht</strong> hier, sondern an der Kasse über <strong>⚙ Menü → Rechnung bezahlen</strong>. Bargeld muss nach der Registrierkassenpflicht über einen Kassenbeleg laufen. Die Zahlung erscheint dann automatisch auch im Auftrag.</p>
+</div>
+<h3 id="viele-zahlungen-auf-einmal-zahlungseingaenge">Viele Zahlungen auf einmal: Zahlungseingänge</h3>
+<p>Haben Sie den Kontoauszug vor sich und mehrere Zahlungen einzutragen, geht es unter <strong>Verkauf → 💶 Zahlungseingänge</strong> schneller. Dort stehen alle Aufträge, auf deren Geld Sie noch warten – Zeile für Zeile, ohne jeden Auftrag einzeln zu öffnen.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_zahlungseingaenge.png" alt="Zahlungseingänge: Betrag suchen, Enter drücken, fertig" width="1440" height="900" loading="lazy"></button><figcaption>Zahlungseingänge: Betrag suchen, Enter drücken, fertig</figcaption></figure>
+<ol>
+<li>Den Kontoauszug daneben öffnen.</li>
+<li>Ins Suchfeld den <strong>Betrag</strong> (z. B. <code>47,90</code>), die Auftragsnummer oder den Namen tippen. <kbd class="knopf">Enter</kbd> springt in die erste passende Zeile.</li>
+<li>Betrag, Datum und Zahlungsweg sind schon ausgefüllt. Noch einmal <kbd class="knopf">Enter</kbd> – gebucht.</li>
+<li>Acht Sekunden lang können Sie mit <kbd class="knopf">↩ Rückgängig</kbd> zurücknehmen. Erst danach wird endgültig gebucht.</li>
+</ol>
+<div class="admonition tipp">
+<p class="admonition-title">Am Ende vergleichen</p>
+<p>Unten steht <strong>„Heute von dir gebucht“</strong> mit der Summe. Vergleichen Sie diese mit dem Kontoauszug – dann wissen Sie, dass nichts fehlt.</p>
+</div>
+<h2 id="dokumente-rechnung-lieferschein-co">Dokumente: Rechnung, Lieferschein &amp; Co.</h2>
+<p>Im Bereich <strong>Dokumente</strong> der Auftragsansicht stehen alle Belege dieses Auftrags. Mit 🖨 drucken Sie einen Beleg erneut – Nummer, Datum und Inhalt bleiben gleich, nur die Zahlungsinfo ist aktuell.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_dokumente.png" alt="Der Bereich Dokumente in der Auftragsansicht" width="1212" height="185" loading="lazy"></button><figcaption>Der Bereich Dokumente in der Auftragsansicht</figcaption></figure>
+<p><strong>Wann entsteht welche Rechnung?</strong></p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versand (auch Teillieferung)</td>
+<td>Eine <strong>Teilrechnung</strong> über genau das, was im Paket ist – entsteht automatisch beim Packen</td>
+</tr>
+<tr>
+<td>Im Geschäft abgeholt und an der Kasse bezahlt</td>
+<td>Der <strong>Kassenbon</strong> ist die Rechnung</td>
+</tr>
+<tr>
+<td>Vorab bezahlt und abgeholt</td>
+<td>Eine <strong>Rechnung</strong>, sie hängt an der Abhol-Mail</td>
+</tr>
+<tr>
+<td>Rückgabe oder Erstattung</td>
+<td><strong>Rechnungskorrektur</strong> (ein Teil) bzw. <strong>Stornorechnung</strong> (alles)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title">Jede Ware steht auf genau einem Beleg</p>
+<p>Das Programm sorgt dafür, dass nichts doppelt verrechnet wird – nie Rechnung <strong>und</strong> Bon für dieselbe Ware. Darum erscheint der Knopf <kbd class="knopf">(Teil-)Rechnung erstellen</kbd> nur, wenn wirklich gelieferte, noch nicht verrechnete Ware da ist.</p>
+</div>
+<h3 id="rechnungskorrektur-und-stornorechnung">Rechnungskorrektur und Stornorechnung</h3>
+<p>Eine Rechnung kann nach dem Gesetz nicht einfach geändert oder gelöscht werden. Stattdessen erstellen Sie eine Korrektur mit Minusbeträgen:</p>
+<ol>
+<li>Auftrag öffnen → im Bereich Dokumente <kbd class="knopf">Rechnungskorrektur / Storno</kbd>.</li>
+<li>Wählen Sie, was korrigiert wird: einzelne Artikel (<strong>Rechnungskorrektur</strong>) oder alles (<strong>Stornorechnung</strong>).</li>
+<li>Tragen Sie einen <strong>Grund</strong> ein, z. B. „Rücksendung 2 Knäuel“. Er steht auf dem Beleg und in der Mail.</li>
+<li>Versandkosten: Bei der Stornorechnung werden sie automatisch erstattet, bei einer Korrektur per Häkchen „Versandkosten erstatten“.</li>
+<li>Erstellen – das PDF öffnet sich in einem neuen Fenster.</li>
+</ol>
+<div class="admonition achtung">
+<p class="admonition-title">Nicht „Gutschrift“ nennen</p>
+<p>In Österreich stellt eine „Gutschrift“ nur der Käufer aus. Als Verkäufer erstellen Sie eine <strong>Rechnungskorrektur</strong> bzw. <strong>Stornorechnung</strong>. Das Programm verwendet automatisch die richtigen Begriffe.</p>
+</div>
+<h2 id="auftrag-von-hand-anlegen">Auftrag von Hand anlegen</h2>
+<p>Für telefonische Bestellungen oder Bestellungen per Mail:</p>
+<ol>
+<li><strong>Verkauf → Neuer Auftrag</strong>.</li>
+<li><strong>Kunde</strong> suchen (Name oder E-Mail) oder neu anlegen. Das ist Pflicht: Jeder Auftrag braucht ein Kundenkonto, damit die Buchhaltung stimmt.</li>
+<li><strong>Zahlungsart</strong> wählen (Vorkasse, Rechnung, Bar, PayPal, Nachnahme).</li>
+<li><strong>Versandart</strong> wählen (Versand oder Abholung).</li>
+<li><strong>Artikel hinzufügen:</strong> Barcode scannen oder Artikelnummer bzw. Namen tippen, Menge eintragen. Der Preis kommt automatisch, Sie können ihn überschreiben.</li>
+<li>Optional: eine <strong>interne Notiz</strong> (sieht nur Ihr Team) und eine <strong>Notiz für den Versand</strong> (steht auf dem Lieferschein).</li>
+<li><kbd class="knopf">Auftrag speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_neu.png" alt="Einen neuen Auftrag anlegen" width="1440" height="900" loading="lazy"></button><figcaption>Einen neuen Auftrag anlegen</figcaption></figure>
+<p>Die Auftragsnummer vergibt das Programm selbst, z. B. <code>A-2026-00123</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Laufkunden gibt es nur an der Kasse</p>
+<p>Wer im Geschäft kauft und anonym bleiben will, braucht keinen Auftrag – das läuft über die <a href="kasse.html">Kasse</a>.</p>
+</div>
+<h2 id="auftrag-bearbeiten">Auftrag bearbeiten</h2>
+<p>Solange der Auftrag noch nicht ganz verschickt oder abgeschlossen ist:</p>
+<ol>
+<li>Auftrag öffnen → <kbd class="knopf">Bearbeiten</kbd>.</li>
+<li>Artikel hinzufügen oder entfernen, Mengen oder Preise ändern.</li>
+<li>Speichern. Der Gesamtbetrag wird neu berechnet.</li>
+</ol>
+<div class="admonition achtung">
+<p class="admonition-title">Schon verrechnet? Dann Korrektur</p>
+<p>Mengen, die bereits auf einer Rechnung oder einem Kassenbon stehen, lassen sich nicht mehr verringern. Erstellen Sie in diesem Fall eine <a href="#rechnungskorrektur-und-stornorechnung">Rechnungskorrektur</a>.</p>
+</div>
+<h2 id="versandart-aendern-abholung-versand">Versandart ändern (Abholung ↔ Versand)</h2>
+<p>Der Kunde hat „Abholung“ gewählt, möchte aber doch ein Paket – oder umgekehrt:</p>
+<ol>
+<li>Auftrag öffnen → <kbd class="knopf">⇄ Versandart ändern</kbd>.</li>
+<li>Bei <strong>Versand</strong>: Versandklasse wählen. Die Versandkosten werden vorgeschlagen, Sie können sie ändern. Bei <strong>Abholung</strong> fallen die Versandkosten weg.</li>
+<li><kbd class="knopf">Umstellen</kbd>.</li>
+</ol>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Was passiert …</th>
+<th>Abholung → Versand</th>
+<th>Versand → Abholung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versandkosten</td>
+<td>kommen dazu</td>
+<td>fallen weg</td>
+</tr>
+<tr>
+<td>Schon bezahlt</td>
+<td>Der Kunde bekommt eine Mail mit dem <strong>Restbetrag</strong>. Der Packplatz warnt vor dem Versenden, solange der Rest offen ist.</td>
+<td>Der Kunde hat <strong>Guthaben</strong> – die Kasse fragt bei der Abholung: bar auszahlen oder als Gutschein</td>
+</tr>
+<tr>
+<td>Schon gepackte Ware</td>
+<td>wird ins Lager zurückgebucht und normal über den Packplatz verschickt</td>
+<td>gilt als übergeben</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nicht möglich ist das, wenn der Auftrag schon ganz verschickt bzw. abgeholt ist oder die Versandkosten schon auf einer Rechnung stehen.</p>
+<h2 id="auftrag-stornieren">Auftrag stornieren</h2>
+<ol>
+<li>Auftrag öffnen → <kbd class="knopf">Stornieren</kbd>.</li>
+<li>Bestätigen.</li>
+</ol>
+<p>Beide Status stehen dann auf <strong>storniert</strong>, reservierte oder schon abgebuchte Ware kommt automatisch zurück ins Lager, und der Kunde bekommt eine Storno-Mail.</p>
+<div class="admonition wichtig">
+<p class="admonition-title">Ware schon unterwegs?</p>
+<p>Ist der Auftrag bereits verschickt, warnt das Programm. Dann ist Stornieren nicht der richtige Weg: Warten Sie die Rücksendung ab und buchen Sie sie am Packplatz als Retoure ein. Danach erstellen Sie die <a href="#rechnungskorrektur-und-stornorechnung">Stornorechnung</a>.</p>
+</div>
+<h2 id="rueckgabe-retoure">Rückgabe (Retoure)</h2>
+<p>Kommt Ware zurück, öffnet sich ein abgeschlossener Auftrag automatisch wieder und steht auf <strong>Retoure offen</strong>. Im Auftrag zeigt ein blauer Kasten <strong>„Retoure offen – noch zu erledigen“</strong>, was genau fehlt:</p>
+<ul>
+<li>die zurückgekommene Ware am Packplatz unter <strong>Rücklagerungen</strong> einbuchen,</li>
+<li>eine <strong>Rechnungskorrektur</strong> für bereits bezahlte Ware erstellen (Knopf direkt im Kasten),</li>
+<li>dem Kunden das Geld zurückzahlen: <kbd class="knopf">↩ Rückerstattung buchen</kbd> (Überweisung, PayPal) – oder bar an der Kasse.</li>
+</ul>
+<p>Sind alle Punkte erledigt, schließt sich der Auftrag von selbst wieder.</p>
+<h2 id="widerruf-aus-dem-online-shop">Widerruf aus dem Online-Shop</h2>
+<p>Kunden können im Online-Shop mit dem <strong>Widerrufsbutton</strong> vom Kauf zurücktreten (gesetzlich vorgeschrieben seit Juni 2026). Der Auftrag bekommt dann einen roten Hinweis <strong>„Widerruf beantragt“</strong> und ist <strong>gesperrt</strong> – er erscheint nicht auf Picklisten und nicht am Packplatz, damit er nicht versehentlich verschickt wird.</p>
+<p>Im Auftrag steht, was der Kunde widerruft. Entscheiden Sie:</p>
+<ul>
+<li><kbd class="knopf">✓ Widerruf bestätigen</kbd><ul>
+<li>Noch nicht verschickt und alles widerrufen → der Auftrag wird automatisch storniert.</li>
+<li>Schon verschickt → die Rücksendung abwarten und am Packplatz einbuchen.</li>
+<li>Nur einen Teil widerrufen → <strong>zuerst</strong> über <kbd class="knopf">Bearbeiten</kbd> die widerrufenen Artikel entfernen, <strong>dann</strong> bestätigen.</li>
+</ul>
+</li>
+<li><kbd class="knopf">Ablehnen</kbd> – mit Begründung, die der Kunde per Mail bekommt. Der Auftrag ist danach wieder frei.</li>
+</ul>
+<p>Kann der Shop einen Widerruf keiner Bestellung zuordnen (z. B. falsche Bestellnummer), landet er unter <strong>Verkauf → Widerrufe</strong>. Dort schlägt das Programm passende Aufträge vor.</p>
+<h2 id="zahlungserinnerung-und-mahnungen">Zahlungserinnerung und Mahnungen</h2>
+<p>Das Programm erinnert säumige Kunden automatisch. Es läuft jeden Morgen und prüft alle offenen Aufträge.</p>
+<p><strong>Vorkasse</strong> (gerechnet ab dem Bestelldatum):</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Wann</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nach 14 Tagen</td>
+<td>Zahlungserinnerung per Mail</td>
+</tr>
+<tr>
+<td>nach 30 Tagen</td>
+<td>Der Auftrag wird automatisch storniert, die Ware wird wieder frei</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kauf auf Rechnung</strong> (gerechnet ab der Fälligkeit der Rechnung):</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Wann</th>
+<th>Stufe</th>
+<th>Wie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 Tage nach Fälligkeit</td>
+<td>Zahlungserinnerung, ohne Gebühr</td>
+<td>automatisch per Mail</td>
+</tr>
+<tr>
+<td>14 Tage später</td>
+<td>1. Mahnung (mit Gebühr)</td>
+<td><strong>Vorschlag</strong> – Sie geben frei</td>
+</tr>
+<tr>
+<td>14 Tage später</td>
+<td>2. Mahnung (höhere Gebühr)</td>
+<td><strong>Vorschlag</strong> – Sie geben frei</td>
+</tr>
+<tr>
+<td>danach</td>
+<td>–</td>
+<td>Liste „Manuell klären“ (anrufen, Inkasso)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mahnungen werden <strong>nie</strong> ohne Ihre Freigabe verschickt. Sie finden die Vorschläge unter <strong>Verkauf → Mahnwesen</strong> (die Zahl im Menü zeigt, wie viele warten):</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/auftraege_mahnwesen.png" alt="Mahnwesen: Vorschläge prüfen und freigeben" width="1440" height="900" loading="lazy"></button><figcaption>Mahnwesen: Vorschläge prüfen und freigeben</figcaption></figure>
+<ul>
+<li><kbd class="knopf">Freigeben</kbd> erstellt die Mahnung als PDF und schickt sie per Mail. Hat der Kunde keine E-Mail-Adresse, drucken Sie sie aus und schicken sie per Post.</li>
+<li><kbd class="knopf">Verwerfen</kbd> – diese Stufe wird für den Auftrag nicht mehr vorgeschlagen (z. B. weil der Kunde angerufen hat).</li>
+<li><kbd class="knopf">Gebühr erlassen</kbd> – aus Kulanz, die Mahngebühr fällt weg.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Die Mahngebühr gehört zum offenen Betrag</p>
+<p>Zahlt der Kunde nur den Rechnungsbetrag, bleibt der Auftrag „teilbezahlt“, bis auch die Gebühr bezahlt oder erlassen ist.</p>
+</div>
+<p>Die Fristen und Gebühren stellen Sie unter <strong>Einstellungen → System → Mahnwesen</strong> ein.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Archivierte Aufträge werden nie gemahnt</p>
+<p>Aufträge, die aus einem früheren Warenwirtschaftsprogramm übernommen wurden (Kanal „Archiv“), dienen nur zum Nachschlagen. Sie bekommen keine Erinnerungen und keine Mahnungen und zählen nicht zu den offenen Rechnungen.</p>
+</div>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Ich finde einen Auftrag nicht.</strong>
+Die Liste zeigt anfangs nur den aktuellen Monat. Suchen Sie nach Nummer oder Namen – dann wird automatisch in allen Zeiträumen gesucht. Oder stellen Sie den Zeitraum auf „Alle Zeiträume“.</p>
+<p><strong>Eine Online-Bestellung ist noch nicht da.</strong>
+Die Shops werden alle 15 Minuten abgefragt. Warten Sie kurz. Ist sie nach einer halben Stunde noch nicht da, geben Sie Ihrer NAHTLOS-Betreuung Bescheid.</p>
+<p><strong>Der Preis im Auftrag ist falsch.</strong>
+<kbd class="knopf">Bearbeiten</kbd> → den Preis in der Zeile korrigieren → speichern. Steht der Artikel schon auf einer Rechnung, geht das nur noch über eine Rechnungskorrektur.</p>
+<p><strong>Ein Kunde hat zu viel überwiesen.</strong>
+Der Auftrag zeigt dann ein Guthaben. Zahlen Sie den Betrag zurück (<kbd class="knopf">↩ Rückerstattung buchen</kbd>) oder verrechnen Sie ihn bei der nächsten Bestellung bzw. an der Kasse.</p>
+<p><strong>Der Kunde hat keine Mahnung bekommen.</strong>
+Prüfen Sie im Auftrag unten im Verlauf, ob die Mail verschickt wurde. Hat der Kunde keine E-Mail-Adresse, muss die Mahnung per Post gehen.</p>
+<p><strong>Kann ich einen abgeschlossenen Auftrag wieder öffnen?</strong>
+Nicht von Hand. Kommt Ware zurück oder wird etwas korrigiert, öffnet er sich automatisch wieder.</p><nav class="blaettern"><a class="zurueck" href="kasse.html"><small>Zurück</small>🛒 Kasse</a><a class="weiter" href="artikel.html"><small>Weiter</small>🧶 Artikel</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#zwei-status-zahlung-und-lieferung">Zwei Status: Zahlung und Lieferung</a></li><li><a href="#die-auftragsliste">Die Auftragsliste</a></li><li><a href="#einen-auftrag-oeffnen">Einen Auftrag öffnen</a></li><li><a href="#zahlung-buchen">Zahlung buchen</a></li><li><a href="#dokumente-rechnung-lieferschein-co">Dokumente: Rechnung, Lieferschein &amp; Co.</a></li><li><a href="#auftrag-von-hand-anlegen">Auftrag von Hand anlegen</a></li><li><a href="#auftrag-bearbeiten">Auftrag bearbeiten</a></li><li><a href="#versandart-aendern-abholung-versand">Versandart ändern (Abholung ↔ Versand)</a></li><li><a href="#auftrag-stornieren">Auftrag stornieren</a></li><li><a href="#rueckgabe-retoure">Rückgabe (Retoure)</a></li><li><a href="#widerruf-aus-dem-online-shop">Widerruf aus dem Online-Shop</a></li><li><a href="#zahlungserinnerung-und-mahnungen">Zahlungserinnerung und Mahnungen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

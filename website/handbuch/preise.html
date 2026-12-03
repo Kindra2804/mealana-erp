@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preise &amp; Aktionen – NAHTLOS Handbuch</title>
+<meta name="description" content="Preise ändern, Sale, Mengen-Aktionen wie „3 für 2“, Preisschilder">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="preise">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html" class=aktiv>🏷️ Preise &amp; Aktionen</a>
+<ul class="abschnitt-liste"><li><a href="#welcher-preis-gilt">Welcher Preis gilt?</a></li><li><a href="#der-reiter-preise-am-artikel">Der Reiter Preise am Artikel</a></li><li><a href="#sale-preis-fuer-einen-artikel">Sale-Preis für einen Artikel</a></li><li><a href="#rabatt-aktionen-fuer-kategorien">Rabatt-Aktionen für Kategorien</a></li><li><a href="#mengenrabatt-4-fuer-12-und-3-fuer-2">Mengenrabatt: „4 für 12 €“ und „3 für 2“</a></li><li><a href="#viele-preise-auf-einmal-aendern">Viele Preise auf einmal ändern</a></li><li><a href="#preisschilder-drucken">Preisschilder drucken</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Preise &amp; Aktionen</div><h1 id="preise-aktionen">Preise &amp; Aktionen</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Praktikant</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Kassier</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Lager</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Packplatz</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Jeder Artikel hat einen normalen Verkaufspreis. Dazu kommen bei Bedarf: ein Sale-Preis für einzelne Artikel, Rabatt-Aktionen für ganze Kategorien, Mengenrabatte wie „4 für 12 €“ und eigene Preise für Händler. Dieses Kapitel zeigt alle Möglichkeiten – und wie Sie die passenden Preisschilder drucken.</p>
+<h2 id="welcher-preis-gilt">Welcher Preis gilt?</h2>
+<p>Gibt es für einen Artikel mehrere Preise, gilt immer der speziellste:</p>
+<ol>
+<li><strong>Sale-Preis</strong> am Artikel (wenn eingetragen und gerade gültig)</li>
+<li><strong>Aktionspreis</strong> aus einer laufenden Aktion</li>
+<li><strong>Kundengruppen-Preis</strong>, z. B. für Händler</li>
+<li><strong>Normaler Verkaufspreis</strong> – gilt immer, wenn nichts anderes passt</li>
+</ol>
+<p>Das gilt überall gleich: an der Kasse, im Online-Shop und bei Aufträgen.</p>
+<h2 id="der-reiter-preise-am-artikel">Der Reiter Preise am Artikel</h2>
+<p>Öffnen Sie einen Artikel und klicken Sie auf den Reiter <strong>Preise</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_artikel.png" alt="Reiter Preise: oben UVP, Grundpreis und Marge, darunter die aufklappbaren Bereiche" width="1440" height="900" loading="lazy"></button><figcaption>Reiter Preise: oben UVP, Grundpreis und Marge, darunter die aufklappbaren Bereiche</figcaption></figure>
+<ul>
+<li><strong>UVP</strong> – nur eintragen, wenn der Hersteller wirklich eine unverbindliche Preisempfehlung hat. Sie wird nicht als Streichpreis verwendet.</li>
+<li><strong>Grundpreis</strong> – rechnet NAHTLOS aus Preis und Inhalt (bei Garn je kg, wie es das Gesetz verlangt).</li>
+<li><strong>Marge</strong> – Abstand zwischen Verkaufs- und Einkaufspreis beim Standard-Lieferanten.</li>
+<li>Darunter die Bereiche <strong>Sale-Preis</strong>, <strong>Preis-Aktionen</strong>, <strong>Kundengruppen-Preise</strong> und <strong>Staffelpreise</strong>. Ein Klick auf die Überschrift klappt sie auf.</li>
+</ul>
+<h3 id="normalen-preis-aendern">Normalen Preis ändern</h3>
+<ol>
+<li>Klappen Sie <strong>Kundengruppen-Preise</strong> auf.</li>
+<li>In der Zeile <strong>Endkunden</strong> (mit Stern ★) steht der normale Preis. Klicken Sie rechts in der Zeile auf ✏️.</li>
+<li>Tragen Sie den neuen <strong>Brutto-Preis</strong> ein. Netto rechnet sich selbst aus.</li>
+<li>Speichern.</li>
+</ol>
+<p>Der neue Preis gilt sofort an der Kasse und geht beim nächsten Abgleich in den Online-Shop.</p>
+<div class="admonition info">
+<p class="admonition-title">Jede Farbe hat ihren eigenen Preis</p>
+<p>Ändern Sie den Preis beim Vater-Artikel, bleiben die Preise der Farben gleich. Für alle Farben auf einmal nehmen Sie <a href="#viele-preise-auf-einmal-aendern">Preise ändern</a>.</p>
+</div>
+<h3 id="haendlerpreise">Händlerpreise</h3>
+<p>In derselben Liste steht die Zeile <strong>Händler</strong>. Tragen Sie dort einen eigenen Preis ein, bekommen Kunden der Gruppe „Händler“ diesen Preis. Ist die Zeile leer, gilt für Händler der allgemeine Händlerrabatt (siehe <a href="partner.html#haendler">Partner &amp; Händler</a>).</p>
+<h2 id="sale-preis-fuer-einen-artikel">Sale-Preis für einen Artikel</h2>
+<p>Der schnellste Weg, einen Artikel günstiger zu machen – z. B. für eine Restmenge.</p>
+<ol>
+<li>Reiter <strong>Preise</strong> → Bereich <strong>SALE-Override</strong> aufklappen.</li>
+<li>Klicken Sie auf <kbd class="knopf">+ SALE-Override anlegen</kbd>.</li>
+<li>Tragen Sie den <strong>Aktionspreis</strong> (brutto) ein.</li>
+<li>Optional: <strong>gültig von/bis</strong>. Leer = ab sofort, ohne Ende.</li>
+<li>Optional: <strong>bis Lagerstand 0</strong> – der Sale endet von selbst, wenn alles verkauft ist.</li>
+<li>Speichern.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_sale.png" alt="Der aufgeklappte Bereich für den Sale-Preis" width="1440" height="900" loading="lazy"></button><figcaption>Der aufgeklappte Bereich für den Sale-Preis</figcaption></figure>
+<p>Im Shop erscheint ein „SALE“-Abzeichen mit dem Rabatt in Prozent, und unter dem Preis steht der alte Preis durchgestrichen. An der Kasse steht auf dem Bon „Sale · statt € …“.</p>
+<div class="admonition achtung">
+<p class="admonition-title">Der „alte Preis“ im Shop</p>
+<p>Rechtlich muss der durchgestrichene Preis der niedrigste Preis der letzten 30 Tage sein. Haben Sie den Preis kurz vorher geändert oder lief schon ein Sale, warten Sie lieber etwas oder fragen Sie nach.</p>
+</div>
+<h2 id="rabatt-aktionen-fuer-kategorien">Rabatt-Aktionen für Kategorien</h2>
+<p>Eine Aktion gilt für ganze Kategorien und für einen Zeitraum – z. B. „Frühjahrsverkauf: alle Baumwollgarne −20 %“.</p>
+<ol>
+<li>Links unter <strong>Preise → Preise / Aktionen</strong> klicken, dann <kbd class="knopf">+ Neue Aktion</kbd>.</li>
+<li>Geben Sie einen <strong>Namen</strong> ein (z. B. „Frühjahr 2026“), dann <kbd class="knopf">Anlegen &amp; weiter</kbd>.</li>
+<li>Wählen Sie <strong>Zeitraum</strong>, die <strong>Kategorien</strong> und die Art des Rabatts: Prozent, Betrag oder fester Preis.</li>
+<li>Speichern. Die Aktion startet am ersten Tag von selbst und endet am letzten.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_aktion_neu.png" alt="Eine neue Aktion anlegen" width="1440" height="900" loading="lazy"></button><figcaption>Eine neue Aktion anlegen</figcaption></figure>
+<p>In der Liste der Aktionen sehen Sie, welche laufen, geplant oder vorbei sind. In einer geöffneten Aktion schalten Sie sie mit <kbd class="knopf">Starten</kbd> bzw. <kbd class="knopf">Stoppen</kbd> von Hand.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Kategorien mit Uhr-Symbol</p>
+<p>Im Kategoriebaum links zeigt ein ⏰, dass in dieser Kategorie gerade eine Aktion läuft (orange) oder geplant ist (blass). Fahren Sie mit der Maus darüber, steht der Name der Aktion da.</p>
+</div>
+<h2 id="mengenrabatt-4-fuer-12-und-3-fuer-2">Mengenrabatt: „4 für 12 €“ und „3 für 2“</h2>
+<p>Mengen-Aktionen gelten über <strong>gemischte</strong> Artikel: Die Kundin darf vier beliebige Knäuel aus der Kategorie nehmen.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Beispiel</th>
+<th>So wird gerechnet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X Stück für Y €</td>
+<td>4 für 12 €</td>
+<td>Die teuersten Stücke kommen zuerst ins Paket.</td>
+</tr>
+<tr>
+<td>Kauf X, zahl Y</td>
+<td>3 für 2</td>
+<td>Je Paket ist das günstigste Stück gratis.</td>
+</tr>
+<tr>
+<td>Paketpreise</td>
+<td>2 für 4,50 · 4 für 8 · 8 für 15 €</td>
+<td>NAHTLOS sucht die günstigste Zusammenstellung.</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Preise / Aktionen</strong> → <kbd class="knopf">🛒 Mengen-Aktionen</kbd> → <kbd class="knopf">+ Neue Mengen-Aktion</kbd>.</li>
+<li>Name, Art, Stückzahl und Paketpreis eintragen.</li>
+<li>Gültig ab/bis wählen (bis leer = ohne Ende).</li>
+<li>Links die <strong>Kategorien</strong> anhaken, rechts, <strong>wo</strong> die Aktion gilt: Kasse und/oder einzelne Online-Shops.</li>
+<li><kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_mengen.png" alt="Eine neue Mengen-Aktion" width="1440" height="900" loading="lazy"></button><figcaption>Eine neue Mengen-Aktion</figcaption></figure>
+<p>Gut zu wissen:</p>
+<ul>
+<li>Die Aktion wiederholt sich: 9 Stück bei „4 für 12 €“ = 2 Pakete + 1 Stück zum Normalpreis.</li>
+<li>Der Rabatt wird gleichmäßig auf die Stücke im Paket verteilt. Bringt jemand ein Stück zurück, bekommt er den anteiligen Preis.</li>
+<li><strong>Kein doppelter Rabatt:</strong> Artikel mit Sale- oder Aktionspreis machen nicht mit.</li>
+<li>An der Kasse sehen Sie im Warenkorb den alten Preis durchgestrichen und den Hinweis „noch 1 Stück → …“.</li>
+<li>Einzelne Artikel statt ganzer Kategorien: in der Artikelliste anhaken → Aktion „🛒 Zu Mengen-Aktion hinzufügen“.</li>
+</ul>
+<h2 id="viele-preise-auf-einmal-aendern">Viele Preise auf einmal ändern</h2>
+<p>Für Preiserhöhungen eines Herstellers, Händlerpreise oder eine Rabattstaffel.</p>
+<ol>
+<li>In der <strong>Artikelliste</strong> die Artikel anhaken – z. B. nach Hersteller filtern, dann „alle“. Angehakte Väter nehmen ihre Farben mit.</li>
+<li><strong>Aktion</strong> → „💶 Preise ändern“ → <kbd class="knopf">Ausführen</kbd>. Es öffnet sich ein neuer Tab.</li>
+<li>Stellen Sie ein:<ul>
+<li><strong>Welcher Preis?</strong> Normaler Preis, Händlerpreis oder UVP.</li>
+<li><strong>Gerechnet von:</strong> z. B. Händlerpreis = Normalpreis −30 %.</li>
+<li><strong>Änderung:</strong> ± Prozent, ± Euro oder fester Preis. Minus = billiger.</li>
+<li><strong>Rundung:</strong> immer aufwärts, z. B. auf ,90 oder ,99.</li>
+</ul>
+</li>
+<li>Klicken Sie auf <kbd class="knopf">Vorschau</kbd>. Noch ist nichts gespeichert.</li>
+<li>Prüfen Sie die Tabelle. Jeden neuen Preis können Sie von Hand überschreiben. Farben mit eigenem, abweichendem Preis sind mit einem blauen „!“ markiert und nicht angehakt.</li>
+<li><kbd class="knopf">Übernehmen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_massen.png" alt="Vorschau: alter und neuer Preis, Änderung in Euro und Prozent" width="1440" height="900" loading="lazy"></button><figcaption>Vorschau: alter und neuer Preis, Änderung in Euro und Prozent</figcaption></figure>
+<p>Die neuen Preise gehen in den Online-Shop. Gedruckte Preisschilder, die jetzt nicht mehr stimmen, finden Sie unter <strong>Veraltete Schilder</strong> (siehe unten).</p>
+<h2 id="preisschilder-drucken">Preisschilder drucken</h2>
+<p>NAHTLOS druckt Schilder mit Preis, Grundpreis, Zusammensetzung, Nadelstärke, Pflegesymbolen und auf Wunsch einem QR-Code zum Online-Shop. Die Angaben kommen aus den <a href="artikel.html#merkmale">Merkmalen</a> des Artikels.</p>
+<ol>
+<li>In der <strong>Artikelliste</strong> die Artikel anhaken.</li>
+<li><strong>Aktion</strong> → „🏷 Preisschilder drucken“ → <kbd class="knopf">Ausführen</kbd>.</li>
+<li>Oben die <strong>Vorlage</strong> wählen (siehe Tabelle).</li>
+<li>Häkchen prüfen. <strong>Start bei Feld</strong> wählt, wo auf dem Bogen begonnen wird – so brauchen Sie angefangene Bögen auf.</li>
+<li><kbd class="knopf">🖨 Drucken</kbd> öffnet ein PDF zum Ausdrucken.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/preise_schilder.png" alt="Die Druckseite mit der Vorlage Messe-Schild" width="1440" height="900" loading="lazy"></button><figcaption>Die Druckseite mit der Vorlage Messe-Schild</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Vorlage</th>
+<th>Format</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Messe-Schild</td>
+<td>8 pro A4</td>
+<td>Messestand; auf Wunsch „x % billiger“ als Messepreis</td>
+</tr>
+<tr>
+<td>Laden-Schild</td>
+<td>8 pro A4</td>
+<td>Regal im Geschäft, mit Hausfarbe, Bild und Abzeichen wie NEU, AKTION, AUSLAUF</td>
+</tr>
+<tr>
+<td>Tischaufsteller</td>
+<td>A4 quer, zum Falten</td>
+<td>großer QR-Code „Alle Farben ansehen“</td>
+</tr>
+<tr>
+<td>IVAR-Streifen</td>
+<td>schmale Streifen</td>
+<td>Seitenteil eines Regals</td>
+</tr>
+<tr>
+<td>Anhänger</td>
+<td>12 pro A4, mit Loch</td>
+<td>zum Anbinden, mit Strichcode für die Kasse</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei Garn mit Farben wird pro Qualität <strong>ein</strong> Schild gedruckt. Der Grundpreis steht bei Garn immer je kg.</p>
+<h3 id="veraltete-schilder">Veraltete Schilder</h3>
+<p>NAHTLOS merkt sich jeden Druck. Ändert sich danach Preis, Aktion, Text oder Abzeichen, steht das Schild unter <strong>Preisschilder → Veraltete Schilder</strong> (und als Hinweis auf dem Dashboard). Dort steht, was sich geändert hat. Haken Sie die Schilder an und drucken Sie sie nach – oder <kbd class="knopf">✓ ist erledigt</kbd>, wenn Sie es von Hand korrigiert haben.</p>
+<h3 id="kassen-liste-und-mini-anhaenger">Kassen-Liste und Mini-Anhänger</h3>
+<p>Für Kleinkram ohne eigenen Barcode: Unter <strong>Preisschilder → Kassen-Liste</strong> drucken Sie eine Liste mit Bild, Name, Preis und Strichcode zum Scannen. Diese legen Sie neben die Kasse. Dieselbe Seite druckt eine einfache Preisliste und kleine Anhänger (60 × 30 mm).</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Der Kundengruppen-Preis wirkt nicht.</strong>
+Prüfen Sie „gültig bis“ – vielleicht ist er abgelaufen.</p>
+<p><strong>Die Aktion hat nicht begonnen.</strong>
+Aktionen schalten zu Tagesbeginn um. Prüfen Sie das Datum oder öffnen Sie die Aktion und starten Sie sie von Hand.</p>
+<p><strong>Wie beende ich einen Sale vorzeitig?</strong>
+Reiter Preise → Sale-Preis → Enddatum auf heute setzen oder den Eintrag löschen.</p>
+<p><strong>Gilt der Sale-Preis auch an der Kasse?</strong>
+Ja. Kasse, Online-Shop und Aufträge rechnen gleich.</p><nav class="blaettern"><a class="zurueck" href="artikel.html"><small>Zurück</small>🧶 Artikel</a><a class="weiter" href="lager.html"><small>Weiter</small>📦 Lager &amp; Wareneingang</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#welcher-preis-gilt">Welcher Preis gilt?</a></li><li><a href="#der-reiter-preise-am-artikel">Der Reiter Preise am Artikel</a></li><li><a href="#sale-preis-fuer-einen-artikel">Sale-Preis für einen Artikel</a></li><li><a href="#rabatt-aktionen-fuer-kategorien">Rabatt-Aktionen für Kategorien</a></li><li><a href="#mengenrabatt-4-fuer-12-und-3-fuer-2">Mengenrabatt: „4 für 12 €“ und „3 für 2“</a></li><li><a href="#viele-preise-auf-einmal-aendern">Viele Preise auf einmal ändern</a></li><li><a href="#preisschilder-drucken">Preisschilder drucken</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

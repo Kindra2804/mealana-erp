@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventur – NAHTLOS Handbuch</title>
+<meta name="description" content="Zählen, Abweichungen, Abschluss">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="inventur">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html" class=aktiv>🔢 Inventur</a>
+<ul class="abschnitt-liste"><li><a href="#was-soll-gezaehlt-werden">Was soll gezählt werden?</a></li><li><a href="#eine-inventur-starten">Eine Inventur starten</a></li><li><a href="#die-inventur-liste">Die Inventur-Liste</a></li><li><a href="#zaehlen">Zählen</a></li><li><a href="#pruefen-und-buchen">Prüfen und buchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Inventur</div><h1 id="inventur">Inventur</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Lager</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Bei einer Inventur zählen Sie, was wirklich da ist, und NAHTLOS gleicht den Bestand an. Sie können das ganze Lager zählen – etwa zum Jahresende – oder nur einen Teil: ein Regalfach, eine Kategorie oder einen einzelnen Artikel.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Nur ein Artikel stimmt nicht?</p>
+<p>Für einen einzelnen falschen Bestand ist <kbd class="knopf">± Bestand korrigieren</kbd> am Artikel schneller als eine Inventur (siehe <a href="lager.html#bestand-korrigieren">Lager</a>).</p>
+</div>
+<h2 id="was-soll-gezaehlt-werden">Was soll gezählt werden?</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Auswahl</th>
+<th>Wofür</th>
+<th>Kasse und Wareneingang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ganzes Lager</strong></td>
+<td>Jahresinventur</td>
+<td>für dieses Lager <strong>gesperrt</strong>, bis die Inventur fertig ist</td>
+</tr>
+<tr>
+<td><strong>Ein Lagerplatz</strong> <a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Lagerplätze &amp; Profi-Inventur</a></td>
+<td>ein Regalfach nach dem anderen</td>
+<td>laufen normal weiter</td>
+</tr>
+<tr>
+<td><strong>Eine Kategorie</strong></td>
+<td>z. B. alle Sockengarne</td>
+<td>laufen normal weiter</td>
+</tr>
+<tr>
+<td><strong>Ein einzelner Artikel</strong></td>
+<td>schnelle Nachzählung</td>
+<td>laufen normal weiter</td>
+</tr>
+<tr>
+<td><strong>Ein Mietfach</strong> <a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Partner &amp; Mietfächer</a></td>
+<td>Ware eines Partners</td>
+<td>laufen normal weiter</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition achtung">
+<p class="admonition-title">Ganzes Lager sperrt die Kasse</p>
+<p>Solange eine Inventur über das ganze Ladengeschäft läuft, kann die Kasse dieses Lagers nichts verkaufen. Planen Sie die große Inventur außerhalb der Öffnungszeiten – und schließen oder brechen Sie sie danach ab.</p>
+</div>
+<h2 id="eine-inventur-starten">Eine Inventur starten</h2>
+<ol>
+<li><strong>Lager → Inventur</strong> → <kbd class="knopf">+ Neue Inventur starten</kbd>.</li>
+<li>Bei <strong>Was soll gezählt werden?</strong> die Art wählen und darunter das Ziel – z. B. den Artikel suchen und den Treffer anklicken.</li>
+<li>Bei einem Artikel oder einer Kategorie zusätzlich das <strong>Lager</strong> wählen (oder „Alle Lager“).</li>
+<li><strong>Blind zählen</strong> ist angehakt: Die Zählenden sehen den bisherigen Bestand nicht. So wird wirklich gezählt und nicht nur bestätigt.</li>
+<li>Optional eine Notiz. Dann <kbd class="knopf">Inventur starten</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/inventur_neu.png" alt="Eine neue Inventur für einen einzelnen Artikel" width="1440" height="900" loading="lazy"></button><figcaption>Eine neue Inventur für einen einzelnen Artikel</figcaption></figure>
+<h2 id="die-inventur-liste">Die Inventur-Liste</h2>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/inventur_liste.png" alt="Laufende und abgebrochene Inventuren" width="1440" height="900" loading="lazy"></button><figcaption>Laufende und abgebrochene Inventuren</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Läuft</strong></td>
+<td>es wird gezählt</td>
+</tr>
+<tr>
+<td><strong>Pausiert</strong></td>
+<td>Zwischenstand gespeichert, später fortsetzen</td>
+</tr>
+<tr>
+<td><strong>Abgeschlossen</strong></td>
+<td>gebucht</td>
+</tr>
+<tr>
+<td><strong>Abgebrochen</strong></td>
+<td>ohne Buchung beendet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei einer laufenden Inventur sehen Sie, wie viel schon gezählt ist (Balken und Prozent). Die Knöpfe: <kbd class="knopf">Zählen</kbd>, <kbd class="knopf">Prüfen …</kbd> (zum Abschließen) und bei pausierten <kbd class="knopf">Fortsetzen</kbd>.</p>
+<h2 id="zaehlen">Zählen</h2>
+<p>Klicken Sie bei der Inventur auf <kbd class="knopf">Zählen</kbd>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/inventur_zaehlen.png" alt="Die Zählliste im Blind-Modus" width="1440" height="900" loading="lazy"></button><figcaption>Die Zählliste im Blind-Modus</figcaption></figure>
+<ol>
+<li>Je Zeile die gezählte <strong>Ist</strong>-Menge eintragen und 💾 speichern. Die Seite lädt dabei nicht neu.</li>
+<li>Liegt etwas da, was nicht auf der Liste steht (neue Charge, unerwarteter Fund): oben bei <strong>Artikel erfassen</strong> suchen, Menge eintragen, speichern.</li>
+<li>Haben Sie sich verzählt, tragen Sie einfach die neue Zahl ein und speichern erneut. Die alte Zahl wird ersetzt, nicht dazugezählt.</li>
+</ol>
+<div class="admonition wichtig">
+<p class="admonition-title">Weniger gezählt? Notiz schreiben</p>
+<p>Ist die gezählte Menge kleiner als der Bestand, braucht es eine kurze <strong>Notiz</strong> („Knäuel beschädigt“, „nicht gefunden“). Ohne Notiz lässt sich die Inventur nicht buchen.</p>
+</div>
+<p><strong>Mehrere Personen zählen gleichzeitig?</strong> Wählen Sie oben bei „Ich zähle gerade an“ Ihr Regal. Zählt jemand anderer schon dort, erscheint ein Hinweis.</p>
+<p><strong>Lagerplatz-Etiketten mit QR-Code:</strong> Scannen Sie den QR-Code am Fach, springt NAHTLOS gleich zur Zählung dieses Fachs.</p>
+<p><strong>Auf Papier zählen:</strong> <kbd class="knopf">🖨 Druckversion</kbd> druckt die Zählliste – ganz, gefiltert nach Artikel oder als leere Vorlage für ein Fach.</p>
+<h2 id="pruefen-und-buchen">Prüfen und buchen</h2>
+<p>Klicken Sie bei der Inventur auf <kbd class="knopf">Prüfen …</kbd>. Diese Seite bucht noch nichts – sie zeigt nur, was sich ändern würde.</p>
+<ul>
+<li>Die Tabelle <strong>Abweichungen</strong> listet jeden gezählten Artikel, bei dem der Bestand nicht stimmt.</li>
+<li>Artikel, die nicht gezählt wurden, bleiben unverändert.</li>
+<li>Bei Garn zählt die Summe aller Chargen. Haben Sie Chargen anders aufgeteilt, wird nur umverteilt.</li>
+</ul>
+<p>Drei Möglichkeiten:</p>
+<ul>
+<li><kbd class="knopf">✅ Jetzt buchen &amp; abschließen</kbd> – der Bestand wird korrigiert, die Inventur ist fertig.</li>
+<li><kbd class="knopf">⏸ Ohne Buchung pausieren</kbd> – später weiterzählen.</li>
+<li><kbd class="knopf">✕ Verwerfen ohne Buchung</kbd> – die Inventur wird abgebrochen, nichts wird gebucht.</li>
+</ul>
+<p>Nach dem Buchen steht jede Änderung in den Lagerbewegungen des Artikels (Mehrbestand als „Inventur“, Fehlbestand als „Schwund“). Am Artikel steht das Datum der <strong>letzten Inventur</strong>. Der Lagerwert wird am Anfang und am Ende festgehalten (siehe <a href="lager.html#lagerwert">Lager</a>).</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Die Kasse sagt „gesperrt bis zum Abschluss“.</strong>
+Es läuft eine Inventur über das ganze Lager. Abschließen, pausieren oder abbrechen – dann geht die Kasse wieder.</p>
+<p><strong>Ich habe ein Fach zum ersten Mal und die Liste ist leer.</strong>
+Das ist richtig: Dem Fach ist noch nichts zugeordnet. Erfassen Sie alles oben über <strong>Artikel erfassen</strong>.</p>
+<p><strong>Was mache ich mit einem Artikel, den wir nicht mehr nachbestellen?</strong>
+Wer Manager-Rechte hat (<span class="chip chip-rolle">👤 Manager und höher</span>), sieht beim Zählen 🏁 neben jeder Zeile. Damit wird der Artikel zum Auslaufartikel.</p>
+<p><strong>Kann ich eine abgebrochene Inventur wieder öffnen?</strong>
+Nein, aber Sie starten jederzeit eine neue mit derselben Auswahl.</p><nav class="blaettern"><a class="zurueck" href="messe.html"><small>Zurück</small>🎪 Messe</a><a class="weiter" href="gutscheine.html"><small>Weiter</small>🎁 Gutscheine</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#was-soll-gezaehlt-werden">Was soll gezählt werden?</a></li><li><a href="#eine-inventur-starten">Eine Inventur starten</a></li><li><a href="#die-inventur-liste">Die Inventur-Liste</a></li><li><a href="#zaehlen">Zählen</a></li><li><a href="#pruefen-und-buchen">Prüfen und buchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

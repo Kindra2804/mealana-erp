@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packplatz &amp; Versand – NAHTLOS Handbuch</title>
+<meta name="description" content="Picklisten, Pakete packen, Versandetiketten, Rücklagerung">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="packplatz">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html" class=aktiv>📮 Packplatz &amp; Versand</a>
+<ul class="abschnitt-liste"><li><a href="#picklisten-ware-zusammensuchen">Picklisten: Ware zusammensuchen</a></li><li><a href="#den-packplatz-oeffnen">Den Packplatz öffnen</a></li><li><a href="#ein-paket-packen">Ein Paket packen</a></li><li><a href="#teillieferung">Teillieferung</a></li><li><a href="#ruecksendungen-per-post-retoure">Rücksendungen per Post (Retoure)</a></li><li><a href="#ruecklagerungen">Rücklagerungen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Packplatz &amp; Versand</div><h1 id="packplatz-versand">Packplatz &amp; Versand</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Packplatz</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Der Packplatz ist der Arbeitsplatz zum Verpacken der Online-Bestellungen. Er hat eine eigene, dunkle Oberfläche mit großen Knöpfen – gemacht für Touch-Bildschirm und Barcode-Scanner. Durch das Scannen jedes Artikels kann nichts Falsches ins Paket: NAHTLOS prüft jeden Artikel gegen die Bestellung.</p>
+<p>Der Ablauf in Kürze: <strong>Pickliste erstellen</strong> (Ware zusammensuchen) → <strong>am Packplatz scannen</strong> → <strong>verpacken</strong> → Rechnung und Versandmail gehen automatisch an den Kunden.</p>
+<h2 id="picklisten-ware-zusammensuchen">Picklisten: Ware zusammensuchen</h2>
+<p>Eine Pickliste ist eine Sammelliste für mehrere Bestellungen: Sie gehen einmal durchs Lager und holen alles. Die Artikel stehen nach Lagerplatz sortiert.</p>
+<ol>
+<li>Im Hauptmenü <strong>Lager → Picklisten</strong>.</li>
+<li>Links stehen alle Aufträge, die auf Versand warten – der älteste zuerst. Vollständig lieferbare Aufträge sind schon angehakt.</li>
+<li>Prüfen Sie die Häkchen. Aufträge, die Sie heute nicht packen wollen, haken Sie ab.</li>
+<li>Unten auf <kbd class="knopf">Pickliste erstellen und drucken</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/packplatz_picklisten.png" alt="Picklisten-Manager: links die wartenden Aufträge, rechts die offenen Picklisten" width="1440" height="900" loading="lazy"></button><figcaption>Picklisten-Manager: links die wartenden Aufträge, rechts die offenen Picklisten</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Abzeichen</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✓ Vollständig</td>
+<td>alle Artikel sind da</td>
+</tr>
+<tr>
+<td>⚠ Teillieferung</td>
+<td>einige Artikel fehlen</td>
+</tr>
+<tr>
+<td>✗ Nicht lieferbar</td>
+<td>kein einziger Artikel da</td>
+</tr>
+</tbody>
+</table></div>
+<p>Den Ausdruck nehmen Sie mit ins Lager, legen die Ware je Auftrag zusammen und gehen damit zum Packplatz.</p>
+<h2 id="den-packplatz-oeffnen">Den Packplatz öffnen</h2>
+<p>Öffnen Sie die Packplatz-Adresse (meist als Lesezeichen gespeichert) oder in NAHTLOS <strong>Versand → Packplatz</strong> bzw. ··· → Packplatz. Der Menüpunkt <strong>Retouren</strong> führt direkt zur Retouren-Seite des Packplatzes.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/packplatz_start.png" alt="Die Startseite des Packplatzes" width="1440" height="900" loading="lazy"></button><figcaption>Die Startseite des Packplatzes</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Kachel</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Warenausgang</strong></td>
+<td>Bestellungen verpacken und versenden</td>
+</tr>
+<tr>
+<td><strong>Wareneingang</strong></td>
+<td>Lieferungen einbuchen (wie <a href="einkauf.html#ware-einbuchen">Einkauf → Wareneingang</a>)</td>
+</tr>
+<tr>
+<td><strong>Intern</strong></td>
+<td>Ware umlagern, Zustand ändern</td>
+</tr>
+<tr>
+<td><strong>Retoure</strong></td>
+<td>Rücksendungen per Post bearbeiten</td>
+</tr>
+<tr>
+<td><strong>Rücklagerungen</strong></td>
+<td>Ware aus Kassen-Retouren wieder einlagern</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ein-paket-packen">Ein Paket packen</h2>
+<h3 id="schritt-1-auftrag-waehlen">Schritt 1: Auftrag wählen</h3>
+<p>Tippen Sie auf <strong>Warenausgang</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/packplatz_auswahl.png" alt="Warenausgang: links Picklisten, rechts einzelne Aufträge" width="1440" height="900" loading="lazy"></button><figcaption>Warenausgang: links Picklisten, rechts einzelne Aufträge</figcaption></figure>
+<ul>
+<li><strong>Mit Pickliste:</strong> links die Nummer der Pickliste scannen oder antippen. NAHTLOS führt Sie dann Auftrag für Auftrag durch.</li>
+<li><strong>Ohne Pickliste:</strong> rechts die Auftragsnummer scannen oder eintippen – oder unten aus der Liste der offenen Aufträge wählen.</li>
+</ul>
+<h3 id="schritt-2-artikel-scannen">Schritt 2: Artikel scannen</h3>
+<p>Sie sehen die Artikel des Auftrags und rechts Kunde, Lieferadresse und Zahlungsstand.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/packplatz_scan.png" alt="Scannen: Bei jedem Artikel steht, wie viele schon gescannt sind" width="1440" height="900" loading="lazy"></button><figcaption>Scannen: Bei jedem Artikel steht, wie viele schon gescannt sind</figcaption></figure>
+<ol>
+<li>Scannen Sie jeden Artikel, bevor er ins Paket kommt. Der Zähler „0 / 8“ geht hoch, die Zeile wird grün, wenn alles da ist.</li>
+<li>Bei vielen gleichen Stücken: Tippen Sie bei <strong>Vorwahl</strong> die Menge ein (z. B. 8) und scannen Sie dann einmal.</li>
+<li>Hat ein Artikel keinen Barcode, tippen Sie auf <kbd class="knopf">+</kbd> in der Zeile – oder tippen Sie die Artikelnummer ins Scan-Feld.</li>
+</ol>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grau</td>
+<td>noch nicht gescannt</td>
+</tr>
+<tr>
+<td>blau</td>
+<td>angefangen, es fehlen noch Stücke</td>
+</tr>
+<tr>
+<td>grün ✓</td>
+<td>vollständig</td>
+</tr>
+<tr>
+<td>rot ✗</td>
+<td>zu viele gescannt – ein Stück zurücklegen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tipp">
+<p class="admonition-title">Barcode gleich nachtragen</p>
+<p>Steht bei einem Artikel „⚠ Kein EAN — nachtragen“, tippen Sie darauf, scannen den Barcode von der Ware und speichern. Ab dann erkennt der Scanner den Artikel überall.</p>
+</div>
+<div class="admonition achtung">
+<p class="admonition-title">Restbetrag offen</p>
+<p>Steht rechts „Restbetrag offen“, ist die Bestellung noch nicht ganz bezahlt (z. B. Vorkasse). NAHTLOS fragt vor dem Versenden noch einmal nach. Im Zweifel: Paket liegen lassen, bis bezahlt ist.</p>
+</div>
+<h3 id="schritt-3-verpacken">Schritt 3: Verpacken</h3>
+<ol>
+<li>Sind alle Zeilen grün, wird <kbd class="knopf">✓ Verpacken</kbd> aktiv. Tippen Sie darauf.</li>
+<li>Prüfen Sie das <strong>Gewicht</strong>. Es ist aus den Artikelgewichten vorausgefüllt – rechnen Sie den Karton dazu.</li>
+<li>Scannen Sie die <strong>Sendungsnummer</strong> vom Paketaufkleber.</li>
+<li><kbd class="knopf">✓ Abschließen</kbd>.</li>
+</ol>
+<p>Damit passiert automatisch:</p>
+<ul>
+<li>Der Auftrag steht auf <strong>versendet</strong>, der Bestand ist abgebucht.</li>
+<li>Für genau die verschickten Artikel entsteht eine <strong>Rechnung</strong>. Sie geht per Mail an den Kunden, zusammen mit der Versandbestätigung und der Sendungsnummer.</li>
+<li>Hat der Kunde keine E-Mail-Adresse, erscheint <kbd class="knopf">🖨 Rechnung drucken</kbd> – legen Sie die Rechnung ins Paket.</li>
+</ul>
+<p>Bei einer Pickliste springt NAHTLOS gleich zum nächsten Auftrag.</p>
+<h2 id="teillieferung">Teillieferung</h2>
+<p>Fehlt ein Artikel, aber der Rest soll schon raus:</p>
+<ol>
+<li>Scannen Sie, was da ist.</li>
+<li>Tippen Sie auf <kbd class="knopf">Teillieferung</kbd> statt auf Verpacken.</li>
+<li>Gewicht und Sendungsnummer wie gewohnt.</li>
+</ol>
+<p>Die Rechnung umfasst nur die verschickte Ware, darunter steht „Noch ausständig“. Der Auftrag bleibt auf <strong>teilgeliefert</strong> und taucht wieder auf, wenn der Rest da ist.</p>
+<h2 id="ruecksendungen-per-post-retoure">Rücksendungen per Post (Retoure)</h2>
+<p>Schickt ein Kunde Ware zurück:</p>
+<ol>
+<li>Packplatz → <strong>Retoure</strong>.</li>
+<li>Auftragsnummer scannen oder eintippen – oder aus der Liste der zuletzt versendeten Aufträge wählen.</li>
+<li>Die zurückgekommenen Artikel anhaken. Je Artikel: <strong>Menge</strong>, <strong>Charge</strong> (ist mit der verkauften vorbelegt) und <strong>Zustand</strong>.</li>
+<li>Rechts das <strong>Lager</strong> wählen, in das die Ware kommt.</li>
+<li>Das <strong>Ergebnis</strong> wählen:<ul>
+<li><strong>Rechnungskorrektur erstellen</strong> – der Kunde bekommt Geld zurück. Die Korrektur bezieht sich auf die ursprüngliche Rechnung.</li>
+<li><strong>Ersatzlieferung</strong> – nur einbuchen, der Kunde bekommt neue Ware.</li>
+<li><strong>Nur einbuchen</strong> – ohne Beleg und ohne Mail.</li>
+</ul>
+</li>
+<li>Optional: Mail an den Kunden mit einer Notiz.</li>
+<li><kbd class="knopf">✓ Retoure verarbeiten</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/packplatz_retoure_detail.png" alt="Retoure: Artikel wählen, Zustand angeben, Ergebnis festlegen" width="1440" height="900" loading="lazy"></button><figcaption>Retoure: Artikel wählen, Zustand angeben, Ergebnis festlegen</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zustand</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neu</strong></td>
+<td>zurück zum normalen Artikel, wieder ganz normal verkaufbar</td>
+</tr>
+<tr>
+<td><strong>Retour / Gebraucht / Beschädigt</strong></td>
+<td>auf einen eigenen „B-Ware“-Artikel (Nummer mit <code>-RET</code>, <code>-GEB</code> oder <code>-BSC</code>), der nicht im Online-Shop erscheint</td>
+</tr>
+<tr>
+<td><strong>Defekt</strong></td>
+<td>nicht in den Bestand, wird als Schwund gebucht</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title">Kein doppeltes Geld zurück</p>
+<p>NAHTLOS lässt nur die Menge zu, die noch nicht zurückgekommen ist. Wurde schon an der Kasse zurückgenommen oder eine Korrektur gemacht, steht das an der Position.</p>
+</div>
+<p>Die Rückzahlung selbst buchen Sie danach im Auftrag mit „Rückerstattung buchen“ (siehe <a href="auftraege.html">Aufträge</a>). Reine Kassenverkäufe (Bon-Nummern K1-…) nehmen Sie an der Kasse zurück, nicht hier.</p>
+<h2 id="ruecklagerungen">Rücklagerungen</h2>
+<p>Nimmt die Kasse Ware zurück, ist nur das Geld erledigt – die Ware liegt noch an der Kasse. Unter <strong>Rücklagerungen</strong> steht jede solche Rückgabe:</p>
+<ol>
+<li>Zeile suchen, <kbd class="knopf">Einbuchen</kbd> antippen.</li>
+<li>Lager wählen und den <strong>Zustand</strong> prüfen (wie oben).</li>
+<li>Bei Garn mit Chargenpflicht die Charge eintragen.</li>
+<li><kbd class="knopf">✓ Einbuchen</kbd>. Der Eintrag verschwindet.</li>
+</ol>
+<p>Die Zahl auf der Kachel zeigt, wie viele Rücklagerungen offen sind.</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Der Scanner erkennt einen Artikel nicht.</strong>
+Ist im Artikel eine EAN eingetragen? Ist der Barcode lesbar? Sonst Artikelnummer eintippen.</p>
+<p><strong><kbd class="knopf">Verpacken</kbd> bleibt grau.</strong>
+Nicht alle Zeilen sind grün. Ist eine rot, wurde zu viel gescannt.</p>
+<p><strong>Ein Auftrag fehlt in der Liste.</strong>
+Er steht vielleicht schon auf einer Pickliste – dann öffnen Sie die Pickliste. Oder er ist schon versendet.</p>
+<p><strong>Ich habe aus Versehen „Abschließen“ gedrückt.</strong>
+Der Versand ist gebucht. Wenden Sie sich an jemanden mit Zugriff auf die Aufträge – mit einer Retoure bzw. Rechnungskorrektur lässt sich das richtigstellen.</p><nav class="blaettern"><a class="zurueck" href="lager.html"><small>Zurück</small>📦 Lager &amp; Wareneingang</a><a class="weiter" href="kunden.html"><small>Weiter</small>👥 Kunden</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#picklisten-ware-zusammensuchen">Picklisten: Ware zusammensuchen</a></li><li><a href="#den-packplatz-oeffnen">Den Packplatz öffnen</a></li><li><a href="#ein-paket-packen">Ein Paket packen</a></li><li><a href="#teillieferung">Teillieferung</a></li><li><a href="#ruecksendungen-per-post-retoure">Rücksendungen per Post (Retoure)</a></li><li><a href="#ruecklagerungen">Rücklagerungen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

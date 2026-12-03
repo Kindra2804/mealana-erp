@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einkauf – NAHTLOS Handbuch</title>
+<meta name="description" content="Lieferanten, Bestellungen, Ware einbuchen">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="einkauf">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html" class=aktiv>🚚 Einkauf</a>
+<ul class="abschnitt-liste"><li><a href="#lieferanten">Lieferanten</a></li><li><a href="#bestellungen-im-ueberblick">Bestellungen im Überblick</a></li><li><a href="#eine-bestellung-anlegen">Eine Bestellung anlegen</a></li><li><a href="#die-bestellung-an-den-lieferanten-schicken">Die Bestellung an den Lieferanten schicken</a></li><li><a href="#ware-einbuchen">Ware einbuchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Einkauf</div><h1 id="einkauf">Einkauf</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Lager</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Im Einkauf bestellen Sie Ware bei Ihren Lieferanten und buchen sie ein, wenn sie ankommt. NAHTLOS merkt sich, was bestellt ist, was schon geliefert wurde und was noch fehlt. Beim Einbuchen steigt der Bestand, und der Online-Shop zeigt die Ware wieder als lieferbar.</p>
+<p>Der Ablauf in Kürze: <strong>Bestellung anlegen</strong> → <strong>an den Lieferanten schicken</strong> (PDF oder Mail) → <strong>Ware einbuchen</strong>, wenn sie da ist.</p>
+<h2 id="lieferanten">Lieferanten</h2>
+<p>Klicken Sie im Hauptmenü auf <strong>Einkauf</strong>, dann links auf <strong>Lieferanten</strong>. Die Liste zeigt alle Lieferanten mit Land, Kontakt und Status.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_lieferanten.png" alt="Die Lieferantenliste" width="1440" height="900" loading="lazy"></button><figcaption>Die Lieferantenliste</figcaption></figure>
+<h3 id="einen-lieferanten-anlegen">Einen Lieferanten anlegen</h3>
+<ol>
+<li>Links <strong>Neu</strong>.</li>
+<li>Firmenname, Adresse, Land und Kontaktdaten eintragen. Die E-Mail-Adresse brauchen Sie, um Bestellungen per Mail zu schicken.</li>
+<li>Optional: Ihre <strong>Kundennummer beim Lieferanten</strong>, UID-Nummer, Währung, Lieferbedingung.</li>
+<li>Unter <strong>Konditionen</strong>: Zahlungsziel, Skonto, Mindestbestellwert, übliche Lieferzeit und Lieferkosten.</li>
+<li><kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<h3 id="die-lieferantenseite">Die Lieferantenseite</h3>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_lieferant.png" alt="Ein Lieferant mit Stammdaten und Konditionen" width="1440" height="900" loading="lazy"></button><figcaption>Ein Lieferant mit Stammdaten und Konditionen</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Reiter</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stammdaten</strong></td>
+<td>Adresse, Kontakt, Steuer und Konditionen</td>
+</tr>
+<tr>
+<td><strong>Vertreter</strong></td>
+<td>Ansprechpersonen beim Lieferanten, z. B. die Außendienstmitarbeiterin</td>
+</tr>
+<tr>
+<td><strong>Artikel</strong></td>
+<td>alle Artikel, die Sie bei diesem Lieferanten kaufen, mit Einkaufspreis und Lieferanten-Artikelnummer</td>
+</tr>
+<tr>
+<td><strong>Bestellungen</strong></td>
+<td>alle Bestellungen bei diesem Lieferanten</td>
+</tr>
+<tr>
+<td><strong>Zugänge</strong></td>
+<td>Benutzername und Passwort für das Händler-Portal des Lieferanten</td>
+</tr>
+</tbody>
+</table></div>
+<p>Oben: <kbd class="knopf">Bearbeiten</kbd> ändert die Angaben, <kbd class="knopf">Deaktivieren</kbd> blendet einen Lieferanten aus, bei dem Sie nicht mehr bestellen. Alte Bestellungen bleiben erhalten.</p>
+<div class="admonition achtung">
+<p class="admonition-title">Zugänge sind nicht verschlüsselt</p>
+<p>Passwörter im Reiter <strong>Zugänge</strong> sieht jeder, der die Lieferanten öffnen darf. Tragen Sie dort nur Zugänge ein, die das ganze Team nutzen soll.</p>
+</div>
+<div class="admonition tipp">
+<p class="admonition-title">Welcher Lieferant gehört zum Artikel?</p>
+<p>Am Artikel legen Sie den <strong>Standard-Lieferanten</strong> samt Einkaufspreis fest. Dann schlägt NAHTLOS bei einer neuen Bestellung den richtigen Preis vor, und die Marge im Reiter Preise stimmt (siehe <a href="artikel.html">Artikel</a>).</p>
+</div>
+<h2 id="bestellungen-im-ueberblick">Bestellungen im Überblick</h2>
+<p>Unter <strong>Einkauf → Bestellungen</strong> stehen alle Bestellungen, die neueste oben.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_bestellungen.png" alt="Die Bestellliste mit Status" width="1440" height="900" loading="lazy"></button><figcaption>Die Bestellliste mit Status</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entwurf</strong></td>
+<td>noch nicht abgeschickt, Sie können alles ändern</td>
+</tr>
+<tr>
+<td><strong>Offen</strong></td>
+<td>beim Lieferanten bestellt, Ware noch nicht da</td>
+</tr>
+<tr>
+<td><strong>Teilgeliefert</strong></td>
+<td>ein Teil ist angekommen, der Rest fehlt noch</td>
+</tr>
+<tr>
+<td><strong>Erledigt</strong></td>
+<td>alles geliefert und eingebucht</td>
+</tr>
+<tr>
+<td><strong>Storniert</strong></td>
+<td>abgesagt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Je Zeile öffnet <kbd class="knopf">Detail</kbd> die Bestellung, <kbd class="knopf">Wareneingang</kbd> führt direkt zum Einbuchen.</p>
+<h2 id="eine-bestellung-anlegen">Eine Bestellung anlegen</h2>
+<ol>
+<li>Links <strong>Neue Bestellung</strong> (oder oben <kbd class="knopf">+ Neue Bestellung</kbd>).</li>
+<li><strong>Lieferant</strong> wählen. Das <strong>Bestelldatum</strong> ist heute.</li>
+<li>Optional: <strong>Erwartet am</strong>, Lieferzeit als Text (z. B. „ab KW38“), Zahlungsart, die Auftragsnummer des Lieferanten (AB-Nummer) und eine Notiz.</li>
+<li>Unter <strong>Positionen</strong> auf <kbd class="knopf">+ Position</kbd>. Artikel suchen, <strong>Menge</strong> und <strong>Einkaufspreis</strong> (netto) eintragen. Der Preis ist aus dem Artikel vorausgefüllt.</li>
+<li>Für jeden weiteren Artikel wieder <kbd class="knopf">+ Position</kbd>. Unten steht die Summe <strong>Gesamt EK (netto)</strong>.</li>
+<li>Oben <kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_neu.png" alt="Eine neue Bestellung" width="1440" height="900" loading="lazy"></button><figcaption>Eine neue Bestellung</figcaption></figure>
+<p>Die Bestellung bekommt eine Nummer wie <code>BE-2026-0253</code> (Jahr und laufende Nummer).</p>
+<div class="admonition info">
+<p class="admonition-title">Bestellt ist nicht gleich im Lager</p>
+<p>Eine Bestellung ändert den Bestand noch nicht. Erst beim Wareneingang kommt die Ware ins Lager.</p>
+</div>
+<h2 id="die-bestellung-an-den-lieferanten-schicken">Die Bestellung an den Lieferanten schicken</h2>
+<p>Öffnen Sie die Bestellung.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_bestellung.png" alt="Eine geöffnete Bestellung mit Positionen und PDF" width="1440" height="900" loading="lazy"></button><figcaption>Eine geöffnete Bestellung mit Positionen und PDF</figcaption></figure>
+<ol>
+<li>Klicken Sie auf <strong>Bestellung an Lieferant – PDF erstellen</strong>. NAHTLOS erzeugt ein Bestellformular mit Ihrem Briefkopf.</li>
+<li>Mit <strong>Per Mail senden</strong> sehen Sie zuerst eine Vorschau der Mail. Prüfen Sie Empfänger und Text, dann absenden. Die Mail geht an die E-Mail-Adresse des Lieferanten, das PDF hängt dran.</li>
+<li>Bestellen Sie lieber per Telefon oder im Portal des Lieferanten, laden Sie das PDF nur herunter und heben Sie es auf.</li>
+</ol>
+<p>Weitere Knöpfe oben:</p>
+<ul>
+<li><kbd class="knopf">Bearbeiten</kbd> – Positionen, Mengen oder Preise ändern, solange noch nichts geliefert ist.</li>
+<li><kbd class="knopf">Wareneingang →</kbd> – die Lieferung einbuchen (siehe unten).</li>
+<li><kbd class="knopf">Stornieren</kbd> – die Bestellung absagen.</li>
+</ul>
+<p>Unten im Bereich <strong>Rechnung / Lieferschein</strong> können Sie die Rechnung und den Lieferschein des Lieferanten als Datei ablegen. So finden Sie sie später wieder.</p>
+<h2 id="ware-einbuchen">Ware einbuchen</h2>
+<p>Kommt eine Lieferung, buchen Sie sie unter <strong>Einkauf → Wareneingang</strong> ein.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_wareneingang.png" alt="Wareneingang: Scanfeld und alle offenen Bestellungen" width="1440" height="900" loading="lazy"></button><figcaption>Wareneingang: Scanfeld und alle offenen Bestellungen</figcaption></figure>
+<ol>
+<li>Wählen Sie die Bestellung: Klicken Sie auf ihre Karte – oder scannen Sie einen Barcode aus der Lieferung ins Feld <strong>EAN scannen oder eingeben</strong>. NAHTLOS sucht dann die offene Bestellung mit diesem Artikel.</li>
+<li>Prüfen Sie oben das <strong>Ziellager</strong> – dorthin kommt die Ware.</li>
+<li>Scannen Sie jeden Artikel oder tragen Sie die gelieferte <strong>Menge</strong> je Position ein.</li>
+<li>Bei Garn mit Chargenpflicht: die <strong>Charge</strong> von der Banderole eintragen. Kommen von einer Farbe zwei Chargen, teilen Sie die Menge auf.</li>
+<li>Speichern bzw. einbuchen.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/einkauf_we_detail.png" alt="Eine Bestellung einbuchen: Ziellager, Scanfeld und Positionen" width="1440" height="900" loading="lazy"></button><figcaption>Eine Bestellung einbuchen: Ziellager, Scanfeld und Positionen</figcaption></figure>
+<p>Danach ist der Bestand erhöht, die Lagerbewegung steht am Artikel, und der Online-Shop bekommt den neuen Bestand.</p>
+<h3 id="teillieferung">Teillieferung</h3>
+<p>Fehlt noch etwas, buchen Sie nur ein, was da ist. Die Bestellung steht dann auf <strong>Teilgeliefert</strong> und erscheint beim nächsten Wareneingang wieder mit den fehlenden Mengen.</p>
+<p>Kommt der Rest nicht mehr (z. B. Farbe ausverkauft), klicken Sie auf <strong>Bestellung abschliessen</strong>. Dann ist sie erledigt, obwohl nicht alles geliefert wurde.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Ware ohne Bestellung</p>
+<p>Für Ware, zu der es keine Bestellung gibt (Muster, Geschenk), nehmen Sie oben <kbd class="knopf">Freier Wareneingang →</kbd> oder <strong>Lager → Wareneingang</strong> (siehe <a href="lager.html#ware-einbuchen-ohne-bestellung">Lager</a>).</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Wareneingang am Packplatz</p>
+<p>Dasselbe geht am Packplatz mit der Kachel <strong>Wareneingang</strong> – praktisch, wenn dort der Scanner steht.</p>
+</div>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Ich habe zu viel eingebucht.</strong>
+Artikel öffnen → Reiter <strong>Lager</strong> → <kbd class="knopf">± Bestand korrigieren</kbd>, Grund „Fehlbuchung“ (siehe <a href="lager.html#bestand-korrigieren">Lager</a>).</p>
+<p><strong>Der Lieferant hat den Preis geändert.</strong>
+Tragen Sie den neuen Einkaufspreis in der Bestellung ein. Für künftige Bestellungen ändern Sie ihn auch am Artikel beim Lieferanten.</p>
+<p><strong>Ein Artikel fehlt in der Positionssuche.</strong>
+Gibt es den Artikel schon? Neue Ware legen Sie zuerst unter <strong>Artikel</strong> an (siehe <a href="artikel.html#einen-neuen-artikel-anlegen">Artikel</a>).</p>
+<p><strong>Die Bestellung lässt sich nicht mehr bearbeiten.</strong>
+Ist schon Ware eingebucht, sind die gelieferten Positionen fest. Für eine Nachbestellung legen Sie besser eine neue Bestellung an.</p><nav class="blaettern"><a class="zurueck" href="kunden.html"><small>Zurück</small>👥 Kunden</a><a class="weiter" href="messe.html"><small>Weiter</small>🎪 Messe</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#lieferanten">Lieferanten</a></li><li><a href="#bestellungen-im-ueberblick">Bestellungen im Überblick</a></li><li><a href="#eine-bestellung-anlegen">Eine Bestellung anlegen</a></li><li><a href="#die-bestellung-an-den-lieferanten-schicken">Die Bestellung an den Lieferanten schicken</a></li><li><a href="#ware-einbuchen">Ware einbuchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

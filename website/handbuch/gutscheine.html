@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutscheine – NAHTLOS Handbuch</title>
+<meta name="description" content="Verkaufen, einlösen, Restguthaben">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="gutscheine">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html" class=aktiv>🎁 Gutscheine</a>
+<ul class="abschnitt-liste"><li><a href="#so-funktionieren-gutscheine">So funktionieren Gutscheine</a></li><li><a href="#einen-gutschein-an-der-kasse-verkaufen">Einen Gutschein an der Kasse verkaufen</a></li><li><a href="#mit-einem-gutschein-bezahlen">Mit einem Gutschein bezahlen</a></li><li><a href="#guthaben-abfragen">Guthaben abfragen</a></li><li><a href="#gutscheine-in-nahtlos-verwalten">Gutscheine in NAHTLOS verwalten</a></li><li><a href="#gutscheine-im-online-shop">Gutscheine im Online-Shop</a></li><li><a href="#rueckgabe-als-gutschein">Rückgabe als Gutschein</a></li><li><a href="#storno">Storno</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Gutscheine</div><h1 id="gutscheine">Gutscheine</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Gutscheine</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Kassier</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Gutscheine verkaufen Sie an der Kasse, im Online-Shop oder stellen sie direkt in NAHTLOS aus. Eingelöst werden sie überall: im Geschäft wie online. Jeder Gutschein hat einen eigenen Code aus Buchstaben und Ziffern, ohne leicht verwechselbare Zeichen wie 0 und O.</p>
+<h2 id="so-funktionieren-gutscheine">So funktionieren Gutscheine</h2>
+<ul>
+<li>Ein Gutschein ist <strong>10 Jahre</strong> gültig (einstellbar).</li>
+<li>Beim Verkauf fällt <strong>keine Umsatzsteuer</strong> an. Die Steuer kommt erst, wenn mit dem Gutschein Ware gekauft wird.</li>
+<li><strong>Teileinlösung:</strong> Wird nur ein Teil verbraucht, wird der alte Code ungültig, und die Kundin bekommt für den Rest einen <strong>neuen Code</strong>. So kann kein Code doppelt verwendet werden.</li>
+<li>Auf Gutscheine gibt es keinen Rabatt.</li>
+</ul>
+<h2 id="einen-gutschein-an-der-kasse-verkaufen">Einen Gutschein an der Kasse verkaufen</h2>
+<ol>
+<li>⚙ Menü → <strong>🎁 Gutschein verkaufen</strong> (oder den Gutschein-Artikel scannen).</li>
+<li>Betrag eingeben oder einen Schnellbetrag antippen (10, 20, 25, 30, 50, 100 €).</li>
+<li>Optional bei <strong>Für</strong> den Namen der beschenkten Person – er steht dann auf dem Gutschein.</li>
+<li><kbd class="knopf">+ Hinzufügen</kbd>. Der Gutschein liegt im Warenkorb, weitere Artikel können dazu.</li>
+<li>Normal bezahlen.</li>
+<li>Danach erscheinen der <strong>Code</strong> und <kbd class="knopf">📄 PDF öffnen</kbd> zum Ausdrucken.</li>
+</ol>
+<p>Der Code steht auch auf dem Kassenbon. Ist gerade kein Drucker für das PDF da, reicht der Bon.</p>
+<div class="admonition info">
+<p class="admonition-title">Einmal einrichten</p>
+<p>Damit der Verkauf an der Kasse geht, braucht es einen Artikel vom Typ <strong>Gutschein</strong> (steuerfrei, ohne festen Preis). Das erledigt meist die Person, die NAHTLOS einrichtet.</p>
+</div>
+<h2 id="mit-einem-gutschein-bezahlen">Mit einem Gutschein bezahlen</h2>
+<ol>
+<li><kbd class="knopf">BEZAHLEN</kbd> → <strong>🎁 Gutschein</strong>.</li>
+<li>Code eintippen (Groß- und Kleinschreibung egal) → <kbd class="knopf">Prüfen</kbd>.</li>
+<li>Je nach Guthaben:</li>
+</ol>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Was Sie tun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guthaben reicht</td>
+<td><kbd class="knopf">✓ Einlösen</kbd>. Bleibt etwas übrig, bekommt die Kundin nach dem Bezahlen einen neuen Code (mit PDF, steht auch auf dem Bon).</td>
+</tr>
+<tr>
+<td>Guthaben reicht nicht</td>
+<td>Die Kasse zeigt „Offen: € …“ → <kbd class="knopf">Rest bar</kbd> oder <kbd class="knopf">Rest Karte</kbd>.</td>
+</tr>
+<tr>
+<td>Code schon eingelöst</td>
+<td>Die Kasse zeigt den neuen Code, auf dem der Rest liegt.</td>
+</tr>
+<tr>
+<td>storniert, abgelaufen oder unbekannt</td>
+<td>rote Meldung – Einlösen geht nicht.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="guthaben-abfragen">Guthaben abfragen</h2>
+<p>⚙ Menü → <strong>🔍 Gutschein abfragen</strong> → Code eintippen → <kbd class="knopf">Abfragen</kbd>. Sie sehen Status, ursprünglichen Wert, Restguthaben, Gültigkeit und Empfänger. Es wird nichts gebucht.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/gutscheine_abfrage.png" alt="Gutschein abfragen an der Kasse" width="568" height="357" loading="lazy"></button><figcaption>Gutschein abfragen an der Kasse</figcaption></figure>
+<h2 id="gutscheine-in-nahtlos-verwalten">Gutscheine in NAHTLOS verwalten</h2>
+<p>Unter <strong>Verkauf → Gutscheine</strong> stehen alle Gutscheine – mit Filter nach Status (aktiv, teilweise eingelöst, eingelöst, abgelaufen, storniert) und Suche.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/gutscheine_liste.png" alt="Die Gutscheinliste" width="1440" height="900" loading="lazy"></button><figcaption>Die Gutscheinliste</figcaption></figure>
+<h3 id="einen-gutschein-ausstellen">Einen Gutschein ausstellen</h3>
+<p>Zum Beispiel als Kulanz oder für eine Bestellung am Telefon:</p>
+<ol>
+<li><kbd class="knopf">+ Neuer Gutschein</kbd>.</li>
+<li><strong>Betrag</strong> eintragen.</li>
+<li><strong>Versandart</strong> wählen: per Mail an die Empfängerin oder zum Selbstausdrucken.</li>
+<li>Optional einen <strong>Grußtext</strong>.</li>
+<li><kbd class="knopf">Gutschein erstellen</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/gutscheine_neu.png" alt="Einen Gutschein ausstellen" width="1440" height="900" loading="lazy"></button><figcaption>Einen Gutschein ausstellen</figcaption></figure>
+<h3 id="die-gutscheinseite">Die Gutscheinseite</h3>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/gutscheine_detail.png" alt="Ein Gutschein mit Restguthaben und Verlauf" width="1440" height="900" loading="lazy"></button><figcaption>Ein Gutschein mit Restguthaben und Verlauf</figcaption></figure>
+<p>Hier sehen Sie den Code, das Restguthaben und alle <strong>Transaktionen</strong>: wann ausgestellt, wo eingelöst, welcher Nachfolge-Code. Außerdem:</p>
+<ul>
+<li><strong>PDF herunterladen</strong> oder erneut versenden.</li>
+<li><strong>Einlösen</strong> mit Betrag – für Fälle außerhalb von Kasse und Shop.</li>
+</ul>
+<h2 id="gutscheine-im-online-shop">Gutscheine im Online-Shop</h2>
+<p><strong>Kaufen:</strong> Der Gutschein steht im Shop mit „Betrag frei wählbar“ (10 bis 1.000 €). Die Kundin wählt, ob sie ihn selbst ausdruckt oder ob er direkt an die beschenkte Person geht – auf Wunsch an einem bestimmten Tag, z. B. zum Geburtstag. Sobald die Bestellung <strong>bezahlt</strong> ist, legt NAHTLOS den Gutschein an und verschickt ihn.</p>
+<p><strong>Einlösen:</strong> Jeder Gutschein – egal wo gekauft – ist im Shop als Gutschein-Code einlösbar. Er deckt auch die Versandkosten. Bleibt ein Rest, kommt er per Mail als neuer Code.</p>
+<p>Wird ein Gutschein an der Kasse eingelöst oder storniert, gilt er spätestens nach 15 Minuten auch im Shop nicht mehr.</p>
+<div class="admonition achtung">
+<p class="admonition-title">Gutscheine im Shop nicht von Hand ändern</p>
+<p>Die Gutscheine im Online-Shop legt NAHTLOS an und pflegt sie. Ändern Sie sie nicht in der Shop-Verwaltung, sonst stimmen die Guthaben nicht mehr.</p>
+</div>
+<h2 id="rueckgabe-als-gutschein">Rückgabe als Gutschein</h2>
+<p>Bringt jemand Ware zurück, können Sie statt Bargeld einen Gutschein geben: im Rückgabe-Dialog der Kasse <strong>🎁 Als Gutschein ausstellen</strong>.</p>
+<h2 id="storno">Storno</h2>
+<ul>
+<li>Stornieren Sie einen Bon, auf dem ein Gutschein <strong>verkauft</strong> wurde, wird der Gutschein mitstorniert – solange er noch nicht benutzt wurde. Sonst kommt eine Warnung.</li>
+<li>Wurde auf dem Bon <strong>mit</strong> einem Gutschein bezahlt, bekommt die Kundin den Betrag als neuen Code zurück.</li>
+</ul>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Die Kundin hat den neuen Code mit dem Restguthaben verloren.</strong>
+Den alten Code abfragen – die Kasse zeigt den neuen Code an. Oder unter <strong>Verkauf → Gutscheine</strong> suchen.</p>
+<p><strong>Kann man einen Gutschein mit einem Gutschein bezahlen?</strong>
+Nein, weder an der Kasse noch online.</p>
+<p><strong>Kann ich einen Gutschein auszahlen?</strong>
+Bitte klären Sie das vorher mit der Geschäftsleitung bzw. Steuerberatung.</p><nav class="blaettern"><a class="zurueck" href="inventur.html"><small>Zurück</small>🔢 Inventur</a><a class="weiter" href="partner.html"><small>Weiter</small>🤝 Partner &amp; Händler</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#so-funktionieren-gutscheine">So funktionieren Gutscheine</a></li><li><a href="#einen-gutschein-an-der-kasse-verkaufen">Einen Gutschein an der Kasse verkaufen</a></li><li><a href="#mit-einem-gutschein-bezahlen">Mit einem Gutschein bezahlen</a></li><li><a href="#guthaben-abfragen">Guthaben abfragen</a></li><li><a href="#gutscheine-in-nahtlos-verwalten">Gutscheine in NAHTLOS verwalten</a></li><li><a href="#gutscheine-im-online-shop">Gutscheine im Online-Shop</a></li><li><a href="#rueckgabe-als-gutschein">Rückgabe als Gutschein</a></li><li><a href="#storno">Storno</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

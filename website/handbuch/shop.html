@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online-Shops – NAHTLOS Handbuch</title>
+<meta name="description" content="Artikel in den Shop, Slider, Menü, Newsletter">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="shop">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html" class=aktiv>🌐 Online-Shops</a>
+<ul class="abschnitt-liste"><li><a href="#artikel-in-den-shop-bringen">Artikel in den Shop bringen</a></li><li><a href="#startseite-bildwechsler-und-kacheln">Startseite: Bildwechsler und Kacheln</a></li><li><a href="#das-hauptmenue-des-shops">Das Hauptmenü des Shops</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#shops-einrichten">Shops einrichten</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Online-Shops</div><h1 id="online-shops">Online-Shops</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Shop-Anbindung</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>NAHTLOS ist mit Ihren WooCommerce-Shops verbunden. Sie pflegen Artikel, Preise und Bestand <strong>nur in NAHTLOS</strong> – der Shop bekommt alles von selbst. Bestellungen aus dem Shop kommen als Aufträge zurück. Auch Startseiten-Bilder, Kacheln, das Hauptmenü und den Newsletter machen Sie hier.</p>
+<div class="admonition info">
+<p class="admonition-title">Wie oft wird abgeglichen?</p>
+<p>NAHTLOS gleicht etwa <strong>alle 15 Minuten</strong> mit jedem Shop ab: Neue und geänderte Artikel, Preise und Bestände gehen hinaus, neue Bestellungen kommen herein. Eine Änderung ist also nicht sofort im Shop, aber bald.</p>
+</div>
+<h2 id="artikel-in-den-shop-bringen">Artikel in den Shop bringen</h2>
+<p>Jeder Shop ist in NAHTLOS ein <strong>Kanal</strong> mit eigener Farbe und Kurzzeichen (z. B. S1, S2, S3).</p>
+<h3 id="einen-artikel">Einen Artikel</h3>
+<ol>
+<li>Artikel öffnen.</li>
+<li>Oben auf <strong>Im Shop ▾</strong>.</li>
+<li>Beim gewünschten Shop auf <strong>AN</strong> stellen.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_kanaele_artikel.png" alt="Das Menü „Im Shop“ mit AN/AUS je Kanal" width="1440" height="900" loading="lazy"></button><figcaption>Das Menü „Im Shop“ mit AN/AUS je Kanal</figcaption></figure>
+<p>Bei Garn mit Farben gilt: Eine Farbe ist nur dann im Shop, wenn auch der Vater-Artikel dort ist. Schalten Sie den Vater an, kommen die Farben mit.</p>
+<h3 id="viele-artikel">Viele Artikel</h3>
+<p>In der <strong>Artikelliste</strong> anhaken → <strong>Aktion</strong> → „Kanal zuweisen“ → Shop wählen → <kbd class="knopf">Ausführen</kbd>. In der Spalte <strong>Kanäle</strong> sehen Sie danach die Kürzel der Shops.</p>
+<h3 id="was-geht-in-den-shop">Was geht in den Shop?</h3>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Aus NAHTLOS</th>
+<th>Im Shop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name, Beschreibung, Bilder (mit Alt-Text)</td>
+<td>Produktseite</td>
+</tr>
+<tr>
+<td>Kategorien</td>
+<td>Shop-Kategorien – werden bei Bedarf angelegt</td>
+</tr>
+<tr>
+<td>Farben und Größen</td>
+<td>Auswahl auf der Produktseite</td>
+</tr>
+<tr>
+<td>Preis, Sale-Preis, Mengen-Aktionen</td>
+<td>Preis, durchgestrichener alter Preis, Hinweis „3 für 2“</td>
+</tr>
+<tr>
+<td>Bestand</td>
+<td>lieferbar bzw. ausverkauft</td>
+</tr>
+<tr>
+<td>Merkmale (Zusammensetzung, Nadelstärke, Pflege …)</td>
+<td>Filter und Angaben auf der Produktseite</td>
+</tr>
+<tr>
+<td>Hersteller</td>
+<td>Herstellerfilter und Herstellerangaben</td>
+</tr>
+<tr>
+<td>EAN</td>
+<td>für Google Shopping</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Shop zeigt als Bestand nur, was <strong>verfügbar</strong> ist: alles in den eigenen Lagern, ohne Messe-Lager und ohne Ware, die schon verkauft, aber noch nicht verschickt ist.</p>
+<div class="admonition achtung">
+<p class="admonition-title">Nicht im Shop ändern</p>
+<p>Ändern Sie Artikel, Preise oder Bestände nicht in der Shop-Verwaltung. NAHTLOS überschreibt das beim nächsten Abgleich.</p>
+</div>
+<h3 id="bestellungen-aus-dem-shop">Bestellungen aus dem Shop</h3>
+<p>Neue Bestellungen holt NAHTLOS beim Abgleich ab. Sie stehen unter <strong>Verkauf → Aufträge</strong> mit dem Namen des Shops als Kanal. Gibt es die Kundin schon (gleiche E-Mail-Adresse), wird die Bestellung ihr zugeordnet, sonst wird sie neu angelegt. Wie es dann weitergeht, steht im Kapitel <a href="auftraege.html">Aufträge</a>. Wird ein Auftrag bezahlt oder versendet, bekommt auch der Shop den neuen Status.</p>
+<h2 id="startseite-bildwechsler-und-kacheln">Startseite: Bildwechsler und Kacheln</h2>
+<p>Der große Bildwechsler oben auf der Startseite, die Kacheln darunter und die Banner auf Kategorieseiten werden in NAHTLOS gepflegt – je Shop eigene.</p>
+<p>Öffnen: <strong>Artikel → 🖼 Shop-Slider</strong>, oben den Shop wählen.</p>
+<h3 id="eine-slide-anlegen">Eine Slide anlegen</h3>
+<p><kbd class="knopf">+ Neue Slide</kbd>. Das Fenster zeigt eine Vorschau, die beim Tippen mitläuft.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_slide.png" alt="Eine neue Slide mit Vorschau" width="1440" height="900" loading="lazy"></button><figcaption>Eine neue Slide mit Vorschau</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wo</strong></td>
+<td>Startseite, Kachel (Startseite) oder Kategorieseite</td>
+</tr>
+<tr>
+<td><strong>Art</strong></td>
+<td><em>Bild + Text</em>: der Shop legt Text und Knöpfe übers Bild. <em>Fertiges Bild</em>: der Text ist schon im Bild</td>
+</tr>
+<tr>
+<td><strong>Bild Desktop</strong></td>
+<td>Querformat, ideal 1920 × 700 Pixel. Wichtiges nicht ganz an den Rand</td>
+</tr>
+<tr>
+<td><strong>Bild Handy</strong></td>
+<td>optional, quadratisch ca. 1080 × 1080 Pixel</td>
+</tr>
+<tr>
+<td><strong>Kleiner Titel / Titel / Text</strong></td>
+<td>der Text auf dem Bild</td>
+</tr>
+<tr>
+<td><strong>Knopf 1 / 2</strong></td>
+<td>Beschriftung und Ziel: Kategorie, Artikel, Hersteller oder Adresse</td>
+</tr>
+<tr>
+<td><strong>Text-Position, Schrift</strong></td>
+<td>wo der Text steht; dunkle Schrift für helle Bilder, helle für dunkle</td>
+</tr>
+<tr>
+<td><strong>Sichtbar</strong></td>
+<td>immer, in einem Zeitraum oder solange eine Preis-Aktion läuft</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kacheln</strong> sind die quadratischen Bild-Karten auf der Startseite. Bei <em>Wo</em> „Kachel“ wählen. Ohne eigenes Bild nimmt NAHTLOS das Bild der Kategorie.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Weihnachten schon im November vorbereiten</p>
+<p>Slides mit Zeitraum erscheinen pünktlich von selbst und verschwinden wieder. Sie können sie also früh anlegen und übertragen.</p>
+</div>
+<h3 id="in-der-liste">In der Liste</h3>
+<ul>
+<li>● sichtbar · ◷ geplant · abgelaufen · ○ aus</li>
+<li>Reihenfolge: am Griff ≡ ziehen.</li>
+<li><strong>Kopieren</strong> – auch in einen anderen Shop. Die Kopie ist zuerst ausgeschaltet.</li>
+</ul>
+<h3 id="an-den-shop-uebertragen">An den Shop übertragen</h3>
+<p>Änderungen gehen erst mit <kbd class="knopf">An Shop übertragen</kbd> online. Bis dahin steht oben „Änderungen noch nicht übertragen“. Fehlt etwas im Shop (z. B. eine Kategorie), steht danach ein Hinweis, und diese Slide bzw. dieser Knopf wird weggelassen.</p>
+<h2 id="das-hauptmenue-des-shops">Das Hauptmenü des Shops</h2>
+<p><strong>Artikel → 🧭 Shop-Menü</strong>. Hier bauen Sie das Menü oben im Shop (und am Handy). Fußzeilen-Menüs wie „Rechtliches“ bleiben in der Shop-Verwaltung.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_menue.png" alt="Das Shop-Menü, noch leer" width="1440" height="900" loading="lazy"></button><figcaption>Das Shop-Menü, noch leer</figcaption></figure>
+<ol>
+<li>Bei einem leeren Menü: <kbd class="knopf">Aus Kategoriebaum vorschlagen</kbd>. Das legt die Hauptkategorien an.</li>
+<li>Mit <kbd class="knopf">+ Menüpunkt</kbd> ergänzen. Ein Menüpunkt zeigt auf:<ul>
+<li>eine <strong>Kategorie</strong> – auf Wunsch kommen ihre Unterkategorien automatisch dazu,</li>
+<li><strong>alle Hersteller</strong> – der Shop listet sie selbst auf,</li>
+<li>einen <strong>Hersteller</strong> oder <strong>Artikel</strong>,</li>
+<li>eine <strong>Adresse</strong>, z. B. „Über uns“.</li>
+</ul>
+</li>
+<li>Höchstens drei Ebenen. Reihenfolge am Griff ≡ ziehen.</li>
+<li><kbd class="knopf">An Shop übertragen</kbd>.</li>
+</ol>
+<p><strong>Nur zeigen, wenn Artikel drin sind:</strong> z. B. „Sale“ erscheint nur, solange es Sale-Artikel gibt.</p>
+<h2 id="newsletter">Newsletter</h2>
+<h3 id="empfaenger">Empfänger</h3>
+<p><strong>Kunden → 📧 Newsletter</strong>, oben den Shop wählen.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_empfaenger.png" alt="Die Empfängerliste mit Status" width="1440" height="900" loading="lazy"></button><figcaption>Die Empfängerliste mit Status</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bestätigt</strong></td>
+<td>bekommt den Newsletter</td>
+</tr>
+<tr>
+<td><strong>wartet auf Bestätigung</strong></td>
+<td>hat sich angemeldet, aber den Link in der Bestätigungs-Mail noch nicht geklickt</td>
+</tr>
+<tr>
+<td><strong>abgemeldet</strong></td>
+<td>bekommt nie wieder einen Newsletter</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Anmeldungen kommen aus dem Formular im Shop. Danach geht eine <strong>Bestätigungs-Mail</strong> hinaus. Erst wer darin klickt, ist bestätigt (Double-Opt-in).</li>
+<li><strong>Von Hand eintragen</strong> (z. B. Kundin im Geschäft): <strong>➕ Empfänger eintragen</strong> aufklappen, E-Mail, Vorname und wie zugestimmt wurde. Die Bestätigungs-Mail geht sofort hinaus.</li>
+<li><strong>Abmelden von Hand</strong>, wenn jemand anruft: beim Empfänger <kbd class="knopf">Abmelden</kbd>.</li>
+<li>Bei jedem Empfänger steht der <strong>Nachweis</strong>: wann angemeldet, bestätigt oder abgemeldet.</li>
+</ul>
+<h3 id="einen-newsletter-schreiben">Einen Newsletter schreiben</h3>
+<p><strong>Kunden → ✉️ Newsletter verfassen</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_newsletter.png" alt="Einen neuen Newsletter anlegen" width="1440" height="900" loading="lazy"></button><figcaption>Einen neuen Newsletter anlegen</figcaption></figure>
+<ol>
+<li>Shop wählen (dahinter steht die Zahl der bestätigten Empfänger), einen internen Namen eingeben → <kbd class="knopf">➕ Neuer Newsletter</kbd>.</li>
+<li><strong>Betreff</strong> und <strong>Vorschautext</strong> eintragen. Der Vorschautext steht im Postfach neben dem Betreff.</li>
+<li>Bausteine hinzufügen: 🖼 Kopfbild, 📝 Text, 🏞 Bild, 🧶 Artikel, 🔘 Knopf, 🎁 Aktion/Gutschein, ➖ Trenner. Mit ↑ ↓ verschieben.</li>
+<li>Bei <strong>Artikel</strong>: suchen und anklicken. Bild, aktueller Preis und Link kommen von selbst.</li>
+<li>Im Text wird <code>{vorname}</code> zum Vornamen der Empfängerin. <code>**fett**</code> schreibt fett.</li>
+<li><kbd class="knopf">💾 Speichern + Vorschau</kbd> zeigt rechts die fertige Mail.</li>
+<li><kbd class="knopf">✉ Testmail</kbd> an sich selbst schicken und im Postfach ansehen.</li>
+</ol>
+<h3 id="verschicken">Verschicken</h3>
+<p><kbd class="knopf">🚀 Versand starten</kbd> geht erst nach einer Testmail. Danach lässt sich der Newsletter nicht mehr ändern, nur noch kopieren.</p>
+<ul>
+<li>Die Mails gehen <strong>nach und nach</strong> hinaus – höchstens 100 pro Stunde je Postfach. Bei 1.000 Empfängern dauert es also etwa 10 Stunden.</li>
+<li>Oben sehen Sie den Fortschritt, Fehler und die Klicks je Link (nur die Summe, nicht wer geklickt hat).</li>
+<li><kbd class="knopf">⏸ Anhalten</kbd> und <kbd class="knopf">▶ Fortsetzen</kbd> jederzeit.</li>
+<li>Jede Mail hat einen Abmeldelink.</li>
+</ul>
+<div class="admonition tipp">
+<p class="admonition-title">Vorlage für den nächsten Monat</p>
+<p>In der Liste der Newsletter mit <strong>Kopieren</strong> einen alten Newsletter als Vorlage nehmen.</p>
+</div>
+<h2 id="shops-einrichten">Shops einrichten</h2>
+<p>Die Verbindung zu den Shops steht unter <strong>Einstellungen → Kanäle</strong>: Adresse des Shops, Zugangsschlüssel, Kürzel für die Belegnummern, Hausfarbe und Website. Das richtet meist die Person ein, die NAHTLOS betreut.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/shop_einstellungen.png" alt="Einstellungen der Kanäle" width="1440" height="900" loading="lazy"></button><figcaption>Einstellungen der Kanäle</figcaption></figure>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Ein Artikel ist nicht im Shop.</strong>
+Ist der Kanal beim Artikel AN? Ist der Artikel aktiv? Bei einer Farbe: Ist auch der Vater im Shop? Dann bis zu 15 Minuten warten.</p>
+<p><strong>Im Shop steht „ausverkauft“, aber im Geschäft liegt Ware.</strong>
+Liegt sie im Messe-Lager oder ist sie für einen Auftrag reserviert? Siehe <a href="lager.html">Lager</a>.</p>
+<p><strong>Eine Slide erscheint nicht.</strong>
+Wurde übertragen? Ist sie eingeschaltet und im Zeitraum? Gibt es das Ziel (Kategorie) im Shop schon?</p>
+<p><strong>Eine Bestellung aus dem Shop fehlt in den Aufträgen.</strong>
+Bis zu 15 Minuten warten. Fehlt sie dann noch, wenden Sie sich an die Person, die NAHTLOS betreut.</p><nav class="blaettern"><a class="zurueck" href="partner.html"><small>Zurück</small>🤝 Partner &amp; Händler</a><a class="weiter" href="buchhaltung.html"><small>Weiter</small>📒 Buchhaltung</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#artikel-in-den-shop-bringen">Artikel in den Shop bringen</a></li><li><a href="#startseite-bildwechsler-und-kacheln">Startseite: Bildwechsler und Kacheln</a></li><li><a href="#das-hauptmenue-des-shops">Das Hauptmenü des Shops</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#shops-einrichten">Shops einrichten</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

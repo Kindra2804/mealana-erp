@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buchhaltung – NAHTLOS Handbuch</title>
+<meta name="description" content="Export für die Steuerberatung, Zahlungs-Kontrolle">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="buchhaltung">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html" class=aktiv>📒 Buchhaltung</a>
+<ul class="abschnitt-liste"><li><a href="#warengruppen">Warengruppen</a></li><li><a href="#weitere-konten">Weitere Konten</a></li><li><a href="#lieferantenrechnungen">Lieferantenrechnungen</a></li><li><a href="#der-export-fuer-die-steuerberatung">Der Export für die Steuerberatung</a></li><li><a href="#zahlungs-kontrolle">Zahlungs-Kontrolle</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Buchhaltung</div><h1 id="buchhaltung">Buchhaltung</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Buchhaltungs-Export</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>NAHTLOS ist keine Buchhaltung: Journal, Bilanz und Umsatzsteuer-Voranmeldung macht weiterhin Ihre Steuerberatung in ihrem Programm. NAHTLOS liefert ihr dafür eine <strong>Exportdatei</strong> – im DATEV-Format oder als CSV, die jedes Buchhaltungsprogramm lesen kann. Dazu kommen Übersichten über Lieferantenrechnungen, Zahlungen und den Lagerwert.</p>
+<div class="admonition wichtig">
+<p class="admonition-title">Kontonummern mit der Steuerberatung abstimmen</p>
+<p>Alle Kontonummern in diesem Kapitel sind <strong>Beispiele</strong>. Welche Konten Sie verwenden, legt Ihre Steuerberatung fest. Schicken Sie vor dem ersten echten Export eine Testdatei und lassen Sie sie prüfen.</p>
+</div>
+<h2 id="warengruppen">Warengruppen</h2>
+<p><strong>Buchhaltung → Artikelgruppen</strong>. Jede Warengruppe (Wolle, Nadeln, Stoffe, Versandkosten …) hat ein eigenes <strong>Erlöskonto</strong>. Jeder Artikel gehört zu einer Warengruppe – daraus weiß der Export, wohin der Umsatz gebucht wird.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/buchhaltung_gruppen.png" alt="Die Warengruppen mit ihren Erlöskonten" width="1440" height="900" loading="lazy"></button><figcaption>Die Warengruppen mit ihren Erlöskonten</figcaption></figure>
+<ul>
+<li>Ändern Sie hier eine Kontonummer, gilt sie ab dem nächsten Export.</li>
+<li>Artikel ohne Warengruppe erscheinen im Export als Hinweis zum Nachbuchen. In der Artikelliste finden Sie sie über den Filter „Keine Artikelgruppe“.</li>
+</ul>
+<h2 id="weitere-konten">Weitere Konten</h2>
+<p>Im Menü <strong>Buchhaltung</strong> finden Sie außerdem:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kontenplan</strong></td>
+<td>alle Konten an einem Ort. Konten werden nie gelöscht, nur deaktiviert.</td>
+</tr>
+<tr>
+<td><strong>Zahlungsart-Konten</strong></td>
+<td>welches Konto für bar, Karte, Überweisung, PayPal …</td>
+</tr>
+<tr>
+<td><strong>Steuer-Konten</strong></td>
+<td>welches Konto für 20 %, 10 % usw.</td>
+</tr>
+<tr>
+<td><strong>Kreditoren</strong></td>
+<td>Kontonummer je Lieferant (meist von der Steuerberatung vorgegeben)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kunden bekommen ihre <strong>Debitorennummer</strong> automatisch. Sie steht auf der Kundenseite und lässt sich dort ändern – etwa, wenn ein Kunde in der bisherigen Buchhaltung schon eine andere Nummer hatte.</p>
+<h2 id="lieferantenrechnungen">Lieferantenrechnungen</h2>
+<p><strong>Buchhaltung → Lieferantenrechnungen</strong> zeigt alle Rechnungen Ihrer Lieferanten auf einen Blick. Eingetragen werden sie bei der jeweiligen Bestellung (siehe <a href="einkauf.html">Einkauf</a>).</p>
+<ul>
+<li><strong>Fällig am</strong> rechnet sich aus Rechnungsdatum und Zahlungsziel des Lieferanten. Überfällige sind rot.</li>
+<li>Hat der Lieferant <strong>Skonto</strong>, sehen Sie, wie lange es noch gilt.</li>
+<li><kbd class="knopf">Zahlung buchen</kbd> führt zur Bestellung. Dort buchen Sie die Zahlung – als Überweisung oder als Verrechnung mit einem Guthaben beim Lieferanten.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Guthaben beim Lieferanten</p>
+<p>Manche Lieferanten verlangen Vorkasse und schreiben nicht Geliefertes gut, statt es zurückzuzahlen. Schließen Sie eine Bestellung mit „Rest streichen“ ab und tragen Sie die Gutschrift ein, steht sie als <strong>Guthaben</strong> beim Lieferanten. Bei der nächsten Rechnung verrechnen Sie es.</p>
+</div>
+<h2 id="der-export-fuer-die-steuerberatung">Der Export für die Steuerberatung</h2>
+<p><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Buchhaltungs-Export</a></p>
+<p><strong>Buchhaltung → DATEV/CSV-Export</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/buchhaltung_export.png" alt="Die Export-Seite mit Einstellungen, Zeitraum und Prüfliste" width="1440" height="900" loading="lazy"></button><figcaption>Die Export-Seite mit Einstellungen, Zeitraum und Prüfliste</figcaption></figure>
+<ol>
+<li><strong>Einmalig:</strong> Bei den <strong>DATEV-Einstellungen</strong> Berater-Nr., Mandanten-Nr. und Beginn des Wirtschaftsjahres eintragen. Diese Angaben bekommen Sie von der Steuerberatung.</li>
+<li><strong>Zeitraum</strong> wählen – meist den letzten Monat.</li>
+<li>Die <strong>Hinweise</strong> im gelben Kasten lesen. Dort stehen Buchungen, die NAHTLOS nicht selbst zuordnen konnte (z. B. Artikel ohne Warengruppe). Diese müssen von Hand nachgebucht oder vorher richtiggestellt werden.</li>
+<li><kbd class="knopf">CSV herunterladen</kbd> oder <kbd class="knopf">DATEV herunterladen</kbd> und die Datei an die Steuerberatung schicken.</li>
+</ol>
+<h3 id="was-gebucht-wird-kurz-erklaert">Was gebucht wird – kurz erklärt</h3>
+<ul>
+<li><strong>Umsatz entsteht nur aus Belegen:</strong> Kassenbon, Rechnung, Rechnungskorrektur. Ein Auftrag ohne Rechnung ist noch kein Umsatz.</li>
+<li><strong>Kasse:</strong> eine Zeile je Tag, Kasse, Warengruppe, Steuersatz und Zahlungsart – passend zum Tagesabschluss (Z-Bon). Die Belegnummer ist die Spanne der Bons.</li>
+<li><strong>Rechnungen:</strong> zum Rechnungsdatum gegen das Konto des Kunden.</li>
+<li><strong>Zahlungseingänge</strong> (Überweisung, PayPal …): zum Zahlungsdatum gegen das Konto des Kunden.</li>
+<li><strong>Gutscheine:</strong> Der Verkauf ist eine Anzahlung ohne Umsatzsteuer, erst die Einlösung ist Umsatz.</li>
+<li><strong>Partnerware:</strong> Fremdrechnung und Spende sind nicht Ihr Umsatz und laufen über eigene Verrechnungskonten, Kommission ist normaler Umsatz. Die Konten stellen Sie unter <strong>Partner-Konten</strong> auf der Export-Seite ein (siehe <a href="partner.html">Partner</a>).</li>
+</ul>
+<h2 id="zahlungs-kontrolle">Zahlungs-Kontrolle</h2>
+<p><strong>Buchhaltung → Zahlungs-Kontrolle</strong>. Hier prüfen Sie vor dem Export, ob alles zusammenpasst.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/buchhaltung_kontrolle.png" alt="Die Zahlungs-Kontrolle" width="1440" height="900" loading="lazy"></button><figcaption>Die Zahlungs-Kontrolle</figcaption></figure>
+<ul>
+<li>Standardmäßig sehen Sie nur Belege mit gemischter Zahlung, Gutschein oder einer Differenz. Mit „alle Belege zeigen“ sehen Sie alles.</li>
+<li><strong>Orange</strong> heißt: Hier stimmt etwas nicht. Zum Beispiel ist ein Auftrag geliefert, aber noch nicht verrechnet, oder einem Kunden ist noch Geld zurückzuzahlen.</li>
+<li>Unten steht die <strong>Summe je Konto</strong>.</li>
+</ul>
+<h2 id="lagerwert">Lagerwert</h2>
+<p><strong>Lager → Lagerwert</strong> zeigt den Wert Ihres Lagers zu Einkaufspreisen. Am Monatsende und bei jeder Inventur wird er festgehalten. Zu jedem Stichtag gibt es eine CSV-Datei – praktisch für den Jahresabschluss.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/buchhaltung_lagerwert.png" alt="Der Lagerwert mit Stichtagen" width="1440" height="900" loading="lazy"></button><figcaption>Der Lagerwert mit Stichtagen</figcaption></figure>
+<p>Artikel ohne Einkaufspreis zählen mit 0 €. Die Kachel „Artikel ohne EK“ führt zur Liste zum Nachtragen (siehe auch <a href="lager.html#lagerwert">Lager</a>).</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Im Export steht „manuell buchen“.</strong>
+NAHTLOS fehlt ein Konto: Warengruppe am Artikel, Konto für die Zahlungsart oder Partner-Konto. Ergänzen Sie es und erstellen Sie den Export neu.</p>
+<p><strong>Warum sind die Kassenumsätze nicht einzeln je Bon?</strong>
+Die Kasse wird als Tageslosung exportiert, wie im Z-Bon. Die einzelnen Bons stehen im Bon-Journal der Kasse.</p>
+<p><strong>Wer darf die Buchhaltung sehen?</strong>
+Nur wer das Recht dazu hat (siehe <a href="einstellungen.html#benutzer-und-rollen">Einstellungen</a>).</p><nav class="blaettern"><a class="zurueck" href="shop.html"><small>Zurück</small>🌐 Online-Shops</a><a class="weiter" href="einstellungen.html"><small>Weiter</small>⚙️ Einstellungen</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#warengruppen">Warengruppen</a></li><li><a href="#weitere-konten">Weitere Konten</a></li><li><a href="#lieferantenrechnungen">Lieferantenrechnungen</a></li><li><a href="#der-export-fuer-die-steuerberatung">Der Export für die Steuerberatung</a></li><li><a href="#zahlungs-kontrolle">Zahlungs-Kontrolle</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

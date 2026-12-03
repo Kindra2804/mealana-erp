@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messe – NAHTLOS Handbuch</title>
+<meta name="description" content="Ware zur Messe, Handgerät, Papier-Messe, Rückkehr">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="messe">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html" class=aktiv>🎪 Messe</a>
+<ul class="abschnitt-liste"><li><a href="#messe-vorbereiten">Messe vorbereiten</a></li><li><a href="#mobil-messe-handgeraet">Mobil-Messe (Handgerät)</a></li><li><a href="#papier-messe">Papier-Messe</a></li><li><a href="#elektronische-messe-kasse">Elektronische Messe-Kasse</a></li><li><a href="#ware-zurueckbuchen">Ware zurückbuchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Messe</div><h1 id="messe-markt">Messe &amp; Markt</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Kasse</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Kassier</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Auf Messen, Märkten und bei Ausstellungen verkaufen Sie außerhalb des Geschäfts – oft ohne Internet. NAHTLOS kennt dafür drei Wege. Allen gemeinsam: Die Ware wird vorher ins <strong>Messe-Lager</strong> umgebucht, und nach der Rückkehr wird abgerechnet, was verkauft wurde und was zurückkommt.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Was Sie brauchen</th>
+<th>Belege auf der Messe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Papier-Messe</strong></td>
+<td>nichts außer Papier und Stift</td>
+<td>händischer Beleg mit Durchschrift</td>
+</tr>
+<tr>
+<td><strong>Mobil-Messe</strong></td>
+<td>ein Handgerät mit eingebautem Drucker (z. B. Sunmi) oder ein Tablet</td>
+<td>gedruckter Beleg vom Gerät, ohne Signatur</td>
+</tr>
+<tr>
+<td><strong>Elektronische Messe-Kasse</strong></td>
+<td>Laptop mit eigener Signaturkarte</td>
+<td>signierter Kassenbon wie im Laden</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die meisten Betriebe nehmen die <strong>Mobil-Messe</strong>: schnell, ohne Abtippen und ohne zweite Signaturkarte. Die Papier-Messe ist die Rückfallebene, wenn kein Gerät mit kann.</p>
+<div class="admonition info">
+<p class="admonition-title">Warum wird nachher „nacherfasst“?</p>
+<p>Jeder Verkauf soll in der Kasse aufgezeichnet sein – bei Registrierkassenpflicht (RKSV) ist das Vorschrift. Belege von der Messe (Papier oder Handgerät) haben keine Signatur. Darum werden sie nach der Rückkehr an der Ladenkasse <strong>nacherfasst</strong> – jeder Beleg wird dort ein eigener Bon (signiert, wenn die Kasse für die RKSV angemeldet ist) mit dem Vermerk „Nacherfassung Messe-Beleg Nr. … vom …“.</p>
+</div>
+<h2 id="messe-vorbereiten">Messe vorbereiten</h2>
+<p>Für alle drei Varianten gleich: an der Kasse bzw. in NAHTLOS <strong>Kasse → 🎪 Messe</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/messe_vorbereiten.png" alt="Messe vorbereiten: Variante, Lager und Artikel" width="1440" height="900" loading="lazy"></button><figcaption>Messe vorbereiten: Variante, Lager und Artikel</figcaption></figure>
+<ol>
+<li>Oben die <strong>Variante</strong> wählen.</li>
+<li><strong>Messe-Lager</strong> (wohin) und <strong>Von Lager</strong> (woher, meist das Ladengeschäft) wählen.</li>
+<li>Artikel ins Scanfeld scannen – oder den Namen eintippen, wenn ein Artikel keinen Barcode hat. Der zuletzt gescannte Artikel steht oben.</li>
+<li>Mengen prüfen. Mit <strong>alle</strong> nehmen Sie den ganzen Bestand eines Artikels mit.</li>
+<li>Bei Garn mit Chargen: Die Charge wählen Sie aus den vorhandenen aus. „Alle Chargen komplett“ nimmt alles.</li>
+<li><kbd class="knopf">Umbuchung durchführen</kbd>.</li>
+</ol>
+<p>Die Ware liegt jetzt im Messe-Lager. Im Online-Shop zählt sie nicht mehr als verfügbar – so wird nichts doppelt verkauft.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Etwas vergessen?</p>
+<p>Nachbuchen geht jederzeit, auch für eine schon vorbereitete Messe. Bei der Papier-Messe drucken Sie die Strichliste dann neu.</p>
+</div>
+<div class="admonition tipp">
+<p class="admonition-title">Preisschilder für die Messe</p>
+<p>Mit der Vorlage <strong>Messe-Schild</strong> drucken Sie passende Schilder, auf Wunsch mit Messe-Rabatt (siehe <a href="preise.html#preisschilder-drucken">Preisschilder drucken</a>).</p>
+</div>
+<h2 id="mobil-messe-handgeraet">Mobil-Messe (Handgerät)</h2>
+<h3 id="geraet-laden-noch-im-geschaeft">Gerät laden – noch im Geschäft</h3>
+<ol>
+<li>Am Handgerät den Browser öffnen und die Adresse der <strong>Mobil-Kasse</strong> aufrufen (am besten als Lesezeichen speichern). Anmelden.</li>
+<li>Die vorbereitete Messe antippen.</li>
+<li><strong>Gerät-Nr.</strong> eintragen (bei mehreren Geräten 1, 2, 3 …).</li>
+<li><kbd class="knopf">📥 Sync-Daten laden</kbd>.</li>
+</ol>
+<p>Ab jetzt läuft alles ohne Internet – auch nach einem Neustart oder leerem Akku. Preise, Sale-Preise und Mengen-Aktionen kommen mit, so wie sie am Tag des Ladens gelten.</p>
+<h3 id="verkaufen-auf-der-messe">Verkaufen auf der Messe</h3>
+<ol>
+<li>Artikel als Kachel antippen. Das Feld oben sucht bzw. nimmt einen Scan.</li>
+<li>Bei mehreren Stück vorher die <strong>Menge</strong> wählen (1, 2, 3 … oder „…“).</li>
+<li>Bei Garn mit Chargen fragt das Gerät nach der mitgenommenen Charge.</li>
+<li>Der grüne Knopf unten öffnet den Warenkorb, dort <kbd class="knopf">✓ Beleg</kbd>.</li>
+</ol>
+<p>Der Beleg wird gleich gedruckt. Er enthält Firma, Belegnummer, Datum, Artikel, Betrag, Umsatzsteuer und den Hinweis, dass er in der Registrierkasse nacherfasst wird. Die Belegnummern laufen je Messe und Gerät fortlaufend.</p>
+<p>Mit 📋 oben sehen Sie alle Belege des Tages. Einen Beleg antippen = <strong>Nachdruck</strong>. <kbd class="knopf">🧾 Tagesübersicht drucken</kbd> zeigt Bar, Karte und Gesamtsumme – zum Abzählen der Kassa am Abend. Das ist noch kein Kassenabschluss.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Tablet statt Handgerät</p>
+<p>Am Tablet im Querformat sehen Sie Warenkorb und Summe neben den Kacheln. ⇅ oben schaltet um.</p>
+</div>
+<h3 id="zurueck-im-geschaeft">Zurück im Geschäft</h3>
+<ol>
+<li><strong>Hochladen:</strong> Das Gerät ins Geschäfts-WLAN bringen, <kbd class="knopf">⤴ Belege hochladen</kbd>. Doppelt hochladen schadet nicht.</li>
+<li><strong>Nacherfassen:</strong> an der Ladenkasse <strong>🎪 Messe → Offene Mobil-Messen → 🧾 Belege nacherfassen</strong> → <kbd class="knopf">✓ Alle offenen Belege nacherfassen</kbd>. Jeder Beleg wird ein eigener Bon.</li>
+<li><strong>Ware zurückbuchen:</strong> siehe <a href="#ware-zurueckbuchen">unten</a>. „Verkauft“ ist schon ausgefüllt – Sie tragen nur ein, was zurückkommt.</li>
+</ol>
+<p>Die Reihenfolge von 2 und 3 ist egal. Wollen Sie eine <strong>andere</strong> Messe aufs Gerät laden, müssen vorher alle Belege hochgeladen sein.</p>
+<h2 id="papier-messe">Papier-Messe</h2>
+<h3 id="vorbereiten">Vorbereiten</h3>
+<p>Wie oben, mit der Variante <strong>Papier-Messe</strong>. Danach unter „Offene Papier-Messen“ auf <kbd class="knopf">🖨 Strichliste</kbd>. Die Liste ist nach Warengruppe sortiert und hat leere Zeilen für Ware, die nicht im System ist.</p>
+<h3 id="auf-der-messe">Auf der Messe</h3>
+<ul>
+<li>Bei jedem Verkauf ein <strong>Stricherl</strong> in die Liste.</li>
+<li>Einen <strong>händischen Beleg mit Durchschrift</strong> ausstellen – das ist Pflicht.</li>
+<li>Ware ohne Artikel (z. B. Werbegeschenke) in die freien Zeilen schreiben.</li>
+</ul>
+<h3 id="zurueck-im-geschaeft_1">Zurück im Geschäft</h3>
+<ol>
+<li><strong>Ware zurückbuchen</strong> – siehe <a href="#ware-zurueckbuchen">unten</a>. Hier tragen Sie je Zeile <strong>verkauft</strong> (die Stricherl) und <strong>zurück</strong> ein.</li>
+<li><strong>Belege nacherfassen</strong> – an der Ladenkasse, Beleg für Beleg:<ul>
+<li><strong>Beleg-Nr.</strong>, <strong>Belegdatum</strong>, <strong>Bar</strong> oder <strong>Bankomat</strong></li>
+<li>je Zeile <strong>Warengruppe</strong> und <strong>Betrag</strong> (die Steuer kommt aus der Gruppe)</li>
+<li><kbd class="knopf">Enter</kbd> bzw. ✓ Nacherfassen. Die nächste Beleg-Nr. ist schon eingetragen.</li>
+</ul>
+</li>
+<li><strong>Messe-Abschluss drucken</strong> und zu den Durchschriften legen. Er vergleicht die Summe der Belege mit dem Wert der Strichliste. Eine Differenz (z. B. Messe-Rabatt) können Sie dort begründen.</li>
+</ol>
+<div class="admonition achtung">
+<p class="admonition-title">Bargeld von der Messe</p>
+<p>Bar-Belege erhöhen den Kassenstand der Ladenkasse. Legen Sie das Messe-Bargeld in die Kassenlade ein – oder buchen Sie es danach als Entnahme.</p>
+</div>
+<p>Ein falsch nacherfasster Beleg wird im Bon-Journal storniert und neu erfasst.</p>
+<h2 id="elektronische-messe-kasse">Elektronische Messe-Kasse</h2>
+<p>Für Betriebe mit einer <strong>zweiten Signaturkarte</strong> am Laptop. Jeder Verkauf wird direkt auf der Messe signiert, eine Nacherfassung entfällt. Der Laptop wird im Geschäft vorbereitet (Sync-Daten laden), auf der Messe läuft er ohne Internet, danach werden die Bons hochgeladen.</p>
+<p>Die Einrichtung ist aufwendiger (eigene Kasse, Signaturkarte, ein kleines Hilfsprogramm am Laptop). Lassen Sie sie von der Person einrichten, die NAHTLOS betreut. Ist sie nicht eingerichtet, ist die Variante beim Vorbereiten grau.</p>
+<h2 id="ware-zurueckbuchen">Ware zurückbuchen</h2>
+<p><strong>🎪 Messe → ↩ Von Messe zurück / Belege nacherfassen</strong>, dann die Messe wählen.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/messe_rueckkehr.png" alt="Von der Messe zurück" width="1440" height="900" loading="lazy"></button><figcaption>Von der Messe zurück</figcaption></figure>
+<ol>
+<li>Je Artikel (bei Garn je Charge) eintragen, was <strong>zurück</strong> ist – also gezählt wurde.</li>
+<li><strong>Verkauft</strong> steht bei der Mobil-Messe schon da, bei der Papier-Messe tragen Sie die Stricherl ein.</li>
+<li><strong>Schwund</strong> rechnet NAHTLOS selbst: mitgenommen − verkauft − zurück. Ist die Zahl rot, stimmt etwas nicht – bitte nachzählen.</li>
+<li><kbd class="knopf">✓ Lager zurückbuchen</kbd>. Das geht nur einmal.</li>
+</ol>
+<p>Die zurückgekommene Ware liegt wieder im ursprünglichen Lager, der Schwund ist gebucht.</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Das Handgerät zeigt den alten Preis.</strong>
+Die Preise werden beim Laden übernommen. Für einen neuen Preis vor der Messe die Sync-Daten noch einmal laden.</p>
+<p><strong>Ein Beleg ist auf dem Handgerät, aber nicht im Geschäft.</strong>
+Wurde hochgeladen? Im Journal (📋) zeigt ✓, was schon oben ist.</p>
+<p><strong>Muss ich für jeden Messetag einen Tagesabschluss machen?</strong>
+Nein. Die Messe-Belege landen im Tagesabschluss (Z-Bon) des Tages, an dem sie nacherfasst werden, im Abschnitt „Davon Nacherfassungen“. In der Buchhaltung zählt trotzdem das Belegdatum.</p>
+<p><strong>Kann ich auf der Messe auch Gutscheine oder Kunden erfassen?</strong>
+Nein, die Messe-Kassen sind absichtlich einfach gehalten. Solche Fälle erledigen Sie im Geschäft.</p><nav class="blaettern"><a class="zurueck" href="einkauf.html"><small>Zurück</small>🚚 Einkauf</a><a class="weiter" href="inventur.html"><small>Weiter</small>🔢 Inventur</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#messe-vorbereiten">Messe vorbereiten</a></li><li><a href="#mobil-messe-handgeraet">Mobil-Messe (Handgerät)</a></li><li><a href="#papier-messe">Papier-Messe</a></li><li><a href="#elektronische-messe-kasse">Elektronische Messe-Kasse</a></li><li><a href="#ware-zurueckbuchen">Ware zurückbuchen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

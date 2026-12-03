@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunden – NAHTLOS Handbuch</title>
+<meta name="description" content="Kundendaten, Adressen, Datenschutz">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="kunden">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html" class=aktiv>👥 Kunden</a>
+<ul class="abschnitt-liste"><li><a href="#drei-arten-von-kunden">Drei Arten von Kunden</a></li><li><a href="#kunden-suchen">Kunden suchen</a></li><li><a href="#einen-kunden-anlegen">Einen Kunden anlegen</a></li><li><a href="#die-kundenseite">Die Kundenseite</a></li><li><a href="#kunden-an-der-kasse">Kunden an der Kasse</a></li><li><a href="#kunden-aus-dem-online-shop">Kunden aus dem Online-Shop</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Kunden</div><h1 id="kunden">Kunden</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>In der Kundendatenbank stehen alle Privat- und Firmenkunden – egal ob sie im Laden, am Telefon oder im Online-Shop kaufen. Online-Kunden legt NAHTLOS beim ersten Einkauf selbst an. Persönliche Daten wie Name, Adresse und E-Mail werden verschlüsselt gespeichert.</p>
+<h2 id="drei-arten-von-kunden">Drei Arten von Kunden</h2>
+<ul>
+<li><strong>Privatkunde</strong> – normale Endkundin.</li>
+<li><strong>Firmenkunde (B2B)</strong> – mit Firmenname und UID-Nummer, z. B. ein anderes Geschäft, das bei Ihnen einkauft.</li>
+<li><strong>Laufkunde</strong> – steht an der Kasse für alle, die anonym kaufen. Ihn gibt es genau einmal; er wird nie gelöscht.</li>
+</ul>
+<h2 id="kunden-suchen">Kunden suchen</h2>
+<p>Klicken Sie im Hauptmenü auf <strong>Kunden</strong>.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kunden_liste.png" alt="Die Kundenliste" width="1440" height="900" loading="lazy"></button><figcaption>Die Kundenliste</figcaption></figure>
+<ol>
+<li>Tippen Sie Name, E-Mail-Adresse oder Kundennummer ins Suchfeld und drücken Sie <kbd class="knopf">Enter</kbd> (oder <kbd class="knopf">Suchen</kbd>).</li>
+<li>Mit <strong>Alle Status</strong> zeigen Sie nur aktive oder nur gesperrte Kunden.</li>
+<li>Ein Klick auf Nummer oder Name öffnet den Kunden. Der Stift ✏ am Zeilenende öffnet gleich das Bearbeiten-Formular.</li>
+</ol>
+<p>Die Spalte <strong>Herkunft</strong> zeigt, wo der Kunde zuerst gekauft hat: Shop, Kasse, Empfehlung oder von Hand angelegt.</p>
+<h2 id="einen-kunden-anlegen">Einen Kunden anlegen</h2>
+<ol>
+<li>Links <strong>Neuer Kunde</strong> (oder oben <kbd class="knopf">+ Neuer Kunde</kbd>).</li>
+<li>Bei einer Firma: Häkchen <strong>Firmenkunde (B2B)</strong> setzen. Dann erscheinen Firmenname und UID-Nummer.</li>
+<li>Name, E-Mail und Telefon eintragen. Pflicht ist nur der Nachname bzw. Firmenname.</li>
+<li>Die <strong>Hauptadresse</strong> ist optional – Sie können sie später ergänzen.</li>
+<li>Unter <strong>Einstellungen</strong>: Kundengruppe (Endkunden oder Händler), Zahlungsbedingung, bevorzugte Zahlungsart, Sprache.</li>
+<li>Oben <kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kunden_neu.png" alt="Formular für einen neuen Kunden" width="1440" height="900" loading="lazy"></button><figcaption>Formular für einen neuen Kunden</figcaption></figure>
+<div class="admonition tipp">
+<p class="admonition-title">E-Mail-Adresse eintragen</p>
+<p>Ohne E-Mail bekommt der Kunde keine Auftragsbestätigung, keine Rechnung per Mail und keine Zahlungserinnerung. Fragen Sie danach.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Doppelte Kunden</p>
+<p>Gibt es die E-Mail-Adresse schon, meldet NAHTLOS das beim Speichern. Öffnen Sie dann lieber den vorhandenen Kunden.</p>
+</div>
+<h2 id="die-kundenseite">Die Kundenseite</h2>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/kunden_detail.png" alt="Ein Firmenkunde mit Übersicht und Stammdaten" width="1440" height="900" loading="lazy"></button><figcaption>Ein Firmenkunde mit Übersicht und Stammdaten</figcaption></figure>
+<p>Oben stehen Name, Kundennummer, Debitorennummer (für die Buchhaltung), Kundengruppe und Kontaktdaten. Darunter eine kleine Übersicht: <strong>Anzahl Bestellungen</strong>, <strong>letzte Bestellung</strong>, <strong>durchschnittlicher Warenkorb</strong>, <strong>Umsatz gesamt</strong> und <strong>Retouren</strong>.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Reiter</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stammdaten</strong></td>
+<td>alle Angaben zum Kunden</td>
+</tr>
+<tr>
+<td><strong>Adressen</strong></td>
+<td>Rechnungs- und Lieferadressen; die Standardadresse ist mit ★ markiert</td>
+</tr>
+<tr>
+<td><strong>DSGVO / Consent</strong></td>
+<td>welche Einwilligungen der Kunde gegeben hat (z. B. Newsletter), mit Datum und Quelle</td>
+</tr>
+<tr>
+<td><strong>Bestellungen</strong></td>
+<td>alle Aufträge und Kassenbons des Kunden</td>
+</tr>
+<tr>
+<td><strong>Downloads</strong></td>
+<td>gekaufte Dateien, z. B. Anleitungen als PDF</td>
+</tr>
+</tbody>
+</table></div>
+<p>Oben in der Aktionsleiste:</p>
+<ul>
+<li><kbd class="knopf">Bearbeiten</kbd> – Angaben ändern.</li>
+<li><kbd class="knopf">+ Auftrag erstellen</kbd> – einen neuen Auftrag für diesen Kunden anlegen (siehe <a href="auftraege.html">Aufträge</a>).</li>
+<li><kbd class="knopf">Als Händler einrichten</kbd> – macht den Kunden zum Händler, der Ihre Ware auf Kommission verkauft (siehe <a href="partner.html#haendler">Partner &amp; Händler</a>).</li>
+</ul>
+<h3 id="adressen">Adressen</h3>
+<ol>
+<li>Reiter <strong>Adressen</strong> → <kbd class="knopf">Neue Adresse</kbd>.</li>
+<li>Art wählen (Rechnung oder Lieferung), Adresse eintragen, speichern.</li>
+<li>Mit dem Stift ✏ ändern Sie eine Adresse, mit ✕ löschen Sie sie. Im Formular legen Sie auch fest, ob sie die Standardadresse ist (★ Standard).</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Alte Aufträge bleiben, wie sie waren</p>
+<p>Ändern Sie eine Adresse, gilt das nur für neue Aufträge. Auf schon erstellten Aufträgen und Rechnungen bleibt die damalige Adresse stehen – so verlangt es das Gesetz.</p>
+</div>
+<h2 id="kunden-an-der-kasse">Kunden an der Kasse</h2>
+<p>An der Kasse tippen Sie auf <kbd class="knopf">+ Kunde suchen</kbd> und suchen nach Name, E-Mail oder Telefonnummer. Der Name steht dann auf dem Bon bzw. der Rechnung, und der Kauf erscheint in seiner Bestellübersicht. Neue Kunden legen Sie vorher hier unter <strong>Kunden</strong> an.</p>
+<h2 id="kunden-aus-dem-online-shop">Kunden aus dem Online-Shop</h2>
+<p>Bestellt jemand im Online-Shop, sucht NAHTLOS zuerst einen vorhandenen Kunden mit derselben E-Mail-Adresse. Gibt es keinen, wird der Kunde neu angelegt (Herkunft „Shop“). Sie müssen nichts tun.</p>
+<h2 id="datenschutz">Datenschutz</h2>
+<ul>
+<li>Die persönlichen Daten liegen verschlüsselt in der Datenbank.</li>
+<li>Unter <strong>DSGVO / Consent</strong> steht jede Einwilligung mit Zeitpunkt und Quelle – das ist Ihr Nachweis.</li>
+<li>Möchte ein Kunde, dass seine Daten gelöscht werden, wenden Sie sich an die Person, die NAHTLOS betreut. Rechnungen und Bons müssen aus steuerlichen Gründen 7 Jahre erhalten bleiben; die übrigen Daten werden unkenntlich gemacht.</li>
+</ul>
+<h2 id="newsletter">Newsletter</h2>
+<p>Wer den Newsletter bekommt, steht unter <strong>Kunden → Newsletter-Empfänger</strong>. Wie Sie einen Newsletter schreiben und verschicken, steht im Kapitel <a href="shop.html#newsletter">Online-Shops</a>.</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Ein Online-Kunde fehlt in der Liste.</strong>
+Kunden werden mit der ersten Bestellung übernommen. Ist die Bestellung schon in den Aufträgen? Sonst wartet NAHTLOS noch auf den nächsten Abgleich mit dem Shop (alle paar Minuten).</p>
+<p><strong>Wie mache ich aus einem Kunden einen Händler mit eigenen Preisen?</strong>
+Kunde bearbeiten → Kundengruppe <strong>Händler</strong>. Dann gelten für ihn die Händlerpreise.</p>
+<p><strong>Kann ich einen Kunden löschen?</strong>
+Kunden mit Aufträgen werden nicht gelöscht, nur gesperrt bzw. auf Wunsch anonymisiert.</p><nav class="blaettern"><a class="zurueck" href="packplatz.html"><small>Zurück</small>📮 Packplatz &amp; Versand</a><a class="weiter" href="einkauf.html"><small>Weiter</small>🚚 Einkauf</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#drei-arten-von-kunden">Drei Arten von Kunden</a></li><li><a href="#kunden-suchen">Kunden suchen</a></li><li><a href="#einen-kunden-anlegen">Einen Kunden anlegen</a></li><li><a href="#die-kundenseite">Die Kundenseite</a></li><li><a href="#kunden-an-der-kasse">Kunden an der Kasse</a></li><li><a href="#kunden-aus-dem-online-shop">Kunden aus dem Online-Shop</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

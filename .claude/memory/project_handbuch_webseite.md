@@ -1,0 +1,32 @@
+---
+name: project-handbuch-webseite
+description: Ausführliches Online-Handbuch auf nahtlos.indranet.at/handbuch/ – Entscheidungen + Stand
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 0952cd1e-7056-4342-8a02-ba088e9d0912
+  modified: 2026-12-03T12:24:09.406Z
+---
+
+Jacky-Wunsch 2026-12-03: Neben der knappen Anleitung im ERP (bedienungsanleitung.php / docs/handbuch, für Technik-Affine) ein ausführliches Handbuch auf der Homepage im Unterordner `/handbuch/` – schön aufbereitet, Screenshots, Suchfunktion, ausführlich, „damit man mich nicht jedes Mal anrufen muss“.
+
+**Entscheidungen (Jacky 2026-12-03):**
+- **Öffentlich** (kein Passwort) – dient auch als Werbung.
+- Anrede **„Sie“** (wie Teaser-Webseite; anders als Kundenmails, die „du“ sind – [[project-kunden-anrede]]).
+- Vorgehen: erst Gerüst (Startseite, Suche, Design) + 2 Probekapitel (Kasse + Aufträge), Jacky/Babsi prüfen, dann Rest im selben Stil.
+
+**Regeln:**
+- Screenshots NUR aus der Demo (Garnstube Muster GmbH), nie aus Dev – Dev hat ~6.700 echte JTL-Kunden. Siehe [[project-demo-datenbank]].
+- Statische Seiten (World4You ohne PHP nötig), Quelle Markdown im Repo, Build-Skript, Screenshot-Skript wiederholbar.
+- MeaLana nicht nennen (wie Teaser-Webseite).
+
+**Why:** Babsi/Mitarbeiter und künftige Kunden sollen sich selbst helfen können.
+**How to apply:** Bei neuen Funktionen nicht nur docs/handbuch + bedienungsanleitung.php ([[feedback-beide-handbuecher]]), sondern auch das Online-Handbuch nachziehen (größere Funktionen).
+
+**Stand 2026-12-03:** Gerüst + Kapitel Kasse und Aufträge fertig, lokal gebaut (`website/handbuch/`, Entwurf/noindex), noch nicht hochgeladen, nicht committet. Quelle `docs/handbuch-online/` (README dort: bauen, Screenshots, Hochladen). 22 Screenshots aus der lokalen Demo. Nächster Schritt: Jacky + Babsi lesen Probe → Rückmeldung → restliche 14 Kapitel im selben Stil.
+
+**Stand 2026-12-03 abends:** Jacky: Probe „genau so hab ich es mir vorgestellt“. **Alle 16 Kapitel fertig** und als Entwurf online: https://nahtlos.indranet.at/entwurf/handbuch/ (noindex), damit Babsi von der Arbeit aus lesen kann. Hochladen: Skript nach Muster `tools/demo/webspace_aktualisieren.zugang()` + paramiko sftp nach `web/nahtlos/entwurf/handbuch/` (Ordner vorher leeren). Nicht committet.
+- Jacky-Vorgehen: **erst großes Korrekturlesen** (gesammelt oder kapitelweise), Auffälligkeiten am Programm (Knöpfe, Farben …) **nur sammeln** in `docs/handbuch-online/AUFFAELLIGKEITEN.md` (Stand 47 Punkte) → gemeinsam durchgehen, nicht eigenmächtig ändern.
+- Später: Entwurf → `/handbuch/` (ohne noindex, `bauen.py` ohne `--entwurf`).
+- Vorsicht Screenshot-Skript: Inventur-Abschnitt hat einmal versehentlich eine Vollinventur in der lokalen Demo gestartet (Kasse gesperrt) – jetzt bricht es laufende Inventuren vorher ab.
+- 2026-12-03 spät (Jacky-Wunsch): neues Kapitel **Module & Rollen** (`module.md`, Tabelle „Wer darf was“ wird aus KAPITEL in bauen.py erzeugt), farbige Chips `{{modul:x}}` violett, `{{grundmodul}}` grün, `{{rolle:X+}}` blau, `{{rolle-sehen:X}}` gestrichelt; Steckbrief-Kasten (Modul + Rollen) unter jedem Kapiteltitel. Rollen = Stand ab Werk (Rechte-Tabelle Demo-DB). Keine Preise im Handbuch, nur Link auf Webseite #preise. RKSV überall nur „wenn registrierkassenpflichtig + Kasse angemeldet“.

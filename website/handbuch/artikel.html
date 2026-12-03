@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artikel – NAHTLOS Handbuch</title>
+<meta name="description" content="Artikel anlegen, Farben/Varianten, Bilder, Merkmale, Kategorien">
+<meta name="robots" content="noindex">
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="artikel">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html" class=aktiv>🧶 Artikel</a>
+<ul class="abschnitt-liste"><li><a href="#die-artikelliste">Die Artikelliste</a></li><li><a href="#einen-neuen-artikel-anlegen">Einen neuen Artikel anlegen</a></li><li><a href="#einen-artikel-oeffnen-und-aendern">Einen Artikel öffnen und ändern</a></li><li><a href="#farben-und-groessen-varianten">Farben und Größen (Varianten)</a></li><li><a href="#bilder">Bilder</a></li><li><a href="#merkmale">Merkmale</a></li><li><a href="#kategorien">Kategorien</a></li><li><a href="#viele-artikel-auf-einmal-aendern">Viele Artikel auf einmal ändern</a></li><li><a href="#deaktivieren-auslauf-loeschen">Deaktivieren, Auslauf, Löschen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Artikel</div><h1 id="artikel">Artikel</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-grund" href="module.html#das-grundmodul" title="Im Grundmodul enthalten">✓ Grundmodul</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Praktikant</span><span class="chip chip-rolle">👤 Manager und höher</span> <span class="sb-fein">nur ansehen:</span> <span class="chip chip-sehen" title="darf nur ansehen">👁 Kassier</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Lager</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Packplatz</span><span class="chip chip-sehen" title="darf nur ansehen">👁 Nur lesen</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Ein Artikel ist alles, was Sie verkaufen: ein Knäuel Garn, ein Meter Stoff, eine Nadel, ein Buch. Hier pflegen Sie Name, Nummer, Barcode, Preis, Bilder, Farben und Eigenschaften. Kasse, Online-Shop, Packplatz und Einkauf greifen alle auf dieselben Artikeldaten zu – Sie pflegen sie also nur einmal.</p>
+<h2 id="die-artikelliste">Die Artikelliste</h2>
+<p>Klicken Sie im Hauptmenü auf <strong>Artikel</strong>. Sie sehen alle aktiven Artikel.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_liste.png" alt="Die Artikelliste mit aufgeklapptem Garn „Merino Soft“ und seinen Farben" width="1440" height="900" loading="lazy"></button><figcaption>Die Artikelliste mit aufgeklapptem Garn „Merino Soft“ und seinen Farben</figcaption></figure>
+<ol>
+<li><strong>Suche</strong> – Artikelnummer, Name oder Barcode (EAN) eintippen und <kbd class="knopf">Enter</kbd> drücken.</li>
+<li><strong>Hersteller</strong> – nur Artikel eines Herstellers zeigen.</li>
+<li><strong>Status / Qualität</strong> – z. B. nur Auslaufartikel, nur inaktive, oder Prüflisten wie „Keine EAN“, „Keine Bilder“, „Kein Einkaufspreis“.</li>
+<li><strong>Kanal</strong> – nur Artikel, die in einem bestimmten Online-Shop sind.</li>
+<li><strong>Farben aufklappen</strong> – Artikel mit Farben (Varianten) haben vorne ein ▸. Ein Klick zeigt alle Farben mit eigenem Bestand und Preis.</li>
+<li><strong>Aktion</strong> – Massenaktionen für alle angehakten Artikel (siehe <a href="#viele-artikel-auf-einmal-aendern">Viele Artikel auf einmal ändern</a>).</li>
+<li><strong>Spalten</strong> – blendet weitere Spalten ein oder aus, z. B. EAN, Einkaufspreis, Lagerplatz.</li>
+</ol>
+<p>Links im <strong>Kategoriebaum</strong> zeigt ein Klick nur die Artikel dieser Kategorie. Die Zahl dahinter ist die Anzahl der Artikel.</p>
+<h3 id="was-die-zeichen-in-der-liste-bedeuten">Was die Zeichen in der Liste bedeuten</h3>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1</strong>, <strong>S2</strong>, <strong>S3</strong> (farbig)</td>
+<td>in diesem Online-Shop aktiv (die Legende steht links unten)</td>
+</tr>
+<tr>
+<td><strong>Üv</strong></td>
+<td>Überverkauf erlaubt: darf auch ohne Bestand verkauft werden</td>
+</tr>
+<tr>
+<td><strong>Auslauf</strong> (orange)</td>
+<td>wird nicht mehr nachbestellt</td>
+</tr>
+<tr>
+<td><strong>Kein Kat.</strong></td>
+<td>hat noch keine Kategorie</td>
+</tr>
+<tr>
+<td>Bestand <strong>rot</strong></td>
+<td>kein Bestand mehr</td>
+</tr>
+<tr>
+<td>„12 Var.“ hinter dem Namen</td>
+<td>der Artikel hat 12 Farben/Größen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tipp">
+<p class="admonition-title">Prüflisten nutzen</p>
+<p>Unter <strong>Status / Qualität</strong> finden Sie Listen, die beim Aufräumen helfen: Artikel ohne Barcode, mit doppeltem Barcode, ohne Bild, ohne Hersteller, ohne Einkaufspreis oder ohne Kategorie. Arbeiten Sie diese Listen ab und wieder zu.</p>
+</div>
+<h2 id="einen-neuen-artikel-anlegen">Einen neuen Artikel anlegen</h2>
+<ol>
+<li>Klicken Sie links auf <strong>Neu erstellen</strong> (oder oben auf <kbd class="knopf">+ Neu</kbd>).</li>
+<li>Füllen Sie die Felder aus. Pflichtfelder haben ein Sternchen (*).</li>
+<li>Klicken Sie oben auf <kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_neu.png" alt="Das Formular für einen neuen Artikel" width="1440" height="900" loading="lazy"></button><figcaption>Das Formular für einen neuen Artikel</figcaption></figure>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Was hinein gehört</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Artikelname</strong> *</td>
+<td>So erscheint der Artikel auf Bon, Rechnung und im Shop, z. B. „Merino Soft“.</td>
+</tr>
+<tr>
+<td><strong>Artikelnummer</strong></td>
+<td>Leer lassen – dann vergibt NAHTLOS eine Nummer. Oder eine eigene eintragen. Jede Nummer gibt es nur einmal.</td>
+</tr>
+<tr>
+<td><strong>EAN / GTIN13</strong></td>
+<td>Die Zahl unter dem Barcode. Unbedingt eintragen, wenn es einen gibt: Damit erkennen Kasse und Packplatz den Artikel beim Scannen.</td>
+</tr>
+<tr>
+<td><strong>Hersteller</strong></td>
+<td>Aus der Liste wählen. Fehlt er, legen Sie ihn mit <kbd class="knopf">+</kbd> daneben an.</td>
+</tr>
+<tr>
+<td><strong>Artikeltyp</strong> *</td>
+<td>Garn, Meterware, Nadel, Buch, Standard … Davon hängt ab, welche Felder es gibt (z. B. Grundpreis bei Garn).</td>
+</tr>
+<tr>
+<td><strong>Steuerklasse</strong> *</td>
+<td>Meist 20 %. Bücher haben 10 %.</td>
+</tr>
+<tr>
+<td><strong>Artikelgruppe</strong> *</td>
+<td>Für die Buchhaltung: auf welches Erlöskonto der Verkauf gebucht wird (z. B. „4010 – Garne“).</td>
+</tr>
+<tr>
+<td><strong>Einheit</strong></td>
+<td>Stück, Knäuel, Meter …</td>
+</tr>
+<tr>
+<td><strong>Zustand</strong></td>
+<td>Neu, oder z. B. B-Ware.</td>
+</tr>
+<tr>
+<td><strong>Kategorie</strong></td>
+<td>Über <kbd class="knopf">Wählen</kbd> eine oder mehrere Kategorien anhaken.</td>
+</tr>
+<tr>
+<td><strong>Brutto-VK</strong> *</td>
+<td>Der Verkaufspreis mit Steuer. Der Netto-Preis rechnet sich selbst aus.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weiter unten gibt es noch Felder für Inhalt und Gewicht (z. B. 50 g, daraus rechnet NAHTLOS den Grundpreis je kg), Beschreibungen für den Shop und Maße für den Versand.</p>
+<div class="admonition wichtig">
+<p class="admonition-title">Ohne Barcode kein Scannen</p>
+<p>Hat ein Artikel keine EAN, findet ihn der Scanner nicht. An der Kasse müssen Sie ihn dann suchen, am Packplatz die Nummer abtippen. Tragen Sie die EAN gleich beim Anlegen ein.</p>
+</div>
+<h2 id="einen-artikel-oeffnen-und-aendern">Einen Artikel öffnen und ändern</h2>
+<p>Klicken Sie in der Liste auf die unterstrichene Artikelnummer. Die Artikelseite hat oben einen Kopf mit Bild, Nummer, Preis und Bestand, darunter Reiter.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_stammdaten.png" alt="Die Artikelseite, Reiter Stammdaten" width="1440" height="900" loading="lazy"></button><figcaption>Die Artikelseite, Reiter Stammdaten</figcaption></figure>
+<ol>
+<li><kbd class="knopf">Speichern</kbd> – speichert alle Änderungen auf dieser Seite. Daneben <kbd class="knopf">Abbrechen</kbd>, <kbd class="knopf">Deaktivieren</kbd> und ganz rechts <kbd class="knopf">Löschen</kbd>.</li>
+<li><kbd class="knopf">Im Shop ▼</kbd> – in welchen Online-Shops der Artikel zu sehen ist (siehe <a href="shop.html#artikel-in-den-shop-bringen">Online-Shops</a>).</li>
+<li><strong>Reiter</strong> – Stammdaten, Varianten, Preise, Lager, Bilder, Merkmale, Lieferanten, SEO.</li>
+<li><strong>Einstellungen</strong> – kleine Schalter:<ul>
+<li><strong>Aktiv</strong> – wird verkauft und angezeigt.</li>
+<li><strong>Überverkauf erlaubt</strong> – darf auch bei Bestand 0 verkauft werden (z. B. Ware, die Sie jederzeit nachbestellen).</li>
+<li><strong>Auslaufartikel</strong> – wird nicht mehr nachbestellt. Ist der Bestand weg, schaltet sich der Artikel von selbst ab.</li>
+<li><strong>Hervorheben</strong> – im Shop als „Featured“ markiert.</li>
+<li><strong>Chargenpflicht</strong> – beim Wareneingang muss die Charge (Färbepartie) angegeben werden. Bei Garn wichtig, damit Kunden gleichfarbige Knäuel bekommen.</li>
+</ul>
+</li>
+<li><strong>Kategorie</strong> – mit <kbd class="knopf">Ändern</kbd> zuordnen. Die kleinen Kästchen S1/S2 darunter zeigen die Shops.</li>
+</ol>
+<p>Die anderen Reiter:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Reiter</th>
+<th>Inhalt</th>
+<th>Mehr dazu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Varianten</strong></td>
+<td>Farben/Größen eines Artikels</td>
+<td><a href="#farben-und-groessen-varianten">unten</a></td>
+</tr>
+<tr>
+<td><strong>Preise</strong></td>
+<td>Verkaufspreis, Sale-Preis, Aktionen, Händlerpreise</td>
+<td><a href="preise.html">Preise &amp; Aktionen</a></td>
+</tr>
+<tr>
+<td><strong>Lager</strong></td>
+<td>Bestand je Lager und Charge, Lagerplatz, Bewegungen</td>
+<td><a href="lager.html#bestand-eines-artikels">Lager</a></td>
+</tr>
+<tr>
+<td><strong>Bilder</strong></td>
+<td>Fotos für Shop und Belege</td>
+<td><a href="#bilder">unten</a></td>
+</tr>
+<tr>
+<td><strong>Merkmale</strong></td>
+<td>Eigenschaften wie Zusammensetzung, Nadelstärke, Pflege</td>
+<td><a href="#merkmale">unten</a></td>
+</tr>
+<tr>
+<td><strong>Lieferanten</strong></td>
+<td>wer liefert, zu welchem Einkaufspreis, mit welcher Bestellnummer</td>
+<td><a href="einkauf.html#lieferanten">Einkauf</a></td>
+</tr>
+<tr>
+<td><strong>SEO</strong></td>
+<td>Titel und Beschreibung für Google</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="farben-und-groessen-varianten">Farben und Größen (Varianten)</h2>
+<p>Viele Artikel gibt es in mehreren Farben oder Größen. In NAHTLOS ist das ein <strong>Vater-Artikel</strong> (z. B. „Merino Soft“) mit <strong>Kind-Artikeln</strong> – je einer pro Farbe (z. B. „Merino Soft 04 Rost“). Jedes Kind hat eigene Nummer, eigenen Barcode, eigenen Bestand und eigenen Preis. Gemeinsames wie Hersteller, Beschreibung, Kategorien und Merkmale pflegen Sie einmal beim Vater – es geht automatisch an alle Farben.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_varianten.png" alt="Reiter Varianten: oben die Achse „Farbe“ mit allen Werten, darunter der Generator" width="1440" height="900" loading="lazy"></button><figcaption>Reiter Varianten: oben die Achse „Farbe“ mit allen Werten, darunter der Generator</figcaption></figure>
+<h3 id="farben-anlegen">Farben anlegen</h3>
+<ol>
+<li>Öffnen Sie den Vater-Artikel und den Reiter <strong>Varianten</strong>.</li>
+<li>Klicken Sie bei <strong>Achsen</strong> auf <kbd class="knopf">Achsen bearbeiten</kbd>. Eine Achse ist z. B. „Farbe“ oder „Größe“.</li>
+<li>Tragen Sie die Werte ein, z. B. „01 Wollweiß“, „02 Sand“. Speichern.</li>
+<li>Darunter im <strong>VarKombi-Generator</strong> sehen Sie, welche Farben neu angelegt werden. Sie können gleich die Barcodes eintragen.</li>
+<li>Klicken Sie auf <kbd class="knopf">▶ Ausgewählte generieren</kbd>.</li>
+</ol>
+<p>Die neuen Farben bekommen Nummer und Namen automatisch (z. B. GS-1101-04 „Merino Soft 04 Rost“) und übernehmen Preis, Kategorien und Merkmale vom Vater.</p>
+<p>Mit <kbd class="knopf">Kinder-Liste ▶</kbd> sehen Sie alle Farben in einer Tabelle mit Bestand. Ein Klick öffnet die einzelne Farbe. Von dort führt <kbd class="knopf">← Zum Vater-Artikel</kbd> zurück.</p>
+<div class="admonition info">
+<p class="admonition-title">Der Vater hatte schon Bestand?</p>
+<p>Bekommt ein Artikel nachträglich Farben, fragt NAHTLOS, welche Farbe den bisherigen Bestand übernimmt. So geht nichts verloren.</p>
+</div>
+<h3 id="weitere-werkzeuge-fuer-varianten">Weitere Werkzeuge für Varianten</h3>
+<p>Diese finden Sie in der Artikelliste unter <strong>Aktion</strong>:</p>
+<ul>
+<li><strong>🧬 Varianten-Muster übernehmen</strong> – überträgt die Farben/Ausführungen eines Musterartikels auf viele gleich aufgebaute Artikel. Es wird nur ergänzt, nie gelöscht.</li>
+<li><strong>🔗 An Vater hängen</strong> – hängt einen einzeln angelegten Artikel als Farbe an seinen Vater. Bestand, Barcode und Verkäufe bleiben erhalten.</li>
+<li><strong>Artikel kopieren</strong> (Knopf <kbd class="knopf">Kopieren</kbd> oben) – kopiert einen Artikel samt Preisen, Kategorien und auf Wunsch allen Farben.</li>
+</ul>
+<h2 id="bilder">Bilder</h2>
+<ol>
+<li>Öffnen Sie den Reiter <strong>Bilder</strong>.</li>
+<li>Ziehen Sie ein oder mehrere Fotos in das blaue Feld – oder klicken Sie hinein und wählen Sie die Dateien aus.</li>
+<li>Das erste Bild ist das <strong>Hauptbild</strong> (Stern). Ein anderes Bild machen Sie mit ☆ zum Hauptbild.</li>
+<li>Die Reihenfolge ändern Sie mit den Pfeilen.</li>
+<li>Das Feld unter dem Bild ist die <strong>Bildbeschreibung</strong> für Google und Menschen mit Sehbehinderung. Leer lassen ist in Ordnung – dann nimmt NAHTLOS den Artikelnamen.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_bilder.png" alt="Reiter Bilder mit Hauptbild" width="1440" height="900" loading="lazy"></button><figcaption>Reiter Bilder mit Hauptbild</figcaption></figure>
+<p>Große Fotos verkleinert NAHTLOS selbst. Erlaubt sind JPG, PNG und WEBP bis 10 MB. Eine Farbe ohne eigenes Bild zeigt das Bild des Vaters.</p>
+<h2 id="merkmale">Merkmale</h2>
+<p>Merkmale sind Eigenschaften wie Wollqualität, Zusammensetzung, Lauflänge, Nadelstärke, Maschenprobe oder Pflegehinweise. Sie erscheinen auf den Preisschildern und im Online-Shop als Filter („Nadelstärke 3,5 mm“).</p>
+<ol>
+<li>Öffnen Sie den Reiter <strong>Merkmale</strong> – am besten beim Vater-Artikel, dann gilt es für alle Farben.</li>
+<li>Klicken Sie beim gewünschten Merkmal auf <kbd class="knopf">Wählen</kbd>.</li>
+<li>Haken Sie die passenden Werte an. Gibt es den Wert noch nicht, tippen Sie ihn oben ins Suchfeld und legen ihn neu an.</li>
+<li><kbd class="knopf">Übernehmen</kbd>, dann <kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/artikel_merkmal_waehlen.png" alt="Auswahlfenster für ein Merkmal" width="1440" height="900" loading="lazy"></button><figcaption>Auswahlfenster für ein Merkmal</figcaption></figure>
+<p>Einige Merkmale füllt NAHTLOS selbst: „Lauflänge je 100 g“ aus Gewicht und Länge, „Maschenprobe/10 cm“ aus der Maschenprobe und die <strong>Farbfamilie</strong> (blau, grün, bunt …) aus dem Farbnamen jeder Farbe.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Viele Artikel auf einmal</p>
+<p>Pflegesymbole oder eine Wollqualität für 30 Garne? Artikel in der Liste anhaken → <strong>Aktion</strong> → „Merkmal setzen“. Sie können Werte hinzufügen, ersetzen oder entfernen.</p>
+</div>
+<h2 id="kategorien">Kategorien</h2>
+<p>Kategorien ordnen Ihr Sortiment – im Programm (Baum links) und im Online-Shop (Menü). Ein Artikel darf in mehreren Kategorien stehen.</p>
+<ul>
+<li><strong>Zuordnen:</strong> Artikel öffnen → bei Kategorie <kbd class="knopf">Ändern</kbd> → anhaken → übernehmen.</li>
+<li><strong>Für viele Artikel:</strong> in der Liste anhaken → Aktion „Kategorie zuweisen“.</li>
+<li><strong>Kategorien verwalten</strong> (anlegen, umbenennen, verschieben): links unter <strong>Stammdaten → Kategorien</strong>.</li>
+</ul>
+<h2 id="viele-artikel-auf-einmal-aendern">Viele Artikel auf einmal ändern</h2>
+<ol>
+<li>Haken Sie in der Liste die Artikel an. Ein angehakter Vater nimmt seine Farben mit.</li>
+<li>Wählen Sie oben rechts unter <strong>Aktion</strong>, was passieren soll.</li>
+<li>Klicken Sie auf <kbd class="knopf">Ausführen</kbd>.</li>
+</ol>
+<p>Wollen Sie alles, was der Filter findet (auch auf den weiteren Seiten): oben links „alle“ anhaken, dann erscheint <strong>„→ alle … Treffer auswählen“</strong>.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktivieren / Deaktivieren</td>
+<td>ein- oder ausblenden</td>
+</tr>
+<tr>
+<td>Auslauf ja/nein</td>
+<td>als Auslaufartikel markieren</td>
+</tr>
+<tr>
+<td>Überverkauf erlauben/verbieten</td>
+<td>Verkauf ohne Bestand</td>
+</tr>
+<tr>
+<td>Kategorie zuweisen/entfernen</td>
+<td>Sortiment ordnen</td>
+</tr>
+<tr>
+<td>Kanal zuweisen</td>
+<td>in einen Online-Shop bringen</td>
+</tr>
+<tr>
+<td>Lagerplatz zuweisen</td>
+<td>Regalfach eintragen</td>
+</tr>
+<tr>
+<td>Merkmal setzen</td>
+<td>z. B. Pflegesymbole</td>
+</tr>
+<tr>
+<td>💶 Preise ändern</td>
+<td>Preiserhöhung, Rabatt (siehe <a href="preise.html#viele-preise-auf-einmal-aendern">Preise</a>)</td>
+</tr>
+<tr>
+<td>Preisschilder / Kuvert-Etikett / Kassen-Liste</td>
+<td>drucken (siehe <a href="preise.html#preisschilder-drucken">Preise</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei mehr als 100 Artikeln fragt NAHTLOS vor dem Ausführen noch einmal nach.</p>
+<h2 id="deaktivieren-auslauf-loeschen">Deaktivieren, Auslauf, Löschen</h2>
+<ul>
+<li><strong>Deaktivieren</strong> blendet einen Artikel aus: nicht mehr an der Kasse, nicht mehr im Shop. Alles, was je mit ihm passiert ist, bleibt erhalten. Wieder sichtbar machen: In der Liste „Auch inaktive“ anhaken, Artikel öffnen, <kbd class="knopf">Aktivieren</kbd>.</li>
+<li><strong>Auslaufartikel</strong> bleibt so lange im Verkauf, bis der Bestand weg ist, und schaltet sich dann selbst ab. Kommt doch wieder Ware, wird er wieder aktiv.</li>
+<li><strong>Löschen</strong> entfernt einen Artikel endgültig – aber nur, wenn noch nie etwas mit ihm passiert ist (kein Verkauf, keine Bestellung, kein Bestand). Sonst ist der Knopf blass und nennt den Grund. Dann deaktivieren Sie ihn stattdessen.</li>
+</ul>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>„Artikelnummer bereits vergeben“ – was nun?</strong>
+Jede Nummer gibt es nur einmal. Wählen Sie eine andere oder lassen Sie das Feld leer.</p>
+<p><strong>„EAN schon vorhanden“?</strong>
+Der Barcode gehört schon zu einem anderen Artikel. Suchen Sie in der Liste nach der EAN und prüfen Sie, welcher Artikel richtig ist.</p>
+<p><strong>Eine Farbe hat einen falschen Preis.</strong>
+Jede Farbe hat ihren eigenen Preis. Öffnen Sie die Farbe und ändern Sie ihn im Reiter <strong>Preise</strong>. Für viele Farben auf einmal: <a href="preise.html#viele-preise-auf-einmal-aendern">Preise ändern</a>.</p>
+<p><strong>Der Vater zeigt „Bestand: 0“, obwohl Ware da ist.</strong>
+Der Bestand liegt bei den Farben. In der Liste sehen Sie beim Vater die Summe aller Farben.</p>
+<p><strong>Ich habe etwas am Vater geändert – bekommen das alle Farben?</strong>
+Ja, gemeinsame Angaben (Hersteller, Beschreibung, Kategorien, Merkmale, Steuer, Artikelgruppe …) gehen beim Speichern an alle Farben. Nummer, Name, Barcode, Preis und Bestand jeder Farbe bleiben, wie sie sind.</p><nav class="blaettern"><a class="zurueck" href="auftraege.html"><small>Zurück</small>📋 Aufträge</a><a class="weiter" href="preise.html"><small>Weiter</small>🏷️ Preise &amp; Aktionen</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#die-artikelliste">Die Artikelliste</a></li><li><a href="#einen-neuen-artikel-anlegen">Einen neuen Artikel anlegen</a></li><li><a href="#einen-artikel-oeffnen-und-aendern">Einen Artikel öffnen und ändern</a></li><li><a href="#farben-und-groessen-varianten">Farben und Größen (Varianten)</a></li><li><a href="#bilder">Bilder</a></li><li><a href="#merkmale">Merkmale</a></li><li><a href="#kategorien">Kategorien</a></li><li><a href="#viele-artikel-auf-einmal-aendern">Viele Artikel auf einmal ändern</a></li><li><a href="#deaktivieren-auslauf-loeschen">Deaktivieren, Auslauf, Löschen</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>
