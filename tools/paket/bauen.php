@@ -44,7 +44,7 @@ $weglassen = [
     'erp/database/schema_current.sql', 'erp/database/truncate_testdaten.sql', 'erp/database/mojibake_scan.php',
     'erp/database/export_kategorien_hersteller_dev_2026-07-09.sql',
 ];
-$nurDocs = ['docs/handbuch/', 'docs/installation.md', 'docs/versionen/'];
+$nurDocs = ['docs/installation.md', 'docs/versionen/'];
 
 $tmp = sys_get_temp_dir() . '/nahtlos_paket_' . getmypid();
 @mkdir($tmp, 0777, true);

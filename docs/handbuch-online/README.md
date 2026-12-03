@@ -1,6 +1,6 @@
 # Online-Handbuch (nahtlos.indranet.at/handbuch/)
 
-Ausführliches Handbuch für Anwender, in Sie-Form und mit Screenshots. Das ist **nicht** das kurze Handbuch im ERP (`docs/handbuch/` + `bedienungsanleitung.php`). Beide bleiben bestehen.
+Ausführliches Handbuch für Anwender, in Sie-Form und mit Screenshots. Seit 1.0.39 das **einzige** Handbuch: Das 📖 im ERP öffnet es (Adresse in `erp/config/bootstrap.php`, `HANDBUCH_URL`), die frühere Bedienungsanleitung (`docs/handbuch/` + `bedienungsanleitung.php`) ist entfernt.
 
 ## Aufbau
 

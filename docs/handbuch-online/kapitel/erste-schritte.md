@@ -23,7 +23,7 @@ Jede Seite ist gleich aufgebaut. Wenn Sie das einmal kennen, finden Sie sich üb
 
 1. **Startseite** – das Logo bzw. das Häuschen bringt Sie zur Übersicht (Dashboard).
 2. **Hauptmenü** – die großen Bereiche: Artikel, Kunden, Verkauf, Lager, Versand, Einkauf, Partner, Buchhaltung. Der Bereich, in dem Sie gerade sind, ist hervorgehoben.
-3. **Handbuch, Einstellungen, weitere Funktionen** – 📖 öffnet die Kurzanleitung im Programm, ⚙ die Einstellungen, **···** weitere Werkzeuge (z. B. Einrichtung, Updates). Ganz rechts stehen Ihr Name und [[Abmelden]].
+3. **Handbuch, Einstellungen, weitere Funktionen** – 📖 öffnet dieses Handbuch in einem neuen Tab, ⚙ die Einstellungen, **···** weitere Werkzeuge (z. B. Einrichtung, Updates). Ganz rechts stehen Ihr Name und [[Abmelden]].
 4. **Aktionsleiste** – die Knöpfe für die aktuelle Seite, z. B. [[+ Neu]], [[Speichern]] oder Export. Rechts davon oft das Auswahlfeld für Massenaktionen.
 5. **Seitenleiste** – die Unterpunkte des Bereichs. Gruppen mit ▸ klappen Sie mit einem Klick auf.
 6. **Kategorien** – nur bei den Artikeln: Ein Klick auf eine Kategorie zeigt nur deren Artikel. Die farbigen Kästchen (1, 2, 3) zeigen, in welchen Online-Shops die Kategorie vorkommt.

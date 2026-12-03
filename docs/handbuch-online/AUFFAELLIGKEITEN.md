@@ -55,4 +55,4 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 47 | Einstellungen | Seitenleiste links zeigt 5 Bereiche, die Reiter oben 10 (Abholorte, Shop-Sync, Nummernkreise, Einheiten, Mindestabnahme fehlen links) | Idee ✅ 1.0.39 |
 | 48 | Artikel → Eigentümer, Massenaktion „Gehört“, Einstellungen → Mail | fest eingebautes „MEALANA KG (Hauptfirma)“ bzw. Vorgabe „MEALANA KG“ statt des eingetragenen Firmennamens (weitere Stellen nur Rückfall, wenn kein Firmenname gesetzt) | Text ✅ 1.0.39 |
 | 49 | Menü oben | „Retouren“ führte nur zum Packplatz (kein Weg zurück) – entfernt; Kasse + Packplatz öffnen im neuen Tab (Jacky) | Optik ✅ 1.0.39 |
-| 50 | Bedienungsanleitung im ERP, einige Seiten | nennt noch „MeaLana ERP“ / MeaLana-Abläufe (JTL-Parallelbetrieb) – für andere Firmen umschreiben | Text |
+| 50 | Bedienungsanleitung im ERP, einige Seiten | nennt noch „MeaLana ERP“ / MeaLana-Abläufe (JTL-Parallelbetrieb) – für andere Firmen umschreiben | Text ✅ 1.0.39 (📖 → Online-Handbuch, alte Anleitung entfernt) |

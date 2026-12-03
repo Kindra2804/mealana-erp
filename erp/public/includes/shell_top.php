@@ -199,7 +199,7 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                 <a href="<?= BASE_PATH ?>/buchhaltung/artikel_gruppen.php" class="erp-nav-link <?= ($activeModule ?? '') === 'buchhaltung' ? 'active' : '' ?>">Buchhaltung</a>
             </div>
             <div class="erp-nav-icons">
-                <a href="<?= BASE_PATH ?>/bedienungsanleitung.php" title="Bedienungsanleitung" class="erp-nav-icon">📖</a>
+                <a href="<?= htmlspecialchars(HANDBUCH_URL) ?>" target="_blank" rel="noopener" title="Handbuch (öffnet in neuem Tab)" class="erp-nav-icon">📖</a>
                 <a href="<?= BASE_PATH ?>/einstellungen/index.php" title="Einstellungen" class="erp-nav-icon <?= ($activeModule ?? '') === 'einstellungen' ? 'active' : '' ?>">⚙️</a>
                 <div class="erp-nav-more" id="erp-nav-more-wrap">
                     <button class="erp-nav-icon erp-nav-more-btn" onclick="erpNavMoreToggle()" title="Weitere Bereiche">···</button>
