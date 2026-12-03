@@ -1,21 +1,12 @@
 ---
 name: feedback-beide-handbuecher
-description: Beide Handbücher immer synchron halten wenn neue Module fertig werden
-metadata: 
-  node_type: memory
+description: Seit 2026-12-03 nur noch EIN Handbuch (Online-Handbuch docs/handbuch-online) – bei neuen Funktionen dort nachziehen
+metadata:
   type: feedback
-  originSessionId: 3bbaa246-5729-4e26-8fb8-4785822652ed
 ---
 
-Es gibt ZWEI Handbücher die beide aktuell gehalten werden müssen:
+Seit 2026-12-03 (Jacky, AUFFAELLIGKEITEN #50, Variante b) gibt es nur noch **ein** Handbuch: das Online-Handbuch `docs/handbuch-online/kapitel/*.md` (bauen: `python docs/handbuch-online/bauen.py --entwurf`, hochladen per scratchpad-Skript hb_hoch.py). Das 📖 im ERP öffnet es (`HANDBUCH_URL` in `erp/config/bootstrap.php`, derzeit /entwurf/handbuch/ – beim Umzug nach /handbuch/ ändern). `docs/handbuch/` und die alte `bedienungsanleitung.php` sind entfernt (Datei ist nur noch eine 301-Weiterleitung).
 
-1. `docs/handbuch/*.md` — Markdown-Dateien für Entwickler/Offline-Lesen
-2. `erp/public/bedienungsanleitung.php` — PHP direkt aus der ERP-Oberfläche erreichbar
+**Why:** Zwei Handbücher parallel zu pflegen war Doppelarbeit und das alte war veraltet / nannte MeaLana. „vereinfacht die Wartung“ (Jacky).
 
-**Why:** Der User hat beim Anschauen der fertigen Markdown-Handbücher darauf hingewiesen dass es auch das PHP-Handbuch gibt — das war veraltet (viele Placeholder).
-
-**How to apply:** Bei jedem neuen fertiggestellten Modul BEIDE Dateien updaten:
-- Neues Kapitel in `docs/handbuch/XX_modulname.md` anlegen
-- Gleiches Kapitel in `bedienungsanleitung.php` ergänzen (Badge: Fertig/In Arbeit/Geplant)
-- TOC in bedienungsanleitung.php aktualisieren
-- README.md im handbuch-Ordner aktualisieren
+**How to apply:** Neue Funktion oder geänderter Ablauf → passendes Kapitel im Online-Handbuch ergänzen (Sie-Form, kein MeaLana/Babsi/MEA-), neu bauen und hochladen. Rollen-Kästen je Kapitel stehen in `bauen.py`. Verwandt: [[project-handbuch-webseite]], [[feedback-demo-nachziehen]].

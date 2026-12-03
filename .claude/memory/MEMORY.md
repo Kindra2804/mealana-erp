@@ -8,7 +8,7 @@
 - [💶 Zahlungseingänge](project_zahlungseingaenge.md) — ✅ 2026-11-21 gebaut (Verkauf, nutzt zahlung_buchen.php, Rückgängig = 8 s Verzögerung), mit 1.0.28; Babsi-Klicktest + Live offen
 - [🎭 Demo-DB + Teaser-Webseite](project_demo_datenbank.md) — Garnstube Muster GmbH; ✅ Schritte 1–3 (Schalter, Sortiment/Kunden, 12 Monate Verlauf) lokal + LIVE https://nahtlos.indranet.at/demo/ (2026-11-21); frisch ohne Cron (Neuaufbau beim 1. Aufruf je Tag, Nachholen alle 10 min); ✅ Teaser-Webseite LIVE 2026-11-25 auf https://nahtlos.indranet.at/
 - [📒 Katalog-Werkstatt](project_katalog_werkstatt.md) — ✅ E:\Laser\Katalog-Werkstatt (start.bat), Formgruppen W/A/Q/H/V/E; ✅ 2026-11-18 Indra-Artikelnummern LIVE umnummeriert (1.0.25, 171 Artikel), Werkstatt-Codes = ERP
-- [📖 Online-Handbuch](project_handbuch_webseite.md) — ✅ 2026-12-03 alle Kapitel + Module & Rollen als Entwurf online, committet (36ecc1f); AUFFAELLIGKEITEN A–D ✅ (D: b21a244, Migr. 273), offen #39/#40-Rückfrage, E, #50; Korrekturlesen Jacky/Babsi läuft
+- [📖 Online-Handbuch](project_handbuch_webseite.md) — ✅ 2026-12-03 alle Kapitel + Module & Rollen als Entwurf online, committet (36ecc1f); AUFFAELLIGKEITEN A–E + #50 ✅ (alle durch, #40 ⏸ mit Gutschein-Vorlagen); 📖 → Online-Handbuch, Umzug Entwurf → /handbuch/ offen (HANDBUCH_URL anpassen); Korrekturlesen Jacky/Babsi läuft
 - [🧶 Lang-Yarns-Import](project_lang_import.md) — **1.0.36 gesammelt (Migr. 269 Farbfamilie, 270 Hersteller-Text) → nächste 271**; ✅ 2026-11-16 gebaut (bdd367a, 0dd1a24, Migr. 254+255 → nächste 256; Fix Varianten …
 - [🧬 Varianten-Muster + Vater-Bestand](project_varianten_muster.md) — ✅ 2026-11-16 gebaut (86d79e9, c4f4afc): Bestand an Variante übergeben, Massenaktion …
 - [Belege + Abschluss-Umbau](project_belege_abschluss.md) — ✅ 2026-10-07 komplett gebaut, Klicktest B1–B7 durch, committed+gepusht (Teilrechnungen, Zahlbeleg, …
@@ -63,7 +63,7 @@
 - [Feedback: Barbara UI](feedback_barbara_ui.md) — blaues "!" statt ⚠
 - [Feedback: Modul-Abschluss-Checkliste](feedback_js_auslagern.md) — JS auslagern, SQL-Kommentare, Anleitung
 - [Feedback: Emoji CSS](feedback_emoji_css.md) — filter:grayscale(1) statt color
-- [Feedback: Beide Handbücher](feedback_beide_handbuecher.md) — docs/handbuch + bedienungsanleitung.php synchron
+- [Feedback: Ein Handbuch](feedback_beide_handbuecher.md) — seit 2026-12-03 nur Online-Handbuch (📖 → HANDBUCH_URL), bei neuen Funktionen dort nachziehen
 - [Feedback: Flaggen-Emoji](feedback_flag_emoji.md) — rendern unter Windows nicht
 - [Feedback: Test-Isolation](feedback_test_isolation.md) — Testskripte nie ohne Cleanup gegen echte Daten
 - [Feedback: Scope ohne validierten Bedarf](feedback_scope_ohne_bedarf.md) — erst Bedarf prüfen
