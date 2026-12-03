@@ -399,10 +399,10 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <?php endif; ?>
             <?php endforeach; ?>
         </div>
-        <button type="button" onclick="katModalOeffnen()">Kategorien bearbeiten</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="katModalOeffnen()">Kategorien bearbeiten</button>
     </div>
 
-    <button type="submit">Artikel updaten</button>
+    <button type="submit" class="btn btn-primary">Artikel speichern</button>
 
 </form>
 
@@ -425,12 +425,12 @@ require_once __DIR__ . '/../includes/shell_top.php';
 
         <div id="kat-neu">
             <input type="text" id="neue-kat-name" placeholder="Neue Kategorie...">
-            <button type="button" onclick="katAnlegen()">Anlegen</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="katAnlegen()">Anlegen</button>
         </div>
 
         <div id="kat-aktionen">
-            <button type="button" onclick="katUebernehmen()">Übernehmen</button>
-            <button type="button" onclick="katModalSchliessen()">Abbrechen</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="katUebernehmen()">Übernehmen</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="katModalSchliessen()">Abbrechen</button>
         </div>
     </div>
 </div>

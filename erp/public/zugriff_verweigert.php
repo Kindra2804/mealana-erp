@@ -10,7 +10,7 @@ Auth::check();
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Kein Zugriff – MeaLana ERP</title>
+    <title>Kein Zugriff – NAHTLOS</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {

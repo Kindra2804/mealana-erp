@@ -355,7 +355,7 @@ function abschliessenDialog() {
         html += '<input type="hidden" name="aktion" value="komplett">';
         html += '<div style="display:flex;gap:10px;justify-content:center;margin-top:16px">';
         html += '<button type="button" style="' + btnSecStyle + '" onclick="document.getElementById(\'abschluss-modal\').classList.remove(\'aktiv\')">Abbrechen</button>';
-        html += '<button type="submit" style="' + btnStyle + '">Abschliessen ✓</button>';
+        html += '<button type="submit" style="' + btnStyle + '">Abschließen ✓</button>';
         html += '</div></form>';
     } else {
         html  = '<div style="font-size:18px;font-weight:700;margin-bottom:12px;color:#eee">' + offenCount + ' Position(en) noch offen</div>';

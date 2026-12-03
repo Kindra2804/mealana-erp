@@ -114,7 +114,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     </td>
                     <td><?= (int)$p['menge_bestellt'] ?></td>
                     <td><?= (int)$p['menge_eingegangen'] ?></td>
-                    <td><?= $p['ek_preis'] ? number_format((float)$p['ek_preis'], 4, ',', '.') . ' €' : '—' ?></td>
+                    <td><?= $p['ek_preis'] ? preg_replace('/(,\d\d\d*?)0+$/', '$1', number_format((float)$p['ek_preis'], 4, ',', '.')) . ' €' : '—' ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

@@ -29,6 +29,12 @@
     white-space: nowrap;
 }
 
+/* <button class="btn"> übernimmt Schrift und Zeilenhöhe sonst nicht – sah anders aus als <a class="btn"> */
+button.btn {
+    font-family: inherit;
+    line-height: inherit;
+}
+
 .btn-primary {
     background: var(--color-nav);
     color: var(--color-white);
@@ -91,6 +97,16 @@
 .chip-auslauf {
     background: #ffe0b2;
     color: #e65100;
+}
+
+.chip-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.chip-grau {
+    background: #e5e7eb;
+    color: #4b5563;
 }
 
 

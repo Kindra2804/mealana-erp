@@ -14,9 +14,9 @@
     {# Schlank (2026-11-13): Adresse steht in der Absenderzeile und in der Fußzeile – hier nur Name + Kontakt #}
     <td style="width:50%; vertical-align:middle; text-align:right; padding:0;
                font-size:8.5pt; line-height:1.45;">
-      <strong style="font-size:11pt;">{{ shop.name ?? firma.firmenname ?? 'MEALANA KG' }}</strong><br>
+      <strong style="font-size:11pt;">{{ shop.name ?? firma.firmenname ?? '' }}</strong><br>
       {% if shop.sub_marke ?? false %}
-        <span style="font-size:8pt; color:#555;">Ein Unternehmen der <strong>MEALANA KG</strong></span><br>
+        <span style="font-size:8pt; color:#555;">Ein Unternehmen der <strong>{{ firma.firmenname ?? '' }}</strong></span><br>
       {% endif %}
       {% set kontakt = [] %}
       {% if firma.telefon ?? false %}{% set kontakt = kontakt|merge(['Tel. ' ~ firma.telefon]) %}{% endif %}

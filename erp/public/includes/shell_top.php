@@ -117,8 +117,8 @@ $sidebarItems = match ($activeModule ?? '') {
     ],
     'versand' => [
         ['icon' => '⚙️', 'label' => 'PLC-Einstellungen', 'href' => BASE_PATH . '/versand/index.php'],
-        ['icon' => '📦', 'label' => 'Packplatz',          'href' => BASE_PATH . '/packplatz/warenausgang/index.php'],
-        ['icon' => '↩️', 'label' => 'Retouren',           'href' => BASE_PATH . '/packplatz/retoure/index.php'],
+        ['icon' => '📦', 'label' => 'Packplatz',          'href' => BASE_PATH . '/packplatz/warenausgang/index.php', 'neuer_tab' => true],
+        ['icon' => '↩️', 'label' => 'Retouren',           'href' => BASE_PATH . '/packplatz/retoure/index.php', 'neuer_tab' => true],
     ],
     'partner' => [
         ['icon' => '👥', 'label' => 'Partner',           'href' => BASE_PATH . '/partner/liste.php'],
@@ -187,7 +187,6 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                 <a href="<?= BASE_PATH ?>/auftraege/liste.php" class="erp-nav-link <?= in_array($activeModule ?? '', ['verkauf', 'gutscheine']) ? 'active' : '' ?>">Verkauf</a>
                 <a href="<?= BASE_PATH ?>/lager/picklisten.php" class="erp-nav-link <?= ($activeModule ?? '') === 'lager'       ? 'active' : '' ?>">Lager</a>
                 <a href="<?= BASE_PATH ?>/versand/index.php" class="erp-nav-link <?= ($activeModule ?? '') === 'versand'     ? 'active' : '' ?>">Versand</a>
-                <a href="<?= BASE_PATH ?>/packplatz/retoure/index.php" class="erp-nav-link <?= ($activeModule ?? '') === 'retouren'    ? 'active' : '' ?>">Retouren</a>
                 <div class="erp-nav-divider"></div>
                 <a href="<?= BASE_PATH ?>/bestellungen/liste.php" class="erp-nav-link <?= in_array($activeModule ?? '', ['einkauf', 'lieferanten']) ? 'active' : '' ?>">Einkauf</a>
                 <a href="<?= BASE_PATH ?>/partner/liste.php" class="erp-nav-link <?= ($activeModule ?? '') === 'partner'     ? 'active' : '' ?>"<?= $lzSperre(BASE_PATH . '/partner/liste.php') ?>>Partner<?= $lzSchloss(BASE_PATH . '/partner/liste.php') ?></a>
@@ -199,8 +198,8 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                 <div class="erp-nav-more" id="erp-nav-more-wrap">
                     <button class="erp-nav-icon erp-nav-more-btn" onclick="erpNavMoreToggle()" title="Weitere Bereiche">···</button>
                     <div class="erp-nav-more-menu" id="erp-nav-more-menu">
-                        <a href="<?= BASE_PATH ?>/kasse/bon.php" class="erp-nav-more-item"<?= $lzSperre(BASE_PATH . '/kasse/bon.php') ?>>🛒 Kasse<?= $lzSchloss(BASE_PATH . '/kasse/bon.php') ?></a>
-                        <a href="<?= BASE_PATH ?>/packplatz/index.php" class="erp-nav-more-item">📦 Packplatz</a>
+                        <a href="<?= BASE_PATH ?>/kasse/bon.php" target="_blank" rel="noopener" class="erp-nav-more-item"<?= $lzSperre(BASE_PATH . '/kasse/bon.php') ?>>🛒 Kasse<?= $lzSchloss(BASE_PATH . '/kasse/bon.php') ?></a>
+                        <a href="<?= BASE_PATH ?>/packplatz/index.php" target="_blank" rel="noopener" class="erp-nav-more-item">📦 Packplatz</a>
                         <div class="erp-nav-more-sep"></div>
                         <a href="<?= BASE_PATH ?>/benutzer/liste.php" class="erp-nav-more-item">👤 Benutzerverwaltung</a>
                         <a href="<?= BASE_PATH ?>/rollen/matrix.php" class="erp-nav-more-item">🔐 Rollen & Rechte</a>
@@ -234,7 +233,7 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                     $isActive = !empty($item['active'])
                         || ($item['href'] !== '#' && $currentPath === $item['href']);
                     ?>
-                    <a href="<?= $item['href'] ?>" class="erp-sidebar-item <?= $extraKlasse ?> <?= $isActive ? 'active' : '' ?>"<?= $lzSperre($item['href']) ?>>
+                    <a href="<?= $item['href'] ?>"<?= !empty($item['neuer_tab']) ? ' target="_blank" rel="noopener"' : '' ?> class="erp-sidebar-item <?= $extraKlasse ?> <?= $isActive ? 'active' : '' ?>"<?= $lzSperre($item['href']) ?>>
                         <?= $item['icon'] ?> <?= htmlspecialchars($item['label']) ?><?= $lzSchloss($item['href']) ?>
                         <?php if (!empty($item['badge'])): ?>
                             <span class="badge" style="margin-left:auto"><?= (int)$item['badge'] ?></span>

@@ -280,7 +280,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             </span>
             <div style="display:flex;gap:8px;align-items:center">
                 <button onclick="adresseEditOeffnen(this.closest('[data-adr-id]'))"
-                        class="btn btn-secondary btn-sm" style="padding:2px 8px">✏</button>
+                        class="btn btn-secondary btn-sm" style="padding:2px 8px">Bearbeiten</button>
                 <a href="adresse_loeschen.php?id=<?= $adr['id'] ?>&kunde_id=<?= $id ?>"
                    onclick="return confirm('Adresse löschen?')"
                    style="font-size:12px;color:var(--color-danger);text-decoration:none">✕</a>

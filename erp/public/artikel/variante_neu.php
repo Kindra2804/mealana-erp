@@ -27,7 +27,7 @@ function old(string $field, array $formdata, string $default = ''): string {
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Neue Variante – MeaLana ERP</title>
+    <title>Neue Variante – NAHTLOS</title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/css/app.css">
 </head>
 <body>
@@ -62,7 +62,7 @@ function old(string $field, array $formdata, string $default = ''): string {
             </select>
         </div>
 
-        <button type="submit">Variante speichern</button>
+        <button type="submit" class="btn btn-primary">Variante speichern</button>
         <a href="detail.php?id=<?= $vaterartikel_id ?>">Abbrechen</a>
     </form>
 </body>

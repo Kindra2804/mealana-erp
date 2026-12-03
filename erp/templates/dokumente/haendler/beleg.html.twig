@@ -28,7 +28,7 @@
   <table style="width:100%;border-collapse:collapse;margin-top:10pt">
     <tr>
       <td style="width:55%;vertical-align:top;padding-right:10pt">
-        <div class="absender">{{ firma.firmenname ?? 'MEALANA KG' }} · {{ firma.strasse ?? '' }} · {{ firma.plz ?? '' }} {{ firma.ort ?? '' }}</div>
+        <div class="absender">{{ firma.firmenname ?? '' }} · {{ firma.strasse ?? '' }} · {{ firma.plz ?? '' }} {{ firma.ort ?? '' }}</div>
         <strong>{{ adresse.firmenname ?: kunde_name }}</strong><br>
         {% if adresse and (adresse.vorname or adresse.nachname) and adresse.firmenname %}{{ adresse.vorname }} {{ adresse.nachname }}<br>{% endif %}
         {% if adresse %}{{ adresse.strasse }}<br>{{ adresse.plz }} {{ adresse.ort }}{% if adresse.land and adresse.land != 'AT' %}<br>{{ adresse.land }}{% endif %}{% endif %}
@@ -76,7 +76,7 @@
 
   {% if beleg.typ == 'lieferung' %}
     <div class="hinweis">
-      Die Ware wird in Kommission übergeben und bleibt bis zur Bezahlung Eigentum der {{ firma.firmenname ?? 'MEALANA KG' }}.
+      Die Ware wird in Kommission übergeben und bleibt bis zur Bezahlung Eigentum der {{ firma.firmenname ?? '' }}.
       Verrechnet wird nur verkaufte Ware, zu den oben angeführten Preisen zuzüglich der gesetzlichen Umsatzsteuer, nach Ihrer Verkaufsmeldung.
       Der empfohlene Verkaufspreis ist unverbindlich.
     </div>
@@ -90,7 +90,7 @@
   <table class="unterschrift" style="width:100%;margin-top:12pt">
     <tr>
       <td><div class="linie">{{ beleg.typ == 'lieferung' ? 'Ware erhalten' : 'Übergeben' }}: {{ kunde_name }}</div></td>
-      <td><div class="linie">{{ beleg.typ == 'lieferung' ? 'Übergeben' : 'Erhalten' }}: {{ firma.firmenname ?? 'MEALANA KG' }}</div></td>
+      <td><div class="linie">{{ beleg.typ == 'lieferung' ? 'Übergeben' : 'Erhalten' }}: {{ firma.firmenname ?? '' }}</div></td>
     </tr>
   </table>
 </body>

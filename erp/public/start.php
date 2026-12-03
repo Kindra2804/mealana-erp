@@ -33,7 +33,7 @@ $kacheln = [
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Start – MeaLana ERP</title>
+    <title>Start – NAHTLOS</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {

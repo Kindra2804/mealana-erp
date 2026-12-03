@@ -48,11 +48,11 @@ require_once __DIR__ . '/shell_top.php';
         <div>
           <label style="font-size:13px;color:#888;display:block;margin-bottom:6px">Typ</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px solid #1a3a5c;border-radius:8px;cursor:pointer;color:#eee" id="lbl-einlage">
+            <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;color:#1e293b" id="lbl-einlage">
               <input type="radio" name="typ" value="einlage" checked onchange="typGewaehlt('einlage')" style="accent-color:#27ae60">
               <div><strong>Einlage</strong><div style="font-size:11px;color:#888">Geld in Kasse</div></div>
             </label>
-            <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px solid #1a3a5c;border-radius:8px;cursor:pointer;color:#eee" id="lbl-entnahme">
+            <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;color:#1e293b" id="lbl-entnahme">
               <input type="radio" name="typ" value="entnahme" onchange="typGewaehlt('entnahme')" style="accent-color:#e74c3c">
               <div><strong>Entnahme</strong><div style="font-size:11px;color:#888">Geld aus Kasse</div></div>
             </label>
@@ -87,12 +87,12 @@ require_once __DIR__ . '/shell_top.php';
           <tr>
             <td style="color:#888"><?= date('H:i', strtotime($e['erstellt_am'])) ?></td>
             <td>
-              <span style="background:<?= $pos ? '#1a3a28' : '#3a1a1a' ?>;color:<?= $pos ? '#4caf50' : '#ef5350' ?>;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:700">
+              <span style="background:<?= $pos ? '#dcfce7' : '#fee2e2' ?>;color:<?= $pos ? '#15803d' : '#b91c1c' ?>;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:700">
                 <?= $e['typ'] === 'einlage' ? 'Einlage' : ($e['typ'] === 'entnahme' ? 'Entnahme' : 'Anfangsbestand') ?>
               </span>
             </td>
-            <td style="color:#aaa"><?= htmlspecialchars($e['notiz'] ?? '—') ?></td>
-            <td style="text-align:right;font-weight:700;color:<?= $pos ? '#4caf50' : '#ef5350' ?>">
+            <td style="color:#64748b"><?= htmlspecialchars($e['notiz'] ?? '—') ?></td>
+            <td style="text-align:right;font-weight:700;color:<?= $pos ? '#15803d' : '#b91c1c' ?>">
               <?= $pos ? '+' : '' ?>€ <?= number_format(abs((float)$e['betrag']), 2, ',', '.') ?>
             </td>
             <td style="color:#666;font-size:12px"><?= htmlspecialchars($e['benutzer_name'] ?? '—') ?></td>
@@ -107,8 +107,8 @@ require_once __DIR__ . '/shell_top.php';
 
 <script>
 function typGewaehlt(typ) {
-    document.getElementById('lbl-einlage').style.borderColor  = typ === 'einlage'  ? '#27ae60' : '#1a3a5c';
-    document.getElementById('lbl-entnahme').style.borderColor = typ === 'entnahme' ? '#e74c3c' : '#1a3a5c';
+    document.getElementById('lbl-einlage').style.borderColor  = typ === 'einlage'  ? '#27ae60' : '#cbd5e1';
+    document.getElementById('lbl-entnahme').style.borderColor = typ === 'entnahme' ? '#e74c3c' : '#cbd5e1';
     document.getElementById('submit-btn').textContent = typ === 'einlage' ? '💚 Einlage buchen' : '🔴 Entnahme buchen';
 }
 typGewaehlt('einlage');

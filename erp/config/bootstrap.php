@@ -13,6 +13,7 @@ define('APP_VERSION', $version);
 require_once __DIR__ . '/../src/core/Demo.php';
 require_once __DIR__ . '/../src/core/Menge.php';   // Mengen-Anzeige (7 statt 7.000)
 require_once __DIR__ . '/../src/core/Datum.php';   // deutsche Monatsnamen
+require_once __DIR__ . '/../src/core/Firma.php';   // Firmenname aus Einstellungen → Firma
 if (Demo::aktiv() && session_status() === PHP_SESSION_NONE) {
     session_name('NAHTLOSDEMO');
 }

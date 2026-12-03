@@ -33,7 +33,7 @@ $anzahlVarianten = empty($artikel['vaterartikel_id']) ? count($service->getKinde
 
 <head>
     <meta charset="UTF-8">
-    <title>Artikel kopieren – MeaLana ERP</title>
+    <title>Artikel kopieren – NAHTLOS</title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/css/app.css">
 </head>
 
@@ -92,7 +92,7 @@ $anzahlVarianten = empty($artikel['vaterartikel_id']) ? count($service->getKinde
                        title="Legt dieselben Varianten an: neue Nummer + Kürzel der Varianten, ohne Bestand und EAN">
             <?php endif; ?>
 
-            <button type="submit">Artikel kopieren</button>
+            <button type="submit" class="btn btn-primary">Artikel kopieren</button>
         </div>
 
     </form>

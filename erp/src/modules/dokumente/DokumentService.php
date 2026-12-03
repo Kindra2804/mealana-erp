@@ -1200,7 +1200,7 @@ class DokumentService
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: [
             'id' => 1,
             'slug' => 'mealana',
-            'name' => 'MEALANA KG',
+            'name' => Firma::name(),
             'logo_pfad' => null,
             'sub_marke' => 0,
         ];

@@ -731,7 +731,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     <th><?= sortKopf('name', 'ARTIKELNAME', $aktSort, $aktDir, $getOhnePagSort) ?></th>
                     <?php foreach ($aktiveSpalten as $sp_key): echo spalteHeader($sp_key, $aktSort, $aktDir, $getOhnePagSort);
                     endforeach; ?>
-                    <th style="width:80px"><button type="button" id="alle-toggle-btn" onclick="alleToggle()">alle zuklappen</button></th>
+                    <th style="width:80px"><button type="button" id="alle-toggle-btn" class="btn btn-secondary btn-xs" onclick="alleToggle()">alle zuklappen</button></th>
                 </tr>
             </thead>
             <tbody>
@@ -1344,6 +1344,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
 
 <script src="<?= BASE_PATH ?>/js/kuvert_etikett.js"></script>
 <script>window.EIGENTUEMER_PARTNER = <?= json_encode((new ArtikelEigentumService())->moeglichePartner(), JSON_UNESCAPED_UNICODE) ?>;</script>
+<script>window.FIRMENNAME = <?= json_encode(Firma::name()) ?>;</script>
 <script src="<?= BASE_PATH ?>/js/eigentuemer_massen.js"></script>
 <script src="<?= BASE_PATH ?>/js/merkmal_massen.js"></script>
 <script src="<?= BASE_PATH ?>/js/mengen_aktionen.js"></script>

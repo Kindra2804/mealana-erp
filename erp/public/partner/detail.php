@@ -152,7 +152,7 @@ function partnerTab(string $key, string $label, string $aktiv, int $id): string
                 <td style="text-align:right">€ <?= number_format((float)$a['brutto_vk'], 2, ',', '.') ?></td>
                 <td><?= rtrim(rtrim(number_format((float)$a['steuersatz'], 1, ',', ''), '0'), ',') ?> %</td>
                 <td style="text-align:right"><?= rtrim(rtrim(number_format((float)$a['bestand'], 3, ',', ''), '0'), ',') ?></td>
-                <td><button class="btn btn-secondary btn-sm" onclick='paModal(<?= htmlspecialchars(json_encode($a), ENT_QUOTES) ?>)'>✎</button></td>
+                <td><button class="btn btn-secondary btn-sm" onclick='paModal(<?= htmlspecialchars(json_encode($a), ENT_QUOTES) ?>)'>Bearbeiten</button></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

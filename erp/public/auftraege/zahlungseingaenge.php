@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
         <div class="ze-heute-titel">HEUTE VON DIR GEBUCHT</div>
         <div class="ze-heute-zahl">
             <span><span id="ze-heute-anzahl"><?= count($heute) ?></span> Zahlungen · <span id="ze-heute-summe"><?= zeEur($heuteSumme) ?></span> €</span>
-            <button type="button" id="ze-heute-knopf">Liste ▾</button>
+            <button type="button" id="ze-heute-knopf" class="btn btn-secondary btn-sm">Liste ▾</button>
         </div>
         <div class="ze-heute-liste" id="ze-heute-liste">
             <?php foreach ($heute as $z): ?>

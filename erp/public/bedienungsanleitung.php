@@ -842,7 +842,7 @@ require_once __DIR__ . '/includes/shell_top.php';
                 <tr><td>SMTP-Host</td><td>mail.gmx.net</td></tr>
                 <tr><td>SMTP-Port</td><td>587</td></tr>
                 <tr><td>Verschlüsselung</td><td>tls</td></tr>
-                <tr><td>Absender-Name</td><td>MEALANA KG</td></tr>
+                <tr><td>Absender-Name</td><td>Ihr Firmenname</td></tr>
                 <tr><td><strong>Mail aktiv</strong></td><td>Muss auf "Ja" stehen!</td></tr>
             </table>
             <p><strong>Test-Mail:</strong> E-Mail-Adresse eingeben → "Test-Mail senden" → Postfach prüfen.</p>

@@ -89,7 +89,7 @@ foreach ($alleKombis as $kombi) {
 
 <head>
     <meta charset="UTF-8">
-    <title>VarKombi-Generator – MeaLana ERP</title>
+    <title>VarKombi-Generator – NAHTLOS</title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/css/app.css">
 </head>
 
@@ -146,7 +146,7 @@ foreach ($alleKombis as $kombi) {
                 </tbody>
             </table>
 
-            <button type="submit">Markierte Varianten erstellen</button>
+            <button type="submit" class="btn btn-primary">Markierte Varianten erstellen</button>
         </form>
     <?php endif; ?>
 

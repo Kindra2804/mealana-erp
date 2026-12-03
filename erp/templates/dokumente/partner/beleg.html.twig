@@ -57,7 +57,7 @@
   <table class="unterschrift" style="width:100%;margin-top:14pt">
     <tr>
       <td><div class="linie">{{ beleg.typ == 'uebernahme' ? 'Übergeben' : 'Erhalten' }}: {{ partner.name }}</div></td>
-      <td><div class="linie">{{ beleg.typ == 'uebernahme' ? 'Übernommen' : 'Übergeben' }}: {{ firma.firmenname ?? 'MEALANA KG' }}</div></td>
+      <td><div class="linie">{{ beleg.typ == 'uebernahme' ? 'Übernommen' : 'Übergeben' }}: {{ firma.firmenname ?? '' }}</div></td>
     </tr>
   </table>
 </body>

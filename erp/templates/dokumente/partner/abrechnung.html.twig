@@ -103,7 +103,7 @@
   {% endif %}
 
   <div class="box">
-    <div class="box-titel">Kontostand bei {{ firma.firmenname ?? 'MEALANA KG' }}</div>
+    <div class="box-titel">Kontostand bei {{ firma.firmenname ?? '' }}</div>
     <table class="kz" style="width:60%">
       <tr><td>{{ modus == 'spende' ? 'Spenden' : 'Verkäufe' }} gesamt</td><td class="r">€ {{ konto.verkauf_gesamt|number_format(2, ',', '.') }}</td></tr>
       {% if konto.online_gesamt %}
@@ -124,7 +124,7 @@
     {% if aviso.storniert %}<br><strong style="color:#b91c1c">STORNIERT</strong>{% endif %}
     {% if aviso.art != 'ueberweisung' %}
     <table style="width:100%;margin-top:30pt"><tr>
-      <td style="width:50%;font-size:7.5pt;color:#555"><div style="border-top:0.5px solid #333;margin-right:20pt;padding-top:3pt">Übergeben: {{ firma.firmenname ?? 'MEALANA KG' }}</div></td>
+      <td style="width:50%;font-size:7.5pt;color:#555"><div style="border-top:0.5px solid #333;margin-right:20pt;padding-top:3pt">Übergeben: {{ firma.firmenname ?? '' }}</div></td>
       <td style="width:50%;font-size:7.5pt;color:#555"><div style="border-top:0.5px solid #333;padding-top:3pt">Erhalten: {{ partner.name }}</div></td>
     </tr></table>
     {% endif %}
@@ -133,7 +133,7 @@
 
   <p class="hinweis">
     {% if modus == 'spende' %}
-      Spenden für {{ partner.name }}, an unserer Kasse entgegengenommen und 1:1 weitergegeben — kein Umsatz von {{ firma.firmenname ?? 'MEALANA KG' }}.
+      Spenden für {{ partner.name }}, an unserer Kasse entgegengenommen und 1:1 weitergegeben — kein Umsatz von {{ firma.firmenname ?? '' }}.
     {% else %}
       Verkauf im Namen und auf Rechnung von {{ partner.name }}{% if ku_text %} ({{ ku_text }}){% endif %}. Diese Aufstellung ist
       <strong>keine Rechnung und keine Gutschrift</strong> — die Kassenbelege an die Kunden wurden in Ihrem Namen ausgestellt;

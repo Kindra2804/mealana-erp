@@ -41,7 +41,7 @@ function selected(string $field, string $value, array $formdata): string
 
 <head>
     <meta charset="UTF-8">
-    <title>Variante bearbeiten – MeaLana ERP</title>
+    <title>Variante bearbeiten – NAHTLOS</title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/css/app.css">
 </head>
 
@@ -89,7 +89,7 @@ function selected(string $field, string $value, array $formdata): string
             </select>
         </div>
 
-        <button type="submit">Variante speichern</button>
+        <button type="submit" class="btn btn-primary">Variante speichern</button>
         <a href="detail.php?id=<?= (int) ($formdata['vaterartikel_id'] ?? 0) ?>">Abbrechen</a>
     </form>
 </body>

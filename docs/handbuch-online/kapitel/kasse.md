@@ -9,7 +9,7 @@ Dieses Kapitel führt Sie vom ersten Verkauf bis zum Tagesabschluss. Wenn Sie nu
 
 ## Die Kasse öffnen
 
-1. Klicken Sie im Programm oben auf das Kassen-Symbol oder öffnen Sie die Kassen-Adresse, die Ihnen eingerichtet wurde (meist als Lesezeichen gespeichert).
+1. Klicken Sie im Programm oben auf **··· → 🛒 Kasse** (die Kasse öffnet sich in einem eigenen Tab, NAHTLOS bleibt daneben offen) oder öffnen Sie die Kassen-Adresse, die Ihnen eingerichtet wurde (meist als Lesezeichen gespeichert).
 2. Es erscheint die Startseite der Kasse mit großen Kacheln.
 3. Tippen Sie auf [[Kassieren]], um zu verkaufen.
 

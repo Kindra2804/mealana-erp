@@ -51,14 +51,14 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <td style="white-space:nowrap">
                     <button class="btn btn-secondary btn-sm"
                             onclick="modalBearbeitenOeffnen(<?= htmlspecialchars(json_encode($b), ENT_QUOTES) ?>)"
-                            title="Bearbeiten">✎</button>
+                            title="Bearbeiten">Bearbeiten</button>
                     <button class="btn btn-secondary btn-sm"
                             onclick="linkErneutSenden(<?= $b['id'] ?>)"
-                            title="Passwort-Link erneut senden">✉️</button>
+                            title="Passwort-Link erneut senden">Link senden</button>
                     <?php if ($b['aktiv']): ?>
                         <button class="btn btn-secondary btn-sm"
                                 onclick="statusDeaktivieren(<?= $b['id'] ?>, '<?= htmlspecialchars($b['formularname'], ENT_QUOTES) ?>')"
-                                title="Deaktivieren">🗑️</button>
+                                title="Benutzer deaktivieren (wird nicht gelöscht)">Deaktivieren</button>
                     <?php endif; ?>
                 </td>
             </tr>

@@ -25,7 +25,7 @@ Den Ausdruck nehmen Sie mit ins Lager, legen die Ware je Auftrag zusammen und ge
 
 ## Den Packplatz öffnen
 
-Öffnen Sie die Packplatz-Adresse (meist als Lesezeichen gespeichert) oder in NAHTLOS **Versand → Packplatz** bzw. ··· → Packplatz. Der Menüpunkt **Retouren** führt direkt zur Retouren-Seite des Packplatzes.
+Öffnen Sie die Packplatz-Adresse (meist als Lesezeichen gespeichert) oder in NAHTLOS **Versand → Packplatz** bzw. ··· → Packplatz. Der Packplatz öffnet sich in einem eigenen Tab – NAHTLOS bleibt daneben offen. **Versand → Retouren** führt direkt zur Retouren-Seite des Packplatzes.
 
 ![Die Startseite des Packplatzes](packplatz_start.png)
 

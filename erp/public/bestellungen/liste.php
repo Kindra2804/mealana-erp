@@ -8,11 +8,11 @@ $bestellungen = $service->getAll($statusFilter);
 $bestellService = $service;
 
 $statusLabels = [
-    'offen'          => ['label' => 'Offen',           'class' => 'chip-aktiv'],
+    'offen'          => ['label' => 'Offen',           'class' => 'chip-info'],
     'teilgeliefert'  => ['label' => 'Teilgeliefert',   'class' => 'chip-auslauf'],
-    'erledigt'       => ['label' => 'Erledigt',        'class' => 'chip-inaktiv'],
+    'erledigt'       => ['label' => 'Erledigt',        'class' => 'chip-aktiv'],
     'storniert'      => ['label' => 'Storniert',       'class' => 'chip-inaktiv'],
-    'entwurf'        => ['label' => 'Entwurf',         'class' => 'chip-inaktiv'],
+    'entwurf'        => ['label' => 'Entwurf',         'class' => 'chip-grau'],
 ];
 
 $pageTitle        = 'Bestellungen';

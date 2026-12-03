@@ -28,7 +28,7 @@ try {
     $abs    = $mailer->absender();
     $mailer->sende(
         empfaenger: $an,
-        betreff:    'MeaLana ERP — Test-Mail',
+        betreff:    'NAHTLOS — Test-Mail',
         htmlBody:   '<p>Die SMTP-Konfiguration funktioniert korrekt.</p><p>Diese Nachricht wurde manuell aus den ERP-Einstellungen gesendet.</p>',
         textBody:   'Die SMTP-Konfiguration funktioniert korrekt.',
         erzwinge:   true   // Bypass mail_aktiv-Check beim Test

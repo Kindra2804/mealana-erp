@@ -30,8 +30,8 @@ require_once __DIR__ . '/shell_top.php';
 
 <style>
 .oa-karte {
-  background: #0d1b2a;
-  border: 1px solid #1a3a5c;
+  background: #fff;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 16px;
   margin-bottom: 10px;
@@ -39,12 +39,12 @@ require_once __DIR__ . '/shell_top.php';
 .oa-karte.ueberfaellig { border-color: #c0392b; }
 .oa-pos-chip {
   display: inline-block;
-  background: #071018;
-  border: 1px solid #1a3a5c;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
   border-radius: 5px;
   padding: 3px 10px;
   font-size: 12px;
-  color: #aaa;
+  color: #475569;
   margin: 2px;
 }
 </style>
@@ -73,7 +73,7 @@ require_once __DIR__ . '/shell_top.php';
     <div class="oa-karte <?= $ueberfaellig ? 'ueberfaellig' : '' ?>">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
         <div>
-          <div style="font-size:16px;font-weight:700;color:#eee">
+          <div style="font-size:16px;font-weight:700;color:#1e293b">
             <?= htmlspecialchars($oa['kunden_name'] ?: 'Laufkunde') ?>
             <?php if ($ueberfaellig): ?>
               <span style="background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;margin-left:6px">ÜBERFÄLLIG</span>
@@ -112,10 +112,10 @@ require_once __DIR__ . '/shell_top.php';
   <div class="ks-card" style="margin-top:24px">
     <div class="ks-card-title">Zuletzt erledigt</div>
     <?php foreach (array_slice($erledigte, 0, 10) as $oa): ?>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #071018;font-size:13px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13px">
       <div>
         <span style="color:#888"><?= date('d.m.Y', strtotime($oa['ausgegeben_am'])) ?></span>
-        <span style="color:#aaa;margin-left:10px"><?= htmlspecialchars($oa['kunden_name'] ?: 'Laufkunde') ?></span>
+        <span style="color:#64748b;margin-left:10px"><?= htmlspecialchars($oa['kunden_name'] ?: 'Laufkunde') ?></span>
       </div>
       <span style="background:#1a3a28;color:#4caf50;padding:2px 8px;border-radius:4px;font-size:11px">Zurück</span>
     </div>
@@ -220,7 +220,7 @@ function aktualisiereNeuListe() {
     }
     var html = '<table style="width:100%;border-collapse:collapse">';
     neuPositionen.forEach(function(p, i) {
-        html += '<tr><td style="padding:6px 0;color:#eee">' + p.bezeichnung + '</td>'
+        html += '<tr><td style="padding:6px 0;color:#1e293b">' + p.bezeichnung + '</td>'
             + '<td style="padding:6px 0;color:#888;text-align:center">×' + p.menge + '</td>'
             + '<td style="padding:6px 0;text-align:right"><button onclick="neuPosEntfernen(' + i + ')" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px">✕</button></td></tr>';
     });

@@ -188,8 +188,8 @@ require_once __DIR__ . '/../includes/shell_top.php';
     </div>
 
     <div style="display:flex; gap:10px;">
-        <button type="submit" class="erp-btn">Beleg erstellen</button>
-        <a href="<?= BASE_PATH ?>/auftraege/detail.php?id=<?= $auftragId ?>" class="erp-btn erp-btn-secondary">Abbrechen</a>
+        <button type="submit" class="btn btn-primary btn-sm">Beleg erstellen</button>
+        <a href="<?= BASE_PATH ?>/auftraege/detail.php?id=<?= $auftragId ?>" class="btn btn-secondary btn-sm">Abbrechen</a>
     </div>
 </form>
 </div>

@@ -93,7 +93,7 @@ class Mailer
         return [
             // Partner-Auftrag ohne Kanal-Absendernamen: Partner statt Hauptfirma (Verkauf im fremden Namen)
             'name'    => trim((string)($this->shop['mail_from_name'] ?? '')) ?: ($this->partner['name'] ?? '')
-                         ?: $this->wert('mail_from_name', $this->config['firmenname'] ?? 'MeaLana ERP'),
+                         ?: $this->wert('mail_from_name', $this->config['firmenname'] ?? 'NAHTLOS'),
             'adresse' => $this->wert('mail_from_address'),
             'smtp'    => (string)(($this->eigenesSmtp() ? $this->shop : $this->config)['mail_smtp_host'] ?? ''),
         ];
@@ -235,7 +235,7 @@ class Mailer
 
         // Globale Firma-/Social-Daten als Defaults — caller-Werte in $variablen haben Vorrang
         $defaults = [
-            'firmenname'       => $this->config['firmenname']       ?? 'MEALANA KG',
+            'firmenname'       => $this->config['firmenname']       ?? '',
             'logo_base64'      => '',
             'firma_web'        => $this->config['firma_web']  ?? $this->config['website']  ?? '',
             'firma_tel'        => $this->config['tel']       ?? $this->config['telefon']  ?? '',

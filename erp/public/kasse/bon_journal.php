@@ -80,7 +80,7 @@ require_once __DIR__ . '/shell_top.php';
           <td class="fett" style="font-family:monospace"><?= htmlspecialchars($bon['bon_nr']) ?></td>
           <td style="color:#888"><?= date('H:i:s', strtotime($bon['erstellt_am'])) ?></td>
           <td><?= $bon['typ'] === 'verkauf' ? $zahlLabel : '' ?></td>
-          <td style="text-align:right;font-weight:700;color:<?= (float)$bon['bruttobetrag'] < 0 ? '#ef5350' : '#eee' ?>">
+          <td style="text-align:right;font-weight:700;color:<?= (float)$bon['bruttobetrag'] < 0 ? '#ef5350' : '#1e293b' ?>">
             € <?= number_format((float)$bon['bruttobetrag'], 2, ',', '.') ?>
           </td>
           <td>

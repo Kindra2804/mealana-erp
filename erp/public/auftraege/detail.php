@@ -842,7 +842,7 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <?php foreach ($zusatzBons as $zb): ?>
                 <a href="<?= BASE_PATH ?>/kasse/bon_druck.php?id=<?= $zb['id'] ?>" target="_blank"
-                   class="erp-btn erp-btn-secondary">
+                   class="btn btn-secondary btn-sm">
                     Bon <?= htmlspecialchars($zb['bon_nr']) ?> (€ <?= number_format((float)$zb['bruttobetrag'], 2, ',', '.') ?>)
                 </a>
             <?php endforeach; ?>
@@ -860,11 +860,11 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
         <?php if ($kasseBon): ?>
             <a href="<?= BASE_PATH ?>/kasse/bon_druck.php?id=<?= $kasseBon['id'] ?>" target="_blank"
-               class="erp-btn erp-btn-secondary">
+               class="btn btn-secondary btn-sm">
                 Kassenbon <?= htmlspecialchars($kasseBon['bon_nr']) ?> drucken
             </a>
             <a href="<?= BASE_PATH ?>/kasse/bon_a4.php?id=<?= $kasseBon['id'] ?>" target="_blank"
-               class="erp-btn erp-btn-secondary">
+               class="btn btn-secondary btn-sm">
                 Als A4 drucken
             </a>
         <?php else: ?>
@@ -889,29 +889,29 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
             <form method="post" action="<?= BASE_PATH ?>/auftraege/dokument_erstellen.php" style="display:inline;">
                 <input type="hidden" name="auftrag_id" value="<?= $id ?>">
                 <input type="hidden" name="typ" value="rechnung">
-                <button type="submit" class="erp-btn"
+                <button type="submit" class="btn btn-primary btn-sm"
                         title="Rechnung über die ausgelieferte, noch nicht verrechnete Ware"><?= $rechnungenAlle ? 'Teilrechnung erstellen' : 'Rechnung erstellen' ?></button>
             </form>
         <?php endif; ?>
         <?php if ($rechnungenAlle || $dokumentService->kassenbonBelege($id)): ?>
             <a href="<?= BASE_PATH ?>/auftraege/gutschrift_erstellen.php?auftrag_id=<?= $id ?>"
-               class="erp-btn erp-btn-secondary">Rechnungskorrektur / Storno</a>
+               class="btn btn-secondary btn-sm">Rechnungskorrektur / Storno</a>
         <?php endif; ?>
         <form method="post" action="<?= BASE_PATH ?>/auftraege/dokument_erstellen.php" style="display:inline;">
             <input type="hidden" name="auftrag_id" value="<?= $id ?>">
             <input type="hidden" name="typ" value="auftragsbestaetigung">
-            <button type="submit" class="erp-btn erp-btn-secondary">Auftragsbestätigung</button>
+            <button type="submit" class="btn btn-secondary btn-sm">Auftragsbestätigung</button>
         </form>
         <form method="post" action="<?= BASE_PATH ?>/auftraege/dokument_erstellen.php" style="display:inline;">
             <input type="hidden" name="auftrag_id" value="<?= $id ?>">
             <input type="hidden" name="typ" value="lieferschein">
-            <button type="submit" class="erp-btn erp-btn-secondary">Lieferschein</button>
+            <button type="submit" class="btn btn-secondary btn-sm">Lieferschein</button>
         </form>
         <?php if (($auftrag['lieferart'] ?? '') === 'abholung'): ?>
         <form method="post" action="<?= BASE_PATH ?>/auftraege/dokument_erstellen.php" style="display:inline;">
             <input type="hidden" name="auftrag_id" value="<?= $id ?>">
             <input type="hidden" name="typ" value="abholzettel">
-            <button type="submit" class="erp-btn erp-btn-secondary">Abholzettel</button>
+            <button type="submit" class="btn btn-secondary btn-sm">Abholzettel</button>
         </form>
         <?php endif; ?>
     </div>
@@ -951,7 +951,7 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
                     <td><?= htmlspecialchars($dok['erstellt_von_name'] ?? '—') ?></td>
                     <td>
                         <a href="<?= BASE_PATH ?>/auftraege/dokument_download.php?auftrag_id=<?= $id ?>&datei=<?= urlencode($dok['dateiname']) ?>"
-                           class="erp-btn erp-btn-secondary erp-btn-sm" target="_blank">
+                           class="btn btn-secondary btn-sm" target="_blank">
                             PDF &darr;
                         </a>
                     </td>

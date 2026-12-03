@@ -67,7 +67,8 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
 
         <div class="card" style="margin-bottom:12px">
             <div class="card-header">Firmenangaben (erscheinen auf Dokumenten)</div>
-            <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <style>.firma-raster .erp-input { width:100%; box-sizing:border-box; }</style>
+            <div class="firma-raster" style="padding:16px;display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px">
 
                 <div class="form-group" style="grid-column:1/-1">
                     <label class="form-label">Firmenname *</label>
@@ -75,7 +76,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                         value="<?= $s('firmenname') ?>" required>
                 </div>
 
-                <div class="form-group" style="grid-column:1/3">
+                <div class="form-group" style="grid-column:1/-1">
                     <label class="form-label">Straße + Hausnummer</label>
                     <input type="text" name="strasse" class="erp-input" value="<?= $s('strasse') ?>">
                 </div>
@@ -113,7 +114,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
 
         <div class="card" style="margin-bottom:12px">
             <div class="card-header">Steuer &amp; Bank</div>
-            <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <div class="firma-raster" style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
                 <div class="form-group">
                     <label class="form-label">UID-Nummer (z.B. ATU12345678)</label>
                     <input type="text" name="uid_nummer" class="erp-input" value="<?= $s('uid_nummer') ?>">
@@ -147,23 +148,23 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                 <div class="form-group"></div>
                 <div class="form-group">
                     <label class="form-label">Instagram</label>
-                    <input type="url" name="social_instagram" class="erp-input" placeholder="https://instagram.com<?= BASE_PATH ?>" value="<?= $s('social_instagram') ?>">
+                    <input type="url" name="social_instagram" class="erp-input" placeholder="https://instagram.com/ihrefirma" value="<?= $s('social_instagram') ?>">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Facebook</label>
-                    <input type="url" name="social_facebook" class="erp-input" placeholder="https://facebook.com<?= BASE_PATH ?>" value="<?= $s('social_facebook') ?>">
+                    <input type="url" name="social_facebook" class="erp-input" placeholder="https://facebook.com/ihrefirma" value="<?= $s('social_facebook') ?>">
                 </div>
                 <div class="form-group">
                     <label class="form-label">TikTok</label>
-                    <input type="url" name="social_tiktok" class="erp-input" placeholder="https://tiktok.com/@mealana" value="<?= $s('social_tiktok') ?>">
+                    <input type="url" name="social_tiktok" class="erp-input" placeholder="https://tiktok.com/@ihrefirma" value="<?= $s('social_tiktok') ?>">
                 </div>
                 <div class="form-group">
                     <label class="form-label">YouTube</label>
-                    <input type="url" name="social_youtube" class="erp-input" placeholder="https://youtube.com/@mealana" value="<?= $s('social_youtube') ?>">
+                    <input type="url" name="social_youtube" class="erp-input" placeholder="https://youtube.com/@ihrefirma" value="<?= $s('social_youtube') ?>">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Pinterest</label>
-                    <input type="url" name="social_pinterest" class="erp-input" placeholder="https://pinterest.com<?= BASE_PATH ?>" value="<?= $s('social_pinterest') ?>">
+                    <input type="url" name="social_pinterest" class="erp-input" placeholder="https://pinterest.com/ihrefirma" value="<?= $s('social_pinterest') ?>">
                 </div>
             </div>
         </div>
@@ -690,7 +691,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
             <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
                 <div class="form-group">
                     <label class="form-label">Absender-Name</label>
-                    <input type="text" name="mail_from_name" class="erp-input" value="<?= $s('mail_from_name', 'MEALANA KG') ?>">
+                    <input type="text" name="mail_from_name" class="erp-input" value="<?= $s('mail_from_name', Firma::name()) ?>">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Absender-Adresse</label>
@@ -764,7 +765,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
                         <div class="form-group">
                             <label class="form-label">Absender-Name</label>
-                            <input type="text" name="mail_from_name" class="erp-input" maxlength="100" value="<?= htmlspecialchars($shop['mail_from_name'] ?? '') ?>" placeholder="<?= $s('mail_from_name', 'MEALANA KG') ?>">
+                            <input type="text" name="mail_from_name" class="erp-input" maxlength="100" value="<?= htmlspecialchars($shop['mail_from_name'] ?? '') ?>" placeholder="<?= $s('mail_from_name', Firma::name()) ?>">
                         </div>
                         <div class="form-group" style="grid-column:2/4">
                             <label class="form-label">Absender-Adresse</label>
@@ -1001,7 +1002,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                     <label class="form-label">Willkommenstext (Idle-Bildschirm)</label>
                     <input type="text" name="kundenanzeige_willkommenstext" class="erp-input" style="width:100%;max-width:480px"
                         value="<?= htmlspecialchars($rows['kundenanzeige_willkommenstext'] ?? '') ?>"
-                        placeholder="Herzlich willkommen bei MEALANA KG!">
+                        placeholder="Herzlich willkommen bei <?= htmlspecialchars(Firma::name()) ?>!">
                 </div>
                 <label style="font-size:13px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;margin-top:10px">
                     <input type="checkbox" name="kundenanzeige_qr_aktiv" value="1" style="margin-top:2px"
@@ -1175,7 +1176,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                                                 <td><?= htmlspecialchars($bons['gedruckt'] ? '✓' : '—') ?></td>
                                                 <td>
                                                     <a href="<?= BASE_PATH ?>/kasse/bon_druck.php?id=<?= $bons['id'] ?>" target="_blank"
-                                                        class="erp-btn erp-btn-secondary">
+                                                        class="btn btn-secondary btn-sm">
                                                         X/Z-Bon <?= htmlspecialchars($bons['bon_nr']) ?> drucken
                                                     </a>
                                                 </td>

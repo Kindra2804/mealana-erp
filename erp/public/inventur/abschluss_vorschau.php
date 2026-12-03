@@ -56,11 +56,11 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <tr>
                     <td><?= htmlspecialchars($a['artikel_name']) ?> <span style="color:var(--color-text-muted);font-size:11px">(<?= htmlspecialchars($a['artikelnummer']) ?>)</span></td>
                     <td><?= htmlspecialchars($a['lager_name']) ?></td>
-                    <td style="text-align:right"><?= number_format($a['summe_vorher'], 0) ?></td>
-                    <td style="text-align:right"><?= number_format($a['summe_nachher'], 0) ?></td>
+                    <td style="text-align:right"><?= Menge::text($a['summe_vorher']) ?></td>
+                    <td style="text-align:right"><?= Menge::text($a['summe_nachher']) ?></td>
                     <td style="text-align:right;font-weight:600;color:<?= $a['differenz'] < 0 ? 'var(--color-danger)' : 'var(--color-success)' ?>">
                         <?php if (abs($a['differenz']) > 0.01): ?>
-                            <?= $a['differenz'] > 0 ? '+' : '' ?><?= number_format($a['differenz'], 0) ?>
+                            <?= $a['differenz'] > 0 ? '+' : '' ?><?= Menge::text($a['differenz']) ?>
                         <?php else: ?>
                             —
                         <?php endif; ?>

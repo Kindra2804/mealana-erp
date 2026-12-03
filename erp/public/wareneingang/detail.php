@@ -161,7 +161,9 @@ function wePlatzText(array $p): string
         <tbody>
             <?php foreach ($positionen as $p):
                 $offen = (float)$p['menge_bestellt'] - (float)$p['menge_eingegangen'];
-                $icon  = $p['gestrichen'] ? '✕' : ($offen <= 0 ? '✅' : ($p['menge_eingegangen'] > 0 ? '🔄' : '⬜'));
+                $posChip = $p['gestrichen'] ? ['Gestrichen', 'chip-grau']
+                         : ($offen <= 0 ? ['Geliefert', 'chip-aktiv']
+                         : ($p['menge_eingegangen'] > 0 ? ['Teilweise', 'chip-auslauf'] : ['Ausständig', 'chip-info']));
                 $klickbar = !$p['gestrichen'] && $offen > 0;
             ?>
                 <tr data-artikel-id="<?= $p['artikel_id'] ?>"
@@ -182,13 +184,13 @@ function wePlatzText(array $p): string
                                     onclick="wePlatzVergeben(<?= (int)$p['artikel_id'] ?>, '<?= htmlspecialchars($p['artikel_name'] . ($p['variante_name'] ? ' — ' . $p['variante_name'] : ''), ENT_QUOTES) ?>')">+ Platz</button>
                         <?php else: ?>–<?php endif; ?>
                     </td>
-                    <td><?= (int)$p['menge_bestellt'] ?></td>
-                    <td><?= (int)$p['menge_eingegangen'] ?></td>
-                    <td><?= $p['gestrichen'] ? '—' : (int)$offen ?></td>
-                    <td><?= $icon ?></td>
+                    <td><?= Menge::text($p['menge_bestellt']) ?></td>
+                    <td><?= Menge::text($p['menge_eingegangen']) ?></td>
+                    <td><?= $p['gestrichen'] ? '—' : Menge::text($offen) ?></td>
+                    <td><span class="chip <?= $posChip[1] ?>"><?= $posChip[0] ?></span></td>
                     <td onclick="event.stopPropagation()">
                         <a href="<?= BASE_PATH ?>/wareneingang/artikel_bearbeiten_vorbereiten.php?artikel_id=<?= $p['artikel_id'] ?>&bestellung_id=<?= $bestellungId ?>"
-                           class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:11px">✏</a>
+                           class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:11px" title="Artikel bearbeiten">Bearbeiten</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

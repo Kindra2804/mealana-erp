@@ -123,7 +123,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 </td>
                 <td><?= $statusChip ?></td>
                 <td style="text-align:right">
-                    <a href="bearbeiten.php?id=<?= $k['id'] ?>" class="btn btn-secondary btn-sm">✏</a>
+                    <a href="bearbeiten.php?id=<?= $k['id'] ?>" class="btn btn-secondary btn-sm">Bearbeiten</a>
                 </td>
             </tr>
         <?php endforeach; ?>

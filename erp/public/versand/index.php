@@ -120,7 +120,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:14px;line-height:1.6">
                     Der eigentliche Versandworkflow (Scannen, EasyPak-Export, Versandmail) läuft im Packplatz.
                 </div>
-                <a href="<?= BASE_PATH ?>/packplatz/warenausgang/index.php" class="btn btn-primary" style="width:100%;text-align:center;margin-bottom:8px">
+                <a href="<?= BASE_PATH ?>/packplatz/warenausgang/index.php" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;text-align:center;margin-bottom:8px">
                     📦 Packplatz öffnen
                 </a>
                 <a href="<?= BASE_PATH ?>/auftraege/liste.php" class="btn btn-secondary" style="width:100%;text-align:center">

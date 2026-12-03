@@ -29,7 +29,7 @@ if ($token === '') {
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Passwort setzen – MeaLana ERP</title>
+    <title>Passwort setzen – NAHTLOS</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {

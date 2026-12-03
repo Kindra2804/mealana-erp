@@ -934,11 +934,12 @@ require_once __DIR__ . '/../includes/shell_top.php';
                         </div>
                         <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px">
                             <span>Gehört:</span>
-                            <strong><?= $eigentuemer['partner_id'] ? htmlspecialchars($eigentuemer['name']) . ' <span style="font-weight:400;color:var(--color-text-muted)">(Partner, Verkauf in dessen Namen)</span>' : 'MEALANA KG (Hauptfirma)' ?></strong>
+                            <strong><?= $eigentuemer['partner_id'] ? htmlspecialchars($eigentuemer['name']) . ' <span style="font-weight:400;color:var(--color-text-muted)">(Partner, Verkauf in dessen Namen)</span>' : htmlspecialchars(Firma::name()) . ' (Hauptfirma)' ?></strong>
                             <button type="button" class="btn btn-secondary btn-sm" onclick="eigentuemerDialog([<?= (int) $artikel['id'] ?>], '<?= (int) ($eigentuemer['partner_id'] ?? 0) ?: '' ?>')">ändern</button>
                         </div>
                         <div style="font-size:11px;color:var(--color-text-muted);margin-top:2px">Fertige Schilder dieses Layouts wechseln mit, neue fertige Schilder übernehmen den Eigentümer.</div>
                         <script>window.EIGENTUEMER_PARTNER = <?= json_encode((new ArtikelEigentumService())->moeglichePartner(), JSON_UNESCAPED_UNICODE) ?>;</script>
+                        <script>window.FIRMENNAME = <?= json_encode(Firma::name()) ?>;</script>
                         <script src="<?= BASE_PATH ?>/js/eigentuemer_massen.js"></script>
                     <?php endif; ?>
                 </div>

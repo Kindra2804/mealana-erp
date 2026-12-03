@@ -8,7 +8,7 @@ function eigentuemerDialog(ids, vorauswahl) {
     if (alt) alt.remove();
     var partner = window.EIGENTUEMER_PARTNER || [];
     var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
-    var opts = '<option value="">MEALANA KG (Hauptfirma)</option>' + partner.map(function (p) {
+    var opts = '<option value="">' + (window.FIRMENNAME || 'Eigene Firma') + ' (Hauptfirma)</option>' + partner.map(function (p) {
         return '<option value="' + p.id + '"' + (String(vorauswahl || '') === String(p.id) ? ' selected' : '') + '>'
             + esc(p.name) + (p.nr_kuerzel ? ' (' + esc(p.nr_kuerzel) + ')' : '') + '</option>';
     }).join('');

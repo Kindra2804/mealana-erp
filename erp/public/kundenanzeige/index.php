@@ -29,7 +29,7 @@ $einstellungen = $db->query("
     WHERE schluessel IN ('firmenname', 'kundenanzeige_willkommenstext')
 ")->fetchAll(PDO::FETCH_KEY_PAIR);
 
-$firmenname = $einstellungen['firmenname'] ?? 'MEALANA KG';
+$firmenname = $einstellungen['firmenname'] ?? '';
 $willkommenstext = $einstellungen['kundenanzeige_willkommenstext'] ?? '';
 if ($willkommenstext === '') {
     $willkommenstext = 'Herzlich willkommen bei ' . $firmenname . '!';

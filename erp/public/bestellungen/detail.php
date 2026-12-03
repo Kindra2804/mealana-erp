@@ -27,11 +27,11 @@ $fehler  = $_SESSION['fehler'] ?? [];
 unset($_SESSION['erfolg'], $_SESSION['fehler']);
 
 $statusLabels = [
-    'offen'         => ['label' => 'Offen',         'class' => 'chip-aktiv'],
+    'offen'         => ['label' => 'Offen',         'class' => 'chip-info'],
     'teilgeliefert' => ['label' => 'Teilgeliefert', 'class' => 'chip-auslauf'],
-    'erledigt'      => ['label' => 'Erledigt',      'class' => 'chip-inaktiv'],
+    'erledigt'      => ['label' => 'Erledigt',      'class' => 'chip-aktiv'],
     'storniert'     => ['label' => 'Storniert',     'class' => 'chip-inaktiv'],
-    'entwurf'       => ['label' => 'Entwurf',       'class' => 'chip-inaktiv'],
+    'entwurf'       => ['label' => 'Entwurf',       'class' => 'chip-grau'],
 ];
 $sl = $statusLabels[$bestellung['status']] ?? ['label' => $bestellung['status'], 'class' => ''];
 
@@ -131,7 +131,15 @@ $gesamtEk = array_sum(array_map(fn($p) => $p['menge_bestellt'] * ($p['ek_preis']
         <tbody>
             <?php foreach ($positionen as $p):
                 $offen = (float)$p['menge_bestellt'] - (float)$p['menge_eingegangen'];
-                $icon  = $p['gestrichen'] ? '✕' : ($offen <= 0 ? '✅' : ($p['menge_eingegangen'] > 0 ? '🔄' : '⬜'));
+                $posChip = $p['gestrichen'] ? ['Gestrichen', 'chip-grau']
+                         : ($offen <= 0 ? ['Geliefert', 'chip-aktiv']
+                         : ($p['menge_eingegangen'] > 0 ? ['Teilweise', 'chip-auslauf'] : ['Ausständig', 'chip-info']));
+                // EK: 2 Kommastellen, mehr nur wenn wirklich vorhanden (4,40 statt 4,4000; 0,125 bleibt)
+                $ekText = '—';
+                if ($p['ek_preis']) {
+                    $ekText = number_format((float)$p['ek_preis'], 4, ',', '.');
+                    $ekText = preg_replace('/(,\d\d\d*?)0+$/', '$1', $ekText) . ' €';
+                }
             ?>
                 <tr <?= $p['gestrichen'] ? 'style="opacity:.5;text-decoration:line-through"' : '' ?>>
                     <td>
@@ -140,11 +148,11 @@ $gesamtEk = array_sum(array_map(fn($p) => $p['menge_bestellt'] * ($p['ek_preis']
                             <span style="font-size:11px;color:var(--color-text-muted)"> — <?= htmlspecialchars($p['variante_name']) ?></span>
                         <?php endif; ?>
                     </td>
-                    <td><?= number_format((float)$p['menge_bestellt'], 0) ?></td>
-                    <td><?= number_format((float)$p['menge_eingegangen'], 0) ?></td>
-                    <td><?= $p['gestrichen'] ? 'gestrichen' : number_format($offen, 0) ?></td>
-                    <td><?= $p['ek_preis'] ? number_format((float)$p['ek_preis'], 4, ',', '.') . ' €' : '—' ?></td>
-                    <td><?= $icon ?></td>
+                    <td><?= Menge::text($p['menge_bestellt']) ?></td>
+                    <td><?= Menge::text($p['menge_eingegangen']) ?></td>
+                    <td><?= $p['gestrichen'] ? 'gestrichen' : Menge::text($offen) ?></td>
+                    <td><?= $ekText ?></td>
+                    <td><span class="chip <?= $posChip[1] ?>"><?= $posChip[0] ?></span></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
