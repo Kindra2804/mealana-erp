@@ -25,7 +25,7 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 17 | Einkauf → Bestellungen | Auswahl oben rechts heißt „>Alle Status“ (verirrtes „>“) | Text ✅ 1.0.39 |
 | 18 | Lager → Wareneingang / Einkauf → Wareneingang | zwei verschiedene Wareneingang-Seiten mit gleichem Namen (frei vs. zur Bestellung) – verwirrend; EK-Preis-Platzhalter „0.0000“ mit Punkt | Text ✅ 1.0.39 |
 | 19 | Packplatz → Warenausgang | Knopf „Refresh“ englisch | Text ✅ 1.0.39 |
-| 20 | Demo | keine Gutscheine, keine Inventur, keine Partner/Mietfächer, keine Händler, keine Shop-Slides – Generator ergänzen (sonst leere Seiten für Interessenten) | Demo |
+| 20 | Demo | keine Gutscheine, keine Inventur, keine Partner/Mietfächer, keine Händler, keine Shop-Slides – Generator ergänzen (sonst leere Seiten für Interessenten) | Demo ✅ Generator (DemoExtras) |
 | 21 | Inventur | Spalte/Begriff „Scope“ – Fachwort (Vorschlag: „Umfang“ oder „Was wird gezählt“) | Text ✅ 1.0.39 |
 | 22 | Kundenliste, Einkauf → Wareneingang | Knopf ✏ (Bearbeiten) bzw. Zeilen-Knöpfe ohne Beschriftung/Tooltip; in den Handbuch-Bildern erscheint ✏ nur als Strich (Schrift des Aufnahme-Browsers) – lieber Text „Bearbeiten“ oder ein Symbol aus der eigenen Icon-Schrift | Optik ✅ 1.0.39 |
 | 23 | Einstellungen | Seitenleiste zeigt 5 Punkte, oben gibt es 10 Reiter (Abholorte, Shop-Sync, Nummernkreise, Einheiten, Mindestabnahme fehlen links) | Idee ✅ 1.0.39 |
@@ -35,7 +35,7 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 27 | Buchhaltung → DATEV-Einstellungen | Platzhalter Mandanten-Nr. „z.B. MEA25“ (MeaLana-Kürzel) | Text ✅ 1.0.39 |
 | 28 | Shop-Slider → Neue Slide | Platzhalter „z. B. UNTERSETZER MIT AUGENZWINKERN“ (Indra-Design-Text) – bei anderen Firmen fremd | Text ✅ 1.0.39 |
 | 29 | Demo → Kasse | kein Gutschein-Artikel angelegt → „Gutschein verkaufen“ an der Demo-Kasse meldet nur einen Fehler | Demo ✅ Generator |
-| 30 | Demo | keine Preis-Aktionen, keine Mengen-Aktionen, keine Lagerplätze, keine Newsletter/Empfänger, kein Shop-Menü – leere Seiten | Demo |
+| 30 | Demo | keine Preis-Aktionen, keine Mengen-Aktionen, keine Lagerplätze, keine Newsletter/Empfänger, kein Shop-Menü – leere Seiten | Demo ✅ Generator (DemoExtras) |
 | 31 | Lager-Seitenleiste, Kunden-Seitenleiste | „JTL-Abgleich“ bzw. „JTL-Import“ für alle sichtbar – für Firmen ohne JTL verwirrend (nur einblenden, wenn gebraucht?) | Idee ✅ 1.0.39 |
 | 32 | Lager → Chargen-Suche | Kopf zeigt „Art.-Nr. GS-1101“ (Vater) statt der gesuchten Farbe GS-1101-04 | Fehler ✅ 1.0.39 (8574680) |
 | 33 | Inventur → Zählliste | Zeilen zeigen „Merino Soft (GS-1101)“ statt der Farbe „Merino Soft 04 Rost (GS-1101-04)“ – beim Zählen sieht man nicht, welche Farbe | Fehler ✅ 1.0.39 |

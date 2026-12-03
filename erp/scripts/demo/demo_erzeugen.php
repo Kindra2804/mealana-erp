@@ -27,6 +27,7 @@ require_once __DIR__ . '/DemoStammdaten.php';
 require_once __DIR__ . '/DemoArtikel.php';
 require_once __DIR__ . '/DemoKunden.php';
 require_once __DIR__ . '/DemoVerkauf.php';
+require_once __DIR__ . '/DemoExtras.php';
 require_once __DIR__ . '/DemoStand.php';
 
 $start = microtime(true);
@@ -38,5 +39,6 @@ $b->neuAufsetzen();
 (new DemoArtikel($b))->erzeugen();
 (new DemoKunden($b))->erzeugen();
 (new DemoVerkauf($b))->erzeugen();
+(new DemoExtras($b))->erzeugen();
 DemoStand::schreiben($b);   // ab jetzt holt Demo::frischHalten() den Tag beim Aufruf nach
 $b->log(sprintf('Fertig in %.1f s', microtime(true) - $start));
