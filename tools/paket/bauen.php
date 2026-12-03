@@ -77,6 +77,8 @@ $kopieren = function (string $von, string $nach) use (&$kopieren) {
 if (!is_file("$repo/erp/vendor/autoload.php")) $fehler('erp/vendor fehlt — vorher composer install.');
 $kopieren("$repo/erp/vendor", "$bau/erp/vendor");
 file_put_contents("$bau/erp/VERSION", $version);
+// auch im Arbeitsordner nachziehen, sonst zeigt Dev/Demo unten eine alte Nummer (danach mit committen)
+if (trim((string)@file_get_contents("$repo/erp/VERSION")) !== $version) file_put_contents("$repo/erp/VERSION", $version);
 
 // Dateiliste + Prüfsummen
 $dateien = [];
