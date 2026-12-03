@@ -118,7 +118,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
     </div>
     <?php if (in_array($lauf['scope_tabelle'], ['kategorien', 'artikel', 'mietfaecher'], true)): ?>
     <div style="margin-top:10px;max-width:260px">
-        <label class="erp-label">Lager * (Scope legt hier kein Lager fest)</label>
+        <label class="erp-label">Lager * (der Umfang legt hier kein Lager fest)</label>
         <select id="neu_lager_id" class="erp-select" style="width:100%">
             <?php foreach ($service->getAlleLagerFuerAuswahl() as $l): ?>
             <option value="<?= $l['id'] ?>" <?= (int)($lauf['lager_id'] ?? 0) === (int)$l['id'] ? 'selected' : '' ?>><?= htmlspecialchars($l['name']) ?></option>
@@ -175,7 +175,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             </tr>
         <?php endforeach; ?>
         <?php if (empty($sollListe)): ?>
-            <tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:24px">Keine Vorbelegung für diesen Scope.</td></tr>
+            <tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:24px">Keine Vorbelegung für diesen Umfang.</td></tr>
         <?php endif; ?>
         </tbody>
     </table>

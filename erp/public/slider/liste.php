@@ -264,7 +264,7 @@ foreach ($slides as $s) $gruppen[$s['position']][] = $s;
         <div class="sl-abschnitt">Text</div>
         <div class="sl-feld nur-gestaltet">
           <label>Kleiner Titel (oben, optional)</label>
-          <input type="text" name="kicker" maxlength="80" placeholder="z. B. UNTERSETZER MIT AUGENZWINKERN">
+          <input type="text" name="kicker" maxlength="80" placeholder="z. B. NEU IM SORTIMENT">
         </div>
         <div class="sl-feld">
           <label id="sl-titel-label">Titel</label>

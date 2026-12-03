@@ -50,7 +50,7 @@ Die Korrektur steht danach in den Lagerbewegungen, mit Grund und Ihrem Namen. De
 
 ## Ware einbuchen ohne Bestellung
 
-Für Ware, die ohne Bestellung kommt (Geschenk, Rücksendung vom Lieferanten, Muster): links **Wareneingang**.
+Für Ware, die ohne Bestellung kommt (Geschenk, Rücksendung vom Lieferanten, Muster): links **Wareneingang ohne Bestellung**.
 
 1. Artikel suchen – Barcode scannen, Nummer oder Name eintippen, [[Suchen]].
 2. **Lager** und **Menge** eintragen.
@@ -60,7 +60,7 @@ Für Ware, die ohne Bestellung kommt (Geschenk, Rücksendung vom Lieferanten, Mu
 ![Wareneingang ohne Bestellung](lager_wareneingang.png)
 
 !!! tipp "Ware zu einer Bestellung?"
-    Kommt die Lieferung zu einer Bestellung, buchen Sie sie über **Einkauf → Wareneingang** ein. Dann wird die Bestellung gleich mit abgehakt (siehe [Einkauf](einkauf.html#ware-einbuchen)).
+    Kommt die Lieferung zu einer Bestellung, buchen Sie sie über **Einkauf → Wareneingang zur Bestellung** ein. Dann wird die Bestellung gleich mit abgehakt (siehe [Einkauf](einkauf.html#ware-einbuchen)).
 
 ## Charge nachtragen und suchen
 

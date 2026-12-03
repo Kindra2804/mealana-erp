@@ -13,7 +13,7 @@ $durchlauf      = $_SESSION['we_durchlauf'] ?? [];
 $fehlerWe = $_SESSION['fehler_we'] ?? '';
 unset($_SESSION['fehler_we']);
 
-$pageTitle        = 'Wareneingang';
+$pageTitle        = 'Wareneingang zur Bestellung';
 $activeModule     = 'einkauf';
 $actionBarContent = '<a href="' . BASE_PATH . '/lager/wareneingang.php" class="btn btn-secondary btn-sm">Freier Wareneingang</a>';
 require_once __DIR__ . '/../includes/shell_top.php';

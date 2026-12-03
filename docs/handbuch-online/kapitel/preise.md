@@ -44,8 +44,8 @@ In derselben Liste steht die Zeile **Händler**. Tragen Sie dort einen eigenen P
 
 Der schnellste Weg, einen Artikel günstiger zu machen – z. B. für eine Restmenge.
 
-1. Reiter **Preise** → Bereich **SALE-Override** aufklappen.
-2. Klicken Sie auf [[+ SALE-Override anlegen]].
+1. Reiter **Preise** → Bereich **Sale-Preis** aufklappen.
+2. Klicken Sie auf [[+ Sale-Preis anlegen]].
 3. Tragen Sie den **Aktionspreis** (brutto) ein.
 4. Optional: **gültig von/bis**. Leer = ab sofort, ohne Ende.
 5. Optional: **bis Lagerstand 0** – der Sale endet von selbst, wenn alles verkauft ist.

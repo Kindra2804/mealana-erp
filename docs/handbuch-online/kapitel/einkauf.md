@@ -90,7 +90,7 @@ Unten im Bereich **Rechnung / Lieferschein** können Sie die Rechnung und den Li
 
 ## Ware einbuchen
 
-Kommt eine Lieferung, buchen Sie sie unter **Einkauf → Wareneingang** ein.
+Kommt eine Lieferung, buchen Sie sie unter **Einkauf → Wareneingang zur Bestellung** ein.
 
 ![Wareneingang: Scanfeld und alle offenen Bestellungen](einkauf_wareneingang.png)
 
@@ -111,7 +111,7 @@ Fehlt noch etwas, buchen Sie nur ein, was da ist. Die Bestellung steht dann auf 
 Kommt der Rest nicht mehr (z. B. Farbe ausverkauft), klicken Sie auf **Bestellung abschliessen**. Dann ist sie erledigt, obwohl nicht alles geliefert wurde.
 
 !!! tipp "Ware ohne Bestellung"
-    Für Ware, zu der es keine Bestellung gibt (Muster, Geschenk), nehmen Sie oben [[Freier Wareneingang →]] oder **Lager → Wareneingang** (siehe [Lager](lager.html#ware-einbuchen-ohne-bestellung)).
+    Für Ware, zu der es keine Bestellung gibt (Muster, Geschenk), nehmen Sie oben [[Freier Wareneingang →]] oder **Lager → Wareneingang ohne Bestellung** (siehe [Lager](lager.html#ware-einbuchen-ohne-bestellung)).
 
 !!! info "Wareneingang am Packplatz"
     Dasselbe geht am Packplatz mit der Kachel **Wareneingang** – praktisch, wenn dort der Scanner steht.

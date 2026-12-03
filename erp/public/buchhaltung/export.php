@@ -48,7 +48,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             </div>
             <div class="form-group">
                 <label class="form-label">Mandanten-Nr.</label>
-                <input type="text" name="datev_mandant_nr" class="erp-input" style="width:100%" value="<?= htmlspecialchars($einstellungen['datev_mandant_nr'] ?? '') ?>" placeholder="z.B. MEA25">
+                <input type="text" name="datev_mandant_nr" class="erp-input" style="width:100%" value="<?= htmlspecialchars($einstellungen['datev_mandant_nr'] ?? '') ?>" placeholder="z. B. 12345">
             </div>
             <div class="form-group">
                 <label class="form-label">Wirtschaftsjahr-Beginn</label>

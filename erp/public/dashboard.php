@@ -219,7 +219,6 @@ $trendMonat = $umsatzVormonatGesamt > 0
     ? round(($umsatzMonatGesamt - $umsatzVormonatGesamt) / $umsatzVormonatGesamt * 100, 1)
     : null;
 
-$monatsName = date('F Y'); // z.B. "June 2026" → wir formatieren auf Deutsch unten
 
 // ── Offene Forderungen ───────────────────────────────────────────────────────
 // tage_ueberfaellig = Tage NACH der Fälligkeit (kann negativ sein, solange die
@@ -819,7 +818,7 @@ require_once __DIR__ . '/includes/shell_top.php';
             <div class="db-mbar-val"><?= eur($umsatzVormonatGesamt) ?></div>
         </div>
         <div class="db-mbar-row">
-            <div class="db-mbar-name" style="font-weight:700;color:#1e3a5f"><?= date('F') ?></div>
+            <div class="db-mbar-name" style="font-weight:700;color:#1e3a5f"><?= Datum::monat((int)date('n')) ?></div>
             <div class="db-mbar-track" style="background:#e2e8f0;border-radius:4px;height:18px;overflow:hidden">
                 <div class="db-mbar-fill" style="width:<?= $pctAkt ?>%;background:#1e3a5f"></div>
             </div>
@@ -828,11 +827,11 @@ require_once __DIR__ . '/includes/shell_top.php';
         <div style="font-size:10px;color:#94a3b8;margin-top:4px">Basis: Kassenbons + Aufträge (Kasse + Online + Manuell)</div>
     </div>
 
-    <!-- Card 4: Offene Forderungen -->
+    <!-- Card 4: Unbezahlte Aufträge (offene Forderungen) -->
     <div class="db-card">
-        <div class="db-card-label">Kunden-Rechnungen</div>
+        <div class="db-card-label">Unbezahlte Aufträge</div>
         <div class="db-card-value"><?= eur($forderungenGesamt) ?></div>
-        <div class="db-card-sub"><?= $forderungenAnzahl ?> offene Rechnungen</div>
+        <div class="db-card-sub"><?= $forderungenAnzahl ?> Aufträge noch nicht bezahlt</div>
         <hr class="db-sep">
         <?php if ($forderungenUeberfaellig30 > 0): ?>
             <div style="margin-bottom:4px">
@@ -956,7 +955,7 @@ if (Auth::kann('artikel.anzeigen')) {
                 <div class="db-mbar-val"><?= eur($umsatzVormonatGesamt) ?></div>
             </div>
             <div class="db-mbar-row" style="grid-template-columns:90px 1fr 110px">
-                <div class="db-mbar-name" style="font-weight:700;color:#1e3a5f"><?= date('F') ?></div>
+                <div class="db-mbar-name" style="font-weight:700;color:#1e3a5f"><?= Datum::monat((int)date('n')) ?></div>
                 <div style="background:#e2e8f0;border-radius:4px;height:22px;overflow:hidden">
                     <div style="width:<?= round($umsatzMonatGesamt / $maxMon2 * 100) ?>%;height:100%;background:#1e3a5f;border-radius:4px"></div>
                 </div>
@@ -1025,7 +1024,7 @@ if (Auth::kann('artikel.anzeigen')) {
     <!-- Kunden-Rechnungen Aging -->
     <div class="db-card" style="padding:0">
         <div style="padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-            <div style="font-weight:700;font-size:13px;color:#1e3a5f">Offene Kundenrechnungen</div>
+            <div style="font-weight:700;font-size:13px;color:#1e3a5f">Unbezahlte Aufträge nach Alter</div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                 <?php if ($forderungen14bis29 > 0): ?>
                     <a href="<?= BASE_PATH ?>/auftraege/liste.php?zahlung=offen&amp;alter=14bis29" class="db-chip db-chip-amber" style="text-decoration:none">14+ Tage: <?= $forderungen14bis29 ?> Stk.</a>

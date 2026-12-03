@@ -12,6 +12,7 @@ define('APP_VERSION', $version);
 // demselben Rechner (localhost/mealana + localhost/nahtlos-demo) die Anmeldung mit dem echten ERP.
 require_once __DIR__ . '/../src/core/Demo.php';
 require_once __DIR__ . '/../src/core/Menge.php';   // Mengen-Anzeige (7 statt 7.000)
+require_once __DIR__ . '/../src/core/Datum.php';   // deutsche Monatsnamen
 if (Demo::aktiv() && session_status() === PHP_SESSION_NONE) {
     session_name('NAHTLOSDEMO');
 }

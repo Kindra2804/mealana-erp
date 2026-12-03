@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/benutzer/BenutzerService.php';
+require_once __DIR__ . '/../../src/modules/rollen/RechteTexte.php';
 
 $service  = new BenutzerService();
 $benutzer = $service->getAll();
@@ -39,7 +40,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     <?php endif; ?>
                 </td>
                 <td>@<?= htmlspecialchars($b['username']) ?></td>
-                <td><?= htmlspecialchars($b['rolle_name'] ?? '–') ?></td>
+                <td><?= htmlspecialchars(RechteTexte::rolle($b['rolle_name'] ?? null)) ?></td>
                 <td>
                     <?php if ($b['aktiv']): ?>
                         <span class="chip chip-aktiv">Aktiv</span>
@@ -104,7 +105,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     <label class="erp-label">Rolle *</label>
                     <select name="rolle_id" id="rolle_id" class="erp-select" required>
                         <?php foreach ($rollen as $r): ?>
-                            <option value="<?= $r['id'] ?>"><?= htmlspecialchars(ucfirst($r['name'])) ?></option>
+                            <option value="<?= $r['id'] ?>"><?= htmlspecialchars(RechteTexte::rolle($r['name'])) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -179,7 +180,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     <label class="erp-label">Rolle *</label>
                     <select name="rolle_id" id="edit-rolle_id" class="erp-select" required>
                         <?php foreach ($rollen as $r): ?>
-                            <option value="<?= $r['id'] ?>"><?= htmlspecialchars(ucfirst($r['name'])) ?></option>
+                            <option value="<?= $r['id'] ?>"><?= htmlspecialchars(RechteTexte::rolle($r['name'])) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

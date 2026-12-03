@@ -13,7 +13,7 @@ unset($_SESSION['fehler'], $_SESSION['erfolg']);
 $db    = Database::getInstance();
 $lager = $db->query("SELECT id, name FROM lager WHERE aktiv = 1")->fetchAll();
 
-$pageTitle        = 'Wareneingang';
+$pageTitle        = 'Wareneingang ohne Bestellung';
 $activeModule     = 'lager';
 $basePath = BASE_PATH;
 $actionBarContent = <<<HTML
@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             </div>
             <div>
                 <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">EK-Preis</label>
-                <input type="number" step="0.0001" name="ek_preis" placeholder="0.0000" class="erp-input" style="width:100%">
+                <input type="number" step="0.0001" name="ek_preis" placeholder="0,00" class="erp-input" style="width:100%">
             </div>
             <div>
                 <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Charge</label>

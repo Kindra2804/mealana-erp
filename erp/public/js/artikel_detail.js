@@ -399,7 +399,7 @@ function saleSpeichern() {
         });
 }
 function saleLoeschen(saleId) {
-    if (!confirm('SALE-Override wirklich löschen?')) return;
+    if (!confirm('Sale-Preis wirklich löschen?')) return;
     const data = new FormData();
     data.append('id', saleId);
     data.append('artikel_id', window.MEALANA_ARTIKEL_ID);

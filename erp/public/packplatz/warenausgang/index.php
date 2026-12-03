@@ -88,7 +88,7 @@ require_once __DIR__ . '/../shell_top.php';
             <div style="font-size:18px;font-weight:700;color:#e94560">📋 Pickliste öffnen</div>
             <button onclick="location.reload()" data-no-loader
                     style="background:#0f3460;border:1px solid #1e4a8a;color:#60a5fa;padding:8px 18px;border-radius:6px;font-size:15px;cursor:pointer;font-weight:700">
-                ↺ Refresh
+                ↺ Aktualisieren
             </button>
         </div>
 

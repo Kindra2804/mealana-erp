@@ -18,7 +18,7 @@ Der **Lagerstand** setzt sich zusammen aus:
 
 Wenn eine Lieferung vom Lieferanten eintrifft:
 
-**Navigation:** Lager → Wareneingang
+**Navigation:** Lager → Wareneingang ohne Bestellung
 
 1. Artikel suchen (Artikelnummer, Name oder EAN scannen)
 2. **Menge** eingeben

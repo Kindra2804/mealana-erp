@@ -22,7 +22,7 @@ $kasseId  = (int)($_GET['kasse_id'] ?? ($kassen[0]['id'] ?? 1));
 if ($typ === 'monat') {
     $von = sprintf('%04d-%02d-01', $jahr, $monat);
     $bis = date('Y-m-t', strtotime($von));
-    $periodLabel = date('F Y', strtotime($von));
+    $periodLabel = Datum::monatJahr(strtotime($von));
 } else {
     $qVon = ($quartal - 1) * 3 + 1;
     $qBis = $quartal * 3;

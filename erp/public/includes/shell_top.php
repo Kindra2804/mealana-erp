@@ -47,7 +47,7 @@ $sidebarItems = match ($activeModule ?? '') {
     ],
     'lager' => [
         ['icon' => '📦', 'label' => 'Übersicht',          'href' => BASE_PATH . '/lager/uebersicht.php'],
-        ['icon' => '📥', 'label' => 'Wareneingang',       'href' => BASE_PATH . '/lager/wareneingang.php'],
+        ['icon' => '📥', 'label' => 'Wareneingang ohne Bestellung','href' => BASE_PATH . '/lager/wareneingang.php'],
         ['icon' => '🔖', 'label' => 'Chargen-Nachtrag',  'href' => BASE_PATH . '/lager/nachtrag_liste.php'],
         ['icon' => '🔍', 'label' => 'Chargen-Suche',      'href' => BASE_PATH . '/lager/chargen_nachverfolgung.php'],
         ['icon' => '📋', 'label' => 'Picklisten',         'href' => BASE_PATH . '/lager/picklisten.php'],
@@ -96,7 +96,7 @@ $sidebarItems = match ($activeModule ?? '') {
     'einkauf' => [
         ['icon' => '📋', 'label' => 'Bestellungen',    'href' => BASE_PATH . '/bestellungen/liste.php'],
         ['icon' => '➕', 'label' => 'Neue Bestellung', 'href' => BASE_PATH . '/bestellungen/neu.php'],
-        ['icon' => '📥', 'label' => 'Wareneingang',    'href' => BASE_PATH . '/wareneingang/index.php'],
+        ['icon' => '📥', 'label' => 'Wareneingang zur Bestellung','href' => BASE_PATH . '/wareneingang/index.php'],
         ['icon' => '🏢', 'label' => 'Lieferanten',     'href' => BASE_PATH . '/lieferanten/liste.php'],
     ],
     'lieferanten' => [

@@ -18,16 +18,16 @@ $statusLabels = [
 $pageTitle        = 'Bestellungen';
 $activeModule     = 'einkauf';
 $basePath = BASE_PATH;
+$statusOptionen = '';
+foreach (['' => 'Alle Status', 'offen' => 'Offen', 'teilgeliefert' => 'Teilgeliefert', 'erledigt' => 'Erledigt', 'storniert' => 'Storniert'] as $wert => $text) {
+    $statusOptionen .= '<option value="' . $wert . '"' . ($statusFilter === $wert ? ' selected' : '') . '>' . $text . '</option>';
+}
 $actionBarContent = <<<HTML
 <a href="{$basePath}/bestellungen/neu.php" class="btn btn-primary btn-sm">+ Neue Bestellung</a>
 <div class="actionbar-sep"></div>
 <div class="actionbar-right">
     <select class="erp-select" style="font-size:13px" onchange="window.location='?status='+this.value">
-        <option value="" <?= $statusFilter === '' ? 'selected' : '' ?>>Alle Status</option>
-        <option value="offen"         <?= $statusFilter === 'offen'         ? 'selected' : '' ?>>Offen</option>
-        <option value="teilgeliefert" <?= $statusFilter === 'teilgeliefert' ? 'selected' : '' ?>>Teilgeliefert</option>
-        <option value="erledigt"      <?= $statusFilter === 'erledigt'      ? 'selected' : '' ?>>Erledigt</option>
-        <option value="storniert"     <?= $statusFilter === 'storniert'     ? 'selected' : '' ?>>Storniert</option>
+        {$statusOptionen}
     </select>
 </div>
 HTML;

@@ -423,7 +423,7 @@ require_once __DIR__ . '/includes/shell_top.php';
             <p>Preis-Priorität (höchste gewinnt):</p>
             <table class="ba-table">
                 <tr><th>Priorität</th><th>Typ</th><th>Wo setzen</th></tr>
-                <tr><td>1 — höchste</td><td>SALE-Override</td><td>Artikel → Preise → SALE-Override</td></tr>
+                <tr><td>1 — höchste</td><td>Sale-Preis</td><td>Artikel → Preise → Sale-Preis</td></tr>
                 <tr><td>2</td><td>Aktionspreis</td><td>Artikel → Aktionen</td></tr>
                 <tr><td>3</td><td>Kundengruppen-Preis</td><td>Artikel → Preise → Zeile je KG</td></tr>
                 <tr><td>4 — niedrigste</td><td>Standard-Preis</td><td>Artikel → Preise → Standard-KG</td></tr>
@@ -545,7 +545,7 @@ require_once __DIR__ . '/includes/shell_top.php';
             <h3 id="lager-korrektur">Bestand korrigieren <span class="ba-badge ba-badge-fertig">Fertig</span></h3>
             <p>Artikel → Reiter Lager → <strong>„± Bestand korrigieren“</strong>: Lager (und Charge) wählen, <strong>neuen Bestand</strong> eintragen (die Differenz wird angezeigt), <strong>Grund</strong> wählen (Fehlbuchung, Schwund, Bruch, Eigenverbrauch, Gefunden, Sonstiges mit Notiz) → buchen. Steht im Bewegungsprotokoll als „Korrektur“ mit vorher → nachher und Grund, der Shop-Bestand zieht nach. Für einzelne Fehler statt einer Inventur. Recht: wer Inventur anlegen darf.</p>
             <h3 id="lager-wareneingang">Wareneingang <span class="ba-badge ba-badge-fertig">Fertig</span></h3>
-            <div class="ba-step"><div class="ba-step-nr">1</div><div>Lager → Wareneingang</div></div>
+            <div class="ba-step"><div class="ba-step-nr">1</div><div>Lager → Wareneingang ohne Bestellung</div></div>
             <div class="ba-step"><div class="ba-step-nr">2</div><div>Artikel suchen oder EAN scannen</div></div>
             <div class="ba-step"><div class="ba-step-nr">3</div><div>Menge, EK-Preis, Lager und optional Charge eingeben</div></div>
             <div class="ba-step"><div class="ba-step-nr">4</div><div>Optional: Lieferschein-Nr. des Lieferanten eintragen</div></div>
@@ -805,21 +805,21 @@ require_once __DIR__ . '/includes/shell_top.php';
 
             <!-- INVENTUR -->
             <h2 id="inventur">Inventur <span class="ba-badge ba-badge-fertig">Fertig</span></h2>
-            <p>Ein Inventur-Lauf mit frei wählbarem Scope: ganzes Lager, ein Lagerplatz, eine Kategorie, ein einzelner Artikel oder ein Mietfach — statt getrennter Module für große und kleine Zählungen.</p>
+            <p>Ein Inventur-Lauf mit frei wählbarem Umfang: ganzes Lager, ein Lagerplatz, eine Kategorie, ein einzelner Artikel oder ein Mietfach — statt getrennter Module für große und kleine Zählungen.</p>
             <p><strong>Lagerplätze</strong> (Lager → Lagerplätze): Regal/Fach-Struktur unterhalb eines Lagers, siehe <a href="#lager-lagerplaetze">Lagerplätze</a>.</p>
             <p><strong>Fach-QR-Code scannen</strong> (Handy-Kamera oder ins Suchfeld der Zählseite): läuft eine Inventur für das Fach oder das ganze Lager → direkt zur Zählung (Fach vorgewählt), sonst „Zwischenzählung starten“ nur für dieses Fach.</p>
             <p><strong>Artikel am falschen Platz:</strong> beim Zählen in einem fremden Fach erscheint „Gezählt – gehört aber in R3-F12 … Bitte zurückräumen“ (mit der Menge, die am richtigen Platz schon gezählt wurde). Die Zählung gilt trotzdem.</p>
-            <p><strong>Inventur starten</strong> (Lager → Inventur): Scope wählen, "Blind zählen" (Soll-Bestand für den Zähler ausblenden) ist standardmäßig aktiv. Ein laufender Lauf kann pausiert und später fortgesetzt werden (Zwischenstand bleibt erhalten) oder endgültig abgebrochen werden.</p>
+            <p><strong>Inventur starten</strong> (Lager → Inventur): Umfang wählen, "Blind zählen" (Soll-Bestand für den Zähler ausblenden) ist standardmäßig aktiv. Ein laufender Lauf kann pausiert und später fortgesetzt werden (Zwischenstand bleibt erhalten) oder endgültig abgebrochen werden.</p>
             <p><strong>Einzelner Artikel:</strong> Treffer anklicken (oder Enter = erster Treffer) und darunter das <strong>Lager</strong> wählen, dann zeigt die Zählliste nur dieses Lager. Bei einem Fehler bleibt die Auswahl stehen. Für einen einzelnen falschen Bestand ist „± Bestand korrigieren“ im Artikel schneller.</p>
-            <p><strong>Zählen</strong> (Button bei einem laufenden Lauf): zeigt die Soll-Liste passend zum Scope, pro Zeile Ist-Menge + Notiz eintragen und speichern (kein Seiten-Neuladen nötig). Oben kann jederzeit ein Artikel frei erfasst werden, der nicht auf der Liste steht (neue Charge, unerwarteter Fund).</p>
-            <p><strong>Mehrere Zähler:</strong> bei Scope "Ganzes Lager" oben einen Lagerplatz als aktuellen Arbeitsbereich wählen — informativ, warnt nur wenn eine andere Person denselben Platz schon zählt.</p>
+            <p><strong>Zählen</strong> (Button bei einem laufenden Lauf): zeigt die Soll-Liste passend zum Umfang, pro Zeile Ist-Menge + Notiz eintragen und speichern (kein Seiten-Neuladen nötig). Oben kann jederzeit ein Artikel frei erfasst werden, der nicht auf der Liste steht (neue Charge, unerwarteter Fund).</p>
+            <p><strong>Mehrere Zähler:</strong> bei Umfang "Ganzes Lager" oben einen Lagerplatz als aktuellen Arbeitsbereich wählen — informativ, warnt nur wenn eine andere Person denselben Platz schon zählt.</p>
             <p><strong>Buchungssperre:</strong> läuft für ein Lager eine Voll-Lager-Inventur, sind Kasse und Wareneingang für genau dieses Lager gesperrt, bis die Inventur abgeschlossen/abgebrochen wird.</p>
             <p><strong>Abschluss</strong> ("Prüfen …"-Link): zeigt zuerst eine Vorschau — die Differenzliste stützt sich auf den Gesamtbestand pro Artikel/Lager (Summe alt vs. neu). Nicht gezählte Artikel werden einfach übersprungen (kein Blocker). Erst nach "Jetzt buchen &amp; abschließen" wird wirklich korrigiert: passt alles genau, wird nur das Inventurdatum gesetzt; hat sich nur die Chargen-/Lagerplatzverteilung geändert, wird umgebucht ohne Lagerbewegung; bei echter Mengenabweichung zusätzlich eine Lagerbewegung (Typ "inventur"/"schwund"). Fehlbestand ohne Notiz wird komplett verweigert. Alternativ: "Ohne Buchung pausieren" oder "Verwerfen ohne Buchung".</p>
-            <p><strong>Scope "Lagerplatz":</strong> Vorher/Nachher bezieht sich hier nur auf diesen einen Platz, nicht den Gesamtbestand des Lagers — ein an einen anderen Platz umgelagerter Artikel ist am alten Platz eine lokale Unterschreitung (Notiz Pflicht), der Rest an anderen Plätzen bleibt unangetastet. Ein anderer, dort neu gefundener Artikel lässt sich ganz normal buchen.</p>
+            <p><strong>Umfang "Lagerplatz":</strong> Vorher/Nachher bezieht sich hier nur auf diesen einen Platz, nicht den Gesamtbestand des Lagers — ein an einen anderen Platz umgelagerter Artikel ist am alten Platz eine lokale Unterschreitung (Notiz Pflicht), der Rest an anderen Plätzen bleibt unangetastet. Ein anderer, dort neu gefundener Artikel lässt sich ganz normal buchen.</p>
             <p><strong>Letzte Inventur:</strong> wird beim Abschluss für jeden gezählten Artikel gesetzt, sichtbar im Tab "Lager" der Artikel-Detailseite und als optionale Spalte in der Artikelliste.</p>
-            <p><strong>Fortschritts-Anzeige:</strong> in der Inventur-Übersicht zeigt jeder laufende/pausierte Lauf einen Balken + Prozent, wie viele Soll-Positionen schon gezählt sind. Bei Scope "Lagerplatz" ohne bisherige Zuordnung gibt es stattdessen nur eine Anzahl erfasster Funde (kein Prozentwert möglich).</p>
+            <p><strong>Fortschritts-Anzeige:</strong> in der Inventur-Übersicht zeigt jeder laufende/pausierte Lauf einen Balken + Prozent, wie viele Soll-Positionen schon gezählt sind. Bei Umfang "Lagerplatz" ohne bisherige Zuordnung gibt es stattdessen nur eine Anzahl erfasster Funde (kein Prozentwert möglich).</p>
             <p><strong>Manager-Auslauf-Shortcut:</strong> ab Manager-Rang gibt es in der Zählliste pro Zeile einen 🏁-Button, um den Artikel direkt (mit Sicherheitsabfrage) als Auslaufartikel zu markieren.</p>
-            <p><strong>Druckversion:</strong> "🖨 Druckversion"-Button auf der Zählseite — druckoptimierte Seite (Browser-Druck/PDF-Export). Bei Scope "Ganzes Lager" wählbar: gesamte Liste, Suche nach bestimmtem Artikel, oder eine Blanko-Liste für einen einzelnen Lagerplatz zum handschriftlichen Ausfüllen.</p>
+            <p><strong>Druckversion:</strong> "🖨 Druckversion"-Button auf der Zählseite — druckoptimierte Seite (Browser-Druck/PDF-Export). Bei Umfang "Ganzes Lager" wählbar: gesamte Liste, Suche nach bestimmtem Artikel, oder eine Blanko-Liste für einen einzelnen Lagerplatz zum handschriftlichen Ausfüllen.</p>
 
             <!-- EINSTELLUNGEN -->
             <h2 id="einstellungen">Einstellungen <span class="ba-badge ba-badge-fertig">Fertig</span></h2>

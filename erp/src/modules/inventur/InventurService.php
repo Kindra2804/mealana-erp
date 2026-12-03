@@ -43,15 +43,15 @@ class InventurService
         $scopeId      = (int)($data['scope_id'] ?? 0);
 
         if (!in_array($scopeTabelle, InventurRepository::gueltigeScopeTabellen(), true)) {
-            return ['erfolg' => false, 'fehler' => ['Ungültiger Scope-Typ']];
+            return ['erfolg' => false, 'fehler' => ['Ungültiger Umfang']];
         }
         if (!$scopeId) {
-            return ['erfolg' => false, 'fehler' => ['Bitte ein Ziel für den Scope wählen']];
+            return ['erfolg' => false, 'fehler' => ['Bitte auswählen, was gezählt werden soll']];
         }
 
         $bezeichnung = $this->repo->findScopeBezeichnung($scopeTabelle, $scopeId);
         if ($bezeichnung === null) {
-            return ['erfolg' => false, 'fehler' => ['Gewähltes Scope-Ziel wurde nicht gefunden']];
+            return ['erfolg' => false, 'fehler' => ['Die Auswahl wurde nicht gefunden']];
         }
         // Einzelartikel: optional nur ein Lager (Jacky 2026-11-14), steht dann auch in der Bezeichnung
         $lagerId = $scopeTabelle === 'artikel' && !empty($data['lager_id']) ? (int)$data['lager_id'] : null;

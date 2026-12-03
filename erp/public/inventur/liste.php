@@ -45,7 +45,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
     <table class="erp-table">
         <thead>
             <tr>
-                <th>Scope</th>
+                <th>Umfang</th>
                 <th>Ziel</th>
                 <th>Status</th>
                 <th>Fortschritt</th>

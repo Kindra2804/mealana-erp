@@ -185,13 +185,20 @@ if ($stdLieferant && (float)$stdLieferant['netto_ek'] > 0 && $kgEndkunde && (flo
 
 // Grundpreis berechnen
 $grundpreisAnzeige = null;
+$gpGarnKg = ($artikel['artikeltyp'] ?? '') === 'GARN' && mb_strtolower((string)($artikel['inhalt_einheit'] ?? '')) === 'g';
 if (
     $artikel['grundpreis_anzeigen'] && (float)($artikel['inhalt_menge'] ?? 0) > 0
-    && (float)($artikel['grundpreis_bezugsmenge'] ?? 0) > 0 && (float)($artikel['brutto_vk'] ?? 0) > 0
+    && ($gpGarnKg || (float)($artikel['grundpreis_bezugsmenge'] ?? 0) > 0) && (float)($artikel['brutto_vk'] ?? 0) > 0
 ) {
-    $gpWert = (float)$artikel['brutto_vk'] / (float)$artikel['inhalt_menge'] * (float)$artikel['grundpreis_bezugsmenge'];
-    $gpBez  = rtrim(rtrim(number_format((float)$artikel['grundpreis_bezugsmenge'], 3, ',', '.'), '0'), ',');
-    $grundpreisAnzeige = number_format($gpWert, 2, ',', '.') . ' € / ' . $gpBez . ' ' . ($artikel['inhalt_einheit'] ?? '');
+    if ($gpGarnKg) {
+        // Garn immer je kg – wie Shop und Preisschild (Preisauszeichnung Wolle)
+        $gpWert = (float)$artikel['brutto_vk'] / (float)$artikel['inhalt_menge'] * 1000;
+        $grundpreisAnzeige = number_format($gpWert, 2, ',', '.') . ' € / kg';
+    } else {
+        $gpWert = (float)$artikel['brutto_vk'] / (float)$artikel['inhalt_menge'] * (float)$artikel['grundpreis_bezugsmenge'];
+        $gpBez  = rtrim(rtrim(number_format((float)$artikel['grundpreis_bezugsmenge'], 3, ',', '.'), '0'), ',');
+        $grundpreisAnzeige = number_format($gpWert, 2, ',', '.') . ' € / ' . $gpBez . ' ' . ($artikel['inhalt_einheit'] ?? '');
+    }
 }
 
 $lagerGesamtBestand = array_sum(array_column($lagerGruppen, 'gesamt'));
@@ -1265,7 +1272,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
             <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer"
                 onclick="togglePreisSektion('sale-body', this)">
                 <div style="display:flex;align-items:center;gap:var(--space-sm)">
-                    <h3 style="margin:0">SALE-Override</h3>
+                    <h3 style="margin:0">Sale-Preis</h3>
                     <?php if ($hatAktiveSaleOverrides): ?>
                         <span style="background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px">
                             <?= count(array_filter($saleOverrides, fn($s) => $s['ist_aktiv'])) ?> aktiv
@@ -1316,7 +1323,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                         </tbody>
                     </table>
                 <?php endif; ?>
-                <button class="btn btn-secondary btn-sm" onclick="saleModalOeffnen(null)">+ SALE-Override anlegen</button>
+                <button class="btn btn-secondary btn-sm" onclick="saleModalOeffnen(null)">+ Sale-Preis anlegen</button>
             </div>
         </div>
 
@@ -2311,7 +2318,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
     <div id="sale-backdrop" class="modal-backdrop" style="display:none" onclick="saleModalSchliessen()">
         <div id="sale-modal" class="modal" onclick="event.stopPropagation()">
             <div style="font-size:15px;font-weight:600;padding-bottom:var(--space-sm);border-bottom:1px solid var(--color-border);margin-bottom:var(--space-md)">
-                SALE-Override
+                Sale-Preis
             </div>
             <form id="sale-form" style="display:flex;flex-direction:column;gap:var(--space-sm)">
                 <input type="hidden" name="id" id="sale-id" value="">

@@ -32,7 +32,7 @@ Den Ausdruck nehmen Sie mit ins Lager, legen die Ware je Auftrag zusammen und ge
 | Kachel | Wofür |
 |---|---|
 | **Warenausgang** | Bestellungen verpacken und versenden |
-| **Wareneingang** | Lieferungen einbuchen (wie [Einkauf → Wareneingang](einkauf.html#ware-einbuchen)) |
+| **Wareneingang** | Lieferungen einbuchen (wie [Einkauf → Wareneingang zur Bestellung](einkauf.html#ware-einbuchen)) |
 | **Intern** | Ware umlagern, Zustand ändern |
 | **Retoure** | Rücksendungen per Post bearbeiten |
 | **Rücklagerungen** | Ware aus Kassen-Retouren wieder einlagern |

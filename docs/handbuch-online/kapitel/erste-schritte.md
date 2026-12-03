@@ -57,7 +57,7 @@ Nach dem Anmelden sehen Sie die Übersicht. Sie zeigt auf einen Blick, was heute
 
 - **Aufträge** – wie viele noch offen sind und wie viele heute dazugekommen sind.
 - **Umsatz heute / dieser Monat** – aufgeteilt nach Ladenkasse und Online-Shops, mit Vergleich zu gestern bzw. zum Vormonat.
-- **Kunden-Rechnungen** – offene Beträge, überfällige Rechnungen und Mahnungen, die auf Ihre Freigabe warten.
+- **Unbezahlte Aufträge** – offene Beträge, überfällige Zahlungen und Mahnungen, die auf Ihre Freigabe warten.
 - **Lieferanten-Rechnungen** – was Sie selbst noch bezahlen müssen.
 - **Vier farbige Kacheln** – Auftragsbestand (bestellt, noch nicht geliefert), geliefert aber noch nicht verrechnet (sollte immer 0 sein), offene Rechnungen und offene Retouren.
 - Darunter Listen der **offenen Aufträge** und **offenen Kundenrechnungen** mit dem Alter in Tagen.

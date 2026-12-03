@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/rollen/RollenService.php';
+require_once __DIR__ . '/../../src/modules/rollen/RechteTexte.php';
 
 $eigenerRang = (int)($_SESSION['benutzer']['rolle_rang'] ?? 0);
 $ansicht     = (new RollenService())->getMatrixAnsicht($eigenerRang);
@@ -36,7 +37,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <th style="position:sticky;left:0;background:var(--color-bg,#fff)">Berechtigung</th>
                 <?php foreach ($rollen as $r): ?>
                     <th style="text-align:center;<?= $r['bearbeitbar'] ? '' : 'opacity:.45' ?>">
-                        <?= htmlspecialchars(ucfirst($r['name'])) ?>
+                        <?= htmlspecialchars(RechteTexte::rolle($r['name'])) ?>
                         <div style="font-weight:400;font-size:10px;color:var(--color-text-muted)">Rang <?= $r['rang'] ?><?= $r['bearbeitbar'] ? '' : ' 🔒' ?></div>
                     </th>
                 <?php endforeach; ?>
@@ -51,15 +52,16 @@ require_once __DIR__ . '/../includes/shell_top.php';
                     $letztesModul = $modul;
             ?>
                 <tr style="background:var(--color-bg-subtle)">
-                    <td colspan="<?= count($rollen) + 1 ?>" style="font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;position:sticky;left:0">
-                        <?= htmlspecialchars($modul) ?>
+                    <td colspan="<?= count($rollen) + 1 ?>" style="font-weight:700;font-size:12px;position:sticky;left:0">
+                        <?= htmlspecialchars(RechteTexte::bereich($modul)) ?>
                     </td>
                 </tr>
             <?php endif; ?>
             <?php $gesperrt = $b['name'] === GESPERRTE_BERECHTIGUNG; ?>
             <tr>
                 <td style="position:sticky;left:0;background:var(--color-bg,#fff)">
-                    <?= htmlspecialchars($b['name']) ?>
+                    <?= htmlspecialchars(RechteTexte::recht($b['name'], $b['beschreibung'] ?? null)) ?>
+                    <span style="font-size:10px;color:var(--color-text-muted);margin-left:4px" title="Technischer Name"><?= htmlspecialchars($b['name']) ?></span>
                     <?php if ($gesperrt): ?><span style="color:#e67e22;font-size:11px">🔒 fix</span><?php endif; ?>
                 </td>
                 <?php foreach ($rollen as $r): ?>

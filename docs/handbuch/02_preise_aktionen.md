@@ -5,7 +5,7 @@
 Wenn mehrere Preise für einen Artikel gelten, gewinnt immer der spezifischste:
 
 ```
-1. SALE-Override (manueller Aktionspreis) — höchste Priorität
+1. Sale-Preis (manueller Aktionspreis) — höchste Priorität
 2. Aktionspreis (aus einer laufenden Aktion)
 3. Kundengruppen-Preis (z.B. Großhändler-Preis)
 4. Standard-Preis — niedrigste Priorität, immer vorhanden
@@ -87,11 +87,11 @@ Zeitlich begrenzte Rabattaktionen für ganze Kategorien.
 
 ---
 
-## SALE-Override (sofortiger Aktionspreis)
+## Sale-Preis (sofortiger Aktionspreis)
 
 Für einzelne Artikel einen Aktionspreis schnell setzen — überschreibt alles andere.
 
-1. Artikel → Tab Preise → Button **SALE-Override**
+1. Artikel → Tab Preise → Button **+ Sale-Preis anlegen**
 2. **Aktionspreis** (Brutto) eingeben
 3. Optional: **Streichpreis** (zeigt durchgestrichenen Original-Preis)
 4. Optional: **Gültig von/bis** — leer lassen = sofort und unbegrenzt
@@ -118,7 +118,7 @@ Garn mit Einheit **g** zeigt der Shop immer **je 1 kg** (Preisauszeichnungsgeset
 |---------|--------|
 | Kundengruppen-Preis gilt nicht | Prüfen ob "Gültig bis" abgelaufen ist |
 | Aktion wurde nicht aktiviert | Cronjob läuft? Datum prüfen. Manuell über "Starten"-Button |
-| SALE-Preis lässt sich nicht entfernen | SALE-Override → leeren Preis speichern oder "Entfernen"-Button |
+| SALE-Preis lässt sich nicht entfernen | Sale-Preis → leeren Preis speichern oder "Entfernen"-Button |
 
 ## Sale im Online-Shop
 
