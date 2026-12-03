@@ -1,6 +1,6 @@
 # Auffälligkeiten beim Schreiben des Online-Handbuchs
 
-Gesammelt beim Durchklicken der Demo (Stand 1.0.38, Dezember 2026). Zum gemeinsamen Durchgehen – nichts davon ist schon geändert.
+Gesammelt beim Durchklicken der Demo (Stand 1.0.38, Dezember 2026). Zum gemeinsamen Durchgehen. ✅ = erledigt (mit Version/Commit). #23 und #47 sind derselbe Punkt.
 
 Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit · Text = Begriffe/Sprache · Demo = nur die Demo-Daten · Idee = Vorschlag
 
@@ -10,16 +10,16 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 2 | Kasse → Kassenbuch | „Einlage“ / „Entnahme“ in der Liste fast unsichtbar | Optik |
 | 3 | Auftrag → Bereich Dokumente | Knöpfe sehen ungestaltet aus (wie rohe Browser-Knöpfe) | Optik |
 | 4 | Demo → Kassenstand | ca. 98.800 € in der Lade – Generator bucht nie Entnahmen | Demo |
-| 5 | Statuszeile unten | zeigt v1.0.23 – `erp/VERSION` im Repo nicht nachgezogen | Fehler |
+| 5 | Statuszeile unten | zeigt v1.0.23 – `erp/VERSION` im Repo nicht nachgezogen | Fehler ✅ 1.0.39 (9e74bb3) |
 | 6 | Dashboard → Umsatz-Vergleich | Monatsname „December“ auf Englisch (Kachel + Balken) | Text |
 | 7 | Dashboard | „Kunden-Rechnungen: 31 offene Rechnungen“ und „Offene Rechnungen: 9 Rechnungen“ nebeneinander – zählen Verschiedenes (offene Aufträge vs. offene Rechnungsbelege), für Laien verwirrend | Text |
 | 8 | Artikelliste | Knöpfe „alle zuklappen“ und „Suchen“ sehen roh aus (Browser-Standard) – gleiches Muster wie #3; auch Kundenliste „Suchen“, Gutscheine „Filtern“ | Optik |
 | 9 | Artikelliste | System-Artikel „Diverses (Kasse)“ und „Fachmiete“ stehen in der normalen Liste mit rotem „Kein Kat.“ – wirkt wie ein Fehler | Idee |
-| 10 | Artikel (Vater) Kopf | Vater zeigt „Bestand: 0“ in Rot, obwohl die Farben zusammen 1.498 haben (Liste zeigt 1.498) | Fehler |
+| 10 | Artikel (Vater) Kopf | Vater zeigt „Bestand: 0“ in Rot, obwohl die Farben zusammen 1.498 haben (Liste zeigt 1.498) | Fehler ✅ 1.0.39 (47edb6f) |
 | 11 | Artikel → Preise | Grundpreis „13,00 € / 100 g“ – bei Garn soll laut Preisauszeichnung je kg gezeigt werden (Shop + Schild tun das) | Text |
 | 12 | Artikel → Preise | Überschrift „SALE-Override“ – Fachwort, für Laien unklar (Vorschlag: „Sale-Preis“) | Text |
 | 13 | Demo → Merkmale | „Nadelstärke (Garn)“ und „Maschenprobe“ leer, aber „Maschenprobe/10 cm“ gesetzt – Generator setzt sie nicht | Demo |
-| 14 | Lager → Übersicht | Bestand mit 3 Nachkommastellen: „7.000“, „585.000“ – liest sich wie sieben- bzw. fünfhundertfünfundachtzigtausend | Fehler |
+| 14 | Lager → Übersicht | Bestand mit 3 Nachkommastellen: „7.000“, „585.000“ – liest sich wie sieben- bzw. fünfhundertfünfundachtzigtausend | Fehler ✅ 1.0.39 (56a2f48) |
 | 15 | Lager → Übersicht | keine Suche/kein Filter (bei vielen Artikeln sehr lange Liste) | Idee |
 | 16 | Einkauf → Bestellungen | Status „ERLEDIGT“ in Rot – Rot wirkt wie ein Problem; offene Mengen „(1,453 offen)“ / „(18,200 offen)“ mit Kommastellen | Optik |
 | 17 | Einkauf → Bestellungen | Auswahl oben rechts heißt „>Alle Status“ (verirrtes „>“) | Text |
@@ -31,17 +31,17 @@ Spalte **Art:** Fehler = funktioniert falsch · Optik = Darstellung/Lesbarkeit �
 | 23 | Einstellungen | Seitenleiste zeigt 5 Punkte, oben gibt es 10 Reiter (Abholorte, Shop-Sync, Nummernkreise, Einheiten, Mindestabnahme fehlen links) | Idee |
 | 24 | Einstellungen → Firma | Formular-Raster: „Straße“ links, „PLZ“ ganz rechts mit großer Lücke dazwischen | Optik |
 | 25 | Partner-Seiten | Kopfzeile/Knopf „+ Neuer Partner“ etwas anders als auf den übrigen Seiten (kleiner, andere Höhe) | Optik |
-| 26 | Gutscheine (Code, Kasse „Gutschein abfragen“) | Gutscheincodes beginnen fest mit **„MEA-“** (`GutscheinService.php`, Zeile ~516) – auch in der Demo und bei jeder anderen Firma; Platzhalter an der Kasse ebenso. In den Handbuch-Bildern ausgeblendet | Fehler |
+| 26 | Gutscheine (Code, Kasse „Gutschein abfragen“) | Gutscheincodes beginnen fest mit **„MEA-“** (`GutscheinService.php`, Zeile ~516) – auch in der Demo und bei jeder anderen Firma; Platzhalter an der Kasse ebenso. In den Handbuch-Bildern ausgeblendet | Fehler ✅ 1.0.39 (5b4143e, Migr. 272) |
 | 27 | Buchhaltung → DATEV-Einstellungen | Platzhalter Mandanten-Nr. „z.B. MEA25“ (MeaLana-Kürzel) | Text |
 | 28 | Shop-Slider → Neue Slide | Platzhalter „z. B. UNTERSETZER MIT AUGENZWINKERN“ (Indra-Design-Text) – bei anderen Firmen fremd | Text |
 | 29 | Demo → Kasse | kein Gutschein-Artikel angelegt → „Gutschein verkaufen“ an der Demo-Kasse meldet nur einen Fehler | Demo |
 | 30 | Demo | keine Preis-Aktionen, keine Mengen-Aktionen, keine Lagerplätze, keine Newsletter/Empfänger, kein Shop-Menü – leere Seiten | Demo |
 | 31 | Lager-Seitenleiste, Kunden-Seitenleiste | „JTL-Abgleich“ bzw. „JTL-Import“ für alle sichtbar – für Firmen ohne JTL verwirrend (nur einblenden, wenn gebraucht?) | Idee |
-| 32 | Lager → Chargen-Suche | Kopf zeigt „Art.-Nr. GS-1101“ (Vater) statt der gesuchten Farbe GS-1101-04 | Fehler |
-| 33 | Inventur → Zählliste | Zeilen zeigen „Merino Soft (GS-1101)“ statt der Farbe „Merino Soft 04 Rost (GS-1101-04)“ – beim Zählen sieht man nicht, welche Farbe | Fehler |
+| 32 | Lager → Chargen-Suche | Kopf zeigt „Art.-Nr. GS-1101“ (Vater) statt der gesuchten Farbe GS-1101-04 | Fehler ✅ 1.0.39 (8574680) |
+| 33 | Inventur → Zählliste | Zeilen zeigen „Merino Soft (GS-1101)“ statt der Farbe „Merino Soft 04 Rost (GS-1101-04)“ – beim Zählen sieht man nicht, welche Farbe | Fehler ✅ 1.0.39 |
 | 34 | Einkauf → Bestellung / Wareneingang | Statusspalte zeigt nur ein lila Kästchen ohne Erklärung; EK-Preis mit 4 Nachkommastellen „4,4000 €“; Knopf „Bestellung abschliessen“ ohne ß | Optik |
 | 35 | Demo → Bestellung BE-2026-0253 | dieselbe Farbe (Highland Tweed 04 Distel) zweimal in einer Bestellung | Demo |
-| 36 | Packplatz, Kasse (Startseite) | Fußzeile zeigt ebenfalls „v1.0.23“ (siehe #5) | Fehler |
+| 36 | Packplatz, Kasse (Startseite) | Fußzeile zeigt ebenfalls „v1.0.23“ (siehe #5) | Fehler ✅ 1.0.39 (9e74bb3) |
 | 37 | Buchhaltung → Export (Demo) | 11 Rechnungen „Versandkosten ohne Erlöskonto – manuell buchen“ – Versandklassen der Demo ohne Artikelgruppe | Demo |
 | 38 | Rollen & Rechte | Rechte heißen technisch („artikel.anlegen“, „api.zugriff“) – für Laien schwer lesbar (Vorschlag: Klartext + Gruppenüberschrift) | Text |
 | 39 | Rollen (Vorgabe) | Rolle „Praktikant“ darf Artikel anlegen und bearbeiten, „Kassier“ darf keine Aufträge sehen (Abholung an der Kasse?) – Vorgaben prüfen | Idee |

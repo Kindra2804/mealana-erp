@@ -151,12 +151,11 @@ class InventurRepository
             SELECT
                 lb.artikel_id, lb.lager_id, l.name AS lager_name,
                 lb.charge, lb.bestand AS soll_menge,
-                COALESCE(vater.name, a.name) AS artikel_name,
-                COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer
+                a.name AS artikel_name,
+                a.artikelnummer
             FROM lagerbestand lb
             JOIN lager l ON l.id = lb.lager_id
             JOIN artikel a ON a.id = lb.artikel_id
-            LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
             WHERE lb.lager_id = :lager_id
             ORDER BY artikel_name
         ");
@@ -176,13 +175,12 @@ class InventurRepository
             SELECT
                 lb.artikel_id, lb.lager_id, l.name AS lager_name,
                 llp.lagerplatz_id, lb.charge, llp.menge AS soll_menge,
-                COALESCE(vater.name, a.name) AS artikel_name,
-                COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer
+                a.name AS artikel_name,
+                a.artikelnummer
             FROM lagerbestand_lagerplaetze llp
             JOIN lagerbestand lb ON lb.id = llp.lagerbestand_id
             JOIN lager l ON l.id = lb.lager_id
             JOIN artikel a ON a.id = lb.artikel_id
-            LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
             WHERE llp.lagerplatz_id = :lagerplatz_id
             ORDER BY artikel_name
         ");
@@ -201,13 +199,12 @@ class InventurRepository
             SELECT
                 lb.artikel_id, lb.lager_id, l.name AS lager_name,
                 lb.charge, lb.bestand AS soll_menge,
-                COALESCE(vater.name, a.name) AS artikel_name,
-                COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer
+                a.name AS artikel_name,
+                a.artikelnummer
             FROM artikel_kategorien ak
             JOIN artikel a ON a.id = ak.artikel_id
             JOIN lagerbestand lb ON lb.artikel_id = a.id
             JOIN lager l ON l.id = lb.lager_id
-            LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
             WHERE ak.kategorie_id = :kategorie_id
             ORDER BY artikel_name, lager_name
         ");
@@ -222,12 +219,11 @@ class InventurRepository
             SELECT
                 lb.artikel_id, lb.lager_id, l.name AS lager_name,
                 lb.charge, lb.bestand AS soll_menge,
-                COALESCE(vater.name, a.name) AS artikel_name,
-                COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer
+                a.name AS artikel_name,
+                a.artikelnummer
             FROM lagerbestand lb
             JOIN artikel a ON a.id = lb.artikel_id
             JOIN lager l ON l.id = lb.lager_id
-            LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
             WHERE lb.artikel_id = :artikel_id
               AND (:lager_id IS NULL OR lb.lager_id = :lager_id2)
             ORDER BY lager_name
@@ -294,13 +290,12 @@ class InventurRepository
     public function findPositionenFuerLauf(int $laufId): array
     {
         $stmt = $this->db->prepare("
-            SELECT ip.*, COALESCE(vater.name, a.name) AS artikel_name,
-                   COALESCE(vater.artikelnummer, a.artikelnummer) AS artikelnummer,
+            SELECT ip.*, a.name AS artikel_name,
+                   a.artikelnummer,
                    l.name AS lager_name, lp.bezeichnung AS lagerplatz_bezeichnung,
                    b.formularname AS gezaehlt_von_name
             FROM inventur_positionen ip
             JOIN artikel a ON a.id = ip.artikel_id
-            LEFT JOIN artikel vater ON vater.id = a.vaterartikel_id
             JOIN lager l ON l.id = ip.lager_id
             LEFT JOIN lagerplaetze lp ON lp.id = ip.lagerplatz_id
             LEFT JOIN benutzer b ON b.id = ip.gezaehlt_von
