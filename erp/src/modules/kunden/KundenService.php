@@ -74,6 +74,11 @@ class KundenService
             }
         }
 
+        // Ohne Angabe (JTL-Import, Shop-Bestellung, Fachmiete) in die Standard-Kundengruppe (Endkunde)
+        if (empty($data['kundengruppe_id'])) {
+            $data['kundengruppe_id'] = $this->repo->standardKundengruppeId();
+        }
+
         $data['kundennummer'] = $this->repo->nextKundennummer();
 
         // Debitorennummer: Vorschlag aus Kundennummer ('2' + 5-stellig, z.B. KD-00042 -> 200042),

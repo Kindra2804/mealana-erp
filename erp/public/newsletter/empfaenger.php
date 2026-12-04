@@ -95,13 +95,13 @@ require_once __DIR__ . '/../includes/shell_top.php';
                 <td><?= $d($r['optin_am']) ?></td>
                 <td style="font-size:12px"><?= htmlspecialchars($r['optin_ip'] ?? '') ?></td>
                 <td style="font-size:12px"><?= htmlspecialchars($quelleText[$r['quelle']] ?? $r['quelle']) ?></td>
-                <td style="white-space:nowrap;text-align:right">
-                    <a href="?shop_id=<?= $shopId ?>&nachweis=<?= (int)$r['id'] ?>" class="btn btn-sm">Nachweis</a>
+                <td style="white-space:nowrap">
+                    <a href="?shop_id=<?= $shopId ?>&nachweis=<?= (int)$r['id'] ?>" class="btn btn-secondary btn-sm">Nachweis</a>
                     <?php if ($r['status'] !== 'abgemeldet'): ?>
                     <form method="post" action="aktion.php" style="display:inline" onsubmit="return confirm('<?= htmlspecialchars(addslashes($r['email'])) ?> abmelden?')">
                         <input type="hidden" name="aktion" value="abmelden"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                         <input type="hidden" name="shop_id" value="<?= $shopId ?>">
-                        <button class="btn btn-sm">Abmelden</button>
+                        <button class="btn btn-secondary btn-sm">Abmelden</button>
                     </form>
                     <?php endif; ?>
                 </td>

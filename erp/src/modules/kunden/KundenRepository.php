@@ -139,6 +139,13 @@ class KundenRepository
      * Läuft über kunden_jtl_referenzen (n:1 -- mehrere alte JTL-Kundennummern
      * können auf denselben ERP-Kunden zeigen, siehe Migration 165).
      */
+    /** ID der Standard-Kundengruppe (Endkunde) oder null, wenn keine als Standard markiert ist */
+    public function standardKundengruppeId(): ?int
+    {
+        $id = $this->db->query("SELECT id FROM kundengruppen WHERE ist_standard = 1 ORDER BY id LIMIT 1")->fetchColumn();
+        return $id ? (int)$id : null;
+    }
+
     public function findByJtlKundennummer(string $jtlKundennummer): array|false
     {
         $stmt = $this->db->prepare("
