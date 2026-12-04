@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/../../core/DatenbankSicherung.php';
 require_once __DIR__ . '/../../core/Database.php';
 require_once __DIR__ . '/../../core/Logger.php';
 require_once __DIR__ . '/JtlCsvStream.php';
@@ -88,6 +89,8 @@ class JtlArchivLaufService
         $modus = $probelauf ? 'probelauf' : 'import';
         if ($neuStart || $l['status'] !== $modus) {
             if ($l['status'] === 'import' && $probelauf) throw new RuntimeException('Der Import läuft schon – bitte „Import fortsetzen“.');
+            // Echter Import beginnt: vorher automatisch die Datenbank sichern (klappt das nicht, startet er nicht)
+            if (!$probelauf) $sicherung = DatenbankSicherung::vorImport('jtl_' . $l['art'], (int) ($_SESSION['benutzer']['id'] ?? 0) ?: null);
             $l['position'] = 0;
             $l['zahlen'] = '{}';
             $l['fehler'] = '[]';
@@ -131,7 +134,8 @@ class JtlArchivLaufService
             Logger::log('jtl_import.lauf_fertig', 'jtl_import_laeufe', $id, ['art' => $l['art'], 'datei' => $l['dateiname'], 'zahlen' => $zahlen]);
             @unlink($this->pfad($l));   // Kundendaten nicht länger als nötig liegen lassen
         }
-        return ['position' => $position, 'groesse' => (int) $l['groesse'], 'fertig' => $ende, 'zahlen' => $zahlen, 'fehler_neu' => $fehlerNeu];
+        return ['position' => $position, 'groesse' => (int) $l['groesse'], 'fertig' => $ende, 'zahlen' => $zahlen, 'fehler_neu' => $fehlerNeu,
+                'sicherung' => $sicherung ?? null];
     }
 
     /** Noch nicht durchgesehene offene Archiv-Aufträge (alle Läufe) */

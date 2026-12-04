@@ -43,20 +43,23 @@
         knopf.addEventListener('click', async function () {
             const tr = knopf.closest('tr');
             const probelauf = knopf.dataset.probelauf === '1';
-            if (!probelauf && !confirm('Import jetzt starten? Vorher eine Datenbank-Sicherung machen!')) return;
+            if (!probelauf && !confirm('Import jetzt starten?\n\nVorher macht das ERP automatisch eine Datenbank-Sicherung.')) return;
             tr.querySelectorAll('button').forEach(b => b.disabled = true);
             const box = tr.querySelector('.ji-fortschritt'), balken = tr.querySelector('.ji-balken'), text = tr.querySelector('.ji-text');
             box.style.display = 'block';
             let neu = knopf.dataset.neu === '1';
+            let gesichert = '';
+            if (!probelauf) text.textContent = 'Datenbank wird gesichert …';
             try {
                 while (true) {
                     const d = await post({ aktion: 'abschnitt', id: tr.dataset.id, probelauf: probelauf, neu_start: neu });
                     neu = false;
+                    if (d.sicherung) gesichert = ' · Sicherung ' + d.sicherung.datei + ' (' + String(d.sicherung.mb).replace('.', ',') + ' MB)';
                     const pz = Math.round(d.position / Math.max(d.groesse, 1) * 100);
                     balken.style.width = pz + '%';
                     const z = d.zahlen;
                     text.textContent = (probelauf ? 'Probelauf' : 'Import') + ' ' + pz + ' % · ' + (z.neu || 0) + ' neu, ' + (z.uebersprungen || 0) + ' schon da'
-                        + (z.verknuepft ? ', ' + z.verknuepft + ' verknüpft' : '') + (z.nach_bezahlt ? ', ' + z.nach_bezahlt + ' nachträglich bezahlt' : '') + (z.fehler ? ', ' + z.fehler + ' Fehler' : '');
+                        + (z.verknuepft ? ', ' + z.verknuepft + ' verknüpft' : '') + (z.nach_bezahlt ? ', ' + z.nach_bezahlt + ' nachträglich bezahlt' : '') + (z.fehler ? ', ' + z.fehler + ' Fehler' : '') + gesichert;
                     if (d.fertig) break;
                 }
                 location.reload();

@@ -62,6 +62,7 @@ beleg-portal/daten/*
 erp/storage/*.lock
 erp/storage/lang_import/
 erp/storage/jtl_import/
+erp/storage/sicherungen/
 
 # Python-Zwischendateien
 __pycache__/

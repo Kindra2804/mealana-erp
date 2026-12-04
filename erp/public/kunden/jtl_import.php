@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
 <div style="padding:var(--space-md);max-width:1200px">
 
 <div class="card" style="font-size:13px;line-height:1.6;margin-bottom:var(--space-sm)">
-    <strong>So geht's</strong> (vorher eine Datenbank-Sicherung machen):
+    <strong>So geht's</strong> (vor dem echten Import sichert das ERP die Datenbank automatisch, die letzten 5 Sicherungen liegen in <code>storage/sicherungen</code>):
     <ol style="margin:4px 0 0 18px">
         <li><strong>Kundendaten-Export</strong> aus JTL hochladen → Probelauf → Import. Schon importierte Kunden werden übersprungen, Kunden mit gleicher E-Mail (z.B. aus den Woo-Shops) nur verknüpft.</li>
         <li><strong>Auftrags-Export</strong> hochladen → Probelauf → Import. Die Aufträge kommen als <em>Archiv</em> (Kanal „Archiv“), schon importierte werden übersprungen – nur der Zahlstatus wird nachgezogen: Ist ein im ERP noch offener Archiv-Auftrag in JTL inzwischen bezahlt oder älter als 1 Jahr, wird er bezahlt (auch „bleibt offen“ aus der Prüfliste). Im ERP bezahlte oder kassierte Aufträge bleiben unverändert. Fehlen Artikel, wird ein inaktiver Platzhalter <code>JTL-…</code> angelegt.</li>

@@ -442,7 +442,7 @@ class UpdateService
     }
 
     /** @return string|null Fehlermeldung oder null bei Erfolg */
-    private static function datenbankSichern(string $datei): ?string
+    public static function datenbankSichern(string $datei): ?string
     {
         $exe = self::werkzeug('mysqldump');
         if (!$exe) return 'mysqldump nicht gefunden.';

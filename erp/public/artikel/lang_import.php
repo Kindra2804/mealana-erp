@@ -6,6 +6,7 @@
  *   3. Import           -> AJAX {aktion:'ausfuehren', datei, lieferant_id, von} je 20 Väter (js/lang_import.js)
  * Logik: src/modules/import/LangImportService.php
  */
+require_once __DIR__ . '/../../src/core/DatenbankSicherung.php';
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/import/LangImportService.php';
 
@@ -31,10 +32,14 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
         if (!$pfad) throw new RuntimeException('Die hochgeladene Datei ist nicht mehr da – bitte neu hochladen.');
         if (($in['aktion'] ?? '') !== 'ausfuehren') throw new RuntimeException('Unbekannte Aktion');
         @set_time_limit(300);
-        echo json_encode((new LangImportService())->ausfuehren(
-            $pfad, (int) ($in['lieferant_id'] ?? 0), max(0, (int) ($in['von'] ?? 0)), 20, $_SESSION['benutzer']['id'] ?? null,
+        $von = max(0, (int) ($in['von'] ?? 0));
+        // Erster Abschnitt: vorher automatisch die Datenbank sichern (klappt das nicht, startet der Import nicht)
+        $sicherung = $von === 0 ? DatenbankSicherung::vorImport('lang', $_SESSION['benutzer']['id'] ?? null) : null;
+        $erg = (new LangImportService())->ausfuehren(
+            $pfad, (int) ($in['lieferant_id'] ?? 0), $von, 20, $_SESSION['benutzer']['id'] ?? null,
             is_array($in['kategorien'] ?? null) ? $in['kategorien'] : []
-        ));
+        );
+        echo json_encode($erg + ['sicherung' => $sicherung]);
     } catch (Throwable $e) {
         echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
     }

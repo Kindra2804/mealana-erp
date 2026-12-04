@@ -64,17 +64,19 @@
         const kat = kategorien();
         const ohne = [...document.querySelectorAll('.li-wahl')]
             .filter(tr => tr.querySelector('.li-kat') && !tr.querySelector('.li-kat').value && tr.querySelector('.li-wahl-cb').checked).length;
-        const frage = 'Import jetzt starten? Vorher eine Datenbank-Sicherung machen!'
+        const frage = 'Import jetzt starten? Vorher macht das ERP automatisch eine Datenbank-Sicherung.'
             + (ohne ? `\n\n${ohne} neue Garne/Bücher haben noch keine Kategorie.` : '');
         if (!confirm(frage)) return;
         start.disabled = true;
         box.style.display = 'block';
         const summe = {}; const fehler = [];
-        let von = 0, gesamt = 1;
+        let von = 0, gesamt = 1, gesichert = '';
+        text.textContent = 'Datenbank wird gesichert …';
         try {
             while (von < gesamt) {
                 const d = await abschnitt(von, kat);
                 if (!d.erfolg) throw new Error(d.fehler || 'Fehler');
+                if (d.sicherung) gesichert = `Vorher gesichert: ${esc(d.sicherung.datei)} (${String(d.sicherung.mb).replace('.', ',')} MB, in storage/sicherungen).`;
                 gesamt = d.gesamt;
                 von = d.bis;
                 Object.entries(d.ergebnis).forEach(([k, v]) => summe[k] = (summe[k] || 0) + v);
@@ -92,6 +94,7 @@
             <strong>Ergebnis:</strong> ${summe.vaeter_neu || 0} Väter neu, ${summe.kinder_neu || 0} Farben neu, ${summe.einzel_neu || 0} Bücher neu,
             ${summe.aktualisiert || 0} aktualisiert, ${summe.auslauf || 0} auf Auslauf, ${summe.uebersprungen || 0} übersprungen.
             ${fehler.length ? `<div style="color:#9B2C2C;margin-top:8px"><strong>${fehler.length} Fehler</strong> (dieser Vater wurde komplett ausgelassen):<br>${fehler.map(esc).join('<br>')}</div>` : ''}
+            ${gesichert ? `<div style="margin-top:8px;color:var(--color-text-muted)">${gesichert}</div>` : ''}
             <div style="margin-top:8px"><a href="liste.php?q=LY-" class="btn btn-secondary btn-sm">Zur Artikelliste</a></div>
         </div>`;
     });
