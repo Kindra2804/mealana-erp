@@ -565,6 +565,15 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-04: 1.0.38–1.0.40 LIVE, Handbuch online, Sicherungen zurückspielen, Retoure-Alter, Preisschild „ab“
+
+Details in `.claude/memory/project_1_0_check.md`, `project_handbuch_webseite.md`. Migrationen **272–275**, nächste **276**.
+- **1.0.38:** JTL-Archiv nie gemahnt, Zahlungsfilter „Offen“ + Bestellalter, Dashboard-Links auf die passenden Listen.
+- **1.0.39** (Notiz `docs/versionen/1.0.39.md`): Vater-Bestand im Kopf, `Menge::text()`, Gutschein-Vorsilbe (272), Systemartikel + Schalter JTL-Übernahme (273), Kassier sieht Aufträge (274), Kunden immer mit Kundengruppe (275), Begriffe/Knöpfe vereinheitlicht, 📖 → Online-Handbuch, **automatische DB-Sicherung vor Importen** (`DatenbankSicherung::vorImport`, `storage/sicherungen`, 5 behalten).
+- **1.0.40** (keine Migration): Sicherungen zurückspielen unter ··· → Updates (`DatenbankSicherung::liste/zurueckspielen`, vorher `rueck_*`-Sicherung, gesperrt bei Kassenbons/Nullbelegen seit der Sicherung – RKSV); Bestellalter bei Retouren (`RetoureAlter`, ab Versanddatum, rot > 20 Tage, Packplatz + Kasse); Preisschild „ab“ = günstigste Farbe (0 € zählt nicht).
+- **Online-Handbuch öffentlich:** https://nahtlos.indranet.at/handbuch/ (bauen `docs/handbuch-online/bauen.py`, hochladen `tools/handbuch/hochladen.py`), Link auf der Webseite, `/entwurf/handbuch/` → 301. `HANDBUCH_URL` geändert → kommt mit 1.0.41.
+- **Offen:** Babsis Handbuch-Korrekturen bei Bedarf einpflegen; Jacky meldet Auffälligkeiten aus dem Live.
+
 ## Update 2026-12-02: Auslauf-Fix, Lang-Import, Farbfamilie + Nadelstärke-Filter, Shop-Filter in allen 3 Shops – 1.0.35/1.0.36 LIVE, 1.0.37 gebaut
 
 Details in `.claude/memory/bug_auslauf_vater_speichern.md`, `project_lang_import.md`, `project_shop_anzeige_merkmale.md`. Migrationen **269–271**, nächste **272**.
