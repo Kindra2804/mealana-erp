@@ -92,12 +92,12 @@ require_once __DIR__ . '/../includes/shell_top.php';
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:16px;padding:16px">
 
             <div class="form-group">
-                <label class="form-label">Kunde</label>
+                <label class="form-label">Kunde *</label>
                 <input type="hidden" name="kunden_id" id="kunden-id" value="<?= htmlspecialchars($formdata['kunden_id'] ?? $vorKunde['id'] ?? '') ?>">
                 <input type="text" class="erp-input" id="kunden-suche" placeholder="Name oder E-Mail suchen…"
                     value="<?= htmlspecialchars($formdata['kunden_name'] ?? $vorKunde['name'] ?? '') ?>" autocomplete="off">
                 <div id="kunden-dropdown" style="position:absolute;z-index:100;background:#fff;border:1px solid var(--color-border);border-radius:4px;width:320px;display:none"></div>
-                <small style="color:var(--color-text-muted)">Leer lassen = Laufkunde</small>
+                <small style="color:var(--color-text-muted)">Pflicht – jeder Auftrag braucht ein Kundenkonto (anonym nur an der Kasse)</small>
             </div>
 
             <div class="form-group">
