@@ -26,6 +26,8 @@ require_once __DIR__ . '/../artikel/ArtikelRepository.php';
  * Zahlung (Jacky 2026-11-19): unbezahlt laut JTL und älter als OFFEN_FIX_TAGE -> gilt fix als bezahlt
  * (JTL/LS-POS-Lücke: an der Kasse bezahlt, im JTL-Auftrag nie nachgetragen). Jüngere unbezahlte
  * kommen als 'ausstehend' und in die Prüfliste (jtl_import_offen, Kunden → JTL-Import).
+ * Erneuter Lauf: vorhandene, im ERP noch ausstehende Archiv-Aufträge bekommen die Zahlung nachgezogen
+ * (zahlungNachziehen), alles andere an vorhandenen Aufträgen bleibt unverändert.
  *
  * Preise/Steuersätze werden 1:1 aus der CSV eingefroren, nicht aus artikel_preise
  * neu berechnet — analog ShopBestellungSyncService::verarbeiteBestellung().
@@ -262,7 +264,7 @@ class JtlArchivImportService
 
     /**
      * Verarbeitet Aufträge (Auftragsnummer => Positionszeilen), auch abschnittsweise.
-     * @return array{neu:int,uebersprungen:int,angebote:int,alt_bezahlt:int,offen:int,offen_ids:int[],fehler:string[]}
+     * @return array{neu:int,uebersprungen:int,angebote:int,alt_bezahlt:int,nach_bezahlt:int,offen:int,offen_ids:int[],fehler:string[]}
      */
     public function auftragGruppen(array $gruppen, bool $dryRun): array
     {
@@ -270,6 +272,7 @@ class JtlArchivImportService
         $uebersprungen = 0;
         $angebote = 0;
         $altBezahlt = 0;
+        $nachBezahlt = 0;
         $offenIds = [];
         $offen = 0;
         $fehler = [];
@@ -283,10 +286,11 @@ class JtlArchivImportService
                 continue; // reines Angebot, keine echte Bestellung
             }
 
-            $vorhanden = $this->db->prepare("SELECT id FROM auftraege WHERE auftrag_nr = :nr");
+            $vorhanden = $this->db->prepare("SELECT id, kanal, zahlungsstatus, erstellt_am FROM auftraege WHERE auftrag_nr = :nr");
             $vorhanden->execute(['nr' => $auftragNr]);
-            if ($vorhanden->fetchColumn()) {
+            if ($alt = $vorhanden->fetch(PDO::FETCH_ASSOC)) {
                 $uebersprungen++;
+                if ($this->zahlungNachziehen($alt, $kopf, $grenze, $dryRun)) $nachBezahlt++;
                 continue;
             }
 
@@ -405,7 +409,45 @@ class JtlArchivImportService
         }
 
         return ['neu' => $neu, 'uebersprungen' => $uebersprungen, 'angebote' => $angebote, 'alt_bezahlt' => $altBezahlt,
-                'offen' => $offen, 'offen_ids' => $offenIds, 'fehler' => $fehler];
+                'nach_bezahlt' => $nachBezahlt, 'offen' => $offen, 'offen_ids' => $offenIds, 'fehler' => $fehler];
+    }
+
+    /**
+     * Schon importierter Archiv-Auftrag, im ERP noch „ausstehend“: Zahlung aus JTL nachziehen (Jacky 2026-12-04).
+     * Bezahlt, wenn JTL inzwischen einen Zahlungseingang hat oder der Auftrag inzwischen älter als OFFEN_FIX_TAGE ist –
+     * auch wenn er in der Prüfliste auf „bleibt offen“ stand (z. B. inzwischen im Geschäft abgeholt und bezahlt).
+     * Nie angefasst: im ERP schon (teil)bezahlt oder mit einer im ERP gebuchten Zahlung. Positionen/Beträge bleiben.
+     * @return bool true = (im Probelauf: würde) auf bezahlt gesetzt
+     */
+    private function zahlungNachziehen(array $alt, array $kopf, string $grenze, bool $dryRun): bool
+    {
+        if ($alt['kanal'] !== 'jtl_archiv' || $alt['zahlungsstatus'] !== 'ausstehend') return false;
+        $st = $this->db->prepare("SELECT 1 FROM auftrag_zahlungen WHERE auftrag_id = ? LIMIT 1");
+        $st->execute([$alt['id']]);
+        if ($st->fetchColumn()) return false;
+
+        $bezahltAm = $this->parseDatum($kopf['Datum Zahlungseingang'] ?? '');
+        if ($bezahltAm !== null) {
+            $grund = 'in JTL inzwischen bezahlt am ' . date('d.m.Y', strtotime($bezahltAm));
+        } elseif ($alt['erstellt_am'] < $grenze) {
+            $bezahltAm = $alt['erstellt_am'];
+            $grund = 'in JTL weiter ohne Zahlungseingang, inzwischen älter als ' . self::OFFEN_FIX_TAGE . ' Tage → als bezahlt übernommen';
+        } else {
+            return false;
+        }
+        if ($dryRun) return true;
+
+        $id = (int)$alt['id'];
+        $this->db->prepare("UPDATE auftraege SET zahlungsstatus = 'bezahlt', bezahlt_am = ?,
+                                   notiz_intern = CONCAT(COALESCE(notiz_intern, ''), ?)
+                            WHERE id = ? AND zahlungsstatus = 'ausstehend'")
+                 ->execute([$bezahltAm, ' · Erneuter JTL-Import ' . date('d.m.Y') . ': ' . $grund, $id]);
+        // Aus der Prüfliste nehmen (auch „bleibt offen“)
+        $this->db->prepare("UPDATE jtl_import_offen SET entscheidung = 'bezahlt', entschieden_am = NOW()
+                            WHERE auftrag_id = ? AND (entscheidung IS NULL OR entscheidung = 'offen')")->execute([$id]);
+        $this->auftragRepo->logStatus($id, ['zahlungsstatus' => ['alt' => 'ausstehend', 'neu' => 'bezahlt']],
+                                      'Erneuter JTL-Import: ' . $grund, $this->jarvisId);
+        return true;
     }
 
     /**

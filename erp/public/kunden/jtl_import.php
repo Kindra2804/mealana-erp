@@ -42,6 +42,7 @@ $zahlText = function (array $z, string $art): string {
     $namen = $art === 'kunden'
         ? ['neu' => 'neu', 'verknuepft' => 'mit vorhandenem Kunden verknüpft (gleiche E-Mail)', 'uebersprungen' => 'schon importiert', 'fehler' => 'Fehler']
         : ['neu' => 'neu', 'uebersprungen' => 'schon importiert', 'alt_bezahlt' => 'davon ohne Zahlung, älter als 1 Jahr → bezahlt',
+           'nach_bezahlt' => 'schon importierte, inzwischen bezahlt bzw. älter als 1 Jahr → nachträglich bezahlt',
            'offen' => 'davon ohne Zahlung, jünger → Prüfliste', 'angebote' => 'Angebote ausgelassen', 'fehler' => 'Fehler'];
     foreach ($namen as $k => $n) if (!empty($z[$k])) $teile[] = '<strong>' . number_format($z[$k], 0, ',', '.') . '</strong> ' . $n;
     return $teile ? implode(' · ', $teile) : '–';
@@ -61,7 +62,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
     <strong>So geht's</strong> (vorher eine Datenbank-Sicherung machen):
     <ol style="margin:4px 0 0 18px">
         <li><strong>Kundendaten-Export</strong> aus JTL hochladen → Probelauf → Import. Schon importierte Kunden werden übersprungen, Kunden mit gleicher E-Mail (z.B. aus den Woo-Shops) nur verknüpft.</li>
-        <li><strong>Auftrags-Export</strong> hochladen → Probelauf → Import. Die Aufträge kommen als <em>Archiv</em> (Kanal „Archiv“), schon importierte werden übersprungen. Fehlen Artikel, wird ein inaktiver Platzhalter <code>JTL-…</code> angelegt.</li>
+        <li><strong>Auftrags-Export</strong> hochladen → Probelauf → Import. Die Aufträge kommen als <em>Archiv</em> (Kanal „Archiv“), schon importierte werden übersprungen – nur der Zahlstatus wird nachgezogen: Ist ein im ERP noch offener Archiv-Auftrag in JTL inzwischen bezahlt oder älter als 1 Jahr, wird er bezahlt (auch „bleibt offen“ aus der Prüfliste). Im ERP bezahlte oder kassierte Aufträge bleiben unverändert. Fehlen Artikel, wird ein inaktiver Platzhalter <code>JTL-…</code> angelegt.</li>
         <li>Aufträge ohne Zahlungseingang in JTL: <strong>älter als 1 Jahr</strong> gelten als bezahlt. <strong>Jüngere</strong> kommen unten in die Prüfliste – dort ist alles als erledigt angehakt, nur die wirklich offenen abhaken.</li>
     </ol>
     Beliebig oft wiederholbar (z.B. jeden Monat, solange MeaLana auf JTL läuft). Große Dateien (90 MB) sind kein Problem, ein unterbrochener Lauf macht beim nächsten Klick weiter.

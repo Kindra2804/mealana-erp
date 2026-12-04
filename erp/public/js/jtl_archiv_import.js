@@ -56,7 +56,7 @@
                     balken.style.width = pz + '%';
                     const z = d.zahlen;
                     text.textContent = (probelauf ? 'Probelauf' : 'Import') + ' ' + pz + ' % · ' + (z.neu || 0) + ' neu, ' + (z.uebersprungen || 0) + ' schon da'
-                        + (z.verknuepft ? ', ' + z.verknuepft + ' verknüpft' : '') + (z.fehler ? ', ' + z.fehler + ' Fehler' : '');
+                        + (z.verknuepft ? ', ' + z.verknuepft + ' verknüpft' : '') + (z.nach_bezahlt ? ', ' + z.nach_bezahlt + ' nachträglich bezahlt' : '') + (z.fehler ? ', ' + z.fehler + ' Fehler' : '');
                     if (d.fertig) break;
                 }
                 location.reload();
