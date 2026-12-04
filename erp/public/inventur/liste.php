@@ -17,10 +17,10 @@ $scopeLabels = [
     'mietfaecher'  => 'Mietfach',
 ];
 $statusLabels = [
-    'laufend'      => ['label' => 'Läuft',       'class' => 'chip-aktiv'],
+    'laufend'      => ['label' => 'Läuft',       'class' => 'chip-info'],
     'pausiert'     => ['label' => 'Pausiert',    'class' => 'chip-auslauf'],
-    'abgeschlossen' => ['label' => 'Abgeschlossen', 'class' => 'chip-inaktiv'],
-    'abgebrochen'  => ['label' => 'Abgebrochen', 'class' => 'chip-inaktiv'],
+    'abgeschlossen' => ['label' => 'Abgeschlossen', 'class' => 'chip-aktiv'],
+    'abgebrochen'  => ['label' => 'Abgebrochen', 'class' => 'chip-grau'],
 ];
 
 $pageTitle        = 'Inventur';

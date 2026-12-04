@@ -189,7 +189,7 @@ const AUFRAEUMEN = `
   await bild('auftraege_liste');
 
   await geh('/dashboard.php', 1500);
-  await bild('auftraege_dashboard_offen', p.locator('.db-card:has-text("Kunden-Rechnungen")'), 16);
+  await bild('auftraege_dashboard_offen', p.locator('.db-card:has-text("Unbezahlte Aufträge")'), 16);
 
   // offener Vorkasse-Auftrag im Detail
   await geh('/auftraege/liste.php?zahlung=ausstehend', 1200);
@@ -197,7 +197,7 @@ const AUFRAEUMEN = `
   await p.goto(new URL(offenLink, D + '/auftraege/').href, { waitUntil: 'load' }); await p.addStyleTag({ content: AUFRAEUMEN }); await p.waitForTimeout(1000);
   await nummern([
     [p.locator('text=Zahlung buchen'), '1', 'l'], [p.locator('text=Lieferstatus').first(), '2', 'r'], [p.locator('text=Versandart ändern'), '3', 'r'],
-    [p.locator('a:has-text("Bearbeiten"), button:has-text("Bearbeiten")'), '4', 'u'], [p.locator('a:has-text("Stornieren"), button:has-text("Stornieren")'), '5', 'l'],
+    [p.locator('a:has-text("Bearbeiten"), button:has-text("Bearbeiten")'), '4', 'r'], [p.locator('a:has-text("Stornieren"), button:has-text("Stornieren")'), '5', 'l'],
   ]);
   await bild('auftraege_detail');
 
@@ -261,8 +261,8 @@ const AUFRAEUMEN = `
   if (teil('preise')) {
     if (await oeffneLink('/artikel/liste.php?suche=GS-1101', 'a:text-is("GS-1101")')) {
       await reiter('preise'); await bild('preise_artikel');
-      await p.locator('text=SALE-Override').first().click().catch(() => {}); await p.waitForTimeout(600);
-      await p.locator('text=SALE-Override').first().scrollIntoViewIfNeeded().catch(() => {});
+      await p.locator('text=Sale-Preis').first().click().catch(() => {}); await p.waitForTimeout(600);
+      await p.locator('text=Sale-Preis').first().scrollIntoViewIfNeeded().catch(() => {});
       await bild('preise_sale');
     }
     await geh('/aktionen/liste.php', 1200); await bild('preise_aktionen');
