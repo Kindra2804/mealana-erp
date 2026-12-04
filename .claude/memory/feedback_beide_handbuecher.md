@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Seit 2026-12-03 (Jacky, AUFFAELLIGKEITEN #50, Variante b) gibt es nur noch **ein** Handbuch: das Online-Handbuch `docs/handbuch-online/kapitel/*.md` (bauen: `python docs/handbuch-online/bauen.py --entwurf`, hochladen per scratchpad-Skript hb_hoch.py). Das 📖 im ERP öffnet es (`HANDBUCH_URL` in `erp/config/bootstrap.php`, derzeit /entwurf/handbuch/ – beim Umzug nach /handbuch/ ändern). `docs/handbuch/` und die alte `bedienungsanleitung.php` sind entfernt (Datei ist nur noch eine 301-Weiterleitung).
+Seit 2026-12-03 (Jacky, AUFFAELLIGKEITEN #50, Variante b) gibt es nur noch **ein** Handbuch: das Online-Handbuch `docs/handbuch-online/kapitel/*.md` (bauen: `python docs/handbuch-online/bauen.py`, hochladen: `python tools/handbuch/hochladen.py`; Vorschau jeweils mit `--entwurf`). Seit 2026-12-04 online unter /handbuch/, das 📖 im ERP öffnet es (`HANDBUCH_URL` in `erp/config/bootstrap.php`). `docs/handbuch/` und die alte `bedienungsanleitung.php` sind entfernt (Datei ist nur noch eine 301-Weiterleitung).
 
 **Why:** Zwei Handbücher parallel zu pflegen war Doppelarbeit und das alte war veraltet / nannte MeaLana. „vereinfacht die Wartung“ (Jacky).
 
