@@ -2429,10 +2429,10 @@ function renderRetoureSektion() {
     }
     sektion.style.display = 'block';
     document.getElementById('retoure-auftrag-nr').textContent = geladenerAuftragNr || '';
-    // Alter der Bestellung: rot ab 20 Tagen (14 Tage Widerrufsfrist + Postweg)
+    // Alter ab Versand (sonst ab Bestellung): rot ab 20 Tagen (14 Tage Widerrufsfrist + Postweg)
     var hauptA = geladeneAuftraege[0] || null, alterEl = document.getElementById('retoure-alter');
     if (hauptA && typeof hauptA.alter_tage === 'number') {
-        alterEl.textContent = ' · vor ' + hauptA.alter_tage + (hauptA.alter_tage === 1 ? ' Tag' : ' Tagen') + ' bestellt';
+        alterEl.textContent = ' · vor ' + hauptA.alter_tage + (hauptA.alter_tage === 1 ? ' Tag' : ' Tagen') + (hauptA.alter_versendet ? ' versendet' : ' bestellt');
         alterEl.style.color = hauptA.alter_tage > 20 ? '#dc2626' : '#6b7280';
         alterEl.title = hauptA.alter_tage > 20 ? 'Älter als 20 Tage (14 Tage Widerrufsfrist + Postweg)' : '';
     } else {
@@ -4842,6 +4842,7 @@ function _auftragHinzufuegen(a) {
         kunden_id: a.kunden_id || null, kunden_email: a.kunden_email || null,
         kunden_name: a.kunden_name || '',
         alter_tage: (a.alter_tage === undefined ? null : a.alter_tage),
+        alter_versendet: !!a.alter_versendet,
         guthaben: parseFloat(a.guthaben || 0), // z.B. Versandkosten nach Umstellung auf Abholung entfallen
     });
     _hauptAuftragSpiegeln();

@@ -21,7 +21,7 @@ Jede Seite ist gleich aufgebaut. Wenn Sie das einmal kennen, finden Sie sich üb
 
 ![Die Artikelliste als Beispiel für den Aufbau jeder Seite](start_oberflaeche.png)
 
-1. **Startseite** – das Logo bzw. das Häuschen bringt Sie zur Übersicht (Dashboard). Wer die Übersicht nicht sehen darf, landet auf der ersten Liste, die er öffnen darf (z. B. Artikel oder Aufträge).
+1. **Startseite** – das Logo bzw. das Häuschen bringt Sie zur Übersicht (Dashboard). Wer die Übersicht nicht sehen darf, landet auf der ersten Liste, die er öffnen darf, in dieser Reihenfolge: Artikel, Lager, Kunden, Aufträge, Bestellungen, Partner, Buchhaltung, Einstellungen, Benutzer.
 2. **Hauptmenü** – die großen Bereiche: Artikel, Kunden, Verkauf, Lager, Versand, Einkauf, Partner, Buchhaltung. Der Bereich, in dem Sie gerade sind, ist hervorgehoben.
 3. **Handbuch, Einstellungen, weitere Funktionen** – 📖 öffnet dieses Handbuch in einem neuen Tab, ⚙ die Einstellungen, **···** weitere Werkzeuge (z. B. Einrichtung, Updates). Ganz rechts stehen Ihr Name und [[Abmelden]].
 4. **Aktionsleiste** – die Knöpfe für die aktuelle Seite, z. B. [[+ Neu]], [[Speichern]] oder Export. Rechts davon oft das Auswahlfeld für Massenaktionen.

@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Alter der Bestellung bei einer Retoure (Jacky 2026-12-04): rot ab 20 Tagen
- * (14 Tage Widerrufsfrist + Postweg) – dann ist ein Widerruf vermutlich verspätet.
+ * Alter einer Bestellung bei einer Retoure (Jacky 2026-12-04): gezählt ab dem Versanddatum
+ * (ohne Versanddatum ab der Bestellung), rot ab 20 Tagen (14 Tage Widerrufsfrist + Postweg) –
+ * dann ist ein Widerruf vermutlich verspätet.
  */
 class RetoureAlter
 {
@@ -11,9 +12,10 @@ class RetoureAlter
     /** @return array{tage:int, rot:bool, text:string} */
     public static function berechne(string $bestelltAm, ?string $versendetAm = null): array
     {
-        $tage = (int) (new DateTime(date('Y-m-d', strtotime($bestelltAm))))->diff(new DateTime('today'))->days;
-        $text = $tage === 0 ? 'heute bestellt' : ($tage === 1 ? 'vor 1 Tag bestellt' : "vor $tage Tagen bestellt");
-        if ($versendetAm) $text .= ', versendet ' . date('d.m.Y', strtotime($versendetAm));
+        $ab   = $versendetAm ?: $bestelltAm;
+        $tage = (int) (new DateTime(date('Y-m-d', strtotime($ab))))->diff(new DateTime('today'))->days;
+        $was  = $versendetAm ? 'versendet' : 'bestellt';
+        $text = $tage === 0 ? "heute $was" : ($tage === 1 ? "vor 1 Tag $was" : "vor $tage Tagen $was");
         return ['tage' => $tage, 'rot' => $tage > self::GRENZE_TAGE, 'text' => $text];
     }
 

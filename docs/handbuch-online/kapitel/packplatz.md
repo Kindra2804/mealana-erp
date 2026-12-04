@@ -101,7 +101,7 @@ Die Rechnung umfasst nur die verschickte Ware, darunter steht „Noch ausständi
 Schickt ein Kunde Ware zurück:
 
 1. Packplatz → **Retoure**.
-2. Auftragsnummer scannen oder eintippen – oder aus der Liste der zuletzt versendeten Aufträge wählen. Neben dem Datum steht, wie alt die Bestellung ist. **Rot** heißt: älter als 20 Tage (14 Tage Widerrufsfrist plus Postweg) – ein Widerruf ist dann vermutlich verspätet.
+2. Auftragsnummer scannen oder eintippen – oder aus der Liste der zuletzt versendeten Aufträge wählen. Neben dem Datum steht, vor wie vielen Tagen die Ware versendet wurde (ohne Versanddatum: bestellt). **Rot** heißt: mehr als 20 Tage (14 Tage Widerrufsfrist plus Postweg hin und zurück) – ein Widerruf ist dann vermutlich verspätet.
 3. Die zurückgekommenen Artikel anhaken. Je Artikel: **Menge**, **Charge** (ist mit der verkauften vorbelegt) und **Zustand**.
 4. Rechts das **Lager** wählen, in das die Ware kommt.
 5. Das **Ergebnis** wählen:

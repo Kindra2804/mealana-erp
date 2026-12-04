@@ -83,7 +83,7 @@ if ($q !== '') {
 
 $stmt = $db->prepare("
     SELECT a.id, a.auftrag_nr, a.bruttobetrag, a.zahlungsstatus, a.lieferstatus, a.lieferart,
-           a.erstellt_am, a.kunden_snapshot, a.kunden_id
+           a.erstellt_am, a.versand_datum, a.kunden_snapshot, a.kunden_id
     FROM auftraege a
     WHERE {$where}
     ORDER BY " . ($weitereZu ? "a.erstellt_am ASC" : "a.erstellt_am DESC") . "
@@ -194,7 +194,8 @@ foreach ($auftraege as $a) {
         'zahlungsstatus_label' => $zahlLabels[$a['zahlungsstatus']] ?? $a['zahlungsstatus'],
         'lieferstatus_label'   => $lieferLabels[$a['lieferstatus']] ?? $a['lieferstatus'],
         'erstellt_datum'    => date('d.m.Y', strtotime($a['erstellt_am'])),
-        'alter_tage'        => RetoureAlter::berechne($a['erstellt_am'])['tage'],
+        'alter_tage'        => RetoureAlter::berechne($a['erstellt_am'], $a['versand_datum'])['tage'],
+        'alter_versendet'   => !empty($a['versand_datum']),
         'positionen'        => $positionen,
         'kunden_id'         => $a['kunden_id'] ? (int)$a['kunden_id'] : null,
         'kunden_email'      => strtolower(trim($snap['email'] ?? '')) ?: null,
