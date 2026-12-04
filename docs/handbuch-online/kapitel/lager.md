@@ -85,7 +85,7 @@ Mit Lagerplätzen wissen auch Aushilfen, wo ein Artikel liegt. Der Platz steht a
 
 Artikel zuordnen:
 
-- einzeln: Artikel → Reiter **Lager** → Stammplatz und Nachfüllplatz wählen → [[Speichern]]. Beim Vater geht das für alle Farben auf einmal.
+- einzeln: Artikel → Reiter **Lager** → Stammplatz und Nachfüllplatz wählen → [[Speichern]]. Beim Vater setzen Sie damit den Platz für alle Farben auf einmal. Liegen Farben in verschiedenen Fächern, öffnen Sie die einzelne Farbe und wählen dort ihr eigenes Fach.
 - viele: Artikelliste → anhaken → Aktion „Lagerplatz zuweisen“.
 
 Mit [[🏷 Etiketten drucken]] drucken Sie Fach-Etiketten mit QR-Code (A4-Bogen, 3 × 8 Stück). Der QR-Code öffnet die Zählung dieses Fachs bei der Inventur.

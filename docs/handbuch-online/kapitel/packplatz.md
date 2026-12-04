@@ -101,7 +101,7 @@ Die Rechnung umfasst nur die verschickte Ware, darunter steht „Noch ausständi
 Schickt ein Kunde Ware zurück:
 
 1. Packplatz → **Retoure**.
-2. Auftragsnummer scannen oder eintippen – oder aus der Liste der zuletzt versendeten Aufträge wählen.
+2. Auftragsnummer scannen oder eintippen – oder aus der Liste der zuletzt versendeten Aufträge wählen. Neben dem Datum steht, wie alt die Bestellung ist. **Rot** heißt: älter als 20 Tage (14 Tage Widerrufsfrist plus Postweg) – ein Widerruf ist dann vermutlich verspätet.
 3. Die zurückgekommenen Artikel anhaken. Je Artikel: **Menge**, **Charge** (ist mit der verkauften vorbelegt) und **Zustand**.
 4. Rechts das **Lager** wählen, in das die Ware kommt.
 5. Das **Ergebnis** wählen:
@@ -121,6 +121,9 @@ Schickt ein Kunde Ware zurück:
 
 !!! info "Kein doppeltes Geld zurück"
     NAHTLOS lässt nur die Menge zu, die noch nicht zurückgekommen ist. Wurde schon an der Kasse zurückgenommen oder eine Korrektur gemacht, steht das an der Position.
+
+!!! info "Rücksendung ohne Widerruf"
+    Kommt Ware zurück, ohne dass der Kunde im Shop widerrufen hat, bearbeiten Sie sie hier ganz normal als Retoure. NAHTLOS legt dafür keinen Widerruf an. Ob Sie Geld zurückgeben (Rechnungskorrektur), Ersatz schicken oder nur einbuchen, entscheiden Sie mit dem Ergebnis. Den Grund schreiben Sie in die Notiz.
 
 Die Rückzahlung selbst buchen Sie danach im Auftrag mit „Rückerstattung buchen“ (siehe [Aufträge](auftraege.html)). Reine Kassenverkäufe (Bon-Nummern K1-…) nehmen Sie an der Kasse zurück, nicht hier.
 

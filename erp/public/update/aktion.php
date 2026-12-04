@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/update/UpdateService.php';
 require_once __DIR__ . '/../../src/core/Logger.php';
+require_once __DIR__ . '/../../src/core/DatenbankSicherung.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
@@ -49,6 +50,12 @@ switch ($_POST['aktion'] ?? '') {
         Logger::log('update.zurueckgespielt', 'update_verlauf', (int)($_POST['verlauf_id'] ?? 0), ['meldung' => $erg['meldung']], null, $erg['erfolg'] ? 'warn' : 'error');
         $_SESSION[$erg['erfolg'] ? 'erfolg' : 'fehler'] = $erg['erfolg'] ? $erg['meldung'] : [$erg['meldung']];
         unset($_SESSION['update_ergebnis']);
+        break;
+
+    case 'sicherung_zurueckspielen':
+        if (empty($_POST['bestaetigt'])) { $_SESSION['fehler'] = ['Bitte bestätigen, dass gerade niemand arbeitet.']; break; }
+        $erg = DatenbankSicherung::zurueckspielen((string)($_POST['datei'] ?? ''), (int)$_SESSION['benutzer']['id']);
+        $_SESSION[$erg['erfolg'] ? 'erfolg' : 'fehler'] = $erg['erfolg'] ? $erg['meldung'] : [$erg['meldung']];
         break;
 
     case 'aufraeumen':

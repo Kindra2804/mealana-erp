@@ -139,7 +139,7 @@ NAHTLOS druckt Schilder mit Preis, Grundpreis, Zusammensetzung, Nadelstärke, Pf
 | IVAR-Streifen | schmale Streifen | Seitenteil eines Regals |
 | Anhänger | 12 pro A4, mit Loch | zum Anbinden, mit Strichcode für die Kasse |
 
-Bei Garn mit Farben wird pro Qualität **ein** Schild gedruckt. Der Grundpreis steht bei Garn immer je kg.
+Bei Garn mit Farben wird pro Qualität **ein** Schild gedruckt. Kosten die Farben verschieden (z. B. Uni und Mix), steht „ab“ vor dem günstigsten Preis und vor dem Grundpreis. Farben ohne gepflegten Preis (0 €) zählen dabei nicht. Der Grundpreis steht bei Garn immer je kg.
 
 ### Veraltete Schilder
 

@@ -30,7 +30,7 @@ Links im **Kategoriebaum** zeigt ein Klick nur die Artikel dieser Kategorie. Die
 | „12 Var.“ hinter dem Namen | der Artikel hat 12 Farben/Größen |
 
 !!! tipp "Prüflisten nutzen"
-    Unter **Status / Qualität** finden Sie Listen, die beim Aufräumen helfen: Artikel ohne Barcode, mit doppeltem Barcode, ohne Bild, ohne Hersteller, ohne Einkaufspreis oder ohne Kategorie. Arbeiten Sie diese Listen ab und wieder zu.
+    Unter **Status / Qualität** finden Sie Listen, die beim Aufräumen helfen: Artikel ohne Barcode, mit doppeltem Barcode, ohne Bild, ohne Hersteller, ohne Einkaufspreis oder ohne Kategorie. Arbeiten Sie diese Listen regelmäßig ab.
 
 ## Einen neuen Artikel anlegen
 

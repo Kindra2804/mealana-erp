@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../includes/auth_check.php';
 require_once __DIR__ . '/../../../src/core/Database.php';
 require_once __DIR__ . '/../../../src/modules/lager/LagerService.php';
+require_once __DIR__ . '/../../../src/modules/auftraege/RetoureAlter.php';
 require_once __DIR__ . '/../../../src/modules/packplatz/RetourService.php';
 require_once __DIR__ . '/../../../src/modules/dokumente/DokumentService.php';
 
@@ -133,7 +134,7 @@ require_once __DIR__ . '/../shell_top.php';
             </div>
             <div style="font-size:13px;color:#aaa;line-height:1.8">
                 <div>Kunde: <span style="color:#eee"><?= htmlspecialchars($kdName ?: '—') ?></span></div>
-                <div>Datum: <?= date('d.m.Y', strtotime($auftrag['erstellt_am'])) ?></div>
+                <div>Datum: <?= date('d.m.Y', strtotime($auftrag['erstellt_am'])) ?> · <?= RetoureAlter::html($auftrag['erstellt_am'], $auftrag['versand_datum'] ?? null) ?></div>
                 <div>Betrag: <strong style="color:#eee"><?= number_format((float)$auftrag['bruttobetrag'], 2, ',', '.') ?> €</strong></div>
                 <?php if ($rechnung): ?>
                     <div>Rechnung: <span style="color:#4caf50"><?= htmlspecialchars($rechnung['rechnung_nr']) ?></span></div>

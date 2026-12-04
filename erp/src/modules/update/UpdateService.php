@@ -460,7 +460,7 @@ class UpdateService
         return str_contains($schluss, 'Dump completed') ? null : 'Sicherung unvollständig.';
     }
 
-    private static function datenbankZurueck(string $datei): ?string
+    public static function datenbankZurueck(string $datei): ?string
     {
         $exe = self::werkzeug('mysql');
         if (!$exe) return 'mysql nicht gefunden.';

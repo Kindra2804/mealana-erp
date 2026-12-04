@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../includes/auth_check.php';
 require_once __DIR__ . '/../../../src/core/Database.php';
 require_once __DIR__ . '/../../../src/modules/auftraege/OffeneWerte.php';
+require_once __DIR__ . '/../../../src/modules/auftraege/RetoureAlter.php';
 
 $db = Database::getInstance();
 
@@ -10,7 +11,7 @@ $erfolg = $_SESSION['erfolg'] ?? null; unset($_SESSION['erfolg']);
 
 // Letzte abgeschlossene/versendete Aufträge
 $auftraege = $db->query("
-    SELECT a.id, a.auftrag_nr, a.erstellt_am, a.bruttobetrag, a.kunden_snapshot
+    SELECT a.id, a.auftrag_nr, a.erstellt_am, a.versand_datum, a.bruttobetrag, a.kunden_snapshot
     FROM auftraege a
     WHERE a.lieferstatus IN ('versendet','abgeschlossen','teilgeliefert','retoure_offen')
       AND a.zahlungsstatus != 'storniert'
@@ -103,7 +104,8 @@ require_once __DIR__ . '/../shell_top.php';
                     <div style="font-size:18px;font-weight:700"><?= htmlspecialchars($a['auftrag_nr']) ?></div>
                     <div style="font-size:13px;color:#aaa;margin-top:3px">
                         <?= htmlspecialchars($kdName ?: '—') ?> &nbsp;·&nbsp;
-                        <?= date('d.m.Y', strtotime($a['erstellt_am'])) ?>
+                        <?= date('d.m.Y', strtotime($a['erstellt_am'])) ?> &nbsp;·&nbsp;
+                        <?= RetoureAlter::html($a['erstellt_am'], $a['versand_datum']) ?>
                     </div>
                 </div>
                 <div style="font-size:16px;font-weight:700;color:#aaa">

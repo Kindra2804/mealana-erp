@@ -2,6 +2,7 @@
 // Updates einspielen (Paket von NAHTLOS) — nur Superadmin
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/update/UpdateService.php';
+require_once __DIR__ . '/../../src/core/DatenbankSicherung.php';
 
 $version  = UpdateService::installierteVersion();
 $lizenz   = Lizenz::status();
@@ -29,6 +30,7 @@ $statusText = [
     'fehlgeschlagen' => ['fehlgeschlagen', '#dc2626'], 'zurueckgespielt' => ['zurückgespielt', '#64748b'],
 ];
 $letzter = $verlauf[0] ?? null;
+$sicherungen = DatenbankSicherung::liste();
 $uploadMax = ini_get('upload_max_filesize');
 $veraltet  = UpdateService::wartungAktiv() ? [] : UpdateService::veralteteDateien();
 // Mehrere Versionen „Was ist neu“, neueste zuerst, jede mit Überschrift
@@ -166,6 +168,42 @@ require_once __DIR__ . '/../includes/shell_top.php';
             <input type="hidden" name="aktion" value="aufraeumen"><button class="btn btn-sm">🧹 Veraltete Dateien entfernen</button>
         </form>
     </div>
+</div>
+<?php endif; ?>
+
+<?php if ($sicherungen): ?>
+<div class="card" style="margin-bottom:16px">
+    <div class="card-header" id="sicherungen">Sicherungen vor Importen</div>
+    <div style="padding:10px 16px 4px;font-size:13px;color:var(--color-text-muted)">
+        Vor jedem JTL- und Lang-Import sichert das ERP die Datenbank. Ist ein Import schiefgegangen, holen Sie hier den Stand davor zurück.
+        <strong>Alles, was seit der Sicherung im ERP erfasst wurde, geht dabei verloren</strong> (auch Aufträge, Lagerbuchungen, Änderungen anderer Benutzer).
+        Der jetzige Stand wird vorher noch einmal gesichert. Sobald seither an der Kasse ein Beleg erstellt wurde, ist Zurückspielen gesperrt.
+    </div>
+    <table class="erp-table" style="width:100%">
+        <thead><tr><th>Stand vom</th><th>Anlass</th><th>Größe</th><th></th></tr></thead>
+        <tbody>
+        <?php foreach ($sicherungen as $s): ?>
+            <tr>
+                <td><?= date('d.m.Y H:i', strtotime($s['zeit'])) ?></td>
+                <td><?= htmlspecialchars($s['anlass']) ?></td>
+                <td><?= number_format($s['mb'], 1, ',', '.') ?> MB</td>
+                <td style="text-align:right">
+                    <?php if ($s['bons'] > 0): ?>
+                        <span style="font-size:12px;color:var(--color-text-muted)" title="Kassenbelege dürfen wegen der Registrierkassenpflicht nicht verloren gehen">gesperrt – seither <?= (int)$s['bons'] ?> Kassenbeleg(e)</span>
+                    <?php else: ?>
+                    <form method="post" action="aktion.php" style="display:inline-flex;gap:8px;align-items:center"
+                          onsubmit="return confirm('Datenbank auf den Stand vom <?= date('d.m.Y H:i', strtotime($s['zeit'])) ?> zurückspielen?\n\nAlles, was seither im ERP erfasst wurde, geht verloren.')">
+                        <input type="hidden" name="aktion" value="sicherung_zurueckspielen">
+                        <input type="hidden" name="datei" value="<?= htmlspecialchars($s['datei']) ?>">
+                        <label style="font-size:12px;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" name="bestaetigt" value="1" required> niemand arbeitet gerade</label>
+                        <button class="btn btn-secondary btn-sm">↩ Zurückspielen</button>
+                    </form>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
 </div>
 <?php endif; ?>
 

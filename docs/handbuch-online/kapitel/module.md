@@ -33,10 +33,10 @@ Das Grundmodul enthält:
 
 | Modul | Was es bringt | Im Handbuch |
 |---|---|---|
-| **Kasse** | Ladenkasse, Tagesabschluss, Bon-Journal, Messe (Papier, Handgerät, Laptop). Die Signatur nach der Registrierkassenpflicht (RKSV) ist dabei – sie wird nur genutzt, wenn Ihr Betrieb sie braucht und die Kasse angemeldet ist. Jede weitere Kasse wird dazugekauft. | [Kasse](kasse.html), [Messe](messe.html) |
+| **Kasse** | Ladenkasse, Tagesabschluss, Bon-Journal, Messe (Papier, Handgerät, Laptop). Die Anbindung für die Signatur nach der Registrierkassenpflicht (RKSV) ist dabei. Die Signatur selbst kommt vom BFR-Paket (Signaturkarte und Software eines Drittanbieters), das Sie zusätzlich dort erwerben – nur nötig, wenn Ihr Betrieb unter die Registrierkassenpflicht fällt. Jede weitere Kasse wird dazugekauft. | [Kasse](kasse.html), [Messe](messe.html) |
 | **Shop-Anbindung** | WooCommerce-Shops: Artikel, Bilder, Preise und Bestand hinaus, Bestellungen herein, dazu Startseiten-Bilder und Shop-Menü. Jeder weitere Shop wird dazugekauft. | [Online-Shops](shop.html) |
 | **Gutscheine** | Gutscheine verkaufen, einlösen, Restguthaben – im Geschäft und im Shop | [Gutscheine](gutscheine.html) |
-| **Versand: PLC** | Versandetiketten der Österreichischen Post direkt am Packplatz | [Packplatz](packplatz.html) |
+| **Versand: PLC** | Versandetiketten der Österreichischen Post direkt am Packplatz. Voraussetzung: ein Versandvertrag mit der Post und die Freischaltung für PLC (Zugangsdaten von der Post). | [Packplatz](packplatz.html) |
 | **Lagerplätze & Profi-Inventur** | Regale und Fächer, Pickliste nach Laufweg, Inventur Fach für Fach | [Lager](lager.html#lagerplaetze-regale-und-faecher), [Inventur](inventur.html) |
 | **Partner & Mietfächer** | Ware anderer verkaufen: Mietfach, Kommission, Spende, mit Abrechnung | [Partner](partner.html) |
 | **Händler-Konsignation** | Ihre Ware liegt bei einem Händler, abgerechnet wird, was verkauft ist | [Händler](partner.html#haendler) |

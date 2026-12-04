@@ -76,7 +76,7 @@
             while (von < gesamt) {
                 const d = await abschnitt(von, kat);
                 if (!d.erfolg) throw new Error(d.fehler || 'Fehler');
-                if (d.sicherung) gesichert = `Vorher gesichert: ${esc(d.sicherung.datei)} (${String(d.sicherung.mb).replace('.', ',')} MB, in storage/sicherungen).`;
+                if (d.sicherung) gesichert = `Vorher gesichert: ${esc(d.sicherung.datei)} (${String(d.sicherung.mb).replace('.', ',')} MB – zurückspielen unter ··· → Updates).`;
                 gesamt = d.gesamt;
                 von = d.bis;
                 Object.entries(d.ergebnis).forEach(([k, v]) => summe[k] = (summe[k] || 0) + v);

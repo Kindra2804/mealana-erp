@@ -61,7 +61,7 @@ So läuft ein Verkauf im Alltag ab:
     Mit dem Abschließen ist alles erledigt: Der Bestand ist abgebucht, der Bon steht im Bon-Journal (und ist signiert, wenn die Kasse für die RKSV angemeldet ist). Sie müssen nichts nachtragen.
 
 !!! wichtig "Jeder Kunde bekommt einen Beleg"
-    In Österreich gilt die Belegerteilungspflicht. Darum gibt es keinen Knopf „ohne Beleg“. Will der Kunde kein Papier, können Sie den Beleg als QR-Code anzeigen (siehe [Beleg per QR-Code](#beleg-per-qr-code)).
+    In Österreich gilt die Belegerteilungspflicht. Darum gibt es keinen Knopf „ohne Beleg“. Will der Kunde kein Papier, können Sie den Beleg – mit dem Zusatzmodul *Paperless* – als QR-Code anzeigen (siehe [Beleg per QR-Code](#beleg-per-qr-code)).
 
 ## Artikel finden
 

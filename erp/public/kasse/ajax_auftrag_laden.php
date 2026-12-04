@@ -3,6 +3,7 @@ require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/auftraege/Positionsrechnung.php';
 require_once __DIR__ . '/../../src/core/Database.php';
 require_once __DIR__ . '/../../src/modules/auftraege/AuftragAbschluss.php';
+require_once __DIR__ . '/../../src/modules/auftraege/RetoureAlter.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -193,6 +194,7 @@ foreach ($auftraege as $a) {
         'zahlungsstatus_label' => $zahlLabels[$a['zahlungsstatus']] ?? $a['zahlungsstatus'],
         'lieferstatus_label'   => $lieferLabels[$a['lieferstatus']] ?? $a['lieferstatus'],
         'erstellt_datum'    => date('d.m.Y', strtotime($a['erstellt_am'])),
+        'alter_tage'        => RetoureAlter::berechne($a['erstellt_am'])['tage'],
         'positionen'        => $positionen,
         'kunden_id'         => $a['kunden_id'] ? (int)$a['kunden_id'] : null,
         'kunden_email'      => strtolower(trim($snap['email'] ?? '')) ?: null,

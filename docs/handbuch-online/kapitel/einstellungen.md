@@ -161,6 +161,7 @@ Diese beiden Seiten sieht nur der {{rolle:Superadmin}} (unter **···**). Welch
 
 - **🔑 Lizenzverwaltung** – welche Module freigeschaltet sind, wie viele Kassen und Shops erlaubt sind und bis wann die Wartung läuft. Eine neue Lizenzdatei spielen Sie hier ein. Nicht freigeschaltete Bereiche stehen im Menü grau mit 🔒.
 - **🔄 Updates** – neue Versionen einspielen. NAHTLOS sichert vorher die Datenbank. Spielen Sie Updates ein, wenn niemand arbeitet und die Kassen abgeschlossen sind. Ging etwas schief, holen Sie mit [[↩ Sicherung zurückspielen]] den alten Stand zurück.
+  Auf derselben Seite stehen die **Sicherungen vor Importen**: Vor jedem JTL- und Lang-Import sichert NAHTLOS die Datenbank selbst (die letzten 5 bleiben). Ist ein Import schiefgegangen, setzt [[↩ Zurückspielen]] die Datenbank auf den Stand davor zurück. Alles, was seither erfasst wurde, geht dabei verloren. Der jetzige Stand wird vorher noch einmal gesichert. Wurde seither an der Kasse ein Beleg erstellt, ist Zurückspielen gesperrt (Registrierkassenpflicht).
 
 ## Häufige Fragen
 

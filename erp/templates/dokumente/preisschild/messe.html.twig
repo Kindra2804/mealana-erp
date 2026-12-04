@@ -51,7 +51,7 @@
         {% if s.preis is not null %}
           {% if s.statt %}<div class="statt">statt € {{ s.statt|euroformat }}</div>{% endif %}
           <div class="preis{% if s.statt %} aktion{% endif %}">{% if s.ab %}<span class="ab">ab </span>{% endif %}€ {{ s.preis|euroformat }}</div>
-          {% if s.grundpreis %}<div class="gp">{{ s.grundpreis }}</div>{% endif %}
+          {% if s.grundpreis %}<div class="gp">{% if s.ab %}ab {% endif %}{{ s.grundpreis }}</div>{% endif %}
         {% endif %}
       </div>
     {% endif %}

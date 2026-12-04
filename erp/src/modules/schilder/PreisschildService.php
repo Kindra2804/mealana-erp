@@ -366,7 +366,8 @@ class PreisschildService
 
     /**
      * [preis, statt, ab]: Effektivpreis (Aktion zählt) bzw. Messepreis; statt = Standardpreis, wenn günstiger.
-     * Vater ohne eigenen Preis: günstigste Farbe, "ab" wenn die Farben verschieden kosten.
+     * Vater mit Farben: günstigste Farbe (auch wenn der Vater einen eigenen Preis hat, z. B. Uni billiger
+     * als Mix), "ab" wenn die Farben verschieden kosten.
      */
     private function preis(int $id, float $messeProzent): array
     {
@@ -377,18 +378,15 @@ class PreisschildService
         $preise = [];
         foreach ($kandidaten as $k) {
             $eff = $this->preise->getEffektiverPreis((int) $k, $this->standardKg);
-            if ($eff['brutto_vk'] === null) continue;
+            if ($eff['brutto_vk'] === null || (float) $eff['brutto_vk'] <= 0) continue;   // 0 € = Preis noch nicht gepflegt
             $std = $this->preisRepo->findStandardPreis((int) $k);
             $preise[(int) $k] = ['eff' => (float) $eff['brutto_vk'], 'std' => $std ? (float) $std['brutto_vk'] : (float) $eff['brutto_vk'], 'bis' => $eff['bis'] ?? null];
         }
         if (!$preise) return [null, null, false, null];
 
-        // Vater-eigener Preis hat Vorrang, sonst die günstigste Farbe
-        $basis = $preise[$id] ?? null;
-        if (!$basis) {
-            uasort($preise, fn($x, $y) => $x['eff'] <=> $y['eff']);
-            $basis = reset($preise);
-        }
+        // Günstigster Preis – sonst stünde bei „ab“ ein Preis, den es billiger gibt
+        uasort($preise, fn($x, $y) => $x['eff'] <=> $y['eff']);
+        $basis = reset($preise);
         $ab = count(array_unique(array_map(fn($p) => round($p['eff'], 2), $preise))) > 1;
 
         $preis = $basis['eff'];

@@ -28,7 +28,7 @@ Zusätzlich kann jeder Partner ein **Mietfach** haben. Die Fachmiete ist immer e
 
 ![Einen neuen Partner anlegen](partner_neu.png)
 
-In der Partnerliste bedeutet „Adresse fehlt“: bitte nachtragen.
+Steht in der Partnerliste „Adresse fehlt“, tragen Sie die Adresse bitte nach. Verkaufen Sie im Namen des Partners (Fremdrechnung), muss sein Name und seine Anschrift auf dem Kassenbon stehen. Auch die Abrechnung und das Zahlungsaviso gehen an diese Adresse.
 
 ## Partnerware
 
