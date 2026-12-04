@@ -2,7 +2,7 @@
 Online-Handbuch bauen: Markdown-Kapitel -> statische HTML-Seiten + Suchindex.
 
     python docs/handbuch-online/bauen.py             -> website/handbuch/
-    python docs/handbuch-online/bauen.py --entwurf   -> dazu noindex (Vorschau unter /entwurf/handbuch/)
+    python docs/handbuch-online/bauen.py --entwurf   -> dazu noindex (nur für eine Vorschau; seit 2026-12-04 ist /handbuch/ online)
 
 Quelle: kapitel/*.md (Reihenfolge + Titel stehen unten in KAPITEL), vorlage/ (HTML, CSS, JS).
 Bilder: website/handbuch/bilder/ – aufgenommen von screenshots.js aus der DEMO (nie aus echten Daten).
