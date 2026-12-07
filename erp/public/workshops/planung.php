@@ -219,5 +219,5 @@ window.WS_TERMINE_JE_WORKSHOP = <?= json_encode((function () use ($repo, $termin
     return $erg;
 })(), JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="<?= BASE_PATH ?>/js/workshop_planung.js"></script>
+<script src="<?= BASE_PATH ?>/js/workshop_planung.js?v=<?= filemtime(__DIR__ . '/../js/workshop_planung.js') ?>"></script>
 <?php require_once __DIR__ . '/../includes/shell_bottom.php'; ?>

@@ -228,4 +228,4 @@ window.WS_VORGABEN = <?= json_encode([
     'dauer_minuten' => $wsVorgaben['dauer_minuten'] !== null ? (int) $wsVorgaben['dauer_minuten'] : 180,
 ]) ?>;
 </script>
-<script src="<?= BASE_PATH ?>/js/workshop_termine.js"></script>
+<script src="<?= BASE_PATH ?>/js/workshop_termine.js?v=<?= filemtime(__DIR__ . '/../js/workshop_termine.js') ?>"></script>

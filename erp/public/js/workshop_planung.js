@@ -53,7 +53,9 @@ async function wsAbmelden(id) {
         // Platz bleibt am Auftrag verrechnet, bis die Menge verringert bzw. gutgeschrieben wird
         const ziel = d.auftrag.beleg
             ? { text: 'Rechnungskorrektur (Gutschrift) erstellen', url: '/auftraege/gutschrift_erstellen.php?auftrag_id=' + d.auftrag.id }
-            : { text: 'Auftrag bearbeiten und die Menge um 1 verringern', url: '/auftraege/bearbeiten.php?id=' + d.auftrag.id };
+            : { text: 'Auftrag bearbeiten und die Menge um 1 verringern'
+                      + (d.auftrag.bezahlt ? ' – schon bezahlt: danach Rechnung erstellen, dann „Rückerstattung buchen“' : ''),
+                url: '/auftraege/bearbeiten.php?id=' + d.auftrag.id };
         const geld = confirm('Abgemeldet – der Platz ist frei.\n\nBekommt die Kundin Geld zurück bzw. soll der Platz nicht verrechnet werden?\n\n'
             + 'OK = ' + ziel.text + ' (' + d.auftrag.nr + ')\n'
             + 'Abbrechen = nein, der Platz bleibt verrechnet (Stornogebühr / keine Erstattung)');

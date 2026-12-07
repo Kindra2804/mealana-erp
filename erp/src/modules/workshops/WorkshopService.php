@@ -673,6 +673,14 @@ class WorkshopService
         $st = $this->repo->db()->prepare("SELECT artikel_id FROM workshop_termine WHERE artikel_id IN (" . implode(',', $ids) . ")");
         $st->execute();
         $ist = array_flip(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+        // Workshop-Väter kennzeichnen (Kasse: „Termin wählen“ statt „Bestand: 0“)
+        $st = $this->repo->db()->prepare("SELECT a.id FROM artikel a JOIN artikel_typen at ON at.id = a.artikeltyp_id
+                                          WHERE at.ist_workshop = 1 AND a.vaterartikel_id IS NULL AND a.id IN (" . implode(',', $ids) . ")");
+        $st->execute();
+        $vaeter = array_flip(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+        foreach ($artikel as $i => $a) {
+            if (isset($vaeter[(int) $a['id']])) $artikel[$i]['ist_workshop_vater'] = true;
+        }
         if (!$ist) return $artikel;
         $raus = [];
         foreach ($artikel as $i => $a) {

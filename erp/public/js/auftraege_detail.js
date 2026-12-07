@@ -6,6 +6,9 @@ async function zahlungBuchen(auftragId) {
     const notiz  = document.getElementById('zahl-notiz').value.trim();
     if (!betrag || betrag <= 0) { alert('Bitte gültigen Betrag eingeben'); return; }
     if (!datum) { alert('Bitte Buchungsdatum eingeben'); return; }
+    const wegSel = document.getElementById('zahl-weg');
+    const wegText = wegSel ? wegSel.options[wegSel.selectedIndex].text : '';
+    if (!confirm('Zahlungseingang € ' + betrag.toFixed(2).replace('.', ',') + (wegText ? ' (' + wegText + ')' : '') + ' jetzt buchen?')) return;
     const body = new FormData();
     body.append('auftrag_id', auftragId);
     body.append('betrag', betrag);

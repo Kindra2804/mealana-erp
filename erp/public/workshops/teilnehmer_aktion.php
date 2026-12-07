@@ -29,13 +29,14 @@ try {
                 require_once __DIR__ . '/../../src/modules/dokumente/DokumentService.php';
                 $ds = new DokumentService();
                 $aid = (int) $tn['auftrag_id'];
-                $a = Database::getInstance()->prepare("SELECT auftrag_nr, lieferstatus FROM auftraege WHERE id = ?");
+                $a = Database::getInstance()->prepare("SELECT auftrag_nr, lieferstatus, zahlungsstatus FROM auftraege WHERE id = ?");
                 $a->execute([$aid]);
                 $a = $a->fetch();
                 if ($a && $a['lieferstatus'] !== 'storniert') {
                     $erg['auftrag'] = [
                         'id' => $aid, 'nr' => $a['auftrag_nr'],
                         'beleg' => $ds->getRechnung($aid) || $ds->kassenbonBelege($aid),
+                        'bezahlt' => in_array($a['zahlungsstatus'], ['bezahlt', 'teilbezahlt', 'ueberbezahlt'], true),
                     ];
                 }
             } elseif ($erg['erfolg'] && $tn && $tn['bon_id']) {

@@ -3439,7 +3439,10 @@ function sucheLive(val) {
                         '</div>' +
                         '<div style="text-align:right">' +
                         '<div class="such-item-preis">€ ' + fmt(parseFloat(a.brutto_vk)) + '</div>' +
-                        '<div class="such-item-bestand" style="color:' + (bestand > 0 ? '#16a34a' : '#dc2626') + '">Bestand: ' + bestand + '</div>' +
+                        '<div class="such-item-bestand" style="color:' + (bestand > 0 || a.ist_workshop_vater ? '#16a34a' : '#dc2626') + '">'
+                            + (a.ist_workshop_vater ? '🎓 Termin wählen'
+                               : a.ist_workshop ? (bestand > 0 ? '🎓 ' + bestand + ' frei' : '🎓 ausgebucht')
+                               : 'Bestand: ' + bestand) + '</div>' +
                         '</div>' +
                         '</div>';
                 });
