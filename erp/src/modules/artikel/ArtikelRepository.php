@@ -570,6 +570,7 @@ class ArtikelRepository
                 at.name AS artikeltyp_name,
                 at.ist_download AS artikeltyp_ist_download,
                 at.ist_gutschein AS artikeltyp_ist_gutschein,
+                at.ist_workshop AS artikeltyp_ist_workshop,
                 h.name AS hersteller,
                 s.satz AS steuersatz,
                 e.name AS einheit_name,

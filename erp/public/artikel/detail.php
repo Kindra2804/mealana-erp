@@ -96,6 +96,8 @@ $zustandsArtikelListe = ($artikel && empty($artikel['zustand_vater_id']))
     : [];
 
 $istKind = !empty($artikel['vaterartikel_id']);
+// Workshop (Migration 276): Termine statt Varianten-Tab, nur mit Lizenz „workshops“
+$istWorkshop = !$istKind && !empty($artikel['artikeltyp_ist_workshop']) && Lizenz::hat('workshops');
 // Bewusst aus der echten DB-Verknüpfung abgeleitet, nicht mehr aus dem
 // URL-Parameter "von_vater" -- der ging beim direkten Öffnen eines Kindes
 // (Suche, Liste) oder nach dem Speichern verloren, obwohl die Verknüpfung
@@ -514,7 +516,10 @@ require_once __DIR__ . '/../includes/shell_top.php';
 <div id="ajax-flash" style="display:none;margin:var(--space-sm) var(--space-md) 0"></div>
 <div class="tab-bar">
     <a class="tab active" href="#" onclick="zeigeTab('stammdaten',this);return false;">Stammdaten</a>
-    <?php if (!$istKind): ?>
+    <?php if ($istWorkshop): ?>
+        <a class="tab" href="#" onclick="zeigeTab('termine',this);return false;">🎓 Termine</a>
+    <?php endif; ?>
+    <?php if (!$istKind && !$istWorkshop): ?>
         <a class="tab" href="#" onclick="zeigeTab('varianten',this);return false;">
             Varianten <?php if (count($kinder) > 0): ?><span class="badge"><?= count($kinder) ?></span><?php endif; ?>
         </a>
@@ -1909,6 +1914,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
         </div>
     </div>
     <?php endif; ?>
+    <?php if ($istWorkshop) require __DIR__ . '/../workshops/_tab_termine.php'; ?>
     <div id="tab-merkmale" class="versteckt">
         <?php if (empty($merkmaleFuerTyp)): ?>
             <div class="card" style="color:var(--color-text-muted);font-size:13px">
