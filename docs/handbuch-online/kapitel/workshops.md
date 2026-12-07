@@ -1,6 +1,6 @@
 # Workshops & Kurse
 
-Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an der Kasse oder per Auftrag (später auch im Online-Shop). Jeder Termin hat eine feste Zahl an Plätzen. NAHTLOS zählt mit, wer angemeldet ist. Ist ein Termin voll, kann er nicht mehr verkauft werden.
+Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an der Kasse, per Auftrag oder im Online-Shop. Jeder Termin hat eine feste Zahl an Plätzen. NAHTLOS zählt mit, wer angemeldet ist. Ist ein Termin voll, kann er nicht mehr verkauft werden.
 
 ## So ist ein Workshop aufgebaut
 
@@ -54,6 +54,19 @@ Der Kalender zeigt alle Termine farbig: grün = Plätze frei, orange = Mindestza
 
 Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbestands zeigt die Kasse die freien Plätze. Ist ein Termin voll, lässt er sich nicht in den Warenkorb legen. Vor dem Bezahlen prüft die Kasse, ob genug Plätze frei sind. Danach sind die Plätze gebucht. Ist eine Kundin auf dem Bon, steht ihr Name beim ersten Platz. Die weiteren Namen tragen Sie in der Planung nach (die Kasse erinnert daran).
 
+### Im Online-Shop
+
+{{modul:shop}} Ist der Workshop einem Shop zugeordnet (wie jeder Artikel über die Shop-Kanäle), erscheint er dort als Produkt mit Terminauswahl. Neue Termine kommen automatisch mit.
+
+- Je Termin steht „noch 3 Plätze frei“ oder „ausgebucht“, dazu Ort und Anmeldeschluss.
+- Die Kundin wählt Termin und Anzahl der Plätze und trägt **je Platz einen Namen** ein. Im Warenkorb lässt sich die Menge danach nicht mehr ändern, weil die Namen dazugehören.
+- Vor dem Bestellen bestätigt sie per Häkchen, dass bei festem Termin **kein Rücktrittsrecht** besteht. Der Hinweis steht auch auf der Produktseite.
+- Die Bestellung kommt wie jede Shop-Bestellung ins ERP. Die Plätze sind gebucht, die Namen stehen schon dabei.
+- Der Shop kennt die freien Plätze aus dem letzten Abgleich (alle 15 Minuten). Zwei gleichzeitige Bestellungen zählt der Shop selbst richtig. Ab dem Anmeldeschluss ist der Termin im Shop nicht mehr buchbar, nach dem Ende verschwindet er.
+
+!!! achtung "Text zum Rücktrittsrecht"
+    Den Hinweistext bitte vom Anbieter Ihrer Rechtstexte prüfen lassen.
+
 ### Ohne Beleg
 
 Für Gäste, Freikarten oder Reservierungen: in der Planung beim Termin [[+ Platz ohne Beleg]] und die Namen mit Komma getrennt eintragen.
@@ -79,4 +92,4 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 Teilnehmernamen werden verschlüsselt gespeichert und **12 Monate nach dem Termin automatisch gelöscht**. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.
 
 !!! info "Kommt noch"
-    Buchung im Online-Shop (Termin wählen, Namen je Platz), Anmeldebestätigung mit Kalendereintrag, Erinnerungsmail, Warteliste und Stornoregeln folgen in den nächsten Ausbaustufen.
+    Anmeldebestätigung mit Kalendereintrag, Erinnerungsmail, Warteliste und Stornoregeln folgen in der nächsten Ausbaustufe.
