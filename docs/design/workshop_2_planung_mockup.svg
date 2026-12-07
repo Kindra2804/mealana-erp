@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900">
+<defs><filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000020"/></filter><style>text{font-family:'Segoe UI',Arial,sans-serif}</style></defs>
+<rect width="1280" height="900" fill="#EEF2F7"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#1B3A6B">Workshops (2/3) – Planungsseite: Verkauf → 🎓 Workshops (Entwurf)</text>
+<text x="30" y="54" font-size="12" fill="#4A5568">Alle kommenden Termine aller Workshops auf einen Blick. Ein Termin klappt auf: Teilnehmer, Zahlung, Anwesenheit, Warteliste.</text>
+
+<rect x="30" y="72" width="1220" height="800" rx="6" fill="#fff" filter="url(#s)"/>
+<!-- Kopf -->
+<text x="50" y="104" font-size="16" font-weight="700" fill="#2D3748">Workshops – kommende Termine</text>
+<rect x="760" y="86" width="140" height="28" rx="4" fill="#F8FAFC" stroke="#CBD5E0"/>
+<rect x="762" y="88" width="68" height="24" rx="3" fill="#2D5FA6"/>
+<text x="796" y="105" font-size="12" fill="#fff" text-anchor="middle">Liste</text>
+<text x="864" y="105" font-size="12" fill="#4A5568" text-anchor="middle">Kalender</text>
+<rect x="912" y="86" width="150" height="28" rx="4" fill="#fff" stroke="#CBD5E0"/>
+<text x="922" y="105" font-size="12" fill="#4A5568">Workshop: alle  ▾</text>
+<rect x="1072" y="86" width="160" height="28" rx="4" fill="#fff" stroke="#CBD5E0"/>
+<text x="1082" y="105" font-size="12" fill="#4A5568">Zeitraum: nächste 8 Wochen ▾</text>
+
+<!-- Kacheln -->
+<g font-size="12" fill="#4A5568">
+<rect x="50" y="128" width="220" height="56" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="64" y="150">Termine</text><text x="64" y="174" font-size="20" font-weight="700" fill="#2D3748">6</text>
+<rect x="286" y="128" width="220" height="56" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="300" y="150">Teilnehmer gebucht</text><text x="300" y="174" font-size="20" font-weight="700" fill="#2D3748">31 / 48</text>
+<rect x="522" y="128" width="220" height="56" rx="6" fill="#FFF4E5" stroke="#F6AD55"/>
+<text x="536" y="150">⚠ Mindestzahl fehlt</text><text x="536" y="174" font-size="20" font-weight="700" fill="#DD6B20">1 Termin</text>
+<rect x="758" y="128" width="220" height="56" rx="6" fill="#EBF4FF" stroke="#90CDF4"/>
+<text x="772" y="150">Warteliste / freie Plätze</text><text x="772" y="174" font-size="20" font-weight="700" fill="#2D5FA6">1 Platz anbieten</text>
+<rect x="994" y="128" width="238" height="56" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="1008" y="150">offen „vor Ort zahlen“</text><text x="1008" y="174" font-size="20" font-weight="700" fill="#2D3748">3 × · 105,00 €</text>
+</g>
+
+<!-- Tabelle -->
+<rect x="50" y="200" width="1182" height="28" fill="#F8FAFC"/>
+<g font-size="11.5" font-weight="700" fill="#4A5568">
+<text x="62" y="219">Datum</text><text x="210" y="219">Workshop</text><text x="420" y="219">Ort</text><text x="530" y="219">Leitung</text><text x="680" y="219">Belegt</text><text x="800" y="219">Mindestzahl</text><text x="910" y="219">Zahlung</text><text x="1060" y="219">Warteliste</text>
+</g>
+<g font-size="12.5" fill="#2D3748">
+<text x="62" y="252">Sa 09.01. 10:00</text><text x="210" y="252">Zwirnknopf Basic</text><text x="420" y="252">Laden</text><text x="530" y="252">Babsi</text>
+<rect x="680" y="241" width="80" height="10" rx="5" fill="#EDF2F7"/><rect x="680" y="241" width="50" height="10" rx="5" fill="#2F855A"/><text x="766" y="251" font-size="11">5/8</text>
+<text x="800" y="252" fill="#2F855A">✓ erreicht</text><text x="910" y="252">4 bezahlt · 1 vor Ort</text><text x="1060" y="252" fill="#A0AEC0">–</text>
+<line x1="50" y1="264" x2="1232" y2="264" stroke="#EDF2F7"/>
+</g>
+
+<!-- aufgeklappter Termin -->
+<rect x="50" y="266" width="1182" height="34" fill="#E8F0FA"/>
+<rect x="50" y="266" width="3" height="34" fill="#2D5FA6"/>
+<g font-size="12.5" fill="#2D3748">
+<text x="62" y="288" font-weight="700">▾ Sa 16.01. 10:00</text><text x="210" y="288" font-weight="700">Zwirnknopf Basic</text><text x="420" y="288">Laden</text><text x="530" y="288">Babsi</text>
+<rect x="680" y="277" width="80" height="10" rx="5" fill="#EDF2F7"/><rect x="680" y="277" width="70" height="10" rx="5" fill="#2D5FA6"/><text x="766" y="287" font-size="11">7/8</text>
+<text x="800" y="288" fill="#2F855A">✓ erreicht</text><text x="910" y="288">7 bezahlt</text><text x="1060" y="288" fill="#2D5FA6" font-weight="700">2 warten · 1 frei!</text>
+</g>
+<rect x="70" y="306" width="1142" height="330" rx="6" fill="#fff" stroke="#CBD5E0"/>
+<text x="86" y="330" font-size="11" font-weight="700" fill="#718096" letter-spacing="1">TEILNEHMER (7 VON 8)</text>
+<rect x="86" y="338" width="640" height="24" fill="#F8FAFC"/>
+<g font-size="11.5" font-weight="700" fill="#4A5568"><text x="96" y="355">Name</text><text x="270" y="355">Auftrag / Bon</text><text x="420" y="355">bezahlt</text><text x="520" y="355">Material</text><text x="660" y="355">da</text></g>
+<g font-size="12.5" fill="#2D3748">
+<text x="96" y="382">Anna Muster</text><text x="270" y="382" fill="#2D5FA6">A-2027-00012</text><text x="420" y="382" fill="#2F855A">✓ PayPal</text><text x="520" y="382">Set 1 (gekauft)</text><rect x="658" y="370" width="14" height="14" rx="2" fill="#fff" stroke="#A0AEC0"/>
+<text x="96" y="408">Eva Muster</text><text x="270" y="408" fill="#718096">↳ gleiche Bestellung</text><text x="420" y="408" fill="#2F855A">✓</text><text x="520" y="408" fill="#A0AEC0">–</text><rect x="658" y="396" width="14" height="14" rx="2" fill="#fff" stroke="#A0AEC0"/>
+<text x="96" y="434">Maria Beispiel</text><text x="270" y="434" fill="#2D5FA6">K1-2027-00153</text><text x="420" y="434" fill="#2F855A">✓ bar</text><text x="520" y="434" fill="#A0AEC0">–</text><rect x="658" y="422" width="14" height="14" rx="2" fill="#fff" stroke="#A0AEC0"/>
+<text x="96" y="460">… 4 weitere</text>
+<text x="96" y="486" fill="#A0AEC0" text-decoration="line-through">Sabine Storno</text><text x="270" y="486" fill="#A0AEC0">abgesagt 12.01. → 1 Platz frei</text>
+</g>
+
+<!-- Warteliste -->
+<rect x="750" y="338" width="446" height="170" rx="6" fill="#EBF4FF" stroke="#90CDF4"/>
+<text x="766" y="360" font-size="11" font-weight="700" fill="#2D5FA6" letter-spacing="1">WARTELISTE (DER REIHE NACH)</text>
+<g font-size="12.5" fill="#2D3748">
+<text x="766" y="388">1. Claudia Probe · 1 Platz · seit 03.01.</text>
+<rect x="1062" y="373" width="120" height="24" rx="4" fill="#2D5FA6"/><text x="1122" y="390" font-size="12" fill="#fff" text-anchor="middle">✉ Platz anbieten</text>
+<text x="766" y="418">2. Petra Test · 2 Plätze · seit 05.01.</text>
+<text x="766" y="446" font-size="11.5" fill="#4A5568">„Platz anbieten“: nur Claudia bekommt eine Mail mit Buchungs-Link,</text>
+<text x="766" y="462" font-size="11.5" fill="#4A5568">der Platz ist 24 Stunden für sie reserviert. Bucht sie nicht,</text>
+<text x="766" y="478" font-size="11.5" fill="#4A5568">ist die Nächste dran (Hinweis hier + am Dashboard).</text>
+<text x="766" y="498" font-size="11.5" fill="#718096">Im Shop erscheint der freie Platz erst nach Ablauf.</text>
+</g>
+
+<!-- Aktionen -->
+<g font-size="12.5">
+<rect x="86" y="530" width="170" height="32" rx="4" fill="#fff" stroke="#2D5FA6"/><text x="171" y="551" fill="#2D5FA6" text-anchor="middle">🖨 Teilnehmerliste</text>
+<rect x="266" y="530" width="150" height="32" rx="4" fill="#fff" stroke="#2D5FA6"/><text x="341" y="551" fill="#2D5FA6" text-anchor="middle">+ Teilnehmer</text>
+<rect x="426" y="530" width="130" height="32" rx="4" fill="#fff" stroke="#2D5FA6"/><text x="491" y="551" fill="#2D5FA6" text-anchor="middle">↔ Umbuchen</text>
+<rect x="566" y="530" width="160" height="32" rx="4" fill="#fff" stroke="#2D5FA6"/><text x="646" y="551" fill="#2D5FA6" text-anchor="middle">✉ Mail an alle</text>
+<rect x="86" y="574" width="190" height="32" rx="4" fill="#fff" stroke="#C53030"/><text x="181" y="595" fill="#C53030" text-anchor="middle">✗ Termin absagen …</text>
+</g>
+<text x="290" y="594" font-size="11.5" fill="#718096">→ fragt: Geld zurück oder Gutschein, Mail an alle Teilnehmer + Warteliste</text>
+<text x="86" y="626" font-size="11.5" fill="#718096">„+ Teilnehmer“ = Buchung am Telefon: Kunde wählen, Namen eintragen → Auftrag (Zahlung vor Ort oder Vorkasse)</text>
+
+<!-- weitere Zeilen -->
+<g font-size="12.5" fill="#2D3748">
+<text x="62" y="668">Fr 22.01. 18:00 ²</text><text x="210" y="668">Sockenstrickkurs</text><text x="420" y="668">Laden</text><text x="530" y="668">Gast: M. Wolle</text>
+<rect x="680" y="657" width="80" height="10" rx="5" fill="#EDF2F7"/><rect x="680" y="657" width="20" height="10" rx="5" fill="#DD6B20"/><text x="766" y="667" font-size="11">2/8</text>
+<text x="800" y="668" fill="#DD6B20">⚠ fehlt 1</text><text x="910" y="668">2 bezahlt</text><text x="1060" y="668" fill="#A0AEC0">–</text>
+<text x="62" y="684" font-size="10.5" fill="#718096">² zweiteilig: + Fr 29.01.  · Honorar 120 € (wir verkaufen)</text>
+<line x1="50" y1="694" x2="1232" y2="694" stroke="#EDF2F7"/>
+<text x="62" y="718">Sa 23.01. 14:00</text><text x="210" y="718">Mini Blumenampel</text><text x="420" y="718">Wollfest Linz</text><text x="530" y="718">Babsi</text>
+<rect x="680" y="707" width="80" height="10" rx="5" fill="#EDF2F7"/><rect x="680" y="707" width="60" height="10" rx="5" fill="#2F855A"/><text x="766" y="717" font-size="11">9/12</text>
+<text x="800" y="718" fill="#A0AEC0">keine</text><text x="910" y="718">7 bezahlt · 2 vor Ort</text><text x="1060" y="718" fill="#A0AEC0">–</text>
+<line x1="50" y1="730" x2="1232" y2="730" stroke="#EDF2F7"/>
+<text x="62" y="754">Sa 30.01. 10:00</text><text x="210" y="754">Zwirnknopf Schmuck</text><text x="420" y="754">Laden</text><text x="530" y="754">Gast: K. Knopf</text>
+<rect x="680" y="743" width="80" height="10" rx="5" fill="#EDF2F7"/><rect x="680" y="743" width="40" height="10" rx="5" fill="#2F855A"/><text x="766" y="753" font-size="11">4/8</text>
+<text x="800" y="754" fill="#2F855A">✓ erreicht</text><text x="910" y="754">4 bezahlt</text><text x="1060" y="754" fill="#A0AEC0">–</text>
+<rect x="530" y="760" width="190" height="18" rx="9" fill="#F3E8FF"/><text x="625" y="773" font-size="10.5" fill="#6B46C1" text-anchor="middle">auf eigene Rechnung (Partner)</text>
+<line x1="50" y1="786" x2="1232" y2="786" stroke="#EDF2F7"/>
+</g>
+<text x="50" y="820" font-size="11.5" fill="#718096">Kalender-Ansicht: dieselben Termine als Monatskalender mit farbigen Kästchen (wie im Tab „Termine“, aber alle Workshops zusammen).</text>
+<text x="50" y="840" font-size="11.5" fill="#718096">Dashboard: Hinweis „Mindestzahl fehlt“ 5 Tage vorher und „Platz frei – Warteliste“.</text>
+</svg>
