@@ -1166,6 +1166,7 @@ class ArtikelRepository
             'Lagerwert-Stichtage'      => "SELECT COUNT(*) FROM lagerwert_snapshot_positionen WHERE artikel_id = :id",
             'Varianten (erst die Kinder löschen)' => "SELECT COUNT(*) FROM artikel WHERE vaterartikel_id = :id",
             'Fertige Schilder zu diesem Layout'   => "SELECT COUNT(*) FROM konfig_fertige_artikel WHERE layout_artikel_id = :id",
+            'Workshop-Anmeldungen'     => "SELECT COUNT(*) FROM workshop_teilnehmer tn JOIN workshop_termine t ON t.id = tn.termin_id WHERE t.artikel_id = :id",
         ];
         $gruende = [];
         foreach ($pruefungen as $label => $sql) {

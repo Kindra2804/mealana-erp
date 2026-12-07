@@ -85,6 +85,7 @@ $sidebarItems = match ($activeModule ?? '') {
          'badge' => ($activeModule ?? '') === 'verkauf'
              ? (int)Database::getInstance()->query("SELECT COUNT(DISTINCT artikel_id) FROM verfuegbar_wuensche WHERE status = 'offen'")->fetchColumn()
              : 0],
+        ['icon' => '🎓', 'label' => 'Workshops',          'href' => BASE_PATH . '/workshops/planung.php', 'recht' => 'workshops.verwalten'],
         ['icon' => '🎁', 'label' => 'Gutscheine',         'href' => BASE_PATH . '/gutscheine/liste.php'],
         ['icon' => '🏬', 'label' => 'Händler',            'href' => BASE_PATH . '/haendler/liste.php'],
     ],

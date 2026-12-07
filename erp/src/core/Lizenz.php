@@ -34,6 +34,7 @@ class Lizenz
         'konfigurator' => ['label' => 'Konfigurator',                      'preis' => 190, 'menge' => false],
         'kundenanzeige'=> ['label' => 'Kundenanzeige',                     'preis' => 99,  'menge' => false],
         'paperless'    => ['label' => 'Paperless-Rechnung',                'preis' => 99,  'menge' => false],
+        'workshops'    => ['label' => 'Workshops & Kurse',                 'preis' => 190, 'menge' => false],
     ];
 
     /**
@@ -52,6 +53,7 @@ class Lizenz
                             'lagerplaetze_serie.php' => 'lagerplaetze', 'lagerplaetze_speichern.php' => 'lagerplaetze', 'lagerplaetze_status_setzen.php' => 'lagerplaetze'],
         'artikel'       => ['konfigurator_ajax.php' => 'konfigurator'],
         'konfigurator'  => ['*' => 'konfigurator'],
+        'workshops'     => ['*' => 'workshops'],
         'auftraege'     => ['dropshipping_aktion.php' => 'dropshipping'],
         'einstellungen' => ['shop_sync_start.php' => 'shop', 'shop_sync_pause.php' => 'shop', 'shop_sync_reconcile_start.php' => 'shop',
                             'shop_sync_bilder_ftp_start.php' => 'shop', 'shop_sync_bilder_export_start.php' => 'shop'],
@@ -68,6 +70,7 @@ class Lizenz
         'partner'    => ['liste.php', 'detail.php', 'mietfaecher.php', 'beleg_pdf.php', 'verkaufsliste_pdf.php', 'abrechnung_pdf.php'],
         'haendler'   => ['liste.php', 'detail.php', 'beleg_pdf.php'],
         'lager'      => ['lagerplaetze.php'],
+        'workshops'  => ['planung.php', 'teilnehmerliste.php'],
     ];
 
     private static ?array $cache = null;

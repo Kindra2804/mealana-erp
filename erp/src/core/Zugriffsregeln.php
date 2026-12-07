@@ -266,6 +266,16 @@ final class Zugriffsregeln
             'zugang_delete.php'           => 'lieferanten.loeschen',
         ],
 
+        // === Workshops & Kurse (Migration 276) ===
+        'workshops' => [
+            'planung.php'         => 'workshops.verwalten',
+            'termin_aktion.php'   => 'workshops.verwalten',
+            'teilnehmer_aktion.php' => 'workshops.verwalten',
+            'teilnehmerliste.php' => 'workshops.verwalten',
+            'orte.php'            => 'workshops.verwalten',
+            'orte_aktion.php'     => 'workshops.verwalten',
+        ],
+
         // === Newsletter (Migration 249) ===
         'newsletter' => [
             'empfaenger.php' => 'newsletter.verwalten',
