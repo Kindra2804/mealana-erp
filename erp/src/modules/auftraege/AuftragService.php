@@ -7,6 +7,7 @@ require_once __DIR__ . '/AuftragRepository.php';
 require_once __DIR__ . '/AuftragAbschluss.php';
 require_once __DIR__ . '/../konfigurator/KonfiguratorService.php';
 require_once __DIR__ . '/Versandsteuer.php';
+require_once __DIR__ . '/../workshops/WorkshopService.php';
 
 /**
  * AuftragService – Geschäftslogik für Verkaufsaufträge.
@@ -73,7 +74,7 @@ class AuftragService
     /** Gibt Artikel für den Positions-Typeahead zurück. */
     public function getArtikelFuerSuche(string $suche): array
     {
-        return $this->repo->findArtikelFuerSuche($suche);
+        return (new WorkshopService())->sucheAnreichern($this->repo->findArtikelFuerSuche($suche));
     }
 
     /** Gibt alle überfälligen Vorkasse-Aufträge für Mahnung/Stornierung zurück. */
@@ -109,6 +110,13 @@ class AuftragService
             return ['erfolg' => false, 'fehler' => $partnerPruefung['fehler']];
         }
         $berechnetePos = $this->partnerSteuer($berechnetePos, $partnerPruefung['partner']);
+
+        // Workshop-Termine: reichen die Plätze? Shop-Bestellungen werden nie abgewiesen
+        // (der Shop kennt die freien Plätze selbst, ein Überbuchen zeigt die Planung an)
+        if (in_array($data['kanal'] ?? 'manuell', ['manuell', 'kasse'], true)) {
+            $wsFehler = (new WorkshopService())->pruefeAuftrag($berechnetePos);
+            if ($wsFehler) return ['erfolg' => false, 'fehler' => $wsFehler];
+        }
 
         $summen = $this->berechneSummen($berechnetePos, (float)($data['versandkosten'] ?? 0), !empty($partnerPruefung['partner']['kleinunternehmer']));
 
@@ -168,6 +176,8 @@ class AuftragService
 
         // Lagerreservierungen anlegen (für Bestand-Anzeige und Picklisten-Allocation)
         $this->repo->legeReservierungenAn($id, $berechnetePos, $auftragData['kanal'] ?? 'manuell');
+
+        $this->workshopAbgleich($id, $auftragData['kanal'] ?? 'manuell');
 
         $this->repo->logStatus($id, ['lieferstatus' => [null, 'neu'], 'zahlungsstatus' => [null, 'ausstehend']], 'Auftrag angelegt', $erstelltVon);
         Logger::log('auftraege.anlegen', 'auftraege', $id, [
@@ -253,6 +263,7 @@ class AuftragService
         ], $notiz ?? 'Auftrag storniert', $_SESSION['benutzer']['id']);
 
         $this->repo->schliesseReservierungen($id);
+        (new WorkshopService())->auftragStornieren($id);
 
         Logger::log('auftraege.stornieren', 'auftraege', $id);
         if ($kundenMail) {
@@ -363,6 +374,24 @@ class AuftragService
         }
         unset($p);
         return $positionen;
+    }
+
+    /** Workshop-Anmeldungen an die gespeicherten Positionen angleichen (Plätze sind vorher geprüft) */
+    private function workshopAbgleich(int $auftragId, string $kanal): void
+    {
+        if (!WorkshopService::modulAktiv()) return;
+        try {
+            $a  = $this->repo->findById($auftragId);
+            $kd = json_decode($a['kunden_snapshot'] ?? '{}', true) ?: [];
+            (new WorkshopService())->auftragAbgleichen(
+                $auftragId, $this->repo->findPositionen($auftragId),
+                !empty($a['kunden_id']) ? (int) $a['kunden_id'] : null,
+                (string) ($kd['name'] ?? trim(($kd['vorname'] ?? '') . ' ' . ($kd['nachname'] ?? ''))),
+                in_array($kanal, ['manuell', 'kasse'], true) ? 'auftrag' : 'shop'
+            );
+        } catch (Throwable $e) {
+            Logger::log('workshop.auftrag_fehler', 'auftraege', $auftragId, ['fehler' => $e->getMessage()]);
+        }
     }
 
     private function berechnePositionen(array $eingaben): array
@@ -482,6 +511,8 @@ class AuftragService
         if (empty($positionenBerechnet)) {
             return ['erfolg' => false, 'fehler' => ['Mindestens eine gültige Position ist erforderlich']];
         }
+        $wsFehler = (new WorkshopService())->pruefeAuftrag($positionenBerechnet, $id);
+        if ($wsFehler) return ['erfolg' => false, 'fehler' => $wsFehler];
         // 3. Summen berechnen (berechneSummen() — schon vorhanden!)
         $positionenSummen = $this->berechneSummen($positionenBerechnet, (float)($data['versandkosten'] ?? 0), !empty($partnerPruefung['partner']['kleinunternehmer']));
 
@@ -596,6 +627,8 @@ class AuftragService
         // Reservierungen aktualisieren: alte schließen, neue anlegen
         $this->repo->schliesseReservierungen($id);
         $this->repo->legeReservierungenAn($id, $positionenBerechnet, $auftragsdaten['kanal'] ?? 'manuell');
+
+        $this->workshopAbgleich($id, $auftragsdaten['kanal'] ?? 'manuell');
 
         // 7. Statuslog schreiben (logStatus() — schon vorhanden!)
         $this->repo->logStatus($id, ['Gesamtbrutto' => [$auftragsdaten['bruttobetrag'], $positionenSummen['brutto']]], 'Auftrag bearbeitet', $_SESSION['benutzer']['id']);

@@ -465,6 +465,8 @@ class MahnwesenService
             // (wie AuftragService::stornieren). Früher stand hier ein Bestand-Plus auf Lager 1
             // mit nicht existierenden Spalten — jede Stornierung mit Positionen brach ab.
             $this->auftragRepo->schliesseReservierungen($auftragId);
+            require_once __DIR__ . '/../workshops/WorkshopService.php';
+            (new WorkshopService())->auftragStornieren($auftragId);
 
             $this->db->prepare("
                 INSERT INTO mahnungen (auftrag_id, typ, mail_an, erstellt_von)

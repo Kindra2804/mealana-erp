@@ -780,7 +780,32 @@ if (($zahlungPositionen || $jtlBareingaenge) && $webAuftraege) {
     echo json_encode(['erfolg' => false, 'fehler' => 'Rechnung bezahlen bitte als eigenen Bon — nicht zusammen mit einer Abholung oder Retoure.']); exit;
 }
 
+// Workshop-Termine (Migration 276): genug Plätze frei? Vor dem Signieren prüfen.
+require_once __DIR__ . '/../../src/modules/workshops/WorkshopService.php';
+if (WorkshopService::modulAktiv()) {
+    $wsFehler = (new WorkshopService())->pruefeKasse($bonErstellungPositionen);
+    if ($wsFehler) { echo json_encode(['erfolg' => false, 'fehler' => implode(' ', $wsFehler)]); exit; }
+}
+
 $result = $service->erstelleBon($bonDaten, $bonErstellungPositionen, $benutzerId);
+
+// ── Workshop-Plätze buchen (Bon ist schon signiert → Fehler nur als Hinweis) ──
+if ($result['erfolg'] && !empty($result['bon_id']) && WorkshopService::modulAktiv()) {
+    try {
+        $wsKunde = '';
+        if (!empty($bonDaten['kunden_id'])) {
+            require_once __DIR__ . '/../../src/modules/kunden/KundenService.php';
+            $k = (new KundenService())->getById((int)$bonDaten['kunden_id']);
+            $wsKunde = $k ? (!empty($k['ist_firma']) && !empty($k['firmenname']) ? $k['firmenname'] : trim(($k['vorname'] ?? '') . ' ' . ($k['nachname'] ?? ''))) : '';
+        }
+        foreach ((new WorkshopService())->bonAbgleichen((int)$result['bon_id'], $bonDaten['kunden_id'] ?: null, $wsKunde) as $h) {
+            $result['warnungen'][] = $h;
+        }
+    } catch (Throwable $ex) {
+        Logger::log('workshop.kasse_fehler', 'kassen_bons', (int)$result['bon_id'], ['fehler' => $ex->getMessage()], $benutzerId, 'error');
+        $result['warnungen'][] = 'Workshop-Plätze konnten nicht gebucht werden — bitte unter Verkauf → Workshops nachtragen.';
+    }
+}
 
 // ── Zahlbeleg: Zahlung am Auftrag buchen (erscheint in der Zahlungsinfo der Rechnung) ──
 if ($result['erfolg'] && $zahlungPositionen) {

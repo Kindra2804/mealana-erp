@@ -14,6 +14,9 @@ if ($suche !== '') {
         exit;
     }
     $ergebnisse = $service->sucheArtikel($suche, $lagerId, 25);
+    // Workshop-Termine: vorbei/abgesagt ausblenden, freie Plätze als zusatz (Migration 276)
+    require_once __DIR__ . '/../../src/modules/workshops/WorkshopService.php';
+    $ergebnisse = (new WorkshopService())->sucheAnreichern($ergebnisse);
     echo json_encode(['erfolg' => true, 'ergebnisse' => $ergebnisse, 'anzahl' => count($ergebnisse)]);
     exit;
 }

@@ -772,6 +772,8 @@ require __DIR__ . '/_dropshipping_karte.php'; ?>
 
 </div>
 
+<?php require __DIR__ . '/../workshops/_auftrag_karte.php'; // Workshop-Teilnehmer (nur wenn vorhanden) ?>
+
 <!-- Notizen -->
 <?php if ($auftrag['notiz_intern'] || $auftrag['notiz_versand']): ?>
     <div class="card" style="margin-bottom:12px">

@@ -195,7 +195,7 @@ async function sucheArtikel(idx, suche) {
     list.forEach(a => {
         const item = document.createElement('div');
         item.style.cssText = 'padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--color-border)';
-        item.innerHTML = `<strong>${escH(a.name)}</strong>${a.variante_name ? ' <span style="color:var(--color-text-muted)">— ' + escH(a.variante_name) + '</span>' : ''}<br><small style="color:var(--color-text-muted)">${escH(a.artikelnummer || '')} ${a.ean ? '| EAN: ' + escH(a.ean) : ''}</small>`;
+        item.innerHTML = `<strong>${escH(a.name)}</strong>${a.variante_name ? ' <span style="color:var(--color-text-muted)">— ' + escH(a.variante_name) + '</span>' : ''}<br><small style="color:var(--color-text-muted)">${escH(a.artikelnummer || '')} ${a.ean ? '| EAN: ' + escH(a.ean) : ''}${a.zusatz ? ' | <strong style="color:' + (a.workshop_frei === 0 ? 'var(--color-danger)' : 'var(--color-success)') + '">🎓 ' + escH(a.zusatz) + '</strong>' : ''}</small>`;
         item.addEventListener('mousedown', () => artikelWaehlen(idx, a));
         drop.appendChild(item);
     });

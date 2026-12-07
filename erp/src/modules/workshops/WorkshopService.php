@@ -513,4 +513,224 @@ class WorkshopService
         $v = trim((string) $v);
         return preg_match('/^(\d{1,2}):(\d{2})(:\d{2})?$/', $v, $m) ? sprintf('%02d:%02d:00', $m[1], $m[2]) : null;
     }
+
+    // ── Auftrag ↔ Anmeldungen ────────────────────────────────────────────────
+    //
+    // Eine Auftragsposition mit einem Termin-Artikel = so viele Plätze wie die Menge.
+    // Abgeglichen wird je Workshop (Vater): wurde jemand auf einen anderen Termin desselben
+    // Workshops umgebucht, zählt er weiter für die Position. Namen trägt man danach im Auftrag
+    // bzw. in der Planung ein (Platzhalter „Name folgt“, der erste Platz bekommt den Kundennamen).
+
+    public const NAME_FOLGT = 'Name folgt';
+
+    /**
+     * Plan: welche Plätze müssen für diese Positionen dazu (je Termin) bzw. weg (je Workshop)?
+     * @param array<int,array{artikel_id:int,menge:int|float,id?:int}> $positionen
+     * @return array{termine: array<int,array>, dazu: array<int,int>, weg: array<int,int[]>, pos: array<int,int>}
+     */
+    private function auftragPlan(array $positionen, ?int $auftragId): array
+    {
+        $termine = []; $soll = []; $pos = []; $sollVater = [];
+        foreach ($positionen as $p) {
+            $aid = (int) ($p['artikel_id'] ?? 0);
+            if (!$aid || (int) ($p['menge'] ?? 0) <= 0) continue;
+            $t = $this->repo->findTerminByArtikel($aid);
+            if (!$t) continue;
+            $tid = (int) $t['id'];
+            $termine[$tid] = $t;
+            $soll[$tid] = ($soll[$tid] ?? 0) + (int) $p['menge'];
+            if (!empty($p['id']) && !isset($pos[$tid])) $pos[$tid] = (int) $p['id'];
+            $sollVater[(int) $t['vater_id']] = ($sollVater[(int) $t['vater_id']] ?? 0) + (int) $p['menge'];
+        }
+
+        // Vorhandene Anmeldungen des Auftrags je Workshop/Termin
+        $istTermin = []; $istVater = []; $tnVater = [];
+        if ($auftragId) {
+            foreach ($this->repo->findTeilnehmerFuerAuftrag($auftragId) as $tn) {
+                if ($tn['status'] !== 'gebucht') continue;
+                $tid = (int) $tn['termin_id'];
+                $termine[$tid] ??= $this->repo->findTermin($tid);
+                if (!$termine[$tid]) continue;
+                $vid = (int) $termine[$tid]['vater_id'];
+                $istTermin[$tid] = ($istTermin[$tid] ?? 0) + 1;
+                $istVater[$vid]  = ($istVater[$vid] ?? 0) + 1;
+                $tnVater[$vid][] = $tn + ['_soll_termin' => isset($soll[$tid])];
+            }
+        }
+
+        $dazu = []; $weg = [];
+        foreach (array_unique(array_merge(array_keys($sollVater), array_keys($istVater))) as $vid) {
+            $diff = ($sollVater[$vid] ?? 0) - ($istVater[$vid] ?? 0);
+            if ($diff > 0) {
+                // fehlende Plätze auf die Termine der Positionen verteilen, wo noch welche fehlen
+                foreach ($soll as $tid => $n) {
+                    if ((int) $termine[$tid]['vater_id'] !== $vid || $diff <= 0) continue;
+                    $add = min($diff, max(0, $n - ($istTermin[$tid] ?? 0)));
+                    if ($add > 0) { $dazu[$tid] = $add; $diff -= $add; }
+                }
+                if ($diff > 0) { // Rest (z. B. nach Umbuchungen) auf den ersten Termin
+                    foreach ($soll as $tid => $n) {
+                        if ((int) $termine[$tid]['vater_id'] === $vid) { $dazu[$tid] = ($dazu[$tid] ?? 0) + $diff; break; }
+                    }
+                }
+            } elseif ($diff < 0) {
+                // zu viele: zuerst Anmeldungen auf Terminen ohne Position, dann die neuesten
+                $liste = $tnVater[$vid] ?? [];
+                usort($liste, fn($a, $b) => [$a['_soll_termin'], -$a['id']] <=> [$b['_soll_termin'], -$b['id']]);
+                $weg[$vid] = array_map(fn($x) => (int) $x['id'], array_slice($liste, 0, -$diff));
+            }
+        }
+        return ['termine' => $termine, 'dazu' => $dazu, 'weg' => $weg, 'pos' => $pos];
+    }
+
+    /**
+     * Vor dem Speichern eines Auftrags: reichen die Plätze? (Buchungsschluss gilt im ERP nicht.)
+     * @return string[] Fehlertexte
+     */
+    public function pruefeAuftrag(array $positionen, ?int $auftragId = null): array
+    {
+        if (!self::modulAktiv()) return [];
+        $plan = $this->auftragPlan($positionen, $auftragId);
+        $fehler = [];
+        foreach ($plan['dazu'] as $tid => $n) {
+            $t = $plan['termine'][$tid];
+            $was = $t['workshop_name'] . ' (' . $t['artikelnummer'] . ')';
+            if ($t['status'] !== 'geplant') { $fehler[] = "$was: der Termin ist abgesagt."; continue; }
+            if (!empty($t['beginn']) && strtotime($t['beginn']) < time()) { $fehler[] = "$was: der Termin ist schon vorbei."; continue; }
+            $frei = self::freiePlaetze($t);
+            if ($n > $frei) {
+                $fehler[] = "$was: " . ($frei === 0 ? 'ausgebucht' : ($frei === 1 ? 'nur noch 1 Platz frei' : "nur noch $frei Plätze frei")) . '.';
+            }
+        }
+        return $fehler;
+    }
+
+    /** Nach dem Speichern: Anmeldungen an die Positionen des Auftrags angleichen (Plätze vorher mit pruefeAuftrag prüfen) */
+    public function auftragAbgleichen(int $auftragId, array $positionen, ?int $kundeId, string $kundeName, string $quelle = 'auftrag'): void
+    {
+        if (!self::modulAktiv()) return;
+        $plan = $this->auftragPlan($positionen, $auftragId);
+        $hatSchon = (bool) array_filter($this->repo->findTeilnehmerFuerAuftrag($auftragId), fn($x) => $x['status'] === 'gebucht');
+
+        foreach ($plan['weg'] as $ids) {
+            foreach ($ids as $id) {
+                $this->repo->storniereTeilnehmer($id, 'Auftrag geändert');
+                Logger::log('workshop.teilnehmer_storno', 'workshop_teilnehmer', $id, ['auftrag_id' => $auftragId, 'grund' => 'Auftrag geändert']);
+            }
+        }
+        foreach ($plan['dazu'] as $tid => $n) {
+            $namen = array_fill(0, $n, self::NAME_FOLGT);
+            if (!$hatSchon && trim($kundeName) !== '') { $namen[0] = $kundeName; $hatSchon = true; }
+            $erg = $this->teilnehmerBuchen($tid, $namen, [
+                'quelle' => $quelle, 'auftrag_id' => $auftragId, 'auftrag_position_id' => $plan['pos'][$tid] ?? null,
+                'kunde_id' => $kundeId, 'erstellt_von' => $_SESSION['benutzer']['id'] ?? null,
+            ], true);
+            if (!$erg['erfolg']) throw new RuntimeException($erg['fehler']);
+            Logger::log('workshop.teilnehmer_auftrag', 'workshop_termine', $tid, ['auftrag_id' => $auftragId, 'anzahl' => $n]);
+        }
+        // Positionen werden beim Bearbeiten neu geschrieben → Verknüpfung nachziehen
+        foreach ($plan['pos'] as $tid => $posId) {
+            $this->repo->db()->prepare("UPDATE workshop_teilnehmer SET auftrag_position_id = :p
+                                        WHERE auftrag_id = :a AND termin_id = :t AND status = 'gebucht'")
+                       ->execute(['p' => $posId, 'a' => $auftragId, 't' => $tid]);
+        }
+    }
+
+    /** Auftrag storniert → alle Plätze frei */
+    public function auftragStornieren(int $auftragId): int
+    {
+        $n = 0;
+        foreach ($this->repo->findTeilnehmerFuerAuftrag($auftragId) as $tn) {
+            if ($tn['status'] !== 'gebucht') continue;
+            $this->repo->storniereTeilnehmer((int) $tn['id'], 'Auftrag storniert');
+            $n++;
+        }
+        if ($n) Logger::log('workshop.auftrag_storno', 'auftraege', $auftragId, ['anzahl' => $n]);
+        return $n;
+    }
+
+    /**
+     * Artikelsuche (Auftrag/Kasse): bei Termin-Artikeln nur den Termin als Variante zeigen,
+     * freie Plätze dazuschreiben; vorbei/abgesagt fliegen raus.
+     */
+    public function sucheAnreichern(array $artikel): array
+    {
+        if (!self::modulAktiv() || !$artikel) return $artikel;
+        $ids = array_map(fn($a) => (int) $a['id'], $artikel);
+        $st = $this->repo->db()->prepare("SELECT artikel_id FROM workshop_termine WHERE artikel_id IN (" . implode(',', $ids) . ")");
+        $st->execute();
+        $ist = array_flip(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+        if (!$ist) return $artikel;
+        $raus = [];
+        foreach ($artikel as $i => $a) {
+            if (!isset($ist[(int) $a['id']])) continue;
+            $t = $this->repo->findTerminByArtikel((int) $a['id']);
+            $status = $t ? self::anzeigeStatus($t) : 'abgesagt';
+            if (in_array($status, ['abgesagt', 'vorbei'], true)) { $raus[] = $i; continue; }
+            $frei = self::freiePlaetze($t);
+            $artikel[$i]['variante_name'] = self::terminText($this->repo->findEinheiten((int) $t['id']));
+            $artikel[$i]['zusatz']        = $frei === 0 ? 'ausgebucht' : ($frei === 1 ? '1 Platz frei' : $frei . ' Plätze frei');
+            $artikel[$i]['workshop_frei'] = $frei;
+        }
+        foreach ($raus as $i) unset($artikel[$i]);
+        return array_values($artikel);
+    }
+
+    // ── Kasse ────────────────────────────────────────────────────────────────
+
+    /** Kassenpositionen, die neu Plätze belegen (nicht aus einem geladenen Auftrag – der hat sie schon) */
+    public static function kassenVerkaufsPositionen(array $positionen): array
+    {
+        return array_values(array_filter($positionen, fn($p) =>
+            !empty($p['artikel_id']) && (float) ($p['menge'] ?? 0) > 0
+            && empty($p['web_auftrag_id']) && empty($p['auftrag_position_id']) && ($p['block'] ?? null) !== 'auftrag'));
+    }
+
+    /** Vor dem Bon: reichen die Plätze? */
+    public function pruefeKasse(array $positionen): array
+    {
+        return $this->pruefeAuftrag(array_map(fn($p) => ['artikel_id' => $p['artikel_id'], 'menge' => (int) $p['menge']],
+                                              self::kassenVerkaufsPositionen($positionen)));
+    }
+
+    /**
+     * Nach dem Bon: Plätze buchen. Liefert Hinweise für die Kasse (Namen nachtragen, Retouren).
+     * @return string[]
+     */
+    public function bonAbgleichen(int $bonId, ?int $kundeId, string $kundeName): array
+    {
+        if (!self::modulAktiv()) return [];
+        $st = $this->repo->db()->prepare("
+            SELECT bp.id, bp.artikel_id, bp.menge, bp.block, bp.web_auftrag_id, t.id AS termin_id
+            FROM kassen_bon_positionen bp JOIN workshop_termine t ON t.artikel_id = bp.artikel_id
+            WHERE bp.bon_id = :b ORDER BY bp.sort_order, bp.id");
+        $st->execute(['b' => $bonId]);
+        $hinweise = []; $namenFehlen = 0; $erster = true;
+        foreach ($st->fetchAll() as $bp) {
+            if ($bp['web_auftrag_id'] || $bp['block'] === 'auftrag') continue;
+            $menge = (int) round((float) $bp['menge']);
+            if ($menge < 0) {
+                $hinweise[] = 'Workshop-Retour: bitte die Teilnehmer unter Verkauf → Workshops abmelden, damit die Plätze frei werden.';
+                continue;
+            }
+            if ($menge === 0) continue;
+            $namen = array_fill(0, $menge, self::NAME_FOLGT);
+            if ($erster && trim($kundeName) !== '') { $namen[0] = $kundeName; }
+            $erster = false;
+            $erg = $this->teilnehmerBuchen((int) $bp['termin_id'], $namen, [
+                'quelle' => 'kasse', 'bon_id' => $bonId, 'bon_position_id' => (int) $bp['id'],
+                'kunde_id' => $kundeId, 'erstellt_von' => $_SESSION['benutzer']['id'] ?? null,
+            ], true);
+            if (!$erg['erfolg']) {
+                $hinweise[] = 'Workshop-Platz konnte nicht gebucht werden (' . $erg['fehler'] . ') – bitte in der Planung „+ Platz ohne Beleg“.';
+                continue;
+            }
+            $namenFehlen += count(array_filter($namen, fn($n) => $n === self::NAME_FOLGT));
+            Logger::log('workshop.teilnehmer_kasse', 'workshop_termine', (int) $bp['termin_id'], ['bon_id' => $bonId, 'anzahl' => $menge]);
+        }
+        if ($namenFehlen) {
+            $hinweise[] = "Workshop: $namenFehlen Teilnehmername" . ($namenFehlen > 1 ? 'n' : '') . ' bitte unter Verkauf → Workshops eintragen.';
+        }
+        return array_values(array_unique($hinweise));
+    }
 }

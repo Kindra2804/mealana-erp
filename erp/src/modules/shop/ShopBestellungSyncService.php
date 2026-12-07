@@ -815,6 +815,7 @@ class ShopBestellungSyncService
         $warNichtSchonStorniert = ($vorher['lieferstatus'] ?? null) !== 'storniert';
         if (($felder['lieferstatus'] ?? null) === 'storniert' && $warNichtSchonStorniert) {
             $this->auftragRepo->schliesseReservierungen($auftragId);
+            (new WorkshopService())->auftragStornieren($auftragId);
         }
     }
 
