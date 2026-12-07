@@ -565,6 +565,16 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-07: Neues Modul Workshops & Kurse – Schritt 1 (Termine, Planung, Auftrag, Kasse) + Schritt 2 (Shop) gebaut
+
+Details in `.claude/memory/project_workshop_modul.md`. Migration **276** (nicht live, nach Abnahme auf Dev mit ALTER um `workshop_teilnehmer.storno_art` ergänzt), nächste **277**. Lizenzmodul `workshops`. Notiz `docs/versionen/1.0.41.md`.
+- **Aufbau:** Artikeltyp WORKSHOP (Vater), jeder Termin = Kind-Artikel (Achse „Termin“) + `workshop_termine`/`workshop_einheiten` (mehrteilig), Plätze über `workshop_teilnehmer` (Name verschlüsselt, BLOB), Kursorte, Vorgaben je Workshop. Code: `src/modules/workshops/`, `public/workshops/`.
+- **Schritt 1:** Reiter 🎓 Termine im Artikel (Kalender, Serie, Kursleitung eigen/Gast Honorar/Gast Partner), Verkauf → 🎓 Workshops (Planung, Teilnehmer pflegen, umbuchen, abmelden, Druckliste, Kursorte). Auftrag prüft Plätze + gleicht Anmeldungen an Positionen an (`auftragAbgleichen`), Storno gibt frei, Karte „Workshop-Teilnehmer“ im Auftrag. Kasse: freie Plätze statt Lagerbestand, voller Termin abgelehnt, Plätze nach dem Bon gebucht. Abmelden: Platz bleibt verrechnet (`storno_art`), bis Menge verringert/gutgeschrieben – Rückfrage + gelber Hinweis im Auftrag. `cron/workshops.php` (Namen nach 12 Monaten löschen).
+- **Klicktest Jacky (Auftrag + Kasse):** Fixes eingebaut (Kasse „Lagerbestand 0“, Abmelden ohne Gutschrift, Zahlung buchen fragt jetzt nach).
+- **Schritt 2 Shop:** Variation je Termin, Woo-Bestand = freie Plätze (0 nach Anmeldeschluss), Meta `_nahtlos_workshop`/`_nahtlos_termin`, Sync-Markierung bei jeder Änderung, `cron/shop_sync.php` → `shopZeitwechsel`, Bestellimport übernimmt Namen. **Connector 1.12.0** (`D:/ERP/pakete/nahtlos-connector-1.12.0.zip`): Namen je Platz, Menge fest, FAGG-Hinweis + Pflicht-Häkchen. **Plugin noch in keinem echten Shop getestet.**
+- **Morgen (2026-12-08):** Shop-Test mit Jacky (Test-Shop + Dev-Kanal wählen), dann Schritt 3 (Mails mit .ics, Erinnerung, Warteliste, Stornoregeln, Zahlung vor Ort im Shop), Schritt 4 (JTL-Workshops übernehmen). Dev-Test-Workshop WS-TEST-CL (id 35201) bleibt bis dahin.
+- **Vor Live:** neue Hauslizenz mit Modul `workshops`; `cron/workshops.php` im Aufgabenplaner (Dev + Live); FAGG-Text vom Rechtstext-Anbieter prüfen; Handbuchkapitel `workshops.md` hat noch keine Screenshots, nicht hochgeladen (Demo braucht Workshop-Daten).
+
 ## Update 2026-12-04: 1.0.38–1.0.40 LIVE, Handbuch online, Sicherungen zurückspielen, Retoure-Alter, Preisschild „ab“
 
 Details in `.claude/memory/project_1_0_check.md`, `project_handbuch_webseite.md`. Migrationen **272–275**, nächste **276**.
