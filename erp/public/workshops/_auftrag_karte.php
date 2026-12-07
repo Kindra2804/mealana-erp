@@ -48,12 +48,21 @@ foreach ($wsTn as $x) {
                     <?php endif; ?>
                 </td>
                 <td style="font-size:12px"><?= $aktiv ? 'angemeldet' : 'abgemeldet' . ($x['storno_grund'] ? ' – ' . htmlspecialchars($x['storno_grund']) : '') ?>
-                    <?php if (!$aktiv && ($x['storno_art'] ?? null) === 'abmeldung'): ?><br><span style="color:#B7791F;text-decoration:none;display:inline-block">Platz noch verrechnet</span><?php endif; ?></td>
+                    <?php if (!$aktiv && ($x['storno_art'] ?? null) === 'abmeldung'): ?><br><span style="color:#B7791F;display:inline-block">Platz noch verrechnet</span><?php endif; ?></td>
                 <td style="text-align:right"><?php if ($wsDarf): ?><a href="<?= BASE_PATH ?>/workshops/planung.php?termin=<?= $tid ?>" style="font-size:12px">Planung →</a><?php endif; ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
+    <?php $wsVerrechnet = count(array_filter($wsTn, fn($x) => $x['status'] === 'storniert' && ($x['storno_art'] ?? null) === 'abmeldung'));
+    if ($wsVerrechnet && !in_array($auftrag['lieferstatus'], ['storniert', 'versendet', 'abgeschlossen'], true)): ?>
+        <div style="margin:8px 12px 0;padding:8px 12px;background:#FFFBEA;border:1px solid #F6E05E;border-radius:6px;font-size:13px">
+            <?= $wsVerrechnet ?> abgemeldete<?= $wsVerrechnet > 1 ? '' : 'r' ?> <?= $wsVerrechnet > 1 ? 'Plätze sind' : 'Platz ist' ?> noch verrechnet.
+            Geld zurück bzw. nicht verrechnen:
+            <a href="<?= BASE_PATH ?>/auftraege/bearbeiten.php?id=<?= (int) $auftrag['id'] ?>">Auftrag bearbeiten → Menge um <?= $wsVerrechnet ?> verringern</a>
+            <span style="color:var(--color-text-muted)">(ist schon eine Rechnung da: Rechnungskorrektur; bereits bezahlt: danach Rechnung erstellen und „Rückerstattung buchen“)</span>
+        </div>
+    <?php endif; ?>
     <div style="font-size:12px;color:var(--color-text-muted);padding:8px 12px">Plätze kommen und gehen mit den Positionen (Menge ändern = Plätze ändern, Stornieren = Plätze frei). Abgemeldete bleiben verrechnet (Stornogebühr / keine Erstattung), bis die Menge verringert oder per Rechnungskorrektur gutgeschrieben wird. Namen werden 12 Monate nach dem Termin gelöscht.</div>
 </div>
 <?php if ($wsDarf): ?><script src="<?= BASE_PATH ?>/js/workshop_planung.js?v=<?= filemtime(__DIR__ . '/../js/workshop_planung.js') ?>"></script><?php endif; ?>
