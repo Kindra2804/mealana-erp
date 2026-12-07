@@ -1,0 +1,82 @@
+# Workshops & Kurse
+
+Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an der Kasse oder per Auftrag (später auch im Online-Shop). Jeder Termin hat eine feste Zahl an Plätzen. NAHTLOS zählt mit, wer angemeldet ist. Ist ein Termin voll, kann er nicht mehr verkauft werden.
+
+## So ist ein Workshop aufgebaut
+
+- Der **Workshop** ist ein Artikel vom Typ **Workshop**, zum Beispiel „Socken stricken für Anfänger“. Hier stehen Beschreibung, Bilder, Preis und die **Vorgaben** (Plätze, Mindestzahl, Buchungsschluss, Kursort, Beginn und Dauer).
+- Jeder **Termin** ist eine eigene Variante dieses Artikels, zum Beispiel „Socken stricken für Anfänger – Sa 09.01.2027, 10:00–13:00“. So steht der Termin auf Bon und Rechnung.
+- Ein Termin kann aus **mehreren Teilen** bestehen (zum Beispiel zwei Freitagabende). Er wird trotzdem nur einmal verkauft.
+- Die Plätze laufen **nicht über das Lager**: frei ist, was nach den Anmeldungen übrig bleibt.
+
+## Einen Workshop anlegen
+
+1. **Artikel → Neuer Artikel**, als Artikeltyp **Workshop** wählen, Name, Preis und Beschreibung wie gewohnt.
+2. Speichern. Im Artikel erscheint der Reiter **🎓 Termine**.
+3. Oben die **Vorgaben für neue Termine** ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“ und was mitzubringen ist.
+4. [[Speichern]]. Neue Termine übernehmen diese Werte, Sie können sie je Termin ändern.
+
+## Termine eintragen
+
+1. Im Reiter **🎓 Termine** [[+ Termin]] oder einfach im Kalender auf einen Tag klicken.
+2. Datum und Uhrzeit prüfen. Für mehrteilige Kurse [[+ weiteren Teil hinzufügen]].
+3. Für regelmäßige Kurse stattdessen [[+ Serie …]]: Anzahl und Abstand (zum Beispiel 4 Termine, alle 7 Tage).
+4. Plätze, Buchungsschluss, Ort und **Kursleitung** prüfen und [[Speichern]].
+
+Der Kalender zeigt alle Termine farbig: grün = Plätze frei, orange = Mindestzahl noch nicht erreicht, rot = voll, grau = abgesagt oder vorbei.
+
+!!! info "Kursleitung"
+    - **eigene Leitung**: eine Person aus Ihrem Team.
+    - **Gast mit Honorar**: Sie verkaufen den Kurs und zahlen der Kursleitung ein Honorar (je Termin oder je Teilnehmer). Die Planung rechnet die Summe aus.
+    - **Gast auf eigene Rechnung**: Die Kursleitung ist als **Partner** angelegt und verkauft auf eigene Rechnung. Der Termin gehört dann dem Partner und wird wie Partnerware abgerechnet ({{modul:partner}}).
+
+### Termin ändern, absagen, löschen
+
+- **Ändern** geht jederzeit. Die Plätze lassen sich aber nicht unter die Zahl der Anmeldungen senken.
+- **Absagen** (mit Grund): Der Termin bleibt sichtbar, ist aber nicht mehr buchbar. Die Angemeldeten bleiben in der Liste, damit Sie sie verständigen und umbuchen können. Ein abgesagter Termin lässt sich wieder aktivieren.
+- **Löschen** geht nur, solange niemand angemeldet ist.
+
+## Verkaufen
+
+### Per Auftrag (Telefon, Mail)
+
+1. **Verkauf → Neuer Auftrag**, Kunde wählen.
+2. Bei der Position den Workshop suchen. Die Liste zeigt jeden kommenden Termin mit den **freien Plätzen**. Vergangene und abgesagte Termine erscheinen nicht.
+3. Menge = Anzahl der Plätze, Auftrag anlegen.
+4. In der Auftragsansicht erscheint die Karte **🎓 Workshop-Teilnehmer**. Der erste Platz trägt den Namen der Kundin, die weiteren „Name folgt“: einfach die Namen eintragen, sie werden sofort gespeichert.
+
+Ändern Sie später die Menge, kommen Plätze dazu oder fallen weg. Wird der Auftrag storniert, werden alle Plätze frei. Reichen die Plätze nicht, kann der Auftrag nicht gespeichert werden.
+
+!!! tipp "Zahlt vor Ort"
+    Wählen Sie im Auftrag die Zahlungsart **Bar**. Am Kurstag laden Sie den Auftrag an der Kasse und kassieren dort. Die Planung zeigt bis dahin „zahlt vor Ort“.
+
+### An der Kasse
+
+Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Vor dem Bezahlen prüft die Kasse, ob genug Plätze frei sind. Danach sind die Plätze gebucht. Ist eine Kundin auf dem Bon, steht ihr Name beim ersten Platz. Die weiteren Namen tragen Sie in der Planung nach (die Kasse erinnert daran).
+
+### Ohne Beleg
+
+Für Gäste, Freikarten oder Reservierungen: in der Planung beim Termin [[+ Platz ohne Beleg]] und die Namen mit Komma getrennt eintragen.
+
+## Die Planung
+
+**Verkauf → 🎓 Workshops** zeigt alle Termine in einer Liste: Datum, Ort, Kursleitung, Belegung, Mindestzahl und Zahlungsstand. Filtern können Sie nach Workshop und Zeitraum (nächste 8 Wochen, 6 Monate, alle kommenden, vergangene).
+
+Ein Klick auf einen Termin klappt die Teilnehmer auf:
+
+- **Name** direkt ändern.
+- **Da**-Häkchen am Kurstag setzen.
+- [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich).
+- [[abmelden]]: Der Platz wird frei.
+- [[Teilnehmerliste]]: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.
+
+## Kursorte
+
+Über [[Kursorte]] in der Planung legen Sie die Orte an, an denen Kurse stattfinden: Ihr Geschäft, Veranstaltungen, ein Seminarraum. Der **Standard-Ort** wird bei neuen Workshops vorgeschlagen. Orte, die schon verwendet werden, können Sie nicht löschen, nur auf „inaktiv“ setzen.
+
+## Datenschutz
+
+Teilnehmernamen werden verschlüsselt gespeichert und **12 Monate nach dem Termin automatisch gelöscht**. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.
+
+!!! info "Kommt noch"
+    Buchung im Online-Shop (Termin wählen, Namen je Platz), Anmeldebestätigung mit Kalendereintrag, Erinnerungsmail, Warteliste und Stornoregeln folgen in den nächsten Ausbaustufen.

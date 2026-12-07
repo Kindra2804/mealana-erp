@@ -63,6 +63,8 @@ KAPITEL = [
      'modul': [], 'rollen': ['Lager', 'Manager+'], 'sehen': ['Nur lesen']},
     {'slug': 'gutscheine',     'titel': 'Gutscheine',              'symbol': '🎁', 'kurz': 'Verkaufen, einlösen, Restguthaben', 'datei': 'gutscheine.md',
      'modul': ['gutscheine'], 'rollen': ['Kassier', 'Manager+'], 'sehen': []},
+    {'slug': 'workshops',      'titel': 'Workshops & Kurse',       'symbol': '🎓', 'kurz': 'Termine, Plätze, Teilnehmer, Kursorte und Teilnehmerliste', 'datei': 'workshops.md',
+     'modul': ['workshops'], 'rollen': ['Manager+'], 'sehen': []},
     {'slug': 'partner',        'titel': 'Partner & Händler',       'symbol': '🤝', 'kurz': 'Mietfächer, Kommission, Händler-Außenlager', 'datei': 'partner.md',
      'modul': ['partner', 'haendler'], 'rollen': ['Manager+'], 'sehen': ['Nur lesen']},
     {'slug': 'shop',           'titel': 'Online-Shops',            'symbol': '🌐', 'kurz': 'Artikel in den Shop, Slider, Menü, Newsletter', 'datei': 'shop.md',
@@ -78,7 +80,7 @@ MODULE = {
     'kasse': 'Kasse', 'shop': 'Shop-Anbindung', 'gutscheine': 'Gutscheine', 'plc': 'Versand: PLC',
     'lagerplaetze': 'Lagerplätze & Profi-Inventur', 'partner': 'Partner & Mietfächer', 'haendler': 'Händler-Konsignation',
     'dropshipping': 'Dropshipping', 'buchhaltung': 'Buchhaltungs-Export', 'konfigurator': 'Konfigurator',
-    'kundenanzeige': 'Kundenanzeige', 'paperless': 'Beleg per QR-Code',
+    'kundenanzeige': 'Kundenanzeige', 'paperless': 'Beleg per QR-Code', 'workshops': 'Workshops & Kurse',
 }
 # Rollen von oben nach unten (Rang); „Manager+“ = Manager und alle darüber
 ROLLEN = ['Superadmin', 'Admin', 'Assistent', 'Manager', 'Kassier', 'Lager', 'Packplatz', 'Praktikant', 'Nur lesen']

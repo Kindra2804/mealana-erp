@@ -44,6 +44,7 @@ Das Grundmodul enthält:
 | **Buchhaltungs-Export** | Exportdatei für die Steuerberatung (DATEV oder CSV) | [Buchhaltung](buchhaltung.html#der-export-fuer-die-steuerberatung) |
 | **Konfigurator** | Artikel, die sich die Kundin selbst zusammenstellt (z. B. ein Schild nach Wunsch) | – |
 | **Kundenanzeige** | zweiter Bildschirm an der Kasse, auf dem die Kundin mitliest | [Kasse](kasse.html) |
+| **Workshops & Kurse** | Kurse mit Terminen und Plätzen verkaufen, Teilnehmer und Kursorte planen, Teilnehmerliste drucken | [Workshops](workshops.html) |
 | **Beleg per QR-Code** | Kundinnen holen den Beleg mit dem Handy, statt ihn gedruckt zu bekommen | [Kasse](kasse.html#beleg-per-qr-code) |
 
 Die aktuellen Preise stehen auf der Webseite unter [Module & Preise](https://nahtlos.indranet.at/#preise).
