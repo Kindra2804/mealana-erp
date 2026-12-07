@@ -24,6 +24,25 @@ try {
             $tn  = $svc->repo()->findTeilnehmerById($id);
             $erg = $svc->teilnehmerStornieren($id, (string) ($_POST['grund'] ?? ''));
             $erg['termin_id'] = $tn ? (int) $tn['termin_id'] : 0;
+            // Was tun mit dem Geld? → Rückfrage im Browser (Platz bleibt bis dahin am Auftrag verrechnet)
+            if ($erg['erfolg'] && $tn && $tn['auftrag_id']) {
+                require_once __DIR__ . '/../../src/modules/dokumente/DokumentService.php';
+                $ds = new DokumentService();
+                $aid = (int) $tn['auftrag_id'];
+                $a = Database::getInstance()->prepare("SELECT auftrag_nr, lieferstatus FROM auftraege WHERE id = ?");
+                $a->execute([$aid]);
+                $a = $a->fetch();
+                if ($a && $a['lieferstatus'] !== 'storniert') {
+                    $erg['auftrag'] = [
+                        'id' => $aid, 'nr' => $a['auftrag_nr'],
+                        'beleg' => $ds->getRechnung($aid) || $ds->kassenbonBelege($aid),
+                    ];
+                }
+            } elseif ($erg['erfolg'] && $tn && $tn['bon_id']) {
+                $b = Database::getInstance()->prepare("SELECT bon_nr FROM kassen_bons WHERE id = ?");
+                $b->execute([(int) $tn['bon_id']]);
+                $erg['bon_nr'] = (string) $b->fetchColumn();
+            }
             break;
         case 'umbuchen':
             $erg = $svc->teilnehmerUmbuchen($id, (int) ($_POST['termin_id'] ?? 0));

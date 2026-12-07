@@ -530,31 +530,42 @@ class WorkshopService
      */
     private function auftragPlan(array $positionen, ?int $auftragId): array
     {
+        // Was am Auftrag schon gutgeschrieben/retourniert ist, braucht keinen Platz mehr.
+        // Positionen aus der DB bringen die Zähler mit, Formular-Positionen (Bearbeiten) nicht.
+        $korrDb = $auftragId ? $this->repo->auftragKorrigiertJeArtikel($auftragId) : [];
+
         $termine = []; $soll = []; $pos = []; $sollVater = [];
         foreach ($positionen as $p) {
             $aid = (int) ($p['artikel_id'] ?? 0);
-            if (!$aid || (int) ($p['menge'] ?? 0) <= 0) continue;
+            if (!$aid) continue;
             $t = $this->repo->findTerminByArtikel($aid);
             if (!$t) continue;
+            $korr = array_key_exists('menge_gutgeschrieben', $p)
+                ? max((int) $p['menge_gutgeschrieben'], (int) ($p['menge_retourniert'] ?? 0))
+                : ($korrDb[$aid] ?? 0);
+            if ($korrDb && isset($korrDb[$aid]) && !array_key_exists('menge_gutgeschrieben', $p)) unset($korrDb[$aid]); // je Artikel nur einmal
+            $menge = max(0, (int) ($p['menge'] ?? 0) - $korr);
             $tid = (int) $t['id'];
             $termine[$tid] = $t;
-            $soll[$tid] = ($soll[$tid] ?? 0) + (int) $p['menge'];
+            $soll[$tid] = ($soll[$tid] ?? 0) + $menge;
             if (!empty($p['id']) && !isset($pos[$tid])) $pos[$tid] = (int) $p['id'];
-            $sollVater[(int) $t['vater_id']] = ($sollVater[(int) $t['vater_id']] ?? 0) + (int) $p['menge'];
+            $sollVater[(int) $t['vater_id']] = ($sollVater[(int) $t['vater_id']] ?? 0) + $menge;
         }
 
-        // Vorhandene Anmeldungen des Auftrags je Workshop/Termin
+        // Vorhandene Anmeldungen des Auftrags je Workshop/Termin. Abgemeldete (storno_art 'abmeldung')
+        // zählen mit: ihr Platz ist am Auftrag noch verrechnet (Stornogebühr, keine Erstattung).
         $istTermin = []; $istVater = []; $tnVater = [];
         if ($auftragId) {
             foreach ($this->repo->findTeilnehmerFuerAuftrag($auftragId) as $tn) {
-                if ($tn['status'] !== 'gebucht') continue;
+                $abgemeldet = $tn['status'] === 'storniert' && $tn['storno_art'] === 'abmeldung';
+                if ($tn['status'] !== 'gebucht' && !$abgemeldet) continue;
                 $tid = (int) $tn['termin_id'];
                 $termine[$tid] ??= $this->repo->findTermin($tid);
                 if (!$termine[$tid]) continue;
                 $vid = (int) $termine[$tid]['vater_id'];
                 $istTermin[$tid] = ($istTermin[$tid] ?? 0) + 1;
                 $istVater[$vid]  = ($istVater[$vid] ?? 0) + 1;
-                $tnVater[$vid][] = $tn + ['_soll_termin' => isset($soll[$tid])];
+                $tnVater[$vid][] = $tn + ['_soll_termin' => isset($soll[$tid]), '_abgemeldet' => $abgemeldet];
             }
         }
 
@@ -574,10 +585,11 @@ class WorkshopService
                     }
                 }
             } elseif ($diff < 0) {
-                // zu viele: zuerst Anmeldungen auf Terminen ohne Position, dann die neuesten
+                // zu viele: zuerst schon Abgemeldete (werden „erledigt“), dann Anmeldungen auf
+                // Terminen ohne Position, dann die neuesten
                 $liste = $tnVater[$vid] ?? [];
-                usort($liste, fn($a, $b) => [$a['_soll_termin'], -$a['id']] <=> [$b['_soll_termin'], -$b['id']]);
-                $weg[$vid] = array_map(fn($x) => (int) $x['id'], array_slice($liste, 0, -$diff));
+                usort($liste, fn($a, $b) => [!$a['_abgemeldet'], $a['_soll_termin'], -$a['id']] <=> [!$b['_abgemeldet'], $b['_soll_termin'], -$b['id']]);
+                $weg[$vid] = array_map(fn($x) => ['id' => (int) $x['id'], 'abgemeldet' => $x['_abgemeldet']], array_slice($liste, 0, -$diff));
             }
         }
         return ['termine' => $termine, 'dazu' => $dazu, 'weg' => $weg, 'pos' => $pos];
@@ -610,12 +622,13 @@ class WorkshopService
     {
         if (!self::modulAktiv()) return;
         $plan = $this->auftragPlan($positionen, $auftragId);
-        $hatSchon = (bool) array_filter($this->repo->findTeilnehmerFuerAuftrag($auftragId), fn($x) => $x['status'] === 'gebucht');
+        $hatSchon = (bool) $this->repo->findTeilnehmerFuerAuftrag($auftragId);
 
-        foreach ($plan['weg'] as $ids) {
-            foreach ($ids as $id) {
-                $this->repo->storniereTeilnehmer($id, 'Auftrag geändert');
-                Logger::log('workshop.teilnehmer_storno', 'workshop_teilnehmer', $id, ['auftrag_id' => $auftragId, 'grund' => 'Auftrag geändert']);
+        foreach ($plan['weg'] as $liste) {
+            foreach ($liste as $x) {
+                if ($x['abgemeldet']) { $this->repo->abmeldungErledigt($x['id']); continue; }
+                $this->repo->storniereTeilnehmer($x['id'], 'Auftrag geändert', 'auftrag');
+                Logger::log('workshop.teilnehmer_storno', 'workshop_teilnehmer', $x['id'], ['auftrag_id' => $auftragId, 'grund' => 'Auftrag geändert']);
             }
         }
         foreach ($plan['dazu'] as $tid => $n) {
@@ -641,8 +654,8 @@ class WorkshopService
     {
         $n = 0;
         foreach ($this->repo->findTeilnehmerFuerAuftrag($auftragId) as $tn) {
-            if ($tn['status'] !== 'gebucht') continue;
-            $this->repo->storniereTeilnehmer((int) $tn['id'], 'Auftrag storniert');
+            if ($tn['status'] === 'storniert') { $this->repo->abmeldungErledigt((int) $tn['id']); continue; }
+            $this->repo->storniereTeilnehmer((int) $tn['id'], 'Auftrag storniert', 'auftrag');
             $n++;
         }
         if ($n) Logger::log('workshop.auftrag_storno', 'auftraege', $auftragId, ['anzahl' => $n]);
@@ -671,6 +684,12 @@ class WorkshopService
             $artikel[$i]['variante_name'] = self::terminText($this->repo->findEinheiten((int) $t['id']));
             $artikel[$i]['zusatz']        = $frei === 0 ? 'ausgebucht' : ($frei === 1 ? '1 Platz frei' : $frei . ' Plätze frei');
             $artikel[$i]['workshop_frei'] = $frei;
+            // Kasse: Plätze statt Lagerbestand (sonst „Lagerbestand 0“-Abfrage)
+            $artikel[$i]['ist_workshop']       = true;
+            $artikel[$i]['bestand_physisch']   = $frei;
+            $artikel[$i]['bestand_reserviert'] = 0;
+            $artikel[$i]['bestand_verkaufbar'] = $frei;
+            if (array_key_exists('lagerbestand', $a)) $artikel[$i]['lagerbestand'] = $frei;
         }
         foreach ($raus as $i) unset($artikel[$i]);
         return array_values($artikel);
@@ -732,5 +751,21 @@ class WorkshopService
             $hinweise[] = "Workshop: $namenFehlen Teilnehmername" . ($namenFehlen > 1 ? 'n' : '') . ' bitte unter Verkauf → Workshops eintragen.';
         }
         return array_values(array_unique($hinweise));
+    }
+
+    /**
+     * Kasse, Scan/Code-Abfrage: einzelner Artikel (bei Workshop-Vater mit „kinder“).
+     * Liefert null, wenn der Termin vorbei oder abgesagt ist.
+     */
+    public function kasseAnreichern(array $artikel): ?array
+    {
+        if (!self::modulAktiv()) return $artikel;
+        if (!empty($artikel['kinder'])) {
+            $artikel['kinder'] = $this->sucheAnreichern($artikel['kinder']);
+            return $artikel;
+        }
+        if (empty($artikel['id'])) return $artikel;
+        $erg = $this->sucheAnreichern([$artikel]);
+        return $erg[0] ?? null;
     }
 }

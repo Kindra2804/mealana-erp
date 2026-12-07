@@ -111,6 +111,9 @@ CREATE TABLE workshop_teilnehmer (
     anwesend            TINYINT(1) NULL COMMENT 'NULL = noch nicht erfasst',
     storniert_am        DATETIME NULL,
     storno_grund        VARCHAR(500) NULL,
+    -- abmeldung = abgemeldet, Platz bleibt am Auftrag verrechnet (Stornogebühr/keine Erstattung)
+    -- auftrag   = Auftrag storniert bzw. Menge verringert/gutgeschrieben → zählt nicht mehr
+    storno_art          ENUM('abmeldung','auftrag') NULL,
     name_geloescht_am   DATETIME NULL,
     erstellt_von        INT UNSIGNED NULL,
     erstellt_am         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

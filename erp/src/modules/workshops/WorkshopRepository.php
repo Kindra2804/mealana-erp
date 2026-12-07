@@ -401,10 +401,28 @@ class WorkshopRepository
         $this->db->prepare("UPDATE workshop_teilnehmer SET anwesend = :a WHERE id = :id")->execute(['a' => $anwesend, 'id' => $id]);
     }
 
-    public function storniereTeilnehmer(int $id, ?string $grund): void
+    /** @param string $art 'abmeldung' (Platz bleibt am Auftrag verrechnet) | 'auftrag' (zählt nicht mehr) */
+    public function storniereTeilnehmer(int $id, ?string $grund, string $art = 'abmeldung'): void
     {
-        $this->db->prepare("UPDATE workshop_teilnehmer SET status = 'storniert', storniert_am = NOW(), storno_grund = :g WHERE id = :id AND status = 'gebucht'")
-                 ->execute(['g' => $grund, 'id' => $id]);
+        $this->db->prepare("UPDATE workshop_teilnehmer SET status = 'storniert', storniert_am = NOW(), storno_grund = :g, storno_art = :a
+                            WHERE id = :id AND status = 'gebucht'")
+                 ->execute(['g' => $grund, 'a' => $art, 'id' => $id]);
+    }
+
+    /** Abgemeldeten Platz als erledigt markieren (Auftragsmenge verringert/gutgeschrieben) */
+    public function abmeldungErledigt(int $id): void
+    {
+        $this->db->prepare("UPDATE workshop_teilnehmer SET storno_art = 'auftrag' WHERE id = :id AND status = 'storniert'")
+                 ->execute(['id' => $id]);
+    }
+
+    /** Je Artikel: Menge, die am Auftrag schon gutgeschrieben/retourniert ist */
+    public function auftragKorrigiertJeArtikel(int $auftragId): array
+    {
+        $st = $this->db->prepare("SELECT artikel_id, SUM(GREATEST(menge_gutgeschrieben, menge_retourniert)) FROM auftrag_positionen
+                                  WHERE auftrag_id = :a AND artikel_id IS NOT NULL GROUP BY artikel_id");
+        $st->execute(['a' => $auftragId]);
+        return array_map('intval', $st->fetchAll(PDO::FETCH_KEY_PAIR));
     }
 
     public function verschiebeTeilnehmer(int $id, int $neuerTerminId): void

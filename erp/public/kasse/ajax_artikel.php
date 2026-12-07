@@ -46,4 +46,12 @@ if (!$artikel) {
     exit;
 }
 
+// Workshop-Termine: freie Plätze statt Lagerbestand, vergangene/abgesagte nicht verkaufen
+require_once __DIR__ . '/../../src/modules/workshops/WorkshopService.php';
+$artikel = (new WorkshopService())->kasseAnreichern($artikel);
+if ($artikel === null) {
+    echo json_encode(['erfolg' => false, 'fehler' => 'Dieser Workshop-Termin ist vorbei oder abgesagt.']);
+    exit;
+}
+
 echo json_encode(array_merge(['erfolg' => true], $artikel));

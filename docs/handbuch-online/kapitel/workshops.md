@@ -52,7 +52,7 @@ Der Kalender zeigt alle Termine farbig: grün = Plätze frei, orange = Mindestza
 
 ### An der Kasse
 
-Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Vor dem Bezahlen prüft die Kasse, ob genug Plätze frei sind. Danach sind die Plätze gebucht. Ist eine Kundin auf dem Bon, steht ihr Name beim ersten Platz. Die weiteren Namen tragen Sie in der Planung nach (die Kasse erinnert daran).
+Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbestands zeigt die Kasse die freien Plätze. Ist ein Termin voll, lässt er sich nicht in den Warenkorb legen. Vor dem Bezahlen prüft die Kasse, ob genug Plätze frei sind. Danach sind die Plätze gebucht. Ist eine Kundin auf dem Bon, steht ihr Name beim ersten Platz. Die weiteren Namen tragen Sie in der Planung nach (die Kasse erinnert daran).
 
 ### Ohne Beleg
 
@@ -67,7 +67,7 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 - **Name** direkt ändern.
 - **Da**-Häkchen am Kurstag setzen.
 - [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich).
-- [[abmelden]]: Der Platz wird frei.
+- [[abmelden]]: Der Platz wird frei. Gehört die Anmeldung zu einem Auftrag, fragt NAHTLOS, ob die Kundin Geld zurückbekommt: **OK** führt zur Rechnungskorrektur (wenn schon eine Rechnung oder ein Bon da ist) bzw. zum Bearbeiten des Auftrags (Menge verringern). **Abbrechen** heißt: Der Platz bleibt verrechnet, zum Beispiel als Stornogebühr. Im Auftrag steht dann „Platz noch verrechnet“. Bei Anmeldungen über die Kasse buchen Sie das Geld als Retoure zum Bon.
 - [[Teilnehmerliste]]: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.
 
 ## Kursorte

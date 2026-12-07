@@ -1871,8 +1871,19 @@ function artikelHinzufuegen(a) {
         return;
     }
 
-    // Bestand=0 Warnung (gilt für alle Artikel ausser Divers)
-    if ((parseFloat(a.bestand_physisch) || 0) <= 0 && !a.istDivers) {
+    // Workshop-Termin: freie Plätze statt Lagerbestand (der Server prüft beim Bezahlen nochmal)
+    if (a.ist_workshop) {
+        var wsFrei  = parseInt(a.workshop_frei) || 0;
+        var wsSchon = warenkorb.filter(function (p) { return p.artikel_id == a.id && !p.vonAuftrag; })
+                               .reduce(function (s, p) { return s + (parseFloat(p.menge) || 0); }, 0);
+        if (menge + wsSchon > wsFrei) {
+            feedback('🎓 ' + (wsFrei <= 0 ? 'Termin ausgebucht' : 'Nur noch ' + wsFrei + (wsFrei === 1 ? ' Platz' : ' Plätze') + ' frei') + ': ' + a.bezeichnung, 'fehler');
+            return;
+        }
+    }
+
+    // Bestand=0 Warnung (gilt für alle Artikel ausser Divers und Workshops)
+    if ((parseFloat(a.bestand_physisch) || 0) <= 0 && !a.istDivers && !a.ist_workshop) {
         nullbestandPendingArtikel = a;
         nullbestandPendingMenge   = menge;
         document.getElementById('nullbest-name').textContent  = a.bezeichnung;
@@ -2016,7 +2027,7 @@ function zeigeVaterAuswahl(vater) {
         html += '<div class="kind-chip" onclick=\'kindGewaehlt(' + JSON.stringify(k) + ')\'>'
             + esc(k.bezeichnung)
             + '<span class="kind-chip-sub">€ ' + fmt(parseFloat(k.brutto_vk))
-            + ' · <span style="color:' + (bestand > 0 ? '#16a34a' : '#dc2626') + '">Bestand: ' + bestand + '</span></span>'
+            + ' · <span style="color:' + (bestand > 0 ? '#16a34a' : '#dc2626') + '">' + (k.ist_workshop ? (bestand > 0 ? '🎓 ' + bestand + ' frei' : '🎓 ausgebucht') : 'Bestand: ' + bestand) + '</span></span>'
             + '</div>';
     });
     document.getElementById('vater-kinder').innerHTML = html || '<p style="color:#64748b">Keine Varianten.</p>';

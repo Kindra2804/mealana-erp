@@ -72,6 +72,10 @@ if ($ergebnis['erfolg']) {
     // Gutschrift-Mail mit PDF-Anhang versenden
     versendeGutschriftMail($auftragId, $rechnungId, $gsArt, $grund, $ergebnis);
 
+    // Workshops: gutgeschriebene Plätze freigeben bzw. Abmeldungen als erledigt markieren
+    require_once __DIR__ . '/../../src/modules/auftraege/AuftragService.php';
+    (new AuftragService())->workshopAbgleich($auftragId);
+
     $_SESSION['erfolg'] = ($gsArt === 'vollstorno' ? 'Stornorechnung ' : 'Rechnungskorrektur ') . $ergebnis['gs_nr'] . ' wurde erstellt.';
     // Zurück zum Auftrag, PDF öffnet sich im neuen Tab (vorher ersetzte es das ERP-Fenster)
     $_SESSION['dokument_oeffnen'] = BASE_PATH . '/auftraege/dokument_download.php?auftrag_id=' . $auftragId

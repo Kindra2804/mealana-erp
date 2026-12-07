@@ -45,10 +45,22 @@ async function wsAnwesend(id, wert) {
 }
 
 async function wsAbmelden(id) {
-    const grund = prompt('Abmelden – der Platz wird frei.\nGeld zurück / Gutschein bitte im Auftrag bzw. an der Kasse.\n\nGrund (optional):', '');
+    const grund = prompt('Abmelden – der Platz wird frei.\n\nGrund (optional):', '');
     if (grund === null) return;
     const d = await wsTnPost({ aktion: 'abmelden', id, grund });
     if (!d.erfolg) return alert(d.fehler || 'Fehler');
+    if (d.auftrag) {
+        // Platz bleibt am Auftrag verrechnet, bis die Menge verringert bzw. gutgeschrieben wird
+        const ziel = d.auftrag.beleg
+            ? { text: 'Rechnungskorrektur (Gutschrift) erstellen', url: '/auftraege/gutschrift_erstellen.php?auftrag_id=' + d.auftrag.id }
+            : { text: 'Auftrag bearbeiten und die Menge um 1 verringern', url: '/auftraege/bearbeiten.php?id=' + d.auftrag.id };
+        const geld = confirm('Abgemeldet – der Platz ist frei.\n\nBekommt die Kundin Geld zurück bzw. soll der Platz nicht verrechnet werden?\n\n'
+            + 'OK = ' + ziel.text + ' (' + d.auftrag.nr + ')\n'
+            + 'Abbrechen = nein, der Platz bleibt verrechnet (Stornogebühr / keine Erstattung)');
+        if (geld) { location.href = window.BASE_PATH + ziel.url; return; }
+    } else if (d.bon_nr) {
+        alert('Abgemeldet – der Platz ist frei.\n\nGeld zurück: an der Kasse als Retoure zum Bon ' + d.bon_nr + ' buchen.');
+    }
     wsNeuLaden(d.termin_id);
 }
 

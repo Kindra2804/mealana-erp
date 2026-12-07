@@ -47,12 +47,13 @@ foreach ($wsTn as $x) {
                         <?= $x['name'] === null ? '<em>gelöscht (Datenschutz)</em>' : htmlspecialchars($name) ?>
                     <?php endif; ?>
                 </td>
-                <td style="font-size:12px"><?= $aktiv ? 'angemeldet' : 'abgemeldet' . ($x['storno_grund'] ? ' – ' . htmlspecialchars($x['storno_grund']) : '') ?></td>
+                <td style="font-size:12px"><?= $aktiv ? 'angemeldet' : 'abgemeldet' . ($x['storno_grund'] ? ' – ' . htmlspecialchars($x['storno_grund']) : '') ?>
+                    <?php if (!$aktiv && ($x['storno_art'] ?? null) === 'abmeldung'): ?><br><span style="color:#B7791F;text-decoration:none;display:inline-block">Platz noch verrechnet</span><?php endif; ?></td>
                 <td style="text-align:right"><?php if ($wsDarf): ?><a href="<?= BASE_PATH ?>/workshops/planung.php?termin=<?= $tid ?>" style="font-size:12px">Planung →</a><?php endif; ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
-    <div style="font-size:12px;color:var(--color-text-muted);padding:8px 12px">Plätze kommen und gehen mit den Positionen (Menge ändern = Plätze ändern, Stornieren = Plätze frei). Namen werden 12 Monate nach dem Termin gelöscht.</div>
+    <div style="font-size:12px;color:var(--color-text-muted);padding:8px 12px">Plätze kommen und gehen mit den Positionen (Menge ändern = Plätze ändern, Stornieren = Plätze frei). Abgemeldete bleiben verrechnet (Stornogebühr / keine Erstattung), bis die Menge verringert oder per Rechnungskorrektur gutgeschrieben wird. Namen werden 12 Monate nach dem Termin gelöscht.</div>
 </div>
 <?php if ($wsDarf): ?><script src="<?= BASE_PATH ?>/js/workshop_planung.js?v=<?= filemtime(__DIR__ . '/../js/workshop_planung.js') ?>"></script><?php endif; ?>

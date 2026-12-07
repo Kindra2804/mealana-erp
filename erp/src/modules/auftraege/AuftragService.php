@@ -376,12 +376,17 @@ class AuftragService
         return $positionen;
     }
 
-    /** Workshop-Anmeldungen an die gespeicherten Positionen angleichen (Plätze sind vorher geprüft) */
-    private function workshopAbgleich(int $auftragId, string $kanal): void
+    /**
+     * Workshop-Anmeldungen an die gespeicherten Positionen angleichen (Plätze sind vorher geprüft).
+     * Öffentlich für Rechnungskorrektur/Gutschrift: gutgeschriebene Plätze werden frei.
+     */
+    public function workshopAbgleich(int $auftragId, ?string $kanal = null): void
     {
         if (!WorkshopService::modulAktiv()) return;
         try {
             $a  = $this->repo->findById($auftragId);
+            if (!$a) return;
+            $kanal ??= $a['kanal'] ?? 'manuell';
             $kd = json_decode($a['kunden_snapshot'] ?? '{}', true) ?: [];
             (new WorkshopService())->auftragAbgleichen(
                 $auftragId, $this->repo->findPositionen($auftragId),
