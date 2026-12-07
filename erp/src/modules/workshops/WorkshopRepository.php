@@ -256,6 +256,7 @@ class WorkshopRepository
         $set = implode(', ', array_map(fn($k) => "$k = :$k", array_keys($daten)));
         $daten['id'] = $id;
         $this->db->prepare("UPDATE workshop_termine SET $set WHERE id = :id")->execute($daten);
+        $this->shopMarkieren($id);
     }
 
     public function setzeStatus(int $id, string $status, ?string $grund): void
@@ -265,6 +266,7 @@ class WorkshopRepository
             SET status = :s, abgesagt_am = IF(:s2 = 'abgesagt', NOW(), NULL), abgesagt_grund = IF(:s3 = 'abgesagt', :g, NULL)
             WHERE id = :id
         ")->execute(['s' => $status, 's2' => $status, 's3' => $status, 'g' => $grund, 'id' => $id]);
+        $this->shopMarkieren($id);
     }
 
     /** Termin-Kind: Name, Aktiv und Eigentümer (Gast auf eigene Rechnung = Partner-Artikel) */
@@ -335,6 +337,49 @@ class WorkshopRepository
         return $t;
     }
 
+    /**
+     * Termin-Kind + Workshop-Vater für den Shop-Sync als geändert markieren (Bestand = freie Plätze).
+     * Gleiches Muster wie PreisService::fuerShopMarkieren().
+     */
+    public function shopMarkieren(int $terminId): void
+    {
+        $this->db->prepare("
+            UPDATE artikel a JOIN workshop_termine t ON a.id IN (t.artikel_id, t.vater_id)
+            SET a.aktualisiert_am = NOW()
+            WHERE t.id = :id
+        ")->execute(['id' => $terminId]);
+    }
+
+    /** Shop-Sync: Termine, deren Buchungsschluss seit der letzten Übertragung vorbei ist, neu übertragen */
+    public function buchungsschlussMarkieren(): int
+    {
+        $st = $this->db->prepare("
+            UPDATE artikel a
+            JOIN workshop_termine t ON t.artikel_id = a.id
+            JOIN (SELECT termin_id, MIN(beginn) AS beginn FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
+            SET a.aktualisiert_am = NOW()
+            WHERE a.aktiv = 1 AND t.status = 'geplant'
+              AND DATE_SUB(e.beginn, INTERVAL COALESCE(t.buchungsschluss_stunden, 0) HOUR) <= NOW()
+              AND a.aktualisiert_am < DATE_SUB(e.beginn, INTERVAL COALESCE(t.buchungsschluss_stunden, 0) HOUR)
+        ");
+        $st->execute();
+        return $st->rowCount();
+    }
+
+    /** Vorbei: Termin-Kinder nach dem Ende des letzten Teils deaktivieren (fallen so aus Shop/Kasse/Suche) */
+    public function vorbeiDeaktivieren(): int
+    {
+        $st = $this->db->prepare("
+            UPDATE artikel a
+            JOIN workshop_termine t ON t.artikel_id = a.id
+            JOIN (SELECT termin_id, MAX(ende) AS ende FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
+            SET a.aktiv = 0, a.aktualisiert_am = NOW()
+            WHERE a.aktiv = 1 AND e.ende < NOW()
+        ");
+        $st->execute();
+        return $st->rowCount();
+    }
+
     public function insertTeilnehmer(array $d): int
     {
         $this->db->prepare("
@@ -352,7 +397,9 @@ class WorkshopRepository
             'quelle'              => $d['quelle'],
             'erstellt_von'        => $d['erstellt_von'] ?? null,
         ]);
-        return (int) $this->db->lastInsertId();
+        $id = (int) $this->db->lastInsertId();
+        $this->shopMarkieren((int) $d['termin_id']);
+        return $id;
     }
 
     public function findTeilnehmer(int $terminId, bool $mitStornierten = true): array
@@ -407,6 +454,14 @@ class WorkshopRepository
         $this->db->prepare("UPDATE workshop_teilnehmer SET status = 'storniert', storniert_am = NOW(), storno_grund = :g, storno_art = :a
                             WHERE id = :id AND status = 'gebucht'")
                  ->execute(['g' => $grund, 'a' => $art, 'id' => $id]);
+        $this->markiereFuerTeilnehmer($id);
+    }
+
+    private function markiereFuerTeilnehmer(int $teilnehmerId): void
+    {
+        $st = $this->db->prepare("SELECT termin_id FROM workshop_teilnehmer WHERE id = :id");
+        $st->execute(['id' => $teilnehmerId]);
+        if ($tid = (int) $st->fetchColumn()) $this->shopMarkieren($tid);
     }
 
     /** Abgemeldeten Platz als erledigt markieren (Auftragsmenge verringert/gutgeschrieben) */
@@ -427,7 +482,9 @@ class WorkshopRepository
 
     public function verschiebeTeilnehmer(int $id, int $neuerTerminId): void
     {
+        $this->markiereFuerTeilnehmer($id);   // alter Termin: Platz frei
         $this->db->prepare("UPDATE workshop_teilnehmer SET termin_id = :t WHERE id = :id")->execute(['t' => $neuerTerminId, 'id' => $id]);
+        $this->shopMarkieren($neuerTerminId);
     }
 
     /** Datenschutz: Namen 12 Monate nach dem (letzten Teil des) Termin(s) löschen */

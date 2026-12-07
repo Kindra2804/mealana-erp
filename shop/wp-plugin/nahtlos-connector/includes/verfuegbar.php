@@ -52,6 +52,7 @@ function nahtlos_vw_moeglich($produkt): bool
     if (!$produkt instanceof WC_Product) return false;
     if ($produkt->is_type('variable') || $produkt->is_type('grouped') || $produkt->is_type('external')) return false;
     if ($produkt->is_in_stock() || $produkt->backorders_allowed()) return false;   // vorrätig oder Überverkauf
+    if (function_exists('nahtlos_ws_daten') && nahtlos_ws_daten($produkt)) return false;   // Workshop: Warteliste kommt aus dem ERP (Schritt 3)
     return $produkt->get_sku() !== '';   // SKU = ERP-Artikelnummer, ohne kann das ERP nichts zuordnen
 }
 

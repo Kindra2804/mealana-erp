@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../core/Lizenz.php';
 require_once __DIR__ . '/../varianten/VariantenService.php';
 require_once __DIR__ . '/../varianten/VariantenRepository.php';
 require_once __DIR__ . '/../artikel/ArtikelService.php';
+require_once __DIR__ . '/../preise/PreisService.php';
 
 /**
  * Workshops & Kurse (Migration 276, Entwürfe docs/design/workshop_*_mockup.svg)
@@ -136,6 +137,7 @@ class WorkshopService
         if ($fehler) return ['erfolg' => false, 'fehler' => $fehler];
         $this->repo->speichereVorgaben($vaterId, $d);
         Logger::log('workshop.vorgaben', 'artikel', $vaterId, $d);
+        PreisService::fuerShopMarkieren($vaterId);   // Dauer/Ort/Mitbringen stehen im Shop
         return ['erfolg' => true];
     }
 
@@ -190,6 +192,15 @@ class WorkshopService
             $terminId = $this->repo->insertTermin($kindId, $vaterId, $daten);
             $this->repo->ersetzeEinheiten($terminId, $einheiten);
             $this->eigentuemerSetzen($kindId, $daten, $vater);
+            // Ist der Workshop schon in einem Shop, kommt der neue Termin automatisch mit
+            // (gleiches Muster wie VariantenMusterService / AnVaterHaengenService)
+            if (self::modulAktiv() && Lizenz::hat('shop')) {
+                require_once __DIR__ . '/../shop/ShopSyncRepository.php';
+                $syncRepo = new ShopSyncRepository();
+                foreach ($vRepo->findAktiveShopIds($vaterId) as $sid) {
+                    $syncRepo->upsertZuweisung($kindId, $sid, true);
+                }
+            }
             $db->commit();
         } catch (Throwable $e) {
             if ($db->inTransaction()) $db->rollBack();
@@ -775,5 +786,109 @@ class WorkshopService
         if (empty($artikel['id'])) return $artikel;
         $erg = $this->sucheAnreichern([$artikel]);
         return $erg[0] ?? null;
+    }
+
+    // ── Shop (Schritt 2) ─────────────────────────────────────────────────────
+    //
+    // Jeder Termin ist eine Woo-Variation, Bestand = freie Plätze (Woo zählt gleichzeitige
+    // Bestellungen selbst, das ERP ist vom Shop aus nicht erreichbar). Nach dem Buchungsschluss
+    // Bestand 0; nach dem Ende wird das Termin-Kind inaktiv (vorbeiDeaktivieren) und fällt raus.
+    // Das Plugin (nahtlos-connector, includes/workshops.php) liest die Metadaten unten.
+
+    /** Woo-Bestand für einen Termin-Artikel; null = kein Termin */
+    public function shopBestand(int $artikelId): ?int
+    {
+        if (!self::modulAktiv()) return null;
+        $t = $this->repo->findTerminByArtikel($artikelId);
+        if (!$t) return null;
+        return self::buchbar($t, true) ? self::freiePlaetze($t) : 0;
+    }
+
+    public function istWorkshopVater(int $artikelId): bool
+    {
+        return self::modulAktiv() && $this->repo->istWorkshopArtikel($artikelId) && !$this->repo->findTerminByArtikel($artikelId);
+    }
+
+    private static function iso(?string $zeit): ?string
+    {
+        return $zeit ? (new DateTime($zeit))->format(DATE_ATOM) : null;
+    }
+
+    private function ortDaten(?int $ortId): ?array
+    {
+        $o = $ortId ? $this->repo->findOrt($ortId) : null;
+        if (!$o) return null;
+        return [
+            'name'    => $o['name'],
+            'adresse' => trim(($o['strasse'] ?? '') . ', ' . trim(($o['plz'] ?? '') . ' ' . ($o['ort'] ?? '')), ', '),
+            'hinweis' => $o['hinweis'] ?? null,
+        ];
+    }
+
+    /** Metadaten am Woo-Produkt (Workshop-Vater) */
+    public function shopMetaVater(int $vaterId): array
+    {
+        $v = $this->vorgaben($vaterId);
+        return ['meta_data' => [[
+            'key'   => '_nahtlos_workshop',
+            'value' => json_encode([
+                'dauer_minuten'      => $v['dauer_minuten'] !== null ? (int) $v['dauer_minuten'] : null,
+                'plaetze_max'        => (int) $v['plaetze_max'],
+                'ort'                => $this->ortDaten($v['ort_id'] ? (int) $v['ort_id'] : null),
+                'material_inklusive' => (bool) $v['material_inklusive'],
+                'mitbringen'         => $v['hinweis_mitbringen'],
+                'vor_ort_zahlen'     => (bool) $v['vor_ort_zahlen'],
+            ], JSON_UNESCAPED_UNICODE),
+        ]]];
+    }
+
+    /** Metadaten an der Woo-Variation (Termin); leer, wenn kein Termin */
+    public function shopMetaTermin(int $artikelId): array
+    {
+        $t = $this->repo->findTerminByArtikel($artikelId);
+        if (!$t) return [];
+        $einheiten = $this->repo->findEinheiten((int) $t['id']);
+        return ['meta_data' => [[
+            'key'   => '_nahtlos_termin',
+            'value' => json_encode([
+                'text'      => self::terminText($einheiten),
+                'teile'     => array_map(fn($e) => ['beginn' => self::iso($e['beginn']), 'ende' => self::iso($e['ende'])], $einheiten),
+                'schluss'   => self::iso(self::buchungsschluss($t)),
+                'ort'       => $this->ortDaten($t['ort_id'] ? (int) $t['ort_id'] : null),
+                'plaetze'   => (int) $t['plaetze_max'],
+                'frei'      => self::freiePlaetze($t),
+                'hinweis'   => $t['hinweis'],
+            ], JSON_UNESCAPED_UNICODE),
+        ]]];
+    }
+
+    /**
+     * Teilnehmernamen aus der Shop-Bestellung bei den Plätzen eintragen.
+     * @param array<int,string[]> $namenJeArtikel artikel_id (Termin-Kind) => Namen in Reihenfolge
+     */
+    public function namenAusShop(int $auftragId, array $namenJeArtikel): int
+    {
+        if (!self::modulAktiv() || !$namenJeArtikel) return 0;
+        $n = 0;
+        $tn = $this->repo->findTeilnehmerFuerAuftrag($auftragId);
+        foreach ($namenJeArtikel as $artikelId => $namen) {
+            $t = $this->repo->findTerminByArtikel((int) $artikelId);
+            if (!$t) continue;
+            $plaetze = array_values(array_filter($tn, fn($x) => (int) $x['termin_id'] === (int) $t['id'] && $x['status'] === 'gebucht'));
+            foreach (array_values($namen) as $i => $name) {
+                $name = mb_substr(trim((string) $name), 0, 150);
+                if ($name === '' || !isset($plaetze[$i])) continue;
+                $this->repo->setzeName((int) $plaetze[$i]['id'], Encryption::encrypt($name));
+                $n++;
+            }
+        }
+        return $n;
+    }
+
+    /** Cron: Buchungsschluss-Wechsel für den Shop markieren, vergangene Termine deaktivieren */
+    public function shopZeitwechsel(): array
+    {
+        if (!self::modulAktiv()) return ['schluss' => 0, 'vorbei' => 0];
+        return ['schluss' => $this->repo->buchungsschlussMarkieren(), 'vorbei' => $this->repo->vorbeiDeaktivieren()];
     }
 }

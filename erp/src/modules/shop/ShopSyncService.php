@@ -8,6 +8,7 @@ require_once __DIR__ . '/../hersteller/HerstellerService.php';
 require_once __DIR__ . '/../varianten/VariantenService.php';
 require_once __DIR__ . '/../achsen/AchsenRepository.php';
 require_once __DIR__ . '/../preise/PreisService.php';
+require_once __DIR__ . '/../workshops/WorkshopService.php';
 require_once __DIR__ . '/../konfigurator/KonfiguratorService.php';
 
 /**
@@ -999,6 +1000,13 @@ class ShopSyncService
             ]);
         }
 
+        // Workshop (Migration 276): virtuell (kein Versand), Dauer/Ort/Mitbringen fürs Plugin
+        $ws = new WorkshopService();
+        if ($ws->istWorkshopVater((int)$artikel['artikel_id'])) {
+            $payload['virtual'] = true;
+            $payload = $this->mergeMetaData($payload, $ws->shopMetaVater((int)$artikel['artikel_id']));
+        }
+
         // Preis-Matrix fürs künftige Shop-Frontend -- IMMER als meta_data mitschicken, auch
         // leer wenn nicht (mehr) konfigurierbar: WooCommerce räumt nie mitgeschickte Felder
         // beim Abschalten nie von selbst auf, sonst bliebe eine tote Matrix im Shop stehen
@@ -1168,6 +1176,12 @@ class ShopSyncService
         $payload += $this->baueBestandsFelder((int)$kind['artikel_id']);
         $payload += $this->baueGrundpreisFelder($client, $shopId, (int)$kind['artikel_id'], $preisErgebnis['regularPreis'], $preisErgebnis['salePreis']);
         $payload = $this->mergeMetaData($payload, $this->baueMindestabnahmeFelder((int)$kind['artikel_id']));
+        // Workshop-Termin: virtuell + Termin/Ort/Buchungsschluss fürs Plugin
+        $wsMeta = (new WorkshopService())->shopMetaTermin((int)$kind['artikel_id']);
+        if ($wsMeta) {
+            $payload['virtual'] = true;
+            $payload = $this->mergeMetaData($payload, $wsMeta);
+        }
         // Variation: nur GTIN (Yoast-Felder gibt es nur am Produkt)
         $payload += $this->seoFelder((int)$kind['artikel_id'], false);
 
@@ -1181,6 +1195,12 @@ class ShopSyncService
      */
     private function baueBestandsFelder(int $artikelId): array
     {
+        // Workshop-Termin (Migration 276): Bestand = freie Plätze, nach Buchungsschluss 0
+        $wsFrei = (new WorkshopService())->shopBestand($artikelId);
+        if ($wsFrei !== null) {
+            return ['manage_stock' => true, 'stock_quantity' => $wsFrei, 'backorders' => 'no'];
+        }
+
         $info = $this->repo->findBestandInfo($artikelId);
         if (!$info['hat_lagerstand']) {
             return [

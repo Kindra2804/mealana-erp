@@ -58,6 +58,12 @@ $preiswechsel = PreisService::preiswechselMarkieren();
 if ($preiswechsel) echo "Preiswechsel (Sale/Aktion begonnen oder beendet): $preiswechsel Artikel zum Abgleich markiert
 ";
 
+// Workshops: Buchungsschluss vorbei → Bestand 0 übertragen, vergangene Termine deaktivieren
+require_once __DIR__ . '/../src/modules/workshops/WorkshopService.php';
+$wsWechsel = (new WorkshopService())->shopZeitwechsel();
+if ($wsWechsel['schluss'] || $wsWechsel['vorbei']) echo "Workshops: {$wsWechsel['schluss']} Termin(e) Buchungsschluss, {$wsWechsel['vorbei']} vorbei (deaktiviert)
+";
+
 $shopNr = 0;
 foreach ($repo->findAktiveShops() as $shop) {
     if (++$shopNr > $lizenzShops) {

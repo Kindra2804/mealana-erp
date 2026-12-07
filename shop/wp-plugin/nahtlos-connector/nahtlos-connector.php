@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       NAHTLOS Connector
- * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy.
- * Version:           1.11.3
+ * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy; Workshops (Termine mit freien Plätzen, Namen je Platz, Hinweis Rücktrittsrecht).
+ * Version:           1.12.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            MEALANA KG
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') || exit;
 
-const NAHTLOS_VERSION = '1.11.3';
+const NAHTLOS_VERSION = '1.12.0';
 const NAHTLOS_OPTION_SLIDER = 'nahtlos_slider';
 
 // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise) – eigene Datei, Rechenkern = Kopie aus dem ERP
@@ -39,6 +39,7 @@ require_once __DIR__ . '/includes/pflege-auszeichnung.php';   // Pflege-Box + GO
 require_once __DIR__ . '/includes/sale-anzeige.php';          // SALE 36% + „Alter Preis“ (1.9.0)
 require_once __DIR__ . '/includes/verfuegbar.php';            // „Benachrichtigen, wenn wieder verfügbar“ (1.10.0; 1.10.1 ohne verschachteltes form; 1.10.2 ausverkaufte Farben durchgestrichen)
 require_once __DIR__ . '/includes/filter-handy.php';          // Knopf „Filter“ am Handy/Tablet öffnet die Seitenleiste (1.11.0), Filtergruppen eingeklappt (1.11.1), Filter-Spalte ein-/ausblendbar (1.11.2), Preis-Schieberegler sichtbar (1.11.3)
+require_once __DIR__ . '/includes/workshops.php';             // Workshops: freie Plätze je Termin, Namen je Platz, FAGG-Hinweis (1.12.0, ERP-Migration 276)
 
 // ── REST-Schnittstelle für das ERP ─────────────────────────────────────────
 

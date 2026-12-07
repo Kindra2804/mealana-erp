@@ -441,6 +441,7 @@ class ShopBestellungSyncService
 
         // Nur beim ERSTEN Import verarbeiten -- coupon_lines ändert sich nach
         // Bestellabschluss nicht mehr, ein erneuter Poll würde sonst doppelt buchen.
+        $this->verarbeiteWorkshopNamen($order, $auftragId);
         $this->verarbeiteGutscheinEinloesungen($order, $auftragId);
         $this->verarbeiteGutscheinKauf($order, $auftragId, $shopId, $zahlungsstatus);
 
@@ -816,6 +817,33 @@ class ShopBestellungSyncService
         if (($felder['lieferstatus'] ?? null) === 'storniert' && $warNichtSchonStorniert) {
             $this->auftragRepo->schliesseReservierungen($auftragId);
             (new WorkshopService())->auftragStornieren($auftragId);
+        }
+    }
+
+    /**
+     * Workshop-Teilnehmer: das Plugin legt je Line-Item `_nahtlos_teilnehmer` (JSON-Liste der Namen)
+     * ab. Die Plätze hat AuftragService::anlegen() schon gebucht (Platzhalter) – hier kommen die Namen dazu.
+     */
+    private function verarbeiteWorkshopNamen(array $order, int $auftragId): void
+    {
+        $namenJeArtikel = [];
+        foreach ($order['line_items'] ?? [] as $item) {
+            $json = null;
+            foreach ($item['meta_data'] ?? [] as $m) {
+                if (($m['key'] ?? '') === '_nahtlos_teilnehmer') { $json = $m['value']; break; }
+            }
+            if ($json === null) continue;
+            $namen = is_array($json) ? $json : json_decode((string)$json, true);
+            $sku = trim((string)($item['sku'] ?? ''));
+            $artikelId = $sku !== '' ? $this->repo->findArtikelIdFuerSku($sku) : null;
+            if (!$artikelId || !is_array($namen)) continue;
+            $namenJeArtikel[$artikelId] = array_merge($namenJeArtikel[$artikelId] ?? [], $namen);
+        }
+        if (!$namenJeArtikel) return;
+        try {
+            (new WorkshopService())->namenAusShop($auftragId, $namenJeArtikel);
+        } catch (Throwable $e) {
+            Logger::log('workshop.shop_namen_fehler', 'auftraege', $auftragId, ['fehler' => $e->getMessage()], $this->jarvisId, 'warn');
         }
     }
 
