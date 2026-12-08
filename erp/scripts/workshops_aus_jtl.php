@@ -5,7 +5,8 @@
  *   php scripts/workshops_aus_jtl.php              → Probelauf (zeigt nur, was passieren würde)
  *   php scripts/workshops_aus_jtl.php --ausfuehren → umstellen (vorher DB-Sicherung!)
  *
- * Erfasst werden aktive Väter/Einzelartikel mit Nummer „WS-…“ (JTL) oder „…-WS-…“ (neues Schema, z. B. MEA-WS-HT),
+ * Erfasst werden aktive Väter/Einzelartikel mit Nummer „WS-…“ (JTL) oder „Kürzel-WS-…“ (neues Schema, z. B. MEA-WS-HT;
+ * nur großes WS direkt nach dem ersten Teil – Indra-Schilder wie ID-W05-15-ws-HO-Pa bleiben draußen),
  * die noch nicht Typ Workshop sind.
  * Aus JTL kamen sie als Vater + Kind je Termin; alle Termine liegen in der Vergangenheit. Darum:
  *  - Termine (Kinder mit Datum im Achsenwert): Vater wird Workshop, seine alte Achse (Datum/Termin)
@@ -47,7 +48,7 @@ function ohneDatum(string $name): string
 $kandidaten = $db->query("
     SELECT a.id, a.artikelnummer, a.name
     FROM artikel a JOIN artikel_typen at ON at.id = a.artikeltyp_id
-    WHERE a.vaterartikel_id IS NULL AND a.aktiv = 1 AND (a.artikelnummer LIKE 'WS-%' OR a.artikelnummer LIKE '%-WS-%') AND at.ist_workshop = 0
+    WHERE a.vaterartikel_id IS NULL AND a.aktiv = 1 AND CAST(a.artikelnummer AS BINARY) REGEXP '^([A-Z0-9]+-)?WS-' AND at.ist_workshop = 0   -- groß geschrieben, am Anfang: nicht „ID-W05-15-ws-…“ (ws = weiß)
     ORDER BY a.artikelnummer
 ")->fetchAll();
 
