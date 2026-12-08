@@ -74,7 +74,8 @@ async function wsUmbuchen(id, vaterId, aktuellerTermin) {
     if (wahl === null) return;
     const ziel = ziele[parseInt(wahl, 10) - 1];
     if (!ziel) return alert('Bitte eine Nummer aus der Liste eingeben.');
-    const d = await wsTnPost({ aktion: 'umbuchen', id, termin_id: ziel.id });
+    const mail = confirm('Soll die Kundin den neuen Termin per Mail bekommen (mit Kalender-Eintrag)?\n\nOK = Mail schicken, Abbrechen = ohne Mail umbuchen');
+    const d = await wsTnPost({ aktion: 'umbuchen', id, termin_id: ziel.id, mail: mail ? 1 : 0 });
     if (!d.erfolg) return alert(d.fehler || 'Fehler');
     wsNeuLaden(ziel.id);
 }

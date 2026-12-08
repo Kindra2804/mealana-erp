@@ -47,6 +47,10 @@ try {
             break;
         case 'umbuchen':
             $erg = $svc->teilnehmerUmbuchen($id, (int) ($_POST['termin_id'] ?? 0));
+            if ($erg['erfolg'] && !empty($_POST['mail'])) {
+                require_once __DIR__ . '/../../src/modules/workshops/WorkshopMailService.php';
+                (new WorkshopMailService())->nachUmbuchung($id);
+            }
             break;
         case 'ohne_beleg':
             $namen = preg_split('/\s*,\s*/', (string) ($_POST['namen'] ?? ''));

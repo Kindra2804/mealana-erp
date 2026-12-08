@@ -801,6 +801,9 @@ if ($result['erfolg'] && !empty($result['bon_id']) && WorkshopService::modulAkti
         foreach ((new WorkshopService())->bonAbgleichen((int)$result['bon_id'], $bonDaten['kunden_id'] ?: null, $wsKunde) as $h) {
             $result['warnungen'][] = $h;
         }
+        // Terminzusage mit .ics, wenn ein Kunde mit E-Mail am Bon hängt
+        require_once __DIR__ . '/../../src/modules/workshops/WorkshopMailService.php';
+        (new WorkshopMailService())->zusageSenden('bon', (int)$result['bon_id']);
     } catch (Throwable $ex) {
         Logger::log('workshop.kasse_fehler', 'kassen_bons', (int)$result['bon_id'], ['fehler' => $ex->getMessage()], $benutzerId, 'error');
         $result['warnungen'][] = 'Workshop-Plätze konnten nicht gebucht werden — bitte unter Verkauf → Workshops nachtragen.';

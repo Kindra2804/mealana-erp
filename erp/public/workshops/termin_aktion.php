@@ -36,6 +36,10 @@ try {
             break;
         case 'termin_absagen':
             $erg = $service->terminAbsagen($terminId, (string) ($_POST['grund'] ?? ''));
+            if ($erg['erfolg'] && !empty($_POST['mail'])) {
+                require_once __DIR__ . '/../../src/modules/workshops/WorkshopMailService.php';
+                $erg['mails'] = (new WorkshopMailService())->absageSenden($terminId, trim((string) $_POST['grund']));
+            }
             break;
         case 'termin_reaktivieren':
             $erg = $service->terminReaktivieren($terminId);

@@ -839,11 +839,17 @@ class ShopBestellungSyncService
             if (!$artikelId || !is_array($namen)) continue;
             $namenJeArtikel[$artikelId] = array_merge($namenJeArtikel[$artikelId] ?? [], $namen);
         }
-        if (!$namenJeArtikel) return;
         try {
-            (new WorkshopService())->namenAusShop($auftragId, $namenJeArtikel);
+            if ($namenJeArtikel) (new WorkshopService())->namenAusShop($auftragId, $namenJeArtikel);
         } catch (Throwable $e) {
             Logger::log('workshop.shop_namen_fehler', 'auftraege', $auftragId, ['fehler' => $e->getMessage()], $this->jarvisId, 'warn');
+        }
+        // Terminzusage mit .ics (zusätzlich zur Woo-Bestellmail) – nur wenn der Auftrag Workshop-Plätze hat
+        try {
+            require_once __DIR__ . '/../workshops/WorkshopMailService.php';
+            (new WorkshopMailService())->zusageSenden('auftrag', $auftragId);
+        } catch (Throwable $e) {
+            Logger::log('workshop.mail_fehler', 'auftraege', $auftragId, ['fehler' => $e->getMessage()], $this->jarvisId, 'warn');
         }
     }
 

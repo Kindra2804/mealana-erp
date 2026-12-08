@@ -1,0 +1,93 @@
+{#
+  Workshops (Migration 277, WorkshopMailService): eine Vorlage für alle Workshop-Mails.
+  typ: zusage | umbuchung | erinnerung | absage
+  termine[{workshop, termin_text, einheiten, ort{name,adresse,hinweis}, hinweis, mitbringen,
+           material_inklusive, teilnehmer[Name|null], namen_fehlen}]
+  grund (nur absage), fagg_text, beleg_nr, mit_ics
+#}
+{% extends "mails/basis_layout.html.twig" %}
+
+{% block inhalt %}
+
+{% include "mails/_anrede.html.twig" %}
+
+{% if typ == 'zusage' %}
+<div class="success">
+    🎓 <strong>{{ a('Schön, dass du dabei bist!', 'Schön, dass Sie dabei sind!') }}</strong>
+    {{ a('Deine Anmeldung ist bestätigt', 'Ihre Anmeldung ist bestätigt') }}{% if termine|length > 1 %} – {{ termine|length }} Termine{% endif %}.
+</div>
+{% elseif typ == 'umbuchung' %}
+<div class="success">
+    🔄 <strong>{{ a('Wir haben dich umgebucht.', 'Wir haben Sie umgebucht.') }}</strong>
+    Hier {{ a('dein', 'Ihr') }} neuer Termin – der alte gilt nicht mehr.
+</div>
+{% elseif typ == 'erinnerung' %}
+<div class="hinweis">
+    ⏰ <strong>Bald ist es so weit!</strong> {{ a('Wir freuen uns auf dich.', 'Wir freuen uns auf Sie.') }}
+</div>
+{% elseif typ == 'absage' %}
+<div class="warn">
+    <strong>Leider müssen wir diesen Termin absagen.</strong>
+    {% if grund %}<br>Grund: {{ grund }}{% endif %}
+</div>
+{% endif %}
+
+{% for t in termine %}
+<table class="table" style="width:100%;margin-top:14px">
+    <tr><th colspan="2" style="text-align:left;font-size:15px">{{ t.workshop }}</th></tr>
+    <tr>
+        <td style="width:110px;color:#666">Wann</td>
+        <td>
+            {% if t.einheiten|length > 1 %}
+                {% for e in t.einheiten %}{{ e.beginn|date('d.m.Y, H:i') }}–{{ e.ende|date('H:i') }} Uhr<br>{% endfor %}
+            {% else %}
+                {{ t.termin_text }} Uhr
+            {% endif %}
+        </td>
+    </tr>
+    {% if t.ort %}
+    <tr>
+        <td style="color:#666">Wo</td>
+        <td>{{ t.ort.name }}{% if t.ort.adresse %}<br>{{ t.ort.adresse }}{% endif %}{% if t.ort.hinweis and typ != 'absage' %}<br><em>{{ t.ort.hinweis }}</em>{% endif %}</td>
+    </tr>
+    {% endif %}
+    <tr>
+        <td style="color:#666">{{ t.teilnehmer|length == 1 ? 'Platz' : t.teilnehmer|length ~ ' Plätze' }}</td>
+        <td>
+            {% for n in t.teilnehmer %}{% if n %}{{ n }}{% else %}<span style="color:#b26a00">Name noch offen</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+        </td>
+    </tr>
+    {% if typ != 'absage' %}
+        {% if t.mitbringen %}<tr><td style="color:#666">Mitbringen</td><td>{{ t.mitbringen }}</td></tr>{% endif %}
+        {% if t.material_inklusive %}<tr><td style="color:#666">Material</td><td>ist im Preis inklusive</td></tr>{% endif %}
+        {% if t.hinweis %}<tr><td style="color:#666">Hinweis</td><td>{{ t.hinweis }}</td></tr>{% endif %}
+    {% endif %}
+</table>
+{% if t.namen_fehlen > 0 and typ != 'absage' %}
+<p style="font-size:13px;color:#b26a00">
+    {{ a('Bitte sag uns noch', 'Bitte teilen Sie uns noch') }} {{ t.namen_fehlen == 1 ? 'den Namen' : 'die Namen' }}
+    {{ t.namen_fehlen == 1 ? 'der weiteren Person' : 'der weiteren Personen' }} {{ a('– einfach auf diese Mail antworten.', 'mit – einfach auf diese Mail antworten.') }}
+</p>
+{% endif %}
+{% endfor %}
+
+{% if typ == 'absage' %}
+<p>
+    {{ a('Wir melden uns bei dir wegen eines Ersatztermins oder der Rückerstattung.', 'Wir melden uns bei Ihnen wegen eines Ersatztermins oder der Rückerstattung.') }}
+    {{ a('Du kannst uns auch gerne direkt schreiben – einfach auf diese Mail antworten.', 'Sie können uns auch gerne direkt schreiben – einfach auf diese Mail antworten.') }}
+</p>
+<p>{{ a('Entschuldige bitte die Umstände.', 'Wir bitten um Verständnis.') }}</p>
+{% else %}
+    {% if mit_ics %}
+    <p style="font-size:13px">📅 {{ a('Im Anhang findest du', 'Im Anhang finden Sie') }} den Termin für {{ a('deinen', 'Ihren') }} Kalender (workshop.ics).</p>
+    {% endif %}
+    <p style="font-size:12px;color:#666;margin-top:16px">{{ fagg_text }}</p>
+{% endif %}
+
+<p style="margin-top:18px">{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
+
+{% endblock %}
+
+{% block footer_extra %}
+{% if beleg_nr %}Beleg {{ beleg_nr }} &bull;{% endif %}
+{% endblock %}

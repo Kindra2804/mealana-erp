@@ -112,15 +112,15 @@ class WorkshopRepository
         $this->db->prepare("
             INSERT INTO workshop_vorgaben
                 (artikel_id, plaetze_max, plaetze_min, buchungsschluss_stunden, ort_id, beginn_zeit, dauer_minuten,
-                 vor_ort_zahlen, material_inklusive, hinweis_mitbringen)
+                 vor_ort_zahlen, material_inklusive, hinweis_mitbringen, erinnerung_tage)
             VALUES (:artikel_id, :plaetze_max, :plaetze_min, :buchungsschluss_stunden, :ort_id, :beginn_zeit, :dauer_minuten,
-                    :vor_ort_zahlen, :material_inklusive, :hinweis_mitbringen)
+                    :vor_ort_zahlen, :material_inklusive, :hinweis_mitbringen, :erinnerung_tage)
             ON DUPLICATE KEY UPDATE
                 plaetze_max = VALUES(plaetze_max), plaetze_min = VALUES(plaetze_min),
                 buchungsschluss_stunden = VALUES(buchungsschluss_stunden), ort_id = VALUES(ort_id),
                 beginn_zeit = VALUES(beginn_zeit), dauer_minuten = VALUES(dauer_minuten),
                 vor_ort_zahlen = VALUES(vor_ort_zahlen), material_inklusive = VALUES(material_inklusive),
-                hinweis_mitbringen = VALUES(hinweis_mitbringen)
+                hinweis_mitbringen = VALUES(hinweis_mitbringen), erinnerung_tage = VALUES(erinnerung_tage)
         ")->execute([
             'artikel_id'              => $vaterId,
             'plaetze_max'             => $d['plaetze_max'],
@@ -132,6 +132,7 @@ class WorkshopRepository
             'vor_ort_zahlen'          => $d['vor_ort_zahlen'],
             'material_inklusive'      => $d['material_inklusive'],
             'hinweis_mitbringen'      => $d['hinweis_mitbringen'],
+            'erinnerung_tage'         => $d['erinnerung_tage'],
         ]);
     }
 
@@ -498,5 +499,92 @@ class WorkshopRepository
         ");
         $st->execute(['m' => $monate]);
         return $st->rowCount();
+    }
+
+    // ── Mails (Schritt 3a, Migration 277) ────────────────────────────────────
+
+    /** Gebuchte Plätze einer Buchung (Auftrag oder Bon) mit Termin-Eckdaten, nach Beginn sortiert */
+    public function findPlaetzeFuerBuchung(string $art, int $id): array
+    {
+        $spalte = $art === 'bon' ? 'bon_id' : 'auftrag_id';
+        $st = $this->db->prepare("
+            SELECT tn.*, t.vater_id, t.status AS termin_status, e.beginn
+            FROM workshop_teilnehmer tn
+            JOIN workshop_termine t ON t.id = tn.termin_id
+            LEFT JOIN (SELECT termin_id, MIN(beginn) AS beginn FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
+            WHERE tn.$spalte = :id AND tn.status = 'gebucht'
+            ORDER BY e.beginn, tn.id
+        ");
+        $st->execute(['id' => $id]);
+        return $st->fetchAll();
+    }
+
+    /**
+     * Cron: Zusagen, die noch nicht raus sind (z. B. Mailserver kurz weg) – nur junge Buchungen
+     * mit Kunde und künftigem Termin, damit nie alte Anmeldungen plötzlich eine Mail bekommen.
+     * @return array<int,array{auftrag_id:?int,bon_id:?int}>
+     */
+    public function findOffeneZusagen(int $tage = 3): array
+    {
+        $st = $this->db->prepare("
+            SELECT DISTINCT tn.auftrag_id, tn.bon_id
+            FROM workshop_teilnehmer tn
+            JOIN workshop_termine t ON t.id = tn.termin_id
+            JOIN (SELECT termin_id, MIN(beginn) AS beginn FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
+            WHERE tn.status = 'gebucht' AND tn.zusage_gesendet_am IS NULL AND t.status = 'geplant'
+              AND (tn.auftrag_id IS NOT NULL OR tn.bon_id IS NOT NULL)
+              AND tn.erstellt_am > DATE_SUB(NOW(), INTERVAL :tage DAY) AND e.beginn > NOW()
+        ");
+        $st->execute(['tage' => $tage]);
+        return $st->fetchAll();
+    }
+
+    /**
+     * Erinnerung fällig: Termin beginnt innerhalb der eingestellten Tage (Workshop-Vorgabe; keine
+     * Vorgabe gespeichert = Standard). Wer erst in diesem Zeitraum gebucht hat, bekommt keine
+     * Erinnerung – die Zusage ist frisch genug (wird trotzdem als erledigt markiert).
+     */
+    public function findFaelligeErinnerungen(int $standardTage): array
+    {
+        $st = $this->db->prepare("
+            SELECT tn.id, tn.termin_id, tn.auftrag_id, tn.bon_id, tn.kunde_id, tn.erstellt_am, e.beginn,
+                   CASE WHEN vg.artikel_id IS NULL THEN :std ELSE vg.erinnerung_tage END AS tage
+            FROM workshop_teilnehmer tn
+            JOIN workshop_termine t ON t.id = tn.termin_id
+            JOIN (SELECT termin_id, MIN(beginn) AS beginn FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
+            LEFT JOIN workshop_vorgaben vg ON vg.artikel_id = t.vater_id
+            WHERE tn.status = 'gebucht' AND tn.erinnerung_gesendet_am IS NULL AND t.status = 'geplant'
+              AND e.beginn > NOW()
+            HAVING tage IS NOT NULL AND beginn <= DATE_ADD(NOW(), INTERVAL tage DAY)
+            ORDER BY e.beginn, tn.id
+        ");
+        $st->execute(['std' => $standardTage]);
+        return $st->fetchAll();
+    }
+
+    /** @param int[] $ids  @param string $spalte zusage_gesendet_am|erinnerung_gesendet_am|absage_gesendet_am */
+    public function markiereGesendet(array $ids, string $spalte, ?string $wert = 'NOW'): void
+    {
+        if (!$ids || !in_array($spalte, ['zusage_gesendet_am', 'erinnerung_gesendet_am', 'absage_gesendet_am'], true)) return;
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        $ph  = implode(',', array_fill(0, count($ids), '?'));
+        $set = $wert === null ? 'NULL' : 'NOW()';
+        $this->db->prepare("UPDATE workshop_teilnehmer SET $spalte = $set WHERE id IN ($ph)")->execute($ids);
+    }
+
+    /** Auftrag für die Mail (Kundenadresse aus dem eingefrorenen Snapshot, Shop für den Absender) */
+    public function findAuftragFuerMail(int $id): array|false
+    {
+        $st = $this->db->prepare("SELECT * FROM auftraege WHERE id = :id");
+        $st->execute(['id' => $id]);
+        return $st->fetch();
+    }
+
+    public function findBonKunde(int $bonId): ?int
+    {
+        $st = $this->db->prepare("SELECT kunden_id FROM kassen_bons WHERE id = :id");
+        $st->execute(['id' => $bonId]);
+        $k = $st->fetchColumn();
+        return $k ? (int) $k : null;
     }
 }

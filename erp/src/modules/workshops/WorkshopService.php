@@ -23,6 +23,9 @@ class WorkshopService
 
     private const WOCHENTAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
+    /** Erinnerungsmail so viele Tage vor Beginn, solange am Workshop nichts anderes eingestellt ist (Jacky 2026-12-08) */
+    public const ERINNERUNG_TAGE_STANDARD = 2;
+
     public function __construct()
     {
         $this->repo = new WorkshopRepository();
@@ -117,6 +120,7 @@ class WorkshopService
             'artikel_id' => $vaterId, 'plaetze_max' => 8, 'plaetze_min' => null, 'buchungsschluss_stunden' => 48,
             'ort_id' => $this->repo->standardOrtId(), 'beginn_zeit' => '10:00:00', 'dauer_minuten' => 180,
             'vor_ort_zahlen' => 1, 'material_inklusive' => 0, 'hinweis_mitbringen' => null,
+            'erinnerung_tage' => self::ERINNERUNG_TAGE_STANDARD,
         ];
     }
 
@@ -132,7 +136,11 @@ class WorkshopService
             'vor_ort_zahlen'          => !empty($in['vor_ort_zahlen']) ? 1 : 0,
             'material_inklusive'      => !empty($in['material_inklusive']) ? 1 : 0,
             'hinweis_mitbringen'      => self::textOderNull($in['hinweis_mitbringen'] ?? null, 500),
+            'erinnerung_tage'         => self::intOderNull($in['erinnerung_tage'] ?? null),
         ];
+        if ($d['erinnerung_tage'] !== null && ($d['erinnerung_tage'] < 1 || $d['erinnerung_tage'] > 30)) {
+            return ['erfolg' => false, 'fehler' => 'Erinnerung: 1 bis 30 Tage vorher (leer = keine Erinnerung).'];
+        }
         $fehler = $this->pruefePlaetze($d['plaetze_max'], $d['plaetze_min']);
         if ($fehler) return ['erfolg' => false, 'fehler' => $fehler];
         $this->repo->speichereVorgaben($vaterId, $d);
@@ -286,7 +294,8 @@ class WorkshopService
 
     /**
      * Absagen: Termin bleibt (Belege!), Kind wird inaktiv → nicht mehr verkäuflich, im Shop weg.
-     * Rückerstattung/Mails an Teilnehmer folgen in Schritt 3 – bis dahin über Auftrag/Kasse.
+     * Mail an die Angemeldeten: WorkshopMailService::absageSenden (termin_aktion.php, auf Rückfrage).
+     * Rückerstattung über Auftrag/Kasse.
      */
     public function terminAbsagen(int $terminId, string $grund): array
     {

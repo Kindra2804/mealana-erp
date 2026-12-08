@@ -68,6 +68,7 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
             <span>🕙 <?= $wsVorgaben['beginn_zeit'] ? substr($wsVorgaben['beginn_zeit'], 0, 5) . ' Uhr' : '–' ?><?= $wsDauer ? ', Dauer ' . $wsDauer . ' h' : '' ?></span>
             <span>🧶 Material <?= $wsVorgaben['material_inklusive'] ? 'inklusive' : 'extra' ?></span>
             <span>💶 vor Ort zahlen <?= $wsVorgaben['vor_ort_zahlen'] ? 'erlaubt' : 'nicht erlaubt' ?></span>
+            <span>✉ Erinnerung <?= $wsVorgaben['erinnerung_tage'] === null ? 'keine' : (int) $wsVorgaben['erinnerung_tage'] . ' Tag(e) vorher' ?></span>
             <?php if ($wsVorgaben['hinweis_mitbringen']): ?><span>🎒 „<?= htmlspecialchars($wsVorgaben['hinweis_mitbringen']) ?>“</span><?php endif; ?>
         </div>
         <form id="ws-vorgaben-form" style="display:none" onsubmit="return wsVorgabenSpeichern(event)">
@@ -97,6 +98,7 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
                 <label class="form-label">Übliche Dauer (h:mm)<input type="text" name="dauer" class="erp-input" placeholder="3:00" value="<?= $wsDauer ?>"></label>
                 <label class="form-label" style="display:flex;align-items:center;gap:6px;margin-top:18px"><input type="checkbox" name="material_inklusive" value="1" <?= $wsVorgaben['material_inklusive'] ? 'checked' : '' ?>> Material inklusive</label>
                 <label class="form-label" style="display:flex;align-items:center;gap:6px;margin-top:18px"><input type="checkbox" name="vor_ort_zahlen" value="1" <?= $wsVorgaben['vor_ort_zahlen'] ? 'checked' : '' ?>> vor Ort zahlen erlaubt</label>
+                <label class="form-label">Erinnerungsmail (Tage vorher, leer = keine)<input type="number" name="erinnerung_tage" class="erp-input" min="1" max="30" value="<?= htmlspecialchars((string) $wsVorgaben['erinnerung_tage']) ?>"></label>
                 <label class="form-label" style="grid-column:1 / -1">Bitte mitbringen (kommt in Mail + Shop)<input type="text" name="hinweis_mitbringen" class="erp-input" maxlength="500" value="<?= htmlspecialchars((string) $wsVorgaben['hinweis_mitbringen']) ?>" placeholder="z. B. Häkelnadel 4"></label>
             </div>
             <div style="margin-top:10px;display:flex;gap:8px">

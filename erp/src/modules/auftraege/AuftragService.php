@@ -394,6 +394,11 @@ class AuftragService
                 (string) ($kd['name'] ?? trim(($kd['vorname'] ?? '') . ' ' . ($kd['nachname'] ?? ''))),
                 in_array($kanal, ['manuell', 'kasse'], true) ? 'auftrag' : 'shop'
             );
+            // Terminzusage mit .ics – Shop-Aufträge erst nach dem Import der Namen (ShopBestellungSyncService)
+            if ($kanal === 'manuell') {
+                require_once __DIR__ . '/../workshops/WorkshopMailService.php';
+                (new WorkshopMailService())->zusageSenden('auftrag', $auftragId);
+            }
         } catch (Throwable $e) {
             Logger::log('workshop.auftrag_fehler', 'auftraege', $auftragId, ['fehler' => $e->getMessage()]);
         }

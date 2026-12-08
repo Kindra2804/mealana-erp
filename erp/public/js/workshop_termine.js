@@ -295,13 +295,17 @@ async function wsTerminAbsagen() {
         ? `Achtung: ${t.gebucht} Teilnehmer sind angemeldet. Rückerstattung bitte im jeweiligen Auftrag bzw. an der Kasse.\n\n` : '')
         + 'Grund für die Absage:');
     if (grund === null) return;
+    const mail = t && t.gebucht > 0
+        ? confirm('Sollen die Angemeldeten eine Mail bekommen („Termin abgesagt“ mit dem Grund)?\n\nOK = Mail schicken, Abbrechen = ohne Mail')
+        : false;
     const fd = new FormData();
     fd.set('aktion', 'termin_absagen');
     fd.set('termin_id', form.termin_id.value);
     fd.set('grund', grund);
+    fd.set('mail', mail ? '1' : '');
     const d = await wsPost(fd);
     if (!d.erfolg) return wsModalFehler(d.fehler);
-    wsNeuLaden('Termin abgesagt – er ist nicht mehr buchbar');
+    wsNeuLaden('Termin abgesagt – er ist nicht mehr buchbar' + (d.mails ? ` · ${d.mails} Mail(s) verschickt` : ''));
 }
 
 async function wsTerminReaktivieren() {

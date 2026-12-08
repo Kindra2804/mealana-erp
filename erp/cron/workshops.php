@@ -4,7 +4,8 @@
  *
  * - Datenschutz: Teilnehmernamen 12 Monate nach dem (letzten Teil des) Termin(s) löschen
  *   (Anmeldung, Beleg und Zählung bleiben, nur der Name wird leer)
- * - (Schritt 3: Erinnerungsmails vor dem Termin kommen hier dazu)
+ * - Erinnerungsmails X Tage vor dem Termin (Vorgabe am Workshop, Standard 2 Tage)
+ * - Terminzusagen der letzten 3 Tage nachholen, die nicht rausgingen (z. B. Mailserver kurz weg)
  *
  * Windows Task Scheduler:
  *   Programm:  C:\xampp\php\php.exe
@@ -20,6 +21,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../src/core/Database.php';
 require_once __DIR__ . '/../src/core/Logger.php';
 require_once __DIR__ . '/../src/modules/workshops/WorkshopService.php';
+require_once __DIR__ . '/../src/modules/workshops/WorkshopMailService.php';
 
 $log = fn(string $msg) => print('[' . date('Y-m-d H:i:s') . '] ' . $msg . PHP_EOL);
 
@@ -36,3 +38,13 @@ if ($n > 0) {
     Logger::log('workshop.namen_geloescht', 'workshop_teilnehmer', null, ['anzahl' => $n], $jarvisId ?: null);
 }
 $log("Teilnehmernamen gelöscht (älter als 12 Monate): $n");
+
+$mail = new WorkshopMailService();
+$erg = $mail->erinnerungenSenden();
+$log("Erinnerungen: {$erg['mails']} Mail(s), {$erg['ohne']} Platz/Plätze ohne Mail (kurz vorher gebucht bzw. ohne Beleg)");
+if ($erg['mails']) {
+    Logger::log('workshop.erinnerungen', 'workshop_teilnehmer', null, $erg, $jarvisId ?: null);
+}
+
+$n = $mail->offeneZusagenNachholen();
+$log("Zusagen nachgeholt: $n");

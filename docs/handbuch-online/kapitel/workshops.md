@@ -13,7 +13,7 @@ Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an 
 
 1. **Artikel → Neuer Artikel**, als Artikeltyp **Workshop** wählen, Name, Preis und Beschreibung wie gewohnt.
 2. Speichern. Im Artikel erscheint der Reiter **🎓 Termine**.
-3. Oben die **Vorgaben für neue Termine** ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“ und was mitzubringen ist.
+3. Oben die **Vorgaben für neue Termine** ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“, was mitzubringen ist und wie viele Tage vorher die **Erinnerungsmail** kommt (Standard 2 Tage, leer = keine).
 4. [[Speichern]]. Neue Termine übernehmen diese Werte, Sie können sie je Termin ändern.
 
 ## Termine eintragen
@@ -33,7 +33,7 @@ Der Kalender zeigt alle Termine farbig: grün = Plätze frei, orange = Mindestza
 ### Termin ändern, absagen, löschen
 
 - **Ändern** geht jederzeit. Die Plätze lassen sich aber nicht unter die Zahl der Anmeldungen senken.
-- **Absagen** (mit Grund): Der Termin bleibt sichtbar, ist aber nicht mehr buchbar. Die Angemeldeten bleiben in der Liste, damit Sie sie verständigen und umbuchen können. Ein abgesagter Termin lässt sich wieder aktivieren.
+- **Absagen** (mit Grund): Der Termin bleibt sichtbar, ist aber nicht mehr buchbar. Sind schon Leute angemeldet, fragt NAHTLOS, ob sie eine Mail „Termin abgesagt“ mit dem Grund bekommen. Die Angemeldeten bleiben in der Liste, damit Sie sie umbuchen oder das Geld zurückgeben können. Ein abgesagter Termin lässt sich wieder aktivieren.
 - **Löschen** geht nur, solange niemand angemeldet ist.
 
 ## Verkaufen
@@ -79,9 +79,22 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 
 - **Name** direkt ändern.
 - **Da**-Häkchen am Kurstag setzen.
-- [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich).
+- [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich). Auf Wunsch bekommt die Kundin den neuen Termin per Mail mit Kalendereintrag.
 - [[abmelden]]: Der Platz wird frei. Gehört die Anmeldung zu einem Auftrag, fragt NAHTLOS, ob die Kundin Geld zurückbekommt: **OK** führt zur Rechnungskorrektur (wenn schon eine Rechnung oder ein Bon da ist) bzw. zum Bearbeiten des Auftrags (Menge verringern). **Abbrechen** heißt: Der Platz bleibt verrechnet, zum Beispiel als Stornogebühr. Im Auftrag steht dann „Platz noch verrechnet“. Bei Anmeldungen über die Kasse buchen Sie das Geld als Retoure zum Bon.
 - [[Teilnehmerliste]]: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.
+
+## Mails an die Kundinnen
+
+NAHTLOS schickt die Mails an die E-Mail-Adresse der Buchung (Auftrag bzw. Kunde am Bon), eine Mail je Buchung mit allen Plätzen und Namen:
+
+| Mail | Wann |
+|---|---|
+| **Anmeldung bestätigt** mit Kalenderdatei (workshop.ics) | gleich nach der Buchung: Auftrag, Online-Shop (zusätzlich zur Bestellmail des Shops) und Kasse, wenn ein Kunde mit E-Mail am Bon steht |
+| **Umgebucht** mit neuer Kalenderdatei | beim Umbuchen, wenn Sie „Mail schicken“ wählen |
+| **Erinnerung** | so viele Tage vor dem Termin, wie am Workshop eingestellt (Standard 2). Wer erst in dieser Zeit gebucht hat, bekommt keine extra Erinnerung. |
+| **Termin abgesagt** mit Grund | beim Absagen, wenn Sie „Mail schicken“ wählen |
+
+Fehlen noch Namen („Name folgt“), bittet die Mail darum, sie nachzureichen. Laufkunden an der Kasse bekommen keine Mail. Die Erinnerungen verschickt der tägliche Cronjob `cron/workshops.php`; er holt auch Bestätigungen nach, die wegen einer Mail-Störung nicht rausgingen.
 
 ## Kursorte
 
@@ -92,4 +105,4 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 Teilnehmernamen werden verschlüsselt gespeichert und **12 Monate nach dem Termin automatisch gelöscht**. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.
 
 !!! info "Kommt noch"
-    Anmeldebestätigung mit Kalendereintrag, Erinnerungsmail, Warteliste und Stornoregeln folgen in der nächsten Ausbaustufe.
+    Warteliste, Stornoregeln und „vor Ort zahlen“ im Online-Shop folgen in der nächsten Ausbaustufe.
