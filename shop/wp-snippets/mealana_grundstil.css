@@ -235,3 +235,6 @@ ins .woocommerce-Price-amount, .price ins { color: #e2674f; }
 .ml-knopf { display: inline-block; background: #1d4076; color: #fff !important; font-weight: 800; padding: 11px 22px; border-radius: 999px; text-decoration: none; margin: 4px 8px 4px 0; }
 .ml-knopf--hell { background: #c7e6f5; color: #1d4076 !important; }
 @media (max-width: 999px) { .ml-kontakt { grid-template-columns: 1fr; } }
+/* Kategorie-Kopf: ruhig hellblau statt Kategoriebild */
+.woocommerce .hero-section[data-type="type-2"] { background: #eef7fc; }
+.woocommerce .hero-section[data-type="type-2"] .page-title { color: #1d4076; }

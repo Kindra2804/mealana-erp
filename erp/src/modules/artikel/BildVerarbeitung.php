@@ -27,6 +27,7 @@ class BildVerarbeitung
 
         if ($quelle === false) return false;
         $quelle = self::richteAus($quelle, $tmpPfad, $mimeTyp);
+        if ($mimeTyp === 'image/webp') $quelle = self::aufWeiss($quelle);
 
         $breite = imagesx($quelle);
         $hoehe  = imagesy($quelle);
@@ -65,6 +66,25 @@ class BildVerarbeitung
         } else {
             return false;
         }
+    }
+
+    /**
+     * Legt ein Bild mit Transparenz auf weißen Grund (2026-12-08).
+     *
+     * WebP wird als JPEG gespeichert, und JPEG kennt keine Transparenz: GD machte durchsichtige
+     * Bereiche dabei schwarz (aufgefallen bei Circulo-Garnen im neuen MeaLana-Shop).
+     * PNG bleibt PNG und behält seine Transparenz – dafür wird diese Methode nicht gebraucht.
+     */
+    public static function aufWeiss(\GdImage $bild): \GdImage
+    {
+        $w = imagesx($bild);
+        $h = imagesy($bild);
+        $ziel = imagecreatetruecolor($w, $h);
+        imagefill($ziel, 0, 0, imagecolorallocate($ziel, 255, 255, 255));
+        imagealphablending($ziel, true);
+        imagecopy($ziel, $bild, 0, 0, 0, 0, $w, $h);
+        imagedestroy($bild);
+        return $ziel;
     }
 
     /**
