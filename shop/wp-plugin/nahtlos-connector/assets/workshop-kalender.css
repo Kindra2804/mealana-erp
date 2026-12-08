@@ -1,0 +1,81 @@
+/* NAHTLOS Connector — Workshop-Kalender (ab 1.14.0). Farbe aus der Theme-Palette (Blocksy), sonst Tanne. */
+.nahtlos-kal{--nk:var(--theme-palette-color-1,#3b6b52);--nk-hell:color-mix(in srgb,var(--nk) 12%,#fff);--nk-rand:color-mix(in srgb,var(--nk) 30%,#fff);--nk-orange:#e09a3e;--nk-grau:#8a8a8a;position:relative;margin:1em 0 2em;font-size:15px;line-height:1.4}
+.nahtlos-kal button{font:inherit;cursor:pointer}
+.nahtlos-kal-laden,.nahtlos-kal-leer{color:#666;padding:12px 0}
+
+/* Kopfleiste */
+.nahtlos-kal-leiste{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.nahtlos-kal-monat{font-size:1.3em;font-weight:700;min-width:170px;text-align:center}
+.ist-liste .nahtlos-kal-monat{text-align:left;min-width:0}
+.nahtlos-kal .nahtlos-kal-pfeil{width:34px;height:34px;border-radius:50%;border:1px solid #cfc9bb;background:#fff;color:var(--nk);font-size:18px;line-height:1;padding:0}
+.nahtlos-kal-pfeil:disabled{opacity:.35;cursor:default}
+.nahtlos-kal-umschalter{margin-left:auto;display:flex;border:1px solid #cfc9bb;border-radius:18px;background:#fff;padding:2px}
+.nahtlos-kal-umschalter button{border:0;background:none;color:var(--nk);font-weight:700;font-size:.85em;padding:5px 16px;border-radius:15px}
+.nahtlos-kal-umschalter .ist-aktiv{background:var(--nk);color:#fff}
+
+/* Filter (nur mit filter="1") */
+.nahtlos-kal-filter{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.nahtlos-kal-filter button{border:1px solid var(--nk-rand);background:#fff;color:var(--nk);border-radius:16px;padding:4px 14px;font-size:.85em;font-weight:700}
+.nahtlos-kal-filter .ist-aktiv{background:var(--nk);border-color:var(--nk);color:#fff}
+
+/* Monatsansicht */
+.nahtlos-kal-gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border:1px solid #e2ddd1;border-radius:8px;overflow:hidden}
+.nahtlos-kal-wt{font-size:.75em;font-weight:700;letter-spacing:.06em;color:#777;text-transform:uppercase;padding:8px 8px 6px;background:#faf9f6;border-bottom:1px solid #e2ddd1}
+.nahtlos-kal-tag{min-height:104px;padding:6px;border-right:1px solid #eeeae1;border-bottom:1px solid #eeeae1;display:flex;flex-direction:column;gap:4px}
+.nahtlos-kal-tag:nth-child(7n+7){border-right:0}
+.nahtlos-kal-tag.ist-vorbei{background:#f7f5f0}
+.nahtlos-kal-zahl{font-size:.85em;font-weight:700;color:#333;display:flex;align-items:center;gap:6px}
+.ist-fremd .nahtlos-kal-zahl,.ist-vorbei .nahtlos-kal-zahl{color:#bbb;font-weight:400}
+.ist-heute .nahtlos-kal-zahl{color:var(--nk)}
+.ist-heute .nahtlos-kal-zahl::before{content:"";display:none}
+.nahtlos-kal-zahl small{font-size:.8em;font-weight:400;color:var(--nk)}
+.ist-heute .nahtlos-kal-zahl{background:none}
+.ist-fremd .nahtlos-kal-eintrag{opacity:.6}
+
+.nahtlos-kal-eintrag{position:relative;display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:6px;padding:4px 7px;background:var(--nk);color:#fff}
+.nahtlos-kal-eintrag:hover,.nahtlos-kal-eintrag:focus-visible{filter:brightness(1.08);outline:2px solid var(--nk-rand);outline-offset:1px}
+.nahtlos-kal-zeit{display:block;font-size:.7em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nahtlos-kal-titel{display:block;font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nahtlos-kal-punkt{position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--nk-orange);border:1.5px solid #fff}
+.nahtlos-kal-eintrag.ist-teil{background:var(--nk-hell);border-color:var(--nk-rand);color:#2f2f2f}
+.nahtlos-kal-eintrag.ist-teil .nahtlos-kal-zeit{color:var(--nk)}
+.nahtlos-kal-eintrag.st-voll,.nahtlos-kal-eintrag.st-geschlossen{background:#ecebe7;border-color:#d3d0c8;color:var(--nk-grau)}
+.nahtlos-kal-eintrag.st-voll .nahtlos-kal-titel{text-decoration:line-through}
+.nahtlos-kal-eintrag.st-voll .nahtlos-kal-zeit,.nahtlos-kal-eintrag.st-geschlossen .nahtlos-kal-zeit{color:var(--nk-grau)}
+.nahtlos-kal-eintrag.st-vorbei{opacity:.45}
+
+/* Karte */
+.nahtlos-kal-karte{position:absolute;z-index:20;width:290px;background:#fff;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.18);padding:16px 18px;font-size:.85em;color:#444;display:flex;flex-direction:column;gap:5px}
+.nahtlos-kal-karte-titel{font-size:1.15em;color:#243b2f;padding-right:18px;margin-bottom:2px}
+.nahtlos-kal .nahtlos-kal-zu{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;color:#999;padding:2px 6px}
+.nahtlos-kal-knopf{align-self:flex-start;margin-top:8px;background:var(--nk);color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:18px;padding:7px 18px}
+.nahtlos-kal-knopf:hover{filter:brightness(1.1)}
+
+/* Badges (Karte + Liste) */
+.nahtlos-kal-badge{align-self:flex-start;display:inline-block;font-size:.85em;font-weight:700;border-radius:10px;padding:1px 9px;color:var(--nk);background:var(--nk-hell)}
+.nahtlos-kal-badge.st-wenige{color:#9a5b00;background:#fdf1e2}
+.nahtlos-kal-badge.st-voll,.nahtlos-kal-badge.st-geschlossen{color:#777;background:#ecebe7}
+
+/* Legende */
+.nahtlos-kal-legende{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:.8em;color:#555}
+.nahtlos-kal-legende span{display:inline-flex;align-items:center;gap:6px}
+.nahtlos-kal-legende i{position:relative;display:inline-block;width:16px;height:12px;border-radius:3px;background:var(--nk)}
+.nahtlos-kal-legende i.st-wenige::after{content:"";position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--nk-orange);border:1px solid #fff}
+.nahtlos-kal-legende i.st-voll{background:#ecebe7;border:1px solid #d3d0c8}
+.nahtlos-kal-legende i.ist-teil{background:var(--nk-hell);border:1px solid var(--nk-rand)}
+
+/* Liste */
+.nahtlos-kal-listenansicht{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.nahtlos-kal-monatskopf{font-size:.8em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--nk);margin:10px 0 0}
+.nahtlos-kal-zeile{display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:10px 12px;text-decoration:none!important;color:#444!important}
+.nahtlos-kal-zeile:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.nahtlos-kal-datum{flex:0 0 52px;height:58px;border-radius:8px;background:var(--nk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.nahtlos-kal-datum small{font-size:.7em;font-weight:700;text-transform:uppercase;opacity:.85}
+.nahtlos-kal-datum b{font-size:1.45em}
+.nahtlos-kal-text{flex:1;display:flex;flex-direction:column;gap:2px;font-size:.85em;min-width:0}
+.nahtlos-kal-text strong{font-size:1.1em;color:#243b2f}
+.nahtlos-kal-pfeil-r{color:var(--nk);font-size:1.4em}
+.nahtlos-kal-zeile.st-voll,.nahtlos-kal-zeile.st-geschlossen{opacity:.75}
+.nahtlos-kal-zeile.st-voll .nahtlos-kal-datum,.nahtlos-kal-zeile.st-geschlossen .nahtlos-kal-datum{background:#ecebe7;color:#888}
+.nahtlos-kal-zeile.st-voll strong{text-decoration:line-through;color:#888}
+.nahtlos-kal-mehr{align-self:center;margin-top:10px;border:1px solid var(--nk);background:#fff;color:var(--nk);font-weight:700;border-radius:18px;padding:7px 22px}

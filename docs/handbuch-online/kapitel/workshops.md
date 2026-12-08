@@ -69,6 +69,30 @@ Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbe
 !!! achtung "Text zum Rücktrittsrecht"
     Den Hinweistext bitte vom Anbieter Ihrer Rechtstexte prüfen lassen.
 
+### Workshop-Kalender im Shop
+
+{{modul:shop}} Eine eigene Seite zeigt alle Workshops auf einen Blick. Legen Sie in WordPress eine Seite an (z. B. „Workshops & Kurse“) und setzen Sie den Shortcode `[nahtlos_workshop_kalender]` hinein. Der Kalender kommt mit dem NAHTLOS Connector (ab 1.14.0) und übernimmt die Farben Ihres Shops.
+
+- **Am Computer** sieht die Kundin eine Monatsansicht. Jeder Termin zeigt Uhrzeit, freie Plätze und Titel. Mit ‹ › blättert sie durch die Monate, mit „Liste“ schaltet sie auf die Liste um.
+- Ein Klick auf einen Termin öffnet eine Karte mit Termin, Ort, Preis und dem Knopf **Zur Anmeldung**. Er führt zur Produktseite, der Termin ist dort schon ausgewählt.
+- **Am Handy** erscheinen die nächsten Termine als Liste, nach Monaten gruppiert.
+- Wenige freie Plätze (2 oder weniger) sind orange markiert. Ausgebuchte Termine sind grau und führen zur Warteliste. Bei mehrteiligen Workshops steht jeder Teil im Kalender („Teil 1/2“), in der Liste steht der Workshop einmal mit allen Terminen.
+- Die freien Plätze holt sich der Kalender beim Öffnen der Seite frisch aus dem Shop. Er zeigt also auch Buchungen, die gerade erst gemacht wurden.
+
+![Workshop-Kalender am Computer: Monatsansicht mit geöffneter Karte](workshops-kalender-monat.png)
+
+![Workshop-Kalender am Handy: Liste der nächsten Termine](workshops-kalender-handy.png)
+
+Zusätze im Shortcode, z. B. `[nahtlos_workshop_kalender filter="1" monate="12"]`:
+
+| Zusatz | Wirkung |
+|---|---|
+| `filter="1"` | Knöpfe zum Filtern nach Art (Stricken, Häkeln …). Grundlage sind die Kategorien der Workshops. Die Knöpfe erscheinen erst, wenn die Workshops in mindestens zwei Kategorien liegen. |
+| `monate="12"` | so viele Monate im Voraus zeigen (Standard 6) |
+| `ansicht="liste"` | immer als Liste, auch am Computer |
+
+Im Kalender erscheinen alle Workshops, deren Sichtbarkeit im Shop nicht auf „versteckt“ steht.
+
 ### Ohne Beleg
 
 Für Gäste, Freikarten oder Reservierungen: in der Planung beim Termin [[+ Platz ohne Beleg]] und die Namen mit Komma getrennt eintragen.
