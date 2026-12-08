@@ -13,7 +13,7 @@ Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an 
 
 1. **Artikel → Neuer Artikel**, als Artikeltyp **Workshop** wählen, Name, Preis und Beschreibung wie gewohnt.
 2. Speichern. Im Artikel erscheint der Reiter **🎓 Termine**.
-3. Oben die **Vorgaben für neue Termine** ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“, was mitzubringen ist und wie viele Tage vorher die **Erinnerungsmail** kommt (Standard 2 Tage, leer = keine).
+3. Oben die **Vorgaben für neue Termine** ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“, was mitzubringen ist, die **Stornoregel** und wie viele Tage vorher die **Erinnerungsmail** kommt (Standard 2 Tage, leer = keine).
 4. [[Speichern]]. Neue Termine übernehmen diese Werte, Sie können sie je Termin ändern.
 
 ## Termine eintragen
@@ -80,8 +80,19 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 - **Name** direkt ändern.
 - **Da**-Häkchen am Kurstag setzen.
 - [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich). Auf Wunsch bekommt die Kundin den neuen Termin per Mail mit Kalendereintrag.
-- [[abmelden]]: Der Platz wird frei. Gehört die Anmeldung zu einem Auftrag, fragt NAHTLOS, ob die Kundin Geld zurückbekommt: **OK** führt zur Rechnungskorrektur (wenn schon eine Rechnung oder ein Bon da ist) bzw. zum Bearbeiten des Auftrags (Menge verringern). **Abbrechen** heißt: Der Platz bleibt verrechnet, zum Beispiel als Stornogebühr. Im Auftrag steht dann „Platz noch verrechnet“. Bei Anmeldungen über die Kasse buchen Sie das Geld als Retoure zum Bon.
+- [[abmelden]]: Der Platz wird frei. NAHTLOS schlägt zuerst die **Stornogebühr** nach der Stornoregel vor (Preis des Platzes × Prozent der Stufe). Sie können sie ändern, zum Beispiel auf 0, wenn eine Ersatzperson kommt oder der Platz nachbesetzt ist. Weicht die Gebühr vom Vorschlag ab, geben Sie einen Grund ein; er steht danach beim Teilnehmer und im Protokoll. Gehört die Anmeldung zu einem Auftrag, fragt NAHTLOS dann, ob die Kundin Geld zurückbekommt (die Meldung zeigt Gebühr und Erstattung): **OK** führt zur Rechnungskorrektur (wenn schon eine Rechnung oder ein Bon da ist) bzw. zum Bearbeiten des Auftrags (Menge verringern). **Abbrechen** heißt: Der Platz bleibt verrechnet, zum Beispiel als Stornogebühr. Im Auftrag steht dann „Platz noch verrechnet“. Bei Anmeldungen über die Kasse buchen Sie das Geld als Retoure zum Bon.
 - [[Teilnehmerliste]]: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.
+
+## Stornoregeln
+
+Unter [[↩ Stornoregeln]] (in der Planung oder bei den Vorgaben eines Workshops) legen Sie Regeln mit Stufen an, zum Beispiel:
+
+- weniger als **60** Tage vor Beginn → **50 %**
+- weniger als **30** Tage vor Beginn → **100 %**
+
+Davor ist die Abmeldung kostenlos. Näher am Termin darf die Gebühr nicht kleiner werden. Mit dem **Zusatz** ergänzen Sie einen Satz wie „Statt der angemeldeten Person darf gerne jemand anderer kommen.“
+
+Die Regel wählen Sie bei den **Vorgaben** des Workshops; ein einzelner Termin kann eine andere Regel bekommen. Der Text steht im Online-Shop unter dem Knopf „In den Warenkorb“ und in der Anmeldebestätigung. Gebucht wird beim Abmelden nichts automatisch: Das Geld geben Sie wie gewohnt über Rechnungskorrektur, Auftrag oder Kasse zurück.
 
 ## Mails an die Kundinnen
 
@@ -105,4 +116,4 @@ Fehlen noch Namen („Name folgt“), bittet die Mail darum, sie nachzureichen. 
 Teilnehmernamen werden verschlüsselt gespeichert und **12 Monate nach dem Termin automatisch gelöscht**. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.
 
 !!! info "Kommt noch"
-    Warteliste, Stornoregeln und „vor Ort zahlen“ im Online-Shop folgen in der nächsten Ausbaustufe.
+    Warteliste und „vor Ort zahlen“ im Online-Shop folgen in der nächsten Ausbaustufe.

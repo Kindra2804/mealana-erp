@@ -205,6 +205,7 @@ class WorkshopMailService
                     'mitbringen'  => $vg['hinweis_mitbringen'] ?? '',
                     'material_inklusive' => (bool) $vg['material_inklusive'],
                     'abgesagt_grund' => $t['abgesagt_grund'] ?? '',
+                    'storno_text' => (new WorkshopService())->stornoText($t),
                     'teilnehmer'  => [],
                     'namen_fehlen' => 0,
                 ];
@@ -254,6 +255,7 @@ class WorkshopMailService
                 'anrede'     => $k['anrede'],
                 'beleg_nr'   => $k['beleg'],
                 'termine'    => $termine,
+                'storno_texte' => array_values(array_unique(array_filter(array_column($termine, 'storno_text')))),
                 'grund'      => $grund,
                 'fagg_text'  => Anrede::t(self::FAGG_DU, self::FAGG_SIE),
                 'mit_ics'    => $mitIcs,

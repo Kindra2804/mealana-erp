@@ -273,6 +273,8 @@ final class Zugriffsregeln
             'teilnehmer_aktion.php' => 'workshops.verwalten',
             'teilnehmerliste.php' => 'workshops.verwalten',
             'orte.php'            => 'workshops.verwalten',
+            'stornoregeln.php'        => 'workshops.verwalten',
+            'stornoregeln_aktion.php' => 'workshops.verwalten',
             'orte_aktion.php'     => 'workshops.verwalten',
         ],
 

@@ -44,24 +44,54 @@ async function wsAnwesend(id, wert) {
     if (!d.erfolg) alert(d.fehler || 'Fehler');
 }
 
+const wsEuro = n => Number(n).toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
 async function wsAbmelden(id) {
     const grund = prompt('Abmelden – der Platz wird frei.\n\nGrund (optional):', '');
     if (grund === null) return;
-    const d = await wsTnPost({ aktion: 'abmelden', id, grund });
+
+    // Stornogebühr: Vorschlag laut Stornoregel, änderbar (Kulanz → Grund Pflicht)
+    const v = await wsTnPost({ aktion: 'storno_vorschlag', id });
+    let gebuehr = '', kulanz = '';
+    if (v.erfolg && v.preis !== null) {
+        const info = v.regel
+            ? `Stornoregel „${v.regel}“: ${v.tage} Tage vor Beginn → ${String(v.prozent).replace('.', ',')} % = ${wsEuro(v.gebuehr)}`
+            : 'Für diesen Termin gilt keine Stornoregel.';
+        const eingabe = prompt(`${info}\nPreis des Platzes: ${wsEuro(v.preis)}\n\n`
+            + 'Stornogebühr in € (0 = alles zurück; Ersatzperson oder Platz nachbesetzt → meist 0):',
+            String(v.gebuehr ?? 0).replace('.', ','));
+        if (eingabe === null) return;
+        gebuehr = eingabe.trim() === '' ? '0' : eingabe.trim();
+        const zahl = parseFloat(gebuehr.replace(',', '.'));
+        if (isNaN(zahl) || zahl < 0) return alert('Bitte einen Betrag eingeben.');
+        if (v.gebuehr !== null && Math.abs(zahl - v.gebuehr) > 0.004) {
+            kulanz = prompt('Die Gebühr weicht von der Stornoregel ab. Grund (wird protokolliert):', 'Kulanz');
+            if (kulanz === null || kulanz.trim() === '') return;
+        }
+    }
+
+    const d = await wsTnPost({ aktion: 'abmelden', id, grund, gebuehr, kulanz });
     if (!d.erfolg) return alert(d.fehler || 'Fehler');
+    const betrag = d.erstattung !== null && d.erstattung !== undefined
+        ? `\n\nStornogebühr ${wsEuro(d.gebuehr)} → Erstattung ${wsEuro(d.erstattung)}` : '';
     if (d.auftrag) {
+        if (d.erstattung === 0) {
+            alert('Abgemeldet – der Platz ist frei.' + betrag + '\n\nKeine Erstattung: der Platz bleibt am Auftrag ' + d.auftrag.nr + ' verrechnet.');
+            return wsNeuLaden(d.termin_id);
+        }
         // Platz bleibt am Auftrag verrechnet, bis die Menge verringert bzw. gutgeschrieben wird
         const ziel = d.auftrag.beleg
             ? { text: 'Rechnungskorrektur (Gutschrift) erstellen', url: '/auftraege/gutschrift_erstellen.php?auftrag_id=' + d.auftrag.id }
             : { text: 'Auftrag bearbeiten und die Menge um 1 verringern'
                       + (d.auftrag.bezahlt ? ' – schon bezahlt: danach Rechnung erstellen, dann „Rückerstattung buchen“' : ''),
                 url: '/auftraege/bearbeiten.php?id=' + d.auftrag.id };
-        const geld = confirm('Abgemeldet – der Platz ist frei.\n\nBekommt die Kundin Geld zurück bzw. soll der Platz nicht verrechnet werden?\n\n'
+        const geld = confirm('Abgemeldet – der Platz ist frei.' + betrag + '\n\nJetzt das Geld zurückgeben bzw. den Platz aus der Rechnung nehmen?\n\n'
             + 'OK = ' + ziel.text + ' (' + d.auftrag.nr + ')\n'
-            + 'Abbrechen = nein, der Platz bleibt verrechnet (Stornogebühr / keine Erstattung)');
+            + 'Abbrechen = später, der Platz bleibt vorerst verrechnet');
         if (geld) { location.href = window.BASE_PATH + ziel.url; return; }
     } else if (d.bon_nr) {
-        alert('Abgemeldet – der Platz ist frei.\n\nGeld zurück: an der Kasse als Retoure zum Bon ' + d.bon_nr + ' buchen.');
+        alert('Abgemeldet – der Platz ist frei.' + betrag
+            + (d.erstattung === 0 ? '\n\nKeine Erstattung.' : '\n\nGeld zurück: an der Kasse als Retoure zum Bon ' + d.bon_nr + ' buchen.'));
     }
     wsNeuLaden(d.termin_id);
 }

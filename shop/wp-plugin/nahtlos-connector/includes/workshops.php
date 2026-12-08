@@ -87,7 +87,10 @@ add_action('woocommerce_before_add_to_cart_button', function () {
 
 add_action('woocommerce_after_add_to_cart_button', function () {
     global $product;
-    if (!nahtlos_ws_daten($product)) return;
+    $d = nahtlos_ws_daten($product);
+    if (!$d) return;
+    // Stornoregel des Workshops (ERP, Migration 278) – vor der Bestellung sichtbar
+    if (!empty($d['storno'])) echo '<p class="nahtlos-ws-fagg">↩ ' . esc_html($d['storno']) . '</p>';
     echo '<p class="nahtlos-ws-fagg">ℹ️ ' . esc_html(nahtlos_ws_fagg_text()) . '</p>';
 });
 
@@ -101,6 +104,9 @@ add_filter('woocommerce_available_variation', function ($daten, $produkt, $varia
     }
     if (!empty($t['ort']['hinweis'])) $zeilen[] = esc_html($t['ort']['hinweis']);
     if (!empty($t['hinweis'])) $zeilen[] = esc_html($t['hinweis']);
+    // eigene Stornoregel nur für diesen Termin (die des Workshops steht schon unter dem Knopf)
+    $vater = nahtlos_ws_daten($produkt);
+    if (!empty($t['storno']) && $t['storno'] !== ($vater['storno'] ?? '')) $zeilen[] = '↩ Für diesen Termin: ' . esc_html($t['storno']);
     if (!empty($t['schluss']) && strtotime($t['schluss']) > time()) {
         $zeilen[] = 'Anmeldeschluss: ' . esc_html(wp_date('D d.m.Y, H:i', strtotime($t['schluss']))) . ' Uhr';
     }

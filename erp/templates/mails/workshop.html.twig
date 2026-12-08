@@ -3,6 +3,7 @@
   typ: zusage | umbuchung | erinnerung | absage
   termine[{workshop, termin_text, einheiten, ort{name,adresse,hinweis}, hinweis, mitbringen,
            material_inklusive, teilnehmer[Name|null], namen_fehlen}]
+  storno_texte (Stornoregeln der Termine, Migration 278, jeder Text nur einmal),
   grund (nur absage), fagg_text, beleg_nr, mit_ics
 #}
 {% extends "mails/basis_layout.html.twig" %}
@@ -81,7 +82,8 @@
     {% if mit_ics %}
     <p style="font-size:13px">📅 {{ a('Im Anhang findest du', 'Im Anhang finden Sie') }} den Termin für {{ a('deinen', 'Ihren') }} Kalender (workshop.ics).</p>
     {% endif %}
-    <p style="font-size:12px;color:#666;margin-top:16px">{{ fagg_text }}</p>
+    {% for st in storno_texte %}<p style="font-size:12px;color:#666;margin-top:12px">{{ st }}</p>{% endfor %}
+    <p style="font-size:12px;color:#666;margin-top:12px">{{ fagg_text }}</p>
 {% endif %}
 
 <p style="margin-top:18px">{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>

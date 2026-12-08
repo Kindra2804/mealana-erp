@@ -20,9 +20,14 @@ try {
         case 'anwesend':
             $erg = $svc->anwesendSetzen($id, !empty($_POST['anwesend']));
             break;
+        case 'storno_vorschlag':
+            $erg = ['erfolg' => true] + $svc->stornoVorschlag($id);
+            break;
         case 'abmelden':
             $tn  = $svc->repo()->findTeilnehmerById($id);
-            $erg = $svc->teilnehmerStornieren($id, (string) ($_POST['grund'] ?? ''));
+            $geb = trim(str_replace(',', '.', (string) ($_POST['gebuehr'] ?? '')));
+            $erg = $svc->teilnehmerStornieren($id, (string) ($_POST['grund'] ?? ''),
+                                              $geb === '' ? null : (float) $geb, (string) ($_POST['kulanz'] ?? ''));
             $erg['termin_id'] = $tn ? (int) $tn['termin_id'] : 0;
             // Was tun mit dem Geld? → Rückfrage im Browser (Platz bleibt bis dahin am Auftrag verrechnet)
             if ($erg['erfolg'] && $tn && $tn['auftrag_id']) {

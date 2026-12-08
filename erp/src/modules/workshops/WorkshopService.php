@@ -120,7 +120,7 @@ class WorkshopService
             'artikel_id' => $vaterId, 'plaetze_max' => 8, 'plaetze_min' => null, 'buchungsschluss_stunden' => 48,
             'ort_id' => $this->repo->standardOrtId(), 'beginn_zeit' => '10:00:00', 'dauer_minuten' => 180,
             'vor_ort_zahlen' => 1, 'material_inklusive' => 0, 'hinweis_mitbringen' => null,
-            'erinnerung_tage' => self::ERINNERUNG_TAGE_STANDARD,
+            'erinnerung_tage' => self::ERINNERUNG_TAGE_STANDARD, 'stornoregel_id' => null,
         ];
     }
 
@@ -137,6 +137,7 @@ class WorkshopService
             'material_inklusive'      => !empty($in['material_inklusive']) ? 1 : 0,
             'hinweis_mitbringen'      => self::textOderNull($in['hinweis_mitbringen'] ?? null, 500),
             'erinnerung_tage'         => self::intOderNull($in['erinnerung_tage'] ?? null),
+            'stornoregel_id'          => self::intOderNull($in['stornoregel_id'] ?? null),
         ];
         if ($d['erinnerung_tage'] !== null && ($d['erinnerung_tage'] < 1 || $d['erinnerung_tage'] > 30)) {
             return ['erfolg' => false, 'fehler' => 'Erinnerung: 1 bis 30 Tage vorher (leer = keine Erinnerung).'];
@@ -145,7 +146,7 @@ class WorkshopService
         if ($fehler) return ['erfolg' => false, 'fehler' => $fehler];
         $this->repo->speichereVorgaben($vaterId, $d);
         Logger::log('workshop.vorgaben', 'artikel', $vaterId, $d);
-        PreisService::fuerShopMarkieren($vaterId);   // Dauer/Ort/Mitbringen stehen im Shop
+        self::shopWorkshopMarkieren($vaterId);   // Dauer/Ort/Mitbringen/Stornoregel stehen im Shop
         return ['erfolg' => true];
     }
 
@@ -374,14 +375,76 @@ class WorkshopService
         return ['erfolg' => true];
     }
 
-    /** Teilnehmer abmelden (Platz wird frei). Stornogebühr/Erstattung kommt mit Schritt 3. */
-    public function teilnehmerStornieren(int $teilnehmerId, string $grund): array
+    /**
+     * Teilnehmer abmelden (Platz wird frei). Mit Gebühr: Vorschlag laut Stornoregel und tatsächliche Gebühr
+     * werden am Platz gespeichert; weicht sie ab, ist ein Kulanz-Grund Pflicht (Protokoll).
+     * Gebucht wird hier nichts – Erstattung über Rechnungskorrektur/Auftrag bzw. Kasse.
+     */
+    public function teilnehmerStornieren(int $teilnehmerId, string $grund, ?float $gebuehr = null, ?string $kulanzGrund = null): array
     {
         $tn = $this->repo->findTeilnehmerById($teilnehmerId);
         if (!$tn || $tn['status'] !== 'gebucht') return ['erfolg' => false, 'fehler' => 'Anmeldung nicht gefunden oder schon storniert.'];
+        $v = $this->stornoVorschlag($teilnehmerId);
+        $vorschlag = $v['gebuehr'] ?? null;
+        if ($gebuehr !== null) {
+            $gebuehr = round(max(0, $gebuehr), 2);
+            if ($v['preis'] !== null && $gebuehr > $v['preis']) return ['erfolg' => false, 'fehler' => 'Die Gebühr kann nicht höher sein als der Preis (' . number_format($v['preis'], 2, ',', '.') . ' €).'];
+            $kulanzGrund = mb_substr(trim((string) $kulanzGrund), 0, 500);
+            if ($vorschlag !== null && abs($gebuehr - $vorschlag) > 0.004 && $kulanzGrund === '') {
+                return ['erfolg' => false, 'fehler' => 'Die Gebühr weicht von der Stornoregel ab – bitte einen Grund angeben.'];
+            }
+        }
         $this->repo->storniereTeilnehmer($teilnehmerId, mb_substr(trim($grund), 0, 500) ?: null);
-        Logger::log('workshop.teilnehmer_storno', 'workshop_teilnehmer', $teilnehmerId, ['termin_id' => $tn['termin_id'], 'grund' => $grund]);
-        return ['erfolg' => true];
+        if ($gebuehr !== null || $vorschlag !== null) {
+            $this->repo->setzeStornoGebuehr($teilnehmerId, $vorschlag, $gebuehr, $kulanzGrund ?: null);
+        }
+        Logger::log('workshop.teilnehmer_storno', 'workshop_teilnehmer', $teilnehmerId, [
+            'termin_id' => $tn['termin_id'], 'grund' => $grund, 'gebuehr' => $gebuehr, 'vorschlag' => $vorschlag, 'kulanz' => $kulanzGrund ?: null,
+        ]);
+        return ['erfolg' => true, 'gebuehr' => $gebuehr, 'preis' => $v['preis'],
+                'erstattung' => $v['preis'] !== null && $gebuehr !== null ? round($v['preis'] - $gebuehr, 2) : null];
+    }
+
+    // ── Stornoregeln (Schritt 3b) ────────────────────────────────────────────
+
+    /** Gültige Stornoregel eines Termins (eigene am Termin, sonst die des Workshops) oder null */
+    public function stornoregelFuerTermin(array $termin): ?array
+    {
+        $id = $termin['stornoregel_id'] ?? null;
+        if (!$id) $id = $this->vorgaben((int) $termin['vater_id'])['stornoregel_id'] ?? null;
+        if (!$id) return null;
+        require_once __DIR__ . '/StornoregelService.php';
+        return (new StornoregelRepository())->find((int) $id) ?: null;
+    }
+
+    /** Text der Stornoregel für Mail/Shop, '' = keine Regel */
+    public function stornoText(array $termin): string
+    {
+        $r = $this->stornoregelFuerTermin($termin);
+        require_once __DIR__ . '/StornoregelService.php';
+        return $r ? StornoregelService::text($r) : '';
+    }
+
+    /**
+     * Vorschlag beim Abmelden: Preis des Platzes, Tage bis Beginn, Regel, Gebühr laut Regel.
+     * @return array{preis:?float, tage:?int, regel:?string, prozent:?float, gebuehr:?float}
+     */
+    public function stornoVorschlag(int $teilnehmerId): array
+    {
+        $leer = ['preis' => null, 'tage' => null, 'regel' => null, 'prozent' => null, 'gebuehr' => null];
+        $tn = $this->repo->findTeilnehmerById($teilnehmerId);
+        $t  = $tn ? $this->repo->findTermin((int) $tn['termin_id']) : false;
+        if (!$t) return $leer;
+        require_once __DIR__ . '/StornoregelService.php';
+        $preis = $this->repo->preisJePlatz($tn);
+        $tage  = $t['beginn'] ? StornoregelService::tageBis($t['beginn']) : null;
+        $regel = $this->stornoregelFuerTermin($t);
+        $erg = ['preis' => $preis, 'tage' => $tage, 'regel' => $regel['name'] ?? null, 'prozent' => null, 'gebuehr' => null];
+        if ($regel && $tage !== null) {
+            $erg['prozent'] = StornoregelService::prozent($regel['stufen'], $tage);
+            if ($preis !== null) $erg['gebuehr'] = StornoregelService::gebuehr($regel['stufen'], $tage, $preis);
+        }
+        return $erg;
     }
 
     /** Umbuchen auf einen anderen Termin desselben Workshops (Preis bleibt, Beleg bleibt) */
@@ -478,6 +541,7 @@ class WorkshopService
             'honorar_betrag'          => $art === 'gast_honorar' ? self::betragOderNull($in['honorar_betrag'] ?? null) : null,
             'honorar_je'              => $art === 'gast_honorar' && in_array($in['honorar_je'] ?? '', ['termin', 'teilnehmer'], true) ? $in['honorar_je'] : null,
             'hinweis'                 => self::textOderNull($in['hinweis'] ?? null, 500),
+            'stornoregel_id'          => self::intOderNull($in['stornoregel_id'] ?? null),   // leer = wie am Workshop
         ];
         $fehler = $this->pruefePlaetze($daten['plaetze_max'], $daten['plaetze_min']);
         if ($fehler) return ['erfolg' => false, 'fehler' => $fehler];
@@ -813,6 +877,13 @@ class WorkshopService
         return self::buchbar($t, true) ? self::freiePlaetze($t) : 0;
     }
 
+    /** Workshop + alle Termine neu in den Shop (Stornotext/Vorgaben stehen auch an den Variationen) */
+    public static function shopWorkshopMarkieren(int $vaterId): void
+    {
+        Database::getInstance()->prepare("UPDATE artikel SET aktualisiert_am = NOW() WHERE id = :v OR vaterartikel_id = :v2")
+                               ->execute(['v' => $vaterId, 'v2' => $vaterId]);
+    }
+
     public function istWorkshopVater(int $artikelId): bool
     {
         return self::modulAktiv() && $this->repo->istWorkshopArtikel($artikelId) && !$this->repo->findTerminByArtikel($artikelId);
@@ -847,6 +918,7 @@ class WorkshopService
                 'material_inklusive' => (bool) $v['material_inklusive'],
                 'mitbringen'         => $v['hinweis_mitbringen'],
                 'vor_ort_zahlen'     => (bool) $v['vor_ort_zahlen'],
+                'storno'             => $this->stornoText(['vater_id' => $vaterId, 'stornoregel_id' => null]),
             ], JSON_UNESCAPED_UNICODE),
         ]]];
     }
@@ -867,6 +939,7 @@ class WorkshopService
                 'plaetze'   => (int) $t['plaetze_max'],
                 'frei'      => self::freiePlaetze($t),
                 'hinweis'   => $t['hinweis'],
+                'storno'    => $this->stornoText($t),
             ], JSON_UNESCAPED_UNICODE),
         ]]];
     }

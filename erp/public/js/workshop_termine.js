@@ -207,6 +207,7 @@ function wsModalOeffnen(titel, termin) {
     form.honorar_je.value = termin?.honorar_je || 'termin';
     form.leitung_partner_id.value = termin?.leitung_partner_id ?? '';
     form.hinweis.value = termin?.hinweis ?? '';
+    form.stornoregel_id.value = termin?.stornoregel_id ?? '';
     wsLeitungAnzeigen();
 
     const neu = !termin;

@@ -112,15 +112,15 @@ class WorkshopRepository
         $this->db->prepare("
             INSERT INTO workshop_vorgaben
                 (artikel_id, plaetze_max, plaetze_min, buchungsschluss_stunden, ort_id, beginn_zeit, dauer_minuten,
-                 vor_ort_zahlen, material_inklusive, hinweis_mitbringen, erinnerung_tage)
+                 vor_ort_zahlen, material_inklusive, hinweis_mitbringen, erinnerung_tage, stornoregel_id)
             VALUES (:artikel_id, :plaetze_max, :plaetze_min, :buchungsschluss_stunden, :ort_id, :beginn_zeit, :dauer_minuten,
-                    :vor_ort_zahlen, :material_inklusive, :hinweis_mitbringen, :erinnerung_tage)
+                    :vor_ort_zahlen, :material_inklusive, :hinweis_mitbringen, :erinnerung_tage, :stornoregel_id)
             ON DUPLICATE KEY UPDATE
                 plaetze_max = VALUES(plaetze_max), plaetze_min = VALUES(plaetze_min),
                 buchungsschluss_stunden = VALUES(buchungsschluss_stunden), ort_id = VALUES(ort_id),
                 beginn_zeit = VALUES(beginn_zeit), dauer_minuten = VALUES(dauer_minuten),
                 vor_ort_zahlen = VALUES(vor_ort_zahlen), material_inklusive = VALUES(material_inklusive),
-                hinweis_mitbringen = VALUES(hinweis_mitbringen), erinnerung_tage = VALUES(erinnerung_tage)
+                hinweis_mitbringen = VALUES(hinweis_mitbringen), erinnerung_tage = VALUES(erinnerung_tage), stornoregel_id = VALUES(stornoregel_id)
         ")->execute([
             'artikel_id'              => $vaterId,
             'plaetze_max'             => $d['plaetze_max'],
@@ -133,6 +133,7 @@ class WorkshopRepository
             'material_inklusive'      => $d['material_inklusive'],
             'hinweis_mitbringen'      => $d['hinweis_mitbringen'],
             'erinnerung_tage'         => $d['erinnerung_tage'],
+            'stornoregel_id'          => $d['stornoregel_id'],
         ]);
     }
 
@@ -238,7 +239,7 @@ class WorkshopRepository
     }
 
     private const TERMIN_FELDER = ['plaetze_max', 'plaetze_min', 'buchungsschluss_stunden', 'ort_id', 'leitung_art',
-        'leitung_benutzer_id', 'leitung_name', 'leitung_partner_id', 'honorar_betrag', 'honorar_je', 'hinweis'];
+        'leitung_benutzer_id', 'leitung_name', 'leitung_partner_id', 'honorar_betrag', 'honorar_je', 'hinweis', 'stornoregel_id'];
 
     public function insertTermin(int $artikelId, int $vaterId, array $d): int
     {
@@ -586,5 +587,31 @@ class WorkshopRepository
         $st->execute(['id' => $bonId]);
         $k = $st->fetchColumn();
         return $k ? (int) $k : null;
+    }
+
+    // ── Stornogebühr (Schritt 3b, Migration 278) ─────────────────────────────
+
+    /** Bezahlter Preis eines Platzes (brutto, nach Rabatt) aus Auftrags- bzw. Bonposition; null = ohne Beleg */
+    public function preisJePlatz(array $tn): ?float
+    {
+        if (!empty($tn['auftrag_position_id'])) {
+            $st = $this->db->prepare("SELECT einzelpreis_netto, steuer_prozent, rabatt_prozent FROM auftrag_positionen WHERE id = :id");
+            $st->execute(['id' => $tn['auftrag_position_id']]);
+            $p = $st->fetch();
+            if ($p) return round((float) $p['einzelpreis_netto'] * (1 + (float) $p['steuer_prozent'] / 100) * (1 - (float) $p['rabatt_prozent'] / 100), 2);
+        }
+        if (!empty($tn['bon_position_id'])) {
+            $st = $this->db->prepare("SELECT einzelpreis_brutto, rabatt_prozent FROM kassen_bon_positionen WHERE id = :id");
+            $st->execute(['id' => $tn['bon_position_id']]);
+            $p = $st->fetch();
+            if ($p) return round((float) $p['einzelpreis_brutto'] * (1 - (float) $p['rabatt_prozent'] / 100), 2);
+        }
+        return null;
+    }
+
+    public function setzeStornoGebuehr(int $id, ?float $vorschlag, ?float $gebuehr, ?string $kulanzGrund): void
+    {
+        $this->db->prepare("UPDATE workshop_teilnehmer SET storno_gebuehr_vorschlag = :v, storno_gebuehr = :g, storno_kulanz_grund = :k WHERE id = :id")
+                 ->execute(['v' => $vorschlag, 'g' => $gebuehr, 'k' => $kulanzGrund, 'id' => $id]);
     }
 }

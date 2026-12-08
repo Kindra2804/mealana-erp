@@ -56,7 +56,8 @@ function wsZahlung(array $tn): array
 
 $pageTitle    = 'Workshops';
 $activeModule = 'verkauf';
-$actionBarContent = '<a href="' . BASE_PATH . '/workshops/orte.php" class="btn btn-secondary btn-sm">📍 Kursorte</a>';
+$actionBarContent = '<a href="' . BASE_PATH . '/workshops/orte.php" class="btn btn-secondary btn-sm">📍 Kursorte</a>'
+                  . '<a href="' . BASE_PATH . '/workshops/stornoregeln.php" class="btn btn-secondary btn-sm">↩ Stornoregeln</a>';
 require_once __DIR__ . '/../includes/shell_top.php';
 
 $statusFarbe = ['offen' => '#2F855A', 'mindestzahl' => '#C05621', 'voll' => '#2D5FA6', 'geschlossen' => '#4A5568', 'vorbei' => '#A0AEC0', 'abgesagt' => '#A0AEC0'];
@@ -178,7 +179,10 @@ tr.ws-termin.offen { background:#E8F0FA; }
                                     <?php elseif ($x['bon_id']): ?><a href="<?= BASE_PATH ?>/kasse/bon_a4.php?id=<?= (int) $x['bon_id'] ?>" target="_blank"><?= htmlspecialchars((string) $x['bon_nr']) ?></a>
                                     <?php else: ?><span style="color:#A0AEC0"><?= $x['quelle'] === 'manuell' ? 'von Hand' : '–' ?></span><?php endif; ?>
                                 </td>
-                                <td style="color:<?= $zArt === 'bezahlt' ? '#2F855A' : ($zArt === 'offen' ? '#C05621' : '#718096') ?>"><?= $storniert ? 'abgemeldet ' . date('d.m.', strtotime($x['storniert_am'])) . ($x['storno_grund'] ? ' – ' . htmlspecialchars($x['storno_grund']) : '') : htmlspecialchars($zText) ?></td>
+                                <td style="color:<?= $zArt === 'bezahlt' ? '#2F855A' : ($zArt === 'offen' ? '#C05621' : '#718096') ?>"><?= $storniert ? 'abgemeldet ' . date('d.m.', strtotime($x['storniert_am'])) . ($x['storno_grund'] ? ' – ' . htmlspecialchars($x['storno_grund']) : '')
+                                    . ($x['storno_gebuehr'] !== null ? ' · Gebühr ' . number_format((float) $x['storno_gebuehr'], 2, ',', '.') . ' €' : '')
+                                    . ($x['storno_kulanz_grund'] ? ' <span title="Vorschlag laut Regel: ' . number_format((float) $x['storno_gebuehr_vorschlag'], 2, ',', '.') . ' €">(Kulanz: ' . htmlspecialchars($x['storno_kulanz_grund']) . ')</span>' : '')
+                                  : htmlspecialchars($zText) ?></td>
                                 <td style="text-align:center"><?php if (!$storniert): ?><input type="checkbox" <?= $x['anwesend'] ? 'checked' : '' ?> onchange="wsAnwesend(<?= $x['id'] ?>, this.checked)"><?php endif; ?></td>
                                 <td style="text-align:right;white-space:nowrap">
                                     <?php if (!$storniert && $t['status'] !== 'abgesagt'): ?>

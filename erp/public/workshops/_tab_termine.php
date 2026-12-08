@@ -13,6 +13,9 @@ $wsTermine  = $wsService->repo()->findTermineFuerWorkshop($id);
 $wsDb       = Database::getInstance();
 $wsBenutzer = $wsDb->query("SELECT id, formularname FROM benutzer WHERE aktiv = 1 AND username <> 'system' ORDER BY formularname")->fetchAll();
 $wsPartner  = $wsDb->query("SELECT id, name FROM partner WHERE aktiv = 1 AND typ = 'fremdrechnung' ORDER BY name")->fetchAll();
+require_once __DIR__ . '/../../src/modules/workshops/StornoregelService.php';
+$wsRegeln   = (new StornoregelRepository())->findAlle();
+$wsRegelName = fn($rid) => $rid ? (current(array_filter($wsRegeln, fn($r) => (int) $r['id'] === (int) $rid))['name'] ?? '?') : 'keine';
 
 // Termine fürs JS (Kalender + Bearbeiten)
 $wsTermineJs = [];
@@ -41,6 +44,7 @@ foreach ($wsTermine as $t) {
             default        => $t['leitung_benutzer_name'] ?: '–',
         },
         'hinweis'     => $t['hinweis'],
+        'stornoregel_id' => $t['stornoregel_id'] !== null ? (int) $t['stornoregel_id'] : null,
         'gebucht'     => (int) $t['gebucht'],
         'status'      => WorkshopService::anzeigeStatus($t),
         'beginn'      => $t['beginn'],
@@ -68,6 +72,7 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
             <span>🕙 <?= $wsVorgaben['beginn_zeit'] ? substr($wsVorgaben['beginn_zeit'], 0, 5) . ' Uhr' : '–' ?><?= $wsDauer ? ', Dauer ' . $wsDauer . ' h' : '' ?></span>
             <span>🧶 Material <?= $wsVorgaben['material_inklusive'] ? 'inklusive' : 'extra' ?></span>
             <span>💶 vor Ort zahlen <?= $wsVorgaben['vor_ort_zahlen'] ? 'erlaubt' : 'nicht erlaubt' ?></span>
+            <span>↩ Storno: <?= htmlspecialchars($wsRegelName($wsVorgaben['stornoregel_id'])) ?></span>
             <span>✉ Erinnerung <?= $wsVorgaben['erinnerung_tage'] === null ? 'keine' : (int) $wsVorgaben['erinnerung_tage'] . ' Tag(e) vorher' ?></span>
             <?php if ($wsVorgaben['hinweis_mitbringen']): ?><span>🎒 „<?= htmlspecialchars($wsVorgaben['hinweis_mitbringen']) ?>“</span><?php endif; ?>
         </div>
@@ -98,6 +103,14 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
                 <label class="form-label">Übliche Dauer (h:mm)<input type="text" name="dauer" class="erp-input" placeholder="3:00" value="<?= $wsDauer ?>"></label>
                 <label class="form-label" style="display:flex;align-items:center;gap:6px;margin-top:18px"><input type="checkbox" name="material_inklusive" value="1" <?= $wsVorgaben['material_inklusive'] ? 'checked' : '' ?>> Material inklusive</label>
                 <label class="form-label" style="display:flex;align-items:center;gap:6px;margin-top:18px"><input type="checkbox" name="vor_ort_zahlen" value="1" <?= $wsVorgaben['vor_ort_zahlen'] ? 'checked' : '' ?>> vor Ort zahlen erlaubt</label>
+                <label class="form-label">Stornoregel (Mail + Shop)
+                    <select name="stornoregel_id" class="erp-select">
+                        <option value="">– keine –</option>
+                        <?php foreach ($wsRegeln as $r): if (!$r['aktiv'] && (int) $r['id'] !== (int) $wsVorgaben['stornoregel_id']) continue; ?>
+                            <option value="<?= $r['id'] ?>" <?= (int) $r['id'] === (int) $wsVorgaben['stornoregel_id'] ? 'selected' : '' ?>><?= htmlspecialchars($r['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
                 <label class="form-label">Erinnerungsmail (Tage vorher, leer = keine)<input type="number" name="erinnerung_tage" class="erp-input" min="1" max="30" value="<?= htmlspecialchars((string) $wsVorgaben['erinnerung_tage']) ?>"></label>
                 <label class="form-label" style="grid-column:1 / -1">Bitte mitbringen (kommt in Mail + Shop)<input type="text" name="hinweis_mitbringen" class="erp-input" maxlength="500" value="<?= htmlspecialchars((string) $wsVorgaben['hinweis_mitbringen']) ?>" placeholder="z. B. Häkelnadel 4"></label>
             </div>
@@ -105,6 +118,7 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
                 <button type="submit" class="btn btn-primary btn-sm">Speichern</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="wsVorgabenUmschalten()">Abbrechen</button>
                 <a href="<?= BASE_PATH ?>/workshops/orte.php" class="btn btn-secondary btn-sm" style="margin-left:auto">📍 Kursorte verwalten</a>
+                <a href="<?= BASE_PATH ?>/workshops/stornoregeln.php" class="btn btn-secondary btn-sm">↩ Stornoregeln</a>
             </div>
         </form>
     </div>
@@ -174,6 +188,12 @@ foreach ($wsOrte as $o) if ((int) $o['id'] === (int) $wsVorgaben['ort_id']) $wsO
                     <select name="ort_id" class="erp-select">
                         <option value="">–</option>
                         <?php foreach ($wsOrte as $o): ?><option value="<?= $o['id'] ?>"><?= htmlspecialchars($o['name']) ?></option><?php endforeach; ?>
+                    </select>
+                </label>
+                <label class="form-label">Stornoregel
+                    <select name="stornoregel_id" class="erp-select">
+                        <option value="">wie am Workshop (<?= htmlspecialchars($wsRegelName($wsVorgaben['stornoregel_id'])) ?>)</option>
+                        <?php foreach ($wsRegeln as $r): ?><option value="<?= $r['id'] ?>"><?= htmlspecialchars($r['name']) ?><?= $r['aktiv'] ? '' : ' (inaktiv)' ?></option><?php endforeach; ?>
                     </select>
                 </label>
             </div>
