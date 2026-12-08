@@ -189,7 +189,8 @@ class Mailer
 
         foreach ($anhaenge as $anhang) {
             if (!empty($anhang['pfad']) && file_exists($anhang['pfad'])) {
-                $mail->addAttachment($anhang['pfad'], $anhang['name'] ?? basename($anhang['pfad']));
+                // optional 'typ' (MIME-Typ samt charset, z. B. Kalenderdatei), sonst erkennt PHPMailer ihn selbst
+                $mail->addAttachment($anhang['pfad'], $anhang['name'] ?? basename($anhang['pfad']), PHPMailer::ENCODING_BASE64, $anhang['typ'] ?? '');
             }
         }
 

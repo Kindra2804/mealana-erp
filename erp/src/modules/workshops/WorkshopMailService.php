@@ -246,7 +246,7 @@ class WorkshopMailService
         if ($mitIcs) {
             $icsDatei = sys_get_temp_dir() . '/nahtlos_ws_' . bin2hex(random_bytes(6)) . '.ics';
             file_put_contents($icsDatei, self::ics($termine, $k['mailer']->absender()['adresse'] ?? ''));
-            $anhaenge[] = ['pfad' => $icsDatei, 'name' => 'workshop.ics'];
+            $anhaenge[] = ['pfad' => $icsDatei, 'name' => 'workshop.ics', 'typ' => 'text/calendar; charset=utf-8; method=PUBLISH'];
         }
 
         try {
