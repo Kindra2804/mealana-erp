@@ -218,6 +218,11 @@ add_action('wp_footer', function () {
         .nahtlos-ws-namen input{width:100%;max-width:360px}
         .nahtlos-ws-fagg{font-size:.85em;opacity:.85;margin-top:10px;clear:both}
         .nahtlos-ws-termin{margin:6px 0;font-size:.9em}
+        /* 1.13.0 (Shop-Test 2026-12-08): Workshops werden nicht verschickt → Germanized-„zzgl. Versandkosten“ weg
+           (das variable Hauptprodukt kann in Woo nicht „virtuell“ sein). PayPal-Express auf der Produktseite weg:
+           er legt am eigenen Formular vorbei in den Warenkorb (ohne Teilnehmernamen) – in der Kasse bleibt PayPal. */
+        .single-product .shipping-costs-info{display:none!important}
+        .single-product .ppc-button-wrapper,.single-product [id^="ppc-button-ppcp-gateway"],.single-product .ppcp-messages{display:none!important}
     </style>
     <script>
     (function () {

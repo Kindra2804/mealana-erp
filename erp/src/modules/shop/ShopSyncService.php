@@ -86,6 +86,19 @@ class ShopSyncService
     private int $batchGroesse = 75;
 
     /** Für Tests mit unterschiedlichen Batch-Größen (siehe komplettabgleich.php) -- betrifft nur diesen einen Service-Lauf. */
+    /** @var int[]|null Test-Übertragung: nur diese Väter/Einzelartikel (+ ihre Kinder), sonst nichts */
+    private ?array $nurArtikel = null;
+
+    /**
+     * Nur bestimmte Artikel übertragen (scripts/shop_test_artikel.php): Kategorien/Hersteller/Achsenwerte/
+     * Deaktivierte anderer Artikel werden dann NICHT angefasst – für Tests gegen einen Live-Shop über Dev.
+     * @param int[]|null $vaterIds
+     */
+    public function setNurArtikel(?array $vaterIds): void
+    {
+        $this->nurArtikel = $vaterIds === null ? null : array_map('intval', $vaterIds);
+    }
+
     public function setBatchGroesse(int $groesse): void
     {
         $this->batchGroesse = max(1, $groesse);
@@ -187,11 +200,15 @@ class ShopSyncService
         // damit findWcKategorieIds() (weiter unten über istKategoriePfadAusgeschlossen())
         // die neue Sichtbarkeit noch in DIESEM Durchlauf berücksichtigt, statt erst
         // beim nächsten ohnehin fälligen Sync des Artikels.
-        foreach ($this->repo->findFaelligeAktionskategorien((int)$shop['id']) as $kategorieId) {
+        foreach ($this->nurArtikel !== null ? [] : $this->repo->findFaelligeAktionskategorien((int)$shop['id']) as $kategorieId) {
             $this->repo->markiereAktionskategorieUebergang((int)$kategorieId, (int)$shop['id']);
         }
 
-        $faelligeArtikel = $this->repo->findFaelligeArtikel((int)$shop['id'], $limit, $mitBildern);
+        $faelligeArtikel = $this->repo->findFaelligeArtikel((int)$shop['id'], $this->nurArtikel !== null ? 100000 : $limit, $mitBildern);
+        if ($this->nurArtikel !== null) {
+            $faelligeArtikel = array_values(array_filter($faelligeArtikel, fn($r) =>
+                in_array((int)$r['artikel_id'], $this->nurArtikel, true) || in_array((int)$r['vaterartikel_id'], $this->nurArtikel, true)));
+        }
 
         // Kategorien MÜSSEN vor den Artikeln in WooCommerce existieren, sonst kann der
         // Artikel-Payload weiter unten (baueProduktPayload → findWcKategorieIds) keine
@@ -251,7 +268,7 @@ class ShopSyncService
         // Artikel dieser Kategorie fällig ist -- die Schleife oben deckt nur
         // "neu anlegen über einen fälligen Artikel" ab, nicht "bereits vorhanden,
         // aber geändert".
-        foreach ($this->repo->findFaelligeKategorien((int)$shop['id']) as $kategorieId) {
+        foreach ($this->nurArtikel !== null ? [] : $this->repo->findFaelligeKategorien((int)$shop['id']) as $kategorieId) {
             if ($rateLimitiert) break;
             if (isset($bereitsVersucht[$kategorieId])) continue;
             $bereitsVersucht[$kategorieId] = true;
@@ -288,7 +305,7 @@ class ShopSyncService
         // bereits angelegte Hersteller-Terms, deren Adress-/REO-Daten sich seit
         // dem letzten Sync geändert haben, unabhängig von Artikel-Fälligkeit.
         $bereitsVersuchtHersteller = [];
-        foreach ($this->repo->findFaelligeHersteller((int)$shop['id']) as $herstellerId) {
+        foreach ($this->nurArtikel !== null ? [] : $this->repo->findFaelligeHersteller((int)$shop['id']) as $herstellerId) {
             if ($rateLimitiert) break;
             $bereitsVersuchtHersteller[$herstellerId] = true;
             try {
@@ -310,7 +327,7 @@ class ShopSyncService
         // ShopSyncRepository::findFaelligeVaterFuerAchsenwerte()): bereits
         // synchte Farbwert-Terms, die sich seither umbenannt haben, unabhängig
         // von Artikel-Fälligkeit nachziehen.
-        foreach ($this->repo->findFaelligeVaterFuerAchsenwerte((int)$shop['id']) as $vaterId) {
+        foreach ($this->nurArtikel !== null ? [] : $this->repo->findFaelligeVaterFuerAchsenwerte((int)$shop['id']) as $vaterId) {
             if ($rateLimitiert) break;
             try {
                 $this->syncAchsenFuerVater($client, $vaterId, (int)$shop['id']);
@@ -333,7 +350,7 @@ class ShopSyncService
         // sie NIE anfassen, sie blieben sonst für immer sichtbar/kaufbar im
         // Shop stehen. Setzt sie einmalig auf 'draft', danach sync_status
         // wieder 'synced' (kein erneuter Versuch bei jedem Lauf).
-        foreach ($this->repo->findKuerzlichDeaktivierte((int)$shop['id']) as $row) {
+        foreach ($this->nurArtikel !== null ? [] : $this->repo->findKuerzlichDeaktivierte((int)$shop['id']) as $row) {
             if ($rateLimitiert) break;
             try {
                 $istKind = $row['vaterartikel_id'] !== null;
@@ -894,7 +911,21 @@ class ShopSyncService
                     if (!$attributDimensionen[$i]['werte']) unset($attributDimensionen[$i]);
                 }
             }
-            $attribute = array_map(function (array $dimension) use ($shopId, $istVariable) {
+            // Workshop (Migration 276): nur Termine mit aktiver Variation (abgesagte/vergangene nicht), und das Attribut
+            // nicht unter „Zusätzliche Informationen“ – die Termine stehen schon als Auswahl da (Shop-Test 2026-12-08)
+            $istWorkshop = (new WorkshopService())->istWorkshopVater((int)$artikel['artikel_id']);
+            if ($istWorkshop) {
+                $st = Database::getInstance()->prepare("
+                    SELECT vkw.wert_id FROM varianten_kombination_werte vkw
+                    JOIN artikel k ON k.id = vkw.kombination_id
+                    WHERE k.vaterartikel_id = ? AND k.aktiv = 1");
+                $st->execute([(int)$artikel['artikel_id']]);
+                $aktiveWerte = array_flip(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)));
+                foreach ($attributDimensionen as $i => $dim) {
+                    $attributDimensionen[$i]['werte'] = array_values(array_filter($dim['werte'], fn($w) => isset($aktiveWerte[(int)$w['id']])));
+                }
+            }
+            $attribute = array_map(function (array $dimension) use ($shopId, $istVariable, $istWorkshop) {
                 $zuweisung = $this->repo->findAchseShopZuweisung((int)$dimension['achse_id'], $shopId);
                 $optionen = array_map(
                     fn(array $wert) => $wert['wert'] . (!empty($wert['achse_suffix']) ? ' ' . $wert['achse_suffix'] : ''),
@@ -903,7 +934,7 @@ class ShopSyncService
                 return [
                     'id'        => (int)$zuweisung['externe_attribut_id'],
                     'variation' => $istVariable,
-                    'visible'   => true,
+                    'visible'   => !$istWorkshop,
                     'options'   => $optionen,
                 ];
             }, array_values($attributDimensionen));

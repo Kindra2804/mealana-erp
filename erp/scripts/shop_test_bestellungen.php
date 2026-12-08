@@ -8,6 +8,7 @@
  *
  * Anders als cron/shop_sync.php wird hier NICHTS an den Shop übertragen außer dem
  * Bestellstatus (keine Artikel, kein Bestand, keine Gutschein-Codes, kein Slider/Menü).
+ * Zusätzlich: Workshop-Wartelisteneinträge abholen. Einen Testartikel überträgt scripts/shop_test_artikel.php.
  *
  *   php scripts/shop_test_bestellungen.php --shop=sockenwolle
  *   php scripts/shop_test_bestellungen.php --shop=sockenwolle --seit="2026-11-13 14:00"
@@ -62,6 +63,12 @@ echo "  Status an Shop gemeldet: {$st['gemeldet']}, Fehler: {$st['fehler']}\n";
 
 $ungeklaert = (new WiderrufService())->zaehleUngeklaerte($shop);
 if ($ungeklaert) echo "  Widerrufe ohne Zuordnung: $ungeklaert (Verkauf → Widerrufe)\n";
+
+// Workshop-Warteliste (Connector 1.13.0): Einträge aus dem Shop holen (nur lesen + dort löschen)
+require_once __DIR__ . '/../src/modules/workshops/WorkshopWartelisteService.php';
+$wl = (new WorkshopWartelisteService())->abholen($shop, $systemId);
+if ($wl !== null) echo "  Workshop-Warteliste: {$wl['neu']} neu, {$wl['doppelt']} doppelt, {$wl['unbekannt']} ohne Termin
+";
 
 // Neueste Aufträge dieses Shops zur Kontrolle
 $a = $db->prepare("SELECT auftrag_nr, kanal_auftrag_id, zahlungsstatus, lieferstatus, bruttobetrag, erstellt_am
