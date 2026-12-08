@@ -72,6 +72,8 @@ add_action('wp_footer', function () {
     ?>
 <style id="nahtlos-filter-handy">
 .nahtlos-filter-knopf{display:none}
+/* Fensterteile fürs Handy: am Computer immer weg (1.14.2 – standen vorher als Text unten auf der Seite) */
+.nahtlos-filter-schatten,.nahtlos-filter-kopf,.nahtlos-filter-fuss{display:none}
 @media (min-width:1000px){
   .nahtlos-filter-knopf{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 16px;border:1px solid var(--theme-palette-color-1,#333);
     border-radius:999px;background:transparent;color:var(--theme-palette-color-1,#333);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
