@@ -226,3 +226,12 @@ ins .woocommerce-Price-amount, .price ins { color: #e2674f; }
 .ml-footer-marke p { font-size: 14px; line-height: 1.7; color: #c3d3e6; }
 @media (max-width: 999px) { .ct-footer [data-row*="middle"] > .ct-container { grid-template-columns: 1fr 1fr; } .ct-footer [data-column="widget-area-1"] { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .ct-footer [data-row*="middle"] > .ct-container { grid-template-columns: 1fr; gap: 30px; } }
+/* Seite Kontakt */
+.ml-kontakt { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; margin: 10px 0 50px; }
+.ml-kontakt h2 { font-size: 1.4rem; color: #1d4076; margin: 0 0 10px; }
+.ml-kontakt__karte img { width: 100%; border-radius: 16px; border: 1px solid #dde7ef; display: block; }
+.ml-kontakt__karte p { font-size: 13px; color: #64748b; margin-top: 8px; }
+.ml-zeiten { border-collapse: collapse; margin: 0 0 22px; border: 0; } .ml-zeiten th, .ml-zeiten td { border: 0; padding: 4px 18px 4px 0; text-align: left; background: none; } .ml-zeiten th { color: #1d4076; }
+.ml-knopf { display: inline-block; background: #1d4076; color: #fff !important; font-weight: 800; padding: 11px 22px; border-radius: 999px; text-decoration: none; margin: 4px 8px 4px 0; }
+.ml-knopf--hell { background: #c7e6f5; color: #1d4076 !important; }
+@media (max-width: 999px) { .ml-kontakt { grid-template-columns: 1fr; } }
