@@ -304,8 +304,11 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                     </div>
                     <div style="display:flex;gap:8px;align-items:center">
                         <button type="submit" class="btn btn-primary btn-sm">Speichern</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-kanal-test="<?= (int)$shop['id'] ?>"
+                                title="Prüft Adresse, WooCommerce-Schlüssel, WordPress-Anwendungspasswort und NAHTLOS Connector – mit den Werten im Formular, auch ungespeichert. Ändert im Shop nichts.">Verbindung testen</button>
                     </div>
                 </div>
+                <div class="kanal-test-ergebnis" hidden style="margin:10px 0 0 132px;padding:8px 12px;border-radius:4px;font-size:13px;background:var(--color-bg-subtle, #f6f7f9)"></div>
                 <div style="display:grid;grid-template-columns:120px 1fr 1fr 120px auto;gap:12px;align-items:end;margin-top:10px">
                     <div></div>
                     <div class="form-group" style="margin:0">
@@ -380,6 +383,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
             </form>
         <?php endforeach; ?>
     </div>
+    <script src="<?= BASE_PATH ?>/js/einstellungen_kanal_test.js?v=<?= filemtime(__DIR__ . '/../js/einstellungen_kanal_test.js') ?>"></script>
 
 <?php elseif ($aktTab === 'shopsync'): ?>
     <!-- ═══════════ TAB: SHOP-SYNCHRONISIERUNG ═══════════ -->

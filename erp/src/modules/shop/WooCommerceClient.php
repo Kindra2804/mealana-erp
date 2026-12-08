@@ -539,11 +539,28 @@ class WooCommerceClient
      */
     public function connector(string $methode, string $pfad, ?array $body = null): array
     {
+        return $this->wpRest($methode, '/nahtlos/v1/' . ltrim($pfad, '/'), $body);
+    }
+
+    /**
+     * Der WordPress-Benutzer hinter dem Application-Password (Verbindungstest):
+     * liefert u.a. username, roles und capabilities (context=edit).
+     *
+     * @throws RuntimeException bei fehlendem/falschem App-Passwort oder Verbindungsproblem
+     */
+    public function wpAktuellerBenutzer(): array
+    {
+        return $this->wpRest('GET', '/wp/v2/users/me?context=edit');
+    }
+
+    /** WordPress-REST-Aufruf mit Application-Password (Connector, Benutzer-Abfrage). */
+    private function wpRest(string $methode, string $pfad, ?array $body = null): array
+    {
         if (!$this->wpUsername || !$this->wpAppPassword) {
             throw new RuntimeException('Kein WordPress-Application-Password für diesen Shop hinterlegt');
         }
         Demo::keineVerbindung('dem Online-Shop');   // Demo-Installation: nie echte Shops ansprechen
-        $ch = curl_init($this->siteUrl . '/wp-json/nahtlos/v1/' . ltrim($pfad, '/'));
+        $ch = curl_init($this->siteUrl . '/wp-json' . $pfad);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_USERAGENT      => self::USER_AGENT,

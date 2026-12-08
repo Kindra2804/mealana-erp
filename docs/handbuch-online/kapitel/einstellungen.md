@@ -41,6 +41,7 @@ Jeder Shop ist ein Kanal: Adresse, Zugangsschlüssel, Logo, Hausfarbe und Websit
 
 - **Nummernkreis-Kürzel:** Jeder weitere Shop bekommt ein eigenes Kürzel (z. B. `SOW`) und damit eigene Nummern: `A-SOW-2026-00001` für Aufträge, `R-SOW-…` für Rechnungen. Der Hauptshop hat kein Kürzel. Nach dem ersten Auftrag lässt sich das Kürzel nicht mehr ändern.
 - **Kategorien im Shop ab:** für Shops, die nur einen Teil Ihres Sortiments zeigen. Die gewählte Kategorie wird im Shop zur obersten Ebene.
+- [[Verbindung testen]] prüft, ob NAHTLOS den Shop erreicht – auch mit Werten, die Sie gerade eingetragen, aber noch nicht gespeichert haben. Der Test zeigt Schritt für Schritt, was passt (✓) und was fehlt (✗): **Adresse** (mit der IP des Servers – praktisch nach einem Umzug), **WooCommerce** (Consumer Key und Secret), **WordPress** (Benutzer und Anwendungspasswort, darf Bilder hochladen) und den **NAHTLOS Connector** samt Version. Im Shop wird dabei nichts verändert.
 - Unter **Shop-Synchronisierung** starten Sie bei Bedarf einen **Komplettabgleich** – etwa nach dem Einrichten eines neuen Shops. Mit [[⏹ Abbrechen]] beenden Sie ihn.
 
 Mehr zur Arbeit mit den Shops steht im Kapitel [Online-Shops](shop.html).

@@ -147,7 +147,7 @@ Der große Bildwechsler oben auf der Startseite, die Kacheln darunter und die Ba
 
 ## Shops einrichten
 
-Die Verbindung zu den Shops steht unter **Einstellungen → Kanäle**: Adresse des Shops, Zugangsschlüssel, Kürzel für die Belegnummern, Hausfarbe und Website. Das richtet meist die Person ein, die NAHTLOS betreut.
+Die Verbindung zu den Shops steht unter **Einstellungen → Kanäle**: Adresse des Shops, Zugangsschlüssel, Kürzel für die Belegnummern, Hausfarbe und Website. Das richtet meist die Person ein, die NAHTLOS betreut. Ob alles stimmt, zeigt der Knopf [[Verbindung testen]] beim jeweiligen Shop.
 
 ![Einstellungen der Kanäle](shop_einstellungen.png)
 
