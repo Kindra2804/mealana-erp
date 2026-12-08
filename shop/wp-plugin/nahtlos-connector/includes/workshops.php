@@ -184,15 +184,64 @@ function nahtlos_ws_im_warenkorb(): bool
     return false;
 }
 
+// Mit Germanized (alle Shops): als dessen Pflicht-Checkbox – erscheint in der klassischen UND der Block-Kasse,
+// Germanized prüft das Häkchen selbst. Sichtbar nur, wenn ein Workshop im Warenkorb liegt (bzw. in der Bestellung).
+add_action('woocommerce_gzd_register_legal_checkboxes', function () {
+    wc_gzd_register_legal_checkbox('nahtlos_workshop', [
+        'html_id'              => 'nahtlos_ws_fagg',
+        'html_name'            => 'nahtlos_ws_fagg',
+        'html_wrapper_classes' => ['legal'],
+        'label'                => nahtlos_ws_fagg_text(),
+        'error_message'        => 'Bitte bestätige den Hinweis zum Rücktrittsrecht bei Workshops.',
+        'is_mandatory'         => true,
+        'is_enabled'           => true,
+        'is_shown'             => false,
+        'priority'             => 3,
+        'admin_name'           => 'Workshops (NAHTLOS)',
+        'admin_desc'           => 'Kein Rücktrittsrecht bei Workshops mit festem Termin – nur sichtbar, wenn ein Workshop im Warenkorb liegt.',
+        'locations'            => ['checkout', 'pay_for_order'],
+        'supporting_locations' => ['checkout', 'pay_for_order'],
+    ]);
+});
+foreach (['checkout', 'pay_for_order'] as $nahtlosOrt) {
+    add_filter("woocommerce_gzd_checkbox_show_conditionally_{$nahtlosOrt}_args", function ($args, $checkbox, $id, $manager, $kontext) {
+        if ($id !== 'nahtlos_workshop') return $args;
+        if ($kontext === 'order') {
+            $args['is_shown'] = false;
+            $orderId = absint(get_query_var('order-pay'));
+            if ($orderId && ($order = wc_get_order($orderId))) {
+                foreach ($order->get_items() as $i) {
+                    if (nahtlos_ws_ist_workshop_id((int) $i->get_product_id())) { $args['is_shown'] = true; break; }
+                }
+            }
+        } else {
+            $args['is_shown'] = nahtlos_ws_im_warenkorb();
+        }
+        return $args;
+    }, 10, 5);
+}
+// Block-Kasse: Bestätigung an der Bestellung vermerken (Germanized hat das Häkchen zu dem Zeitpunkt schon geprüft)
+add_action('woocommerce_store_api_checkout_order_processed', function ($order) {
+    if (!function_exists('wc_gzd_register_legal_checkbox')) return;
+    foreach ($order->get_items() as $i) {
+        if (nahtlos_ws_ist_workshop_id((int) $i->get_product_id())) {
+            $order->update_meta_data('_nahtlos_ws_fagg', current_time('mysql') . ' – ' . nahtlos_ws_fagg_text());
+            $order->save();
+            return;
+        }
+    }
+});
+
+// Ohne Germanized: eigene Checkbox (nur klassische Kasse)
 add_action('woocommerce_review_order_before_submit', function () {
-    if (!nahtlos_ws_im_warenkorb()) return;
+    if (function_exists('wc_gzd_register_legal_checkbox') || !nahtlos_ws_im_warenkorb()) return;
     echo '<p class="form-row validate-required nahtlos-ws-fagg-check"><label class="woocommerce-form__label woocommerce-form__label-for-checkbox checkbox">'
        . '<input type="checkbox" class="woocommerce-form__input woocommerce-form__input-checkbox input-checkbox" name="nahtlos_ws_fagg" value="1"> '
        . '<span>' . esc_html(nahtlos_ws_fagg_text()) . ' <abbr class="required" title="erforderlich">*</abbr></span></label></p>';
 });
 
 add_action('woocommerce_checkout_process', function () {
-    if (nahtlos_ws_im_warenkorb() && empty($_POST['nahtlos_ws_fagg'])) {
+    if (!function_exists('wc_gzd_register_legal_checkbox') && nahtlos_ws_im_warenkorb() && empty($_POST['nahtlos_ws_fagg'])) {
         wc_add_notice('Bitte bestätige den Hinweis zum Rücktrittsrecht bei Workshops.', 'error');
     }
 });

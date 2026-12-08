@@ -8,7 +8,7 @@
  * - Bestellung geht auf „In Wartestellung“ (on-hold): Plätze sind gebucht (Woo zieht den Bestand ab),
  *   im ERP kommt sie als „ausstehend“ mit Zahlungsart „bar“ an → Planung zeigt „zahlt vor Ort“,
  *   kein Mahnwesen (das mahnt nur Vorkasse). Bezahlt wird an der Kasse über „Auftrag laden“.
- * - Nur klassische Kasse (alle Shops, geprüft 2026-12-08); für die Block-Kasse bräuchte es eine JS-Anbindung.
+ * - Klassische Kasse und Block-Kasse (ab 1.13.1: assets/vor-ort-block.js; bio-wolle + indra-design haben die Block-Kasse).
  * - Ein-/ausschalten und Texte ändern: WooCommerce → Einstellungen → Zahlungen → „Bezahlung vor Ort (Workshops)“.
  */
 if (!defined('ABSPATH')) exit;
@@ -95,5 +95,44 @@ add_action('plugins_loaded', function () {
     add_filter('woocommerce_payment_gateways', function ($gateways) {
         $gateways[] = 'NAHTLOS_Gateway_Vor_Ort';
         return $gateways;
+    });
+
+    // Block-Kasse: Zahlungsart anmelden (Anzeige im Browser über assets/vor-ort-block.js)
+    if (!class_exists('Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType')) return;
+
+    class NAHTLOS_Vor_Ort_Block extends Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType
+    {
+        protected $name = 'nahtlos_vor_ort';
+
+        public function initialize()
+        {
+            $this->settings = get_option('woocommerce_nahtlos_vor_ort_settings', []);
+        }
+
+        public function is_active()
+        {
+            return ($this->settings['enabled'] ?? 'yes') === 'yes';
+        }
+
+        public function get_payment_method_script_handles()
+        {
+            wp_register_script('nahtlos-vor-ort-block', plugins_url('assets/vor-ort-block.js', dirname(__DIR__) . '/nahtlos-connector.php'),
+                ['wc-blocks-registry', 'wc-settings', 'wp-element'], NAHTLOS_VERSION, true);
+            return ['nahtlos-vor-ort-block'];
+        }
+
+        public function get_payment_method_data()
+        {
+            $gw = WC()->payment_gateways() ? (WC()->payment_gateways()->payment_gateways()['nahtlos_vor_ort'] ?? null) : null;
+            return [
+                'title'       => $gw ? $gw->title : 'Bezahlung vor Ort beim Workshop',
+                'description' => $gw ? $gw->description : '',
+                'supports'    => $gw ? array_values(array_filter($gw->supports, [$gw, 'supports'])) : ['products'],
+            ];
+        }
+    }
+
+    add_action('woocommerce_blocks_payment_method_type_registration', function ($registry) {
+        $registry->register(new NAHTLOS_Vor_Ort_Block());
     });
 }, 20);
