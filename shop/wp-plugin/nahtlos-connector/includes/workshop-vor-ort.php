@@ -3,7 +3,8 @@
  * NAHTLOS Connector — Workshops: Zahlungsart „Bezahlung vor Ort“ (ab 1.13.0, ERP-Schritt 3d)
  *
  * - Eigene Woo-Zahlungsart `nahtlos_vor_ort`, nur sichtbar, wenn im Warenkorb AUSSCHLIESSLICH Workshops liegen
- *   (Garn & Co. werden ja verschickt – dort nie „vor Ort“).
+ *   (Garn & Co. werden ja verschickt – dort nie „vor Ort“) und jeder davon „vor Ort zahlen“ erlaubt
+ *   (ERP: Vorgaben am Workshop, Standard erlaubt).
  * - Bestellung geht auf „In Wartestellung“ (on-hold): Plätze sind gebucht (Woo zieht den Bestand ab),
  *   im ERP kommt sie als „ausstehend“ mit Zahlungsart „bar“ an → Planung zeigt „zahlt vor Ort“,
  *   kein Mahnwesen (das mahnt nur Vorkasse). Bezahlt wird an der Kasse über „Auftrag laden“.
@@ -12,7 +13,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-/** Liegen im Warenkorb nur Workshops? (leer = nein) */
+/** Liegen im Warenkorb nur Workshops, die „vor Ort zahlen“ erlauben? (leer = nein) */
 function nahtlos_vo_nur_workshops(): bool
 {
     // Seite „Bestellung bezahlen“ (order-pay): Positionen der Bestellung prüfen
@@ -25,7 +26,9 @@ function nahtlos_vo_nur_workshops(): bool
     }
     if (!$ids) return false;
     foreach ($ids as $id) {
-        if (!nahtlos_ws_ist_workshop_id($id)) return false;
+        // Workshop UND am Workshop „vor Ort zahlen erlaubt“ (ERP: Vorgaben des Workshops, Meta _nahtlos_workshop)
+        $d = json_decode((string) get_post_meta($id, '_nahtlos_workshop', true), true);
+        if (!is_array($d) || empty($d['vor_ort_zahlen'])) return false;
     }
     return true;
 }
