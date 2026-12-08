@@ -162,6 +162,8 @@ class WorkshopMailService
                 'email' => $email, 'name' => $name ?: ($kd['name'] ?? ''), 'vorname' => $kd['vorname'] ?? '',
                 'nachname' => $kd['nachname'] ?? '', 'anrede' => $kd['anrede'] ?? '',
                 'beleg' => $a['auftrag_nr'],
+                // „Bezahlung vor Ort“ (Shop-Zahlungsart nahtlos_vor_ort bzw. Auftrag mit Barzahlung), noch offen
+                'vor_ort' => $a['zahlungsart'] === 'bar' && !in_array($a['zahlungsstatus'], ['bezahlt', 'ueberbezahlt'], true),
                 'mailer' => (new Mailer())->fuerShop((int) ($a['shop_id'] ?? 0) ?: null)->fuerPartnerAuftrag($a),
             ];
         }
@@ -175,6 +177,7 @@ class WorkshopMailService
             'name' => !empty($k['ist_firma']) && !empty($k['firmenname']) ? $k['firmenname'] : trim(($k['vorname'] ?? '') . ' ' . ($k['nachname'] ?? '')),
             'vorname' => $k['vorname'] ?? '', 'nachname' => $k['nachname'] ?? '', 'anrede' => $k['anrede'] ?? '',
             'beleg' => (string) $st->fetchColumn(),
+            'vor_ort' => false,
             'mailer' => new Mailer(),
         ];
     }
@@ -259,6 +262,7 @@ class WorkshopMailService
                 'grund'      => $grund,
                 'fagg_text'  => Anrede::t(self::FAGG_DU, self::FAGG_SIE),
                 'mit_ics'    => $mitIcs,
+                'vor_ort'    => $k['vor_ort'],
             ], $anhaenge);
             Logger::log('workshop.mail_' . $typ, $art === 'bon' ? 'kassen_bons' : 'auftraege', $id,
                         ['termine' => array_column($termine, 'id'), 'plaetze' => count($plaetze)], self::benutzerId());

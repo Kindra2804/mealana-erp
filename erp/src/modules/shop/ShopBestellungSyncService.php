@@ -1049,6 +1049,7 @@ class ShopBestellungSyncService
             in_array($wcPaymentMethod, ['bacs', 'cheque'], true) => 'vorkasse',
             $wcPaymentMethod === 'cod' => 'nachnahme',
             $wcPaymentMethod === 'mealana_barabholung' => 'bar',
+            $wcPaymentMethod === 'nahtlos_vor_ort' => 'bar',   // Workshops: Bezahlung vor Ort (Connector 1.13.0)
             in_array($wcPaymentMethod, ['paypal', 'ppcp-gateway', 'ppcp'], true) => 'paypal',
             default => $this->unbekannteZahlungsart($wcPaymentMethod),
         };

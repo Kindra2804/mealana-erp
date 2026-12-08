@@ -63,6 +63,7 @@ Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbe
 - Vor dem Bestellen bestätigt sie per Häkchen, dass bei festem Termin **kein Rücktrittsrecht** besteht. Der Hinweis steht auch auf der Produktseite.
 - Die Bestellung kommt wie jede Shop-Bestellung ins ERP. Die Plätze sind gebucht, die Namen stehen schon dabei.
 - Der Shop kennt die freien Plätze aus dem letzten Abgleich (alle 15 Minuten). Zwei gleichzeitige Bestellungen zählt der Shop selbst richtig. Ab dem Anmeldeschluss ist der Termin im Shop nicht mehr buchbar („Anmeldung geschlossen“), nach dem Ende verschwindet er.
+- **Bezahlung vor Ort:** Liegen nur Workshops im Warenkorb, kann die Kundin „Bezahlung vor Ort beim Workshop“ wählen. Die Bestellung bleibt im Shop „In Wartestellung“, die Plätze sind trotzdem gebucht. Im ERP kommt sie als offener Auftrag mit Zahlungsart „bar“ an, die Planung zeigt „zahlt vor Ort“, gemahnt wird nicht. Am Kurstag laden Sie den Auftrag an der Kasse und kassieren. Ein- und ausschalten oder den Text ändern: in WooCommerce unter Einstellungen → Zahlungen → „Bezahlung vor Ort (Workshops)“.
 - Ist ein Termin **ausgebucht**, kann sich die Kundin darunter auf die **Warteliste** setzen (Name, E-Mail, Anzahl Plätze, Häkchen). Der Eintrag kommt mit dem nächsten Abgleich ins ERP (siehe [Warteliste](#warteliste)).
 
 !!! achtung "Text zum Rücktrittsrecht"
@@ -133,6 +134,3 @@ Name, E-Mail und Telefon auf der **Warteliste** löscht der tägliche Cronjob **
 
 !!! achtung "Datenschutzerklärung im Shop"
     Ergänzen Sie in der Datenschutzerklärung jedes Shops mit Workshops einen Absatz zur Warteliste: Zweck (Benachrichtigung bei freiem Platz), Daten (Name, E-Mail, Anzahl), Rechtsgrundlage Einwilligung, Löschung spätestens 30 Tage nach dem Termin.
-
-!!! info "Kommt noch"
-    „Vor Ort zahlen“ im Online-Shop folgt in der nächsten Ausbaustufe.

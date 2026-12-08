@@ -4,7 +4,8 @@
   termine[{workshop, termin_text, einheiten, ort{name,adresse,hinweis}, hinweis, mitbringen,
            material_inklusive, teilnehmer[Name|null], namen_fehlen}]
   storno_texte (Stornoregeln der Termine, Migration 278, jeder Text nur einmal),
-  grund (nur absage), fagg_text, beleg_nr, mit_ics
+  grund (nur absage), fagg_text, beleg_nr, mit_ics,
+  vor_ort (Zahlung vor Ort beim Workshop, noch offen – Schritt 3d)
 #}
 {% extends "mails/basis_layout.html.twig" %}
 
@@ -79,6 +80,9 @@
 </p>
 <p>{{ a('Entschuldige bitte die Umstände.', 'Wir bitten um Verständnis.') }}</p>
 {% else %}
+    {% if vor_ort %}
+    <p>💶 <strong>Bezahlt wird vor Ort</strong> beim Workshop – bar oder mit Karte.</p>
+    {% endif %}
     {% if mit_ics %}
     <p style="font-size:13px">📅 {{ a('Im Anhang findest du', 'Im Anhang finden Sie') }} den Termin für {{ a('deinen', 'Ihren') }} Kalender (workshop.ics).</p>
     {% endif %}
