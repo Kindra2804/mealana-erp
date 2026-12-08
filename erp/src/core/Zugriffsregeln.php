@@ -271,6 +271,7 @@ final class Zugriffsregeln
             'planung.php'         => 'workshops.verwalten',
             'termin_aktion.php'   => 'workshops.verwalten',
             'teilnehmer_aktion.php' => 'workshops.verwalten',
+            'warteliste_aktion.php' => 'workshops.verwalten',
             'teilnehmerliste.php' => 'workshops.verwalten',
             'orte.php'            => 'workshops.verwalten',
             'stornoregeln.php'        => 'workshops.verwalten',

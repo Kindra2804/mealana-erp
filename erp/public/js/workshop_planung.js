@@ -119,3 +119,39 @@ async function wsOhneBeleg(terminId, frei) {
     if (!d.erfolg) return alert(d.fehler || 'Fehler');
     wsNeuLaden(terminId);
 }
+
+// ── Warteliste (Migration 279) ──────────────────────────────────────────────
+async function wsWlPost(daten) {
+    const fd = new FormData();
+    Object.entries(daten).forEach(([k, v]) => fd.append(k, v));
+    try {
+        const r = await fetch(window.BASE_PATH + '/workshops/warteliste_aktion.php', { method: 'POST', body: fd });
+        return await r.json();
+    } catch (e) {
+        return { erfolg: false, fehler: 'Verbindung fehlgeschlagen' };
+    }
+}
+
+async function wsWlEintragen(terminId) {
+    const box = document.getElementById('ws-wl-form-' + terminId);
+    const daten = { aktion: 'eintragen', termin_id: terminId };
+    box.querySelectorAll('input').forEach(i => daten[i.name] = i.value);
+    const d = await wsWlPost(daten);
+    if (!d.erfolg) { alert(d.fehler || 'Fehler'); return; }
+    if (d.doppelt) alert('Diese E-Mail-Adresse steht schon auf der Warteliste.');
+    wsNeuLaden(terminId);
+}
+
+async function wsWl(aktion, id, terminId) {
+    if (aktion === 'anbieten' && !confirm('Platz anbieten?\n\nDer Platz wird 24 Stunden reserviert. Ist eine E-Mail-Adresse da, geht sofort eine Mail hinaus.')) return;
+    if (aktion === 'entfernen' && !confirm('Von der Warteliste entfernen?')) return;
+    if (aktion === 'zusagen' && !confirm('Hat zugesagt?\n\nDie Reservierung fällt weg. Danach bitte wie gewohnt buchen: Auftrag mit dem Termin anlegen oder an der Kasse.')) return;
+    const d = await wsWlPost({ aktion, id });
+    if (!d.erfolg) { alert(d.fehler || 'Fehler'); return; }
+    if (aktion === 'anbieten') {
+        const bis = new Date(d.bis.replace(' ', 'T')).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        alert(d.mail ? `Mail ist hinaus. Reserviert bis ${bis}.`
+                     : `Keine E-Mail-Adresse – bitte anrufen${d.telefon ? ': ' + d.telefon : ''}.\nReserviert bis ${bis}.`);
+    }
+    wsNeuLaden(terminId);
+}

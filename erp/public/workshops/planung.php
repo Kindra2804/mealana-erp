@@ -7,9 +7,12 @@
  */
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/modules/workshops/WorkshopService.php';
+require_once __DIR__ . '/../../src/modules/workshops/WorkshopWartelisteService.php';
 
 $svc  = new WorkshopService();
 $repo = $svc->repo();
+$wlSvc = new WorkshopWartelisteService();
+$wlSvc->ablaufPruefen();   // abgelaufene Angebote → Nächste (sonst erst beim Shop-Sync / Cron)
 
 $offenId     = (int) ($_GET['termin'] ?? 0);
 $workshopId  = (int) ($_GET['workshop'] ?? 0);
@@ -33,10 +36,13 @@ $workshops = $repo->findWorkshops();
 // Kacheln
 $kAnzahl = $kGebucht = $kPlaetze = $kMindest = $kVorOrt = 0;
 $kVorOrtBetrag = 0.0;
-$teilnehmerJe = [];
+$teilnehmerJe = $wartelisteJe = [];
+$kWartend = 0;
 foreach ($termine as $t) {
     $tn = $repo->findTeilnehmer((int) $t['id']);
     $teilnehmerJe[$t['id']] = $tn;
+    $wartelisteJe[$t['id']] = ((int) $t['wartend'] || (int) $t['reserviert']) ? $wlSvc->liste((int) $t['id']) : [];
+    $kWartend += (int) $t['wartend'];
     if ($t['status'] === 'abgesagt') continue;
     $kAnzahl++;
     $kGebucht += (int) $t['gebucht'];
@@ -78,11 +84,15 @@ tr.ws-termin.offen { background:#E8F0FA; }
 .ws-tn tr.storniert td { color:#A0AEC0; text-decoration:line-through; }
 .ws-name { border:1px solid transparent; background:transparent; padding:2px 4px; border-radius:3px; font:inherit; width:200px; }
 .ws-name:hover, .ws-name:focus { border-color:#CBD5E0; background:#fff; }
+.ws-wl { margin-top:14px; border-top:1px dashed #E2E8F0; padding-top:10px; }
+.ws-wl-form { display:none; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+.ws-wl-form.offen { display:flex; }
 </style>
 
 <div class="ws-kacheln">
     <div class="ws-kachel"><div class="l">Termine</div><div class="z"><?= $kAnzahl ?></div></div>
     <div class="ws-kachel"><div class="l">Teilnehmer gebucht</div><div class="z"><?= $kGebucht ?> / <?= $kPlaetze ?></div></div>
+    <div class="ws-kachel"><div class="l">⏳ auf der Warteliste</div><div class="z"><?= $kWartend ?></div></div>
     <div class="ws-kachel" style="<?= $kMindest ? 'background:#FFF4E5;border-color:#F6AD55' : '' ?>"><div class="l">⚠ Mindestzahl fehlt</div><div class="z" style="<?= $kMindest ? 'color:#C05621' : '' ?>"><?= $kMindest ?> Termin<?= $kMindest === 1 ? '' : 'e' ?></div></div>
 </div>
 
@@ -139,7 +149,9 @@ tr.ws-termin.offen { background:#E8F0FA; }
                     <?php if ($t['leitung_art'] === 'gast_partner'): ?><div><span style="font-size:10.5px;background:#F3E8FF;color:#6B46C1;border-radius:8px;padding:1px 7px">eigene Rechnung</span></div><?php endif; ?>
                     <?php if ($honorar !== null): ?><div style="font-size:11px;color:var(--color-text-muted)">Honorar <?= number_format($honorar, 2, ',', '.') ?> €</div><?php endif; ?>
                 </td>
-                <td style="white-space:nowrap"><span class="ws-balken"><span style="width:<?= $proz ?>%;background:<?= $balkenFarbe ?>"></span></span> <?= $geb ?>/<?= (int) $t['plaetze_max'] ?></td>
+                <td style="white-space:nowrap"><span class="ws-balken"><span style="width:<?= $proz ?>%;background:<?= $balkenFarbe ?>"></span></span> <?= $geb ?>/<?= (int) $t['plaetze_max'] ?>
+                    <?php if ((int) $t['reserviert']): ?><div style="font-size:11px;color:#B7791F">+ <?= (int) $t['reserviert'] ?> reserviert (Warteliste)</div><?php endif; ?>
+                    <?php if ((int) $t['wartend']): ?><div><span style="font-size:10.5px;background:#FEFCBF;color:#975A16;border-radius:8px;padding:1px 7px">⏳ <?= (int) $t['wartend'] ?> wartend</span></div><?php endif; ?></td>
                 <td><?php if ($t['plaetze_min'] === null): ?><span style="color:#A0AEC0">keine</span>
                     <?php elseif ($geb >= (int) $t['plaetze_min']): ?><span style="color:#2F855A">✓ erreicht</span>
                     <?php else: ?><span style="color:#C05621">⚠ fehlt <?= (int) $t['plaetze_min'] - $geb ?></span><?php endif; ?></td>
@@ -194,6 +206,52 @@ tr.ws-termin.offen { background:#E8F0FA; }
                         <?php endforeach; ?>
                         </tbody>
                     </table>
+                    <?php $wl = $wartelisteJe[$t['id']]; $frei = WorkshopService::freiePlaetze($t); $ersteWartend = null;
+                          foreach ($wl as $w) if ($w['status'] === 'wartet') { $ersteWartend = (int) $w['id']; break; } ?>
+                    <?php if ($wl || ($t['status'] === 'geplant' && $st !== 'vorbei')): ?>
+                    <div class="ws-wl">
+                        <div style="font-size:12.5px;font-weight:600;color:#4A5568;margin-bottom:4px">⏳ Warteliste
+                            <span style="font-weight:400;color:var(--color-text-muted)">– frei: <?= max(0, $frei) ?> · „Platz anbieten“ reserviert <?= WorkshopWartelisteService::ANGEBOT_STUNDEN ?> h, ohne Antwort kommt die Nächste dran</span></div>
+                        <?php if ($wl): ?>
+                        <table class="ws-tn" style="width:100%;border-collapse:collapse">
+                            <tbody>
+                            <?php foreach ($wl as $i => $w): ?>
+                                <tr>
+                                    <td style="width:24px;color:#A0AEC0"><?= $i + 1 ?>.</td>
+                                    <td><strong><?= htmlspecialchars($w['name_klar']) ?></strong><?= (int) $w['anzahl'] > 1 ? ' · ' . (int) $w['anzahl'] . ' Plätze' : '' ?>
+                                        <?= $w['notiz'] ? '<div style="font-size:11px;color:var(--color-text-muted)">' . htmlspecialchars($w['notiz']) . '</div>' : '' ?></td>
+                                    <td style="font-size:12px"><?= htmlspecialchars($w['email_klar']) ?><?= $w['email_klar'] && $w['telefon_klar'] ? '<br>' : '' ?><?= htmlspecialchars($w['telefon_klar']) ?></td>
+                                    <td style="font-size:12px;color:var(--color-text-muted)"><?= $w['quelle'] === 'shop' ? 'Shop' : 'von Hand' ?>, <?= date('d.m. H:i', strtotime($w['erstellt_am'])) ?></td>
+                                    <td style="font-size:12px"><?php if ($w['status'] === 'angeboten'): ?>
+                                        <span style="color:#B7791F">angeboten, reserviert bis <?= date('d.m. H:i', strtotime($w['angebot_bis'])) ?></span>
+                                        <?php else: ?>wartet<?php endif; ?></td>
+                                    <td style="text-align:right;white-space:nowrap">
+                                        <?php if ($w['status'] === 'wartet' && (int) $w['id'] === $ersteWartend && $frei >= (int) $w['anzahl']): ?>
+                                            <a href="#" onclick="wsWl('anbieten', <?= $w['id'] ?>, <?= $t['id'] ?>);return false">✉ Platz anbieten</a>
+                                        <?php endif; ?>
+                                        <a href="#" onclick="wsWl('zusagen', <?= $w['id'] ?>, <?= $t['id'] ?>);return false" style="margin-left:10px">✓ sagt zu</a>
+                                        <a href="#" onclick="wsWl('entfernen', <?= $w['id'] ?>, <?= $t['id'] ?>);return false" style="margin-left:10px;color:var(--color-danger)">✗ entfernen</a>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                        <?php else: ?>
+                            <div style="font-size:12px;color:#A0AEC0">Niemand auf der Warteliste.</div>
+                        <?php endif; ?>
+                        <?php if ($t['status'] === 'geplant' && $st !== 'vorbei'): ?>
+                            <a href="#" style="font-size:12px" onclick="document.getElementById('ws-wl-form-<?= $t['id'] ?>').classList.toggle('offen');return false">+ auf die Warteliste setzen</a>
+                            <div class="ws-wl-form" id="ws-wl-form-<?= $t['id'] ?>">
+                                <input class="erp-input" name="name" placeholder="Name *" style="width:170px">
+                                <input class="erp-input" name="email" type="email" placeholder="E-Mail" style="width:190px">
+                                <input class="erp-input" name="telefon" placeholder="Telefon" style="width:130px">
+                                <input class="erp-input" name="anzahl" type="number" min="1" max="20" value="1" style="width:60px" title="Plätze">
+                                <input class="erp-input" name="notiz" placeholder="Notiz" style="width:180px">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="wsWlEintragen(<?= $t['id'] ?>)">Eintragen</button>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <?php endif; ?>
                     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
                         <a class="btn btn-secondary btn-sm" href="teilnehmerliste.php?termin=<?= $t['id'] ?>" target="_blank">🖨 Teilnehmerliste</a>
                         <?php if ($t['status'] !== 'abgesagt'): ?>

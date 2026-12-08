@@ -1,0 +1,49 @@
+{#
+  Workshop-Warteliste (Migration 279, WorkshopWartelisteService::angebotMail): „Ein Platz ist frei“.
+  Variablen: workshop, termin_text, einheiten, ort{name,adresse}, anzahl, bis (Y-m-d H:i:s), storno_text
+#}
+{% extends "mails/basis_layout.html.twig" %}
+
+{% block inhalt %}
+
+{% include "mails/_anrede.html.twig" %}
+
+<div class="success">
+    🎉 <strong>Gute Nachricht – bei „{{ workshop }}“ {{ anzahl == 1 ? 'ist ein Platz' : 'sind ' ~ anzahl ~ ' Plätze' }} frei geworden!</strong>
+</div>
+
+<p>
+    {{ a('Du stehst', 'Sie stehen') }} auf der Warteliste ganz vorne. Wir halten {{ anzahl == 1 ? 'den Platz' : 'die Plätze' }}
+    <strong>bis {{ bis|date('d.m.Y, H:i') }} Uhr</strong> für {{ a('dich', 'Sie') }} frei.
+</p>
+
+<table class="table" style="width:100%">
+    <tr><th colspan="2" style="text-align:left">{{ workshop }}</th></tr>
+    <tr>
+        <td style="width:110px;color:#666">Wann</td>
+        <td>
+            {% if einheiten|length > 1 %}
+                {% for e in einheiten %}{{ e.beginn|date('d.m.Y, H:i') }}–{{ e.ende|date('H:i') }} Uhr<br>{% endfor %}
+            {% else %}{{ termin_text }} Uhr{% endif %}
+        </td>
+    </tr>
+    {% if ort %}<tr><td style="color:#666">Wo</td><td>{{ ort.name }}{% if ort.adresse %}<br>{{ ort.adresse }}{% endif %}</td></tr>{% endif %}
+</table>
+
+<p>
+    <strong>{{ a('Möchtest du dabei sein?', 'Möchten Sie dabei sein?') }}</strong>
+    {{ a('Antworte einfach auf diese Mail', 'Antworten Sie einfach auf diese Mail') }}{% if firma_tel is defined and firma_tel %} oder {{ a('ruf', 'rufen Sie') }} uns an: {{ firma_tel }}{% endif %} –
+    dann {{ a('buchen wir dich', 'buchen wir Sie') }} ein.
+    Ohne Antwort bis dahin bekommt die nächste Person auf der Warteliste den Platz angeboten.
+</p>
+
+{% if storno_text %}<p style="font-size:12px;color:#666">{{ storno_text }}</p>{% endif %}
+
+<p style="margin-top:18px">{{ a('Liebe Grüße', 'Mit freundlichen Grüßen') }},<br>{{ a('Dein', 'Ihr') }} {{ marke }}-Team</p>
+
+<p style="font-size:11px;color:#999;margin-top:18px">
+    {{ a('Du bekommst diese Mail, weil du dich', 'Sie bekommen diese Mail, weil Sie sich') }} für diesen Termin auf die Warteliste
+    {{ a('eingetragen hast', 'eingetragen haben') }}. {{ a('Deine', 'Ihre') }} Daten löschen wir spätestens 30 Tage nach dem Termin.
+</p>
+
+{% endblock %}

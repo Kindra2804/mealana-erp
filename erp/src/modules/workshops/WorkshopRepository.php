@@ -151,7 +151,9 @@ class WorkshopRepository
                    b.formularname AS leitung_benutzer_name,
                    e.beginn, e.ende, e.anzahl_einheiten,
                    COALESCE(tn.gebucht, 0) AS gebucht,
-                   COALESCE(tn.anwesend, 0) AS anwesend
+                   COALESCE(tn.anwesend, 0) AS anwesend,
+                   COALESCE(wl.reserviert, 0) AS reserviert,
+                   COALESCE(wl.wartend, 0) AS wartend
             FROM workshop_termine t
             JOIN artikel a ON a.id = t.artikel_id
             JOIN artikel v ON v.id = t.vater_id
@@ -162,6 +164,10 @@ class WorkshopRepository
                        FROM workshop_einheiten GROUP BY termin_id) e ON e.termin_id = t.id
             LEFT JOIN (SELECT termin_id, SUM(status = 'gebucht') AS gebucht, SUM(status = 'gebucht' AND anwesend = 1) AS anwesend
                        FROM workshop_teilnehmer GROUP BY termin_id) tn ON tn.termin_id = t.id
+            LEFT JOIN (SELECT termin_id,
+                              SUM(CASE WHEN status = 'angeboten' AND angebot_bis > NOW() THEN anzahl ELSE 0 END) AS reserviert,
+                              SUM(status = 'wartet') AS wartend
+                       FROM workshop_warteliste GROUP BY termin_id) wl ON wl.termin_id = t.id
         ";
     }
 
@@ -336,6 +342,11 @@ class WorkshopRepository
         $st = $this->db->prepare("SELECT COUNT(*) FROM workshop_teilnehmer WHERE termin_id = :id AND status = 'gebucht'");
         $st->execute(['id' => $terminId]);
         $t['gebucht'] = (int) $st->fetchColumn();
+        // Plätze, die gerade jemandem von der Warteliste angeboten sind (Migration 279)
+        $st = $this->db->prepare("SELECT COALESCE(SUM(anzahl), 0) FROM workshop_warteliste
+                                  WHERE termin_id = :id AND status = 'angeboten' AND angebot_bis > NOW()");
+        $st->execute(['id' => $terminId]);
+        $t['reserviert'] = (int) $st->fetchColumn();
         return $t;
     }
 

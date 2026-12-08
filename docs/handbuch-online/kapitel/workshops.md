@@ -62,7 +62,8 @@ Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbe
 - Die Kundin wählt Termin und Anzahl der Plätze und trägt **je Platz einen Namen** ein. Im Warenkorb lässt sich die Menge danach nicht mehr ändern, weil die Namen dazugehören.
 - Vor dem Bestellen bestätigt sie per Häkchen, dass bei festem Termin **kein Rücktrittsrecht** besteht. Der Hinweis steht auch auf der Produktseite.
 - Die Bestellung kommt wie jede Shop-Bestellung ins ERP. Die Plätze sind gebucht, die Namen stehen schon dabei.
-- Der Shop kennt die freien Plätze aus dem letzten Abgleich (alle 15 Minuten). Zwei gleichzeitige Bestellungen zählt der Shop selbst richtig. Ab dem Anmeldeschluss ist der Termin im Shop nicht mehr buchbar, nach dem Ende verschwindet er.
+- Der Shop kennt die freien Plätze aus dem letzten Abgleich (alle 15 Minuten). Zwei gleichzeitige Bestellungen zählt der Shop selbst richtig. Ab dem Anmeldeschluss ist der Termin im Shop nicht mehr buchbar („Anmeldung geschlossen“), nach dem Ende verschwindet er.
+- Ist ein Termin **ausgebucht**, kann sich die Kundin darunter auf die **Warteliste** setzen (Name, E-Mail, Anzahl Plätze, Häkchen). Der Eintrag kommt mit dem nächsten Abgleich ins ERP (siehe [Warteliste](#warteliste)).
 
 !!! achtung "Text zum Rücktrittsrecht"
     Den Hinweistext bitte vom Anbieter Ihrer Rechtstexte prüfen lassen.
@@ -82,6 +83,19 @@ Ein Klick auf einen Termin klappt die Teilnehmer auf:
 - [[umbuchen]] auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich). Auf Wunsch bekommt die Kundin den neuen Termin per Mail mit Kalendereintrag.
 - [[abmelden]]: Der Platz wird frei. NAHTLOS schlägt zuerst die **Stornogebühr** nach der Stornoregel vor (Preis des Platzes × Prozent der Stufe). Sie können sie ändern, zum Beispiel auf 0, wenn eine Ersatzperson kommt oder der Platz nachbesetzt ist. Weicht die Gebühr vom Vorschlag ab, geben Sie einen Grund ein; er steht danach beim Teilnehmer und im Protokoll. Gehört die Anmeldung zu einem Auftrag, fragt NAHTLOS dann, ob die Kundin Geld zurückbekommt (die Meldung zeigt Gebühr und Erstattung): **OK** führt zur Rechnungskorrektur (wenn schon eine Rechnung oder ein Bon da ist) bzw. zum Bearbeiten des Auftrags (Menge verringern). **Abbrechen** heißt: Der Platz bleibt verrechnet, zum Beispiel als Stornogebühr. Im Auftrag steht dann „Platz noch verrechnet“. Bei Anmeldungen über die Kasse buchen Sie das Geld als Retoure zum Bon.
 - [[Teilnehmerliste]]: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.
+
+## Warteliste
+
+Ist ein Termin voll, kommen Interessierte auf die Warteliste: über das Formular im Online-Shop oder von Ihnen in der Planung mit [[+ auf die Warteliste setzen]] (Name, E-Mail und/oder Telefon, Anzahl Plätze, Notiz). Eine E-Mail-Adresse steht nur einmal je Termin auf der Liste. In der Terminzeile zeigt **⏳ 2 wartend**, dass jemand wartet; die Kachel oben zählt alle Wartenden.
+
+Wird ein Platz frei (Abmeldung, mehr Plätze), gehen Sie so vor:
+
+1. Beim ersten Eintrag erscheint [[✉ Platz anbieten]], sobald genug Plätze frei sind. Die Reihenfolge ist fest: wer sich zuerst eingetragen hat, kommt zuerst dran.
+2. NAHTLOS **reserviert die Plätze 24 Stunden** und schickt eine Mail „Ein Platz ist frei“ mit Termin, Ort und Frist. Ohne E-Mail-Adresse zeigt die Meldung die Telefonnummer zum Anrufen. Reservierte Plätze zählen überall als belegt: an der Kasse, im Auftrag und im Shop. In der Spalte Belegt steht „+ 1 reserviert“.
+3. Sagt die Person zu: [[✓ sagt zu]]. Die Reservierung fällt weg, dann buchen Sie wie gewohnt per Auftrag mit dem Termin oder an der Kasse.
+4. Kommt keine Antwort, läuft das Angebot nach 24 Stunden ab. Ist dann noch Platz frei, bekommt automatisch die Nächste mit E-Mail-Adresse das Angebot (geprüft beim Shop-Abgleich alle 15 Minuten, im täglichen Cronjob und beim Öffnen der Planung). Wer nur eine Telefonnummer hat, bleibt für Sie zum Anrufen stehen.
+
+Mit [[✗ entfernen]] nehmen Sie jemanden von der Liste.
 
 ## Stornoregeln
 
@@ -115,5 +129,10 @@ Fehlen noch Namen („Name folgt“), bittet die Mail darum, sie nachzureichen. 
 
 Teilnehmernamen werden verschlüsselt gespeichert und **12 Monate nach dem Termin automatisch gelöscht**. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.
 
+Name, E-Mail und Telefon auf der **Warteliste** löscht der tägliche Cronjob **30 Tage nach dem Termin** bzw. 30 Tage nachdem der Eintrag erledigt ist (zugesagt, entfernt, abgelaufen). Im Shop liegen die Einträge nur bis zum nächsten Abgleich.
+
+!!! achtung "Datenschutzerklärung im Shop"
+    Ergänzen Sie in der Datenschutzerklärung jedes Shops mit Workshops einen Absatz zur Warteliste: Zweck (Benachrichtigung bei freiem Platz), Daten (Name, E-Mail, Anzahl), Rechtsgrundlage Einwilligung, Löschung spätestens 30 Tage nach dem Termin.
+
 !!! info "Kommt noch"
-    Warteliste und „vor Ort zahlen“ im Online-Shop folgen in der nächsten Ausbaustufe.
+    „Vor Ort zahlen“ im Online-Shop folgt in der nächsten Ausbaustufe.

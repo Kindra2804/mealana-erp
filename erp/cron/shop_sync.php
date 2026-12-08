@@ -63,6 +63,12 @@ require_once __DIR__ . '/../src/modules/workshops/WorkshopService.php';
 $wsWechsel = (new WorkshopService())->shopZeitwechsel();
 if ($wsWechsel['schluss'] || $wsWechsel['vorbei']) echo "Workshops: {$wsWechsel['schluss']} Termin(e) Buchungsschluss, {$wsWechsel['vorbei']} vorbei (deaktiviert)
 ";
+// Workshops-Warteliste: abgelaufene Platz-Angebote schließen, Nächste bekommt das Angebot (vor dem Abgleich → Bestand stimmt)
+require_once __DIR__ . '/../src/modules/workshops/WorkshopWartelisteService.php';
+$wlService = new WorkshopWartelisteService();
+$wlAblauf = $wlService->ablaufPruefen();
+if ($wlAblauf['abgelaufen']) echo "Workshop-Warteliste: {$wlAblauf['abgelaufen']} Angebot(e) abgelaufen, {$wlAblauf['angeboten']} neu angeboten
+";
 
 $shopNr = 0;
 foreach ($repo->findAktiveShops() as $shop) {
@@ -151,6 +157,19 @@ foreach ($repo->findAktiveShops() as $shop) {
     } catch (Throwable $e) {
         Logger::log('shop.cron_fehler', 'shops', (int)$shop['id'], [
             'richtung' => 'verfuegbar', 'shop' => $shop['slug'], 'fehler' => $e->getMessage(),
+        ], $jarvisId, 'error');
+    }
+
+    // Workshops: Warteliste-Einträge vom Formular bei ausgebuchten Terminen abholen (Plugin >= 1.13.0, sonst still übersprungen)
+    try {
+        $wl = $wlService->abholen($shop, $jarvisId);
+        if ($wl && ($wl['neu'] || $wl['unbekannt'])) {
+            echo "[{$shop['slug']}] Workshop-Warteliste: {$wl['neu']} neu, {$wl['doppelt']} doppelt, {$wl['unbekannt']} ohne Termin
+";
+        }
+    } catch (Throwable $e) {
+        Logger::log('shop.cron_fehler', 'shops', (int)$shop['id'], [
+            'richtung' => 'workshop_warteliste', 'shop' => $shop['slug'], 'fehler' => $e->getMessage(),
         ], $jarvisId, 'error');
     }
 

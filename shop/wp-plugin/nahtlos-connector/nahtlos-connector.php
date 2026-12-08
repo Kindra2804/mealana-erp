@@ -40,6 +40,7 @@ require_once __DIR__ . '/includes/sale-anzeige.php';          // SALE 36% + „A
 require_once __DIR__ . '/includes/verfuegbar.php';            // „Benachrichtigen, wenn wieder verfügbar“ (1.10.0; 1.10.1 ohne verschachteltes form; 1.10.2 ausverkaufte Farben durchgestrichen)
 require_once __DIR__ . '/includes/filter-handy.php';          // Knopf „Filter“ am Handy/Tablet öffnet die Seitenleiste (1.11.0), Filtergruppen eingeklappt (1.11.1), Filter-Spalte ein-/ausblendbar (1.11.2), Preis-Schieberegler sichtbar (1.11.3)
 require_once __DIR__ . '/includes/workshops.php';             // Workshops: freie Plätze je Termin, Namen je Platz, FAGG-Hinweis (1.12.0, ERP-Migration 276)
+require_once __DIR__ . '/includes/workshop-warteliste.php';   // Workshops: Warteliste bei ausgebuchten Terminen (1.13.0, ERP-Migration 279)
 
 // ── REST-Schnittstelle für das ERP ─────────────────────────────────────────
 

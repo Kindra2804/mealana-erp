@@ -6,6 +6,7 @@
  *   (Anmeldung, Beleg und Zählung bleiben, nur der Name wird leer)
  * - Erinnerungsmails X Tage vor dem Termin (Vorgabe am Workshop, Standard 2 Tage)
  * - Terminzusagen der letzten 3 Tage nachholen, die nicht rausgingen (z. B. Mailserver kurz weg)
+ * - Warteliste (Migration 279): abgelaufene Angebote → Nächste; Kontaktdaten 30 Tage nach Termin/Erledigung löschen
  *
  * Windows Task Scheduler:
  *   Programm:  C:\xampp\php\php.exe
@@ -22,6 +23,7 @@ require_once __DIR__ . '/../src/core/Database.php';
 require_once __DIR__ . '/../src/core/Logger.php';
 require_once __DIR__ . '/../src/modules/workshops/WorkshopService.php';
 require_once __DIR__ . '/../src/modules/workshops/WorkshopMailService.php';
+require_once __DIR__ . '/../src/modules/workshops/WorkshopWartelisteService.php';
 
 $log = fn(string $msg) => print('[' . date('Y-m-d H:i:s') . '] ' . $msg . PHP_EOL);
 
@@ -48,3 +50,12 @@ if ($erg['mails']) {
 
 $n = $mail->offeneZusagenNachholen();
 $log("Zusagen nachgeholt: $n");
+
+$wl = new WorkshopWartelisteService();
+$erg = $wl->ablaufPruefen();
+$log("Warteliste: {$erg['abgelaufen']} Angebot(e) abgelaufen, {$erg['angeboten']} neu angeboten");
+$n = $wl->alteDatenLoeschen();
+if ($n > 0) {
+    Logger::log('workshop.warteliste_geloescht', 'workshop_warteliste', null, ['anzahl' => $n], $jarvisId ?: null);
+}
+$log("Warteliste: Kontaktdaten gelöscht: $n");

@@ -81,16 +81,17 @@ class WorkshopService
     {
         if ($t['status'] === 'abgesagt') return 'abgesagt';
         if (!empty($t['beginn']) && strtotime($t['beginn']) < time()) return 'vorbei';
-        if ((int) $t['gebucht'] >= (int) $t['plaetze_max']) return 'voll';
+        if (self::freiePlaetze($t) <= 0) return 'voll';
         $schluss = self::buchungsschluss($t);
         if ($schluss && strtotime($schluss) < time()) return 'geschlossen';
         if ($t['plaetze_min'] !== null && (int) $t['gebucht'] < (int) $t['plaetze_min']) return 'mindestzahl';
         return 'offen';
     }
 
+    /** Frei = Plätze minus Gebuchte minus gerade der Warteliste angebotene (24 h reserviert) */
     public static function freiePlaetze(array $t): int
     {
-        return max(0, (int) $t['plaetze_max'] - (int) $t['gebucht']);
+        return max(0, (int) $t['plaetze_max'] - (int) $t['gebucht'] - (int) ($t['reserviert'] ?? 0));
     }
 
     /** Darf (noch) gebucht werden? Kasse/Auftrag dürfen auch nach Buchungsschluss (Babsi entscheidet), Shop nicht */
@@ -344,9 +345,10 @@ class WorkshopService
             $t = $this->repo->sperreUndZaehle($terminId);
             if (!$t) throw new RuntimeException('Termin nicht gefunden.');
             if ($t['status'] !== 'geplant') throw new RuntimeException('Der Termin ist abgesagt.');
-            $frei = (int) $t['plaetze_max'] - $t['gebucht'];
+            $frei = (int) $t['plaetze_max'] - $t['gebucht'] - $t['reserviert'];
             if (!$ueberbuchenErlaubt && count($namen) > $frei) {
-                throw new RuntimeException($frei === 1 ? 'Nur noch 1 Platz frei.' : ($frei <= 0 ? 'Der Termin ist ausgebucht.' : "Nur noch $frei Plätze frei."));
+                throw new RuntimeException($frei === 1 ? 'Nur noch 1 Platz frei.' : ($frei <= 0 ? 'Der Termin ist ausgebucht'
+                    . ($t['reserviert'] ? ' (' . $t['reserviert'] . ' Platz/Plätze für die Warteliste reserviert).' : '.') : "Nur noch $frei Plätze frei."));
             }
             $ids = [];
             foreach ($namen as $name) {
@@ -461,7 +463,7 @@ class WorkshopService
         try {
             $z = $this->repo->sperreUndZaehle($neuerTerminId);
             if ($z['status'] !== 'geplant') throw new RuntimeException('Der neue Termin ist abgesagt.');
-            if ($z['gebucht'] >= (int) $z['plaetze_max']) throw new RuntimeException('Der neue Termin ist voll.');
+            if ($z['gebucht'] + $z['reserviert'] >= (int) $z['plaetze_max']) throw new RuntimeException('Der neue Termin ist voll.');
             $this->repo->verschiebeTeilnehmer($teilnehmerId, $neuerTerminId);
             $db->commit();
         } catch (Throwable $e) {
