@@ -5,7 +5,8 @@
  *   php scripts/workshops_aus_jtl.php              → Probelauf (zeigt nur, was passieren würde)
  *   php scripts/workshops_aus_jtl.php --ausfuehren → umstellen (vorher DB-Sicherung!)
  *
- * Erfasst werden aktive Väter/Einzelartikel mit Nummer „WS-…“, die noch nicht Typ Workshop sind.
+ * Erfasst werden aktive Väter/Einzelartikel mit Nummer „WS-…“ (JTL) oder „…-WS-…“ (neues Schema, z. B. MEA-WS-HT),
+ * die noch nicht Typ Workshop sind.
  * Aus JTL kamen sie als Vater + Kind je Termin; alle Termine liegen in der Vergangenheit. Darum:
  *  - Termine (Kinder mit Datum im Achsenwert): Vater wird Workshop, seine alte Achse (Datum/Termin)
  *    fällt weg, die alten Termin-Kinder werden deaktiviert (bleiben für die Auftragshistorie).
@@ -46,7 +47,7 @@ function ohneDatum(string $name): string
 $kandidaten = $db->query("
     SELECT a.id, a.artikelnummer, a.name
     FROM artikel a JOIN artikel_typen at ON at.id = a.artikeltyp_id
-    WHERE a.vaterartikel_id IS NULL AND a.aktiv = 1 AND a.artikelnummer LIKE 'WS-%' AND at.ist_workshop = 0
+    WHERE a.vaterartikel_id IS NULL AND a.aktiv = 1 AND (a.artikelnummer LIKE 'WS-%' OR a.artikelnummer LIKE '%-WS-%') AND at.ist_workshop = 0
     ORDER BY a.artikelnummer
 ")->fetchAll();
 
@@ -84,7 +85,7 @@ foreach ($kandidaten as $v) {
     $vid = (int) $v['id'];
     $kinderSt->execute([$vid]);
     $kinder = $kinderSt->fetchAll();
-    $mitDatum = array_filter($kinder, fn($k) => preg_match(DATUM, (string) $k['wert']));
+    $mitDatum = array_filter($kinder, fn($k) => preg_match(DATUM, (string) ($k['wert'] !== null && $k['wert'] !== '' ? $k['wert'] : $k['name'])));
     $art = !$kinder ? 'einzel' : ($mitDatum ? 'termine' : 'projekte');
     $neuName = ohneDatum($v['name']);
 
