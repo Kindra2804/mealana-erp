@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshops &amp; Kurse – NAHTLOS Handbuch</title>
+<meta name="description" content="Termine, Plätze, Teilnehmer, Kursorte und Teilnehmerliste">
+
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="workshops">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="workshops.html" class=aktiv>🎓 Workshops &amp; Kurse</a>
+<ul class="abschnitt-liste"><li><a href="#so-ist-ein-workshop-aufgebaut">So ist ein Workshop aufgebaut</a></li><li><a href="#einen-workshop-anlegen">Einen Workshop anlegen</a></li><li><a href="#termine-eintragen">Termine eintragen</a></li><li><a href="#verkaufen">Verkaufen</a></li><li><a href="#die-planung">Die Planung</a></li><li><a href="#kursorte">Kursorte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Workshops &amp; Kurse</div><h1 id="workshops-kurse">Workshops &amp; Kurse</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Workshops &amp; Kurse</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Mit dem Zusatzmodul Workshops verkaufen Sie Kurse wie jeden anderen Artikel: an der Kasse oder per Auftrag (später auch im Online-Shop). Jeder Termin hat eine feste Zahl an Plätzen. NAHTLOS zählt mit, wer angemeldet ist. Ist ein Termin voll, kann er nicht mehr verkauft werden.</p>
+<h2 id="so-ist-ein-workshop-aufgebaut">So ist ein Workshop aufgebaut</h2>
+<ul>
+<li>Der <strong>Workshop</strong> ist ein Artikel vom Typ <strong>Workshop</strong>, zum Beispiel „Socken stricken für Anfänger“. Hier stehen Beschreibung, Bilder, Preis und die <strong>Vorgaben</strong> (Plätze, Mindestzahl, Buchungsschluss, Kursort, Beginn und Dauer).</li>
+<li>Jeder <strong>Termin</strong> ist eine eigene Variante dieses Artikels, zum Beispiel „Socken stricken für Anfänger – Sa 09.01.2027, 10:00–13:00“. So steht der Termin auf Bon und Rechnung.</li>
+<li>Ein Termin kann aus <strong>mehreren Teilen</strong> bestehen (zum Beispiel zwei Freitagabende). Er wird trotzdem nur einmal verkauft.</li>
+<li>Die Plätze laufen <strong>nicht über das Lager</strong>: frei ist, was nach den Anmeldungen übrig bleibt.</li>
+</ul>
+<h2 id="einen-workshop-anlegen">Einen Workshop anlegen</h2>
+<ol>
+<li><strong>Artikel → Neuer Artikel</strong>, als Artikeltyp <strong>Workshop</strong> wählen, Name, Preis und Beschreibung wie gewohnt.</li>
+<li>Speichern. Im Artikel erscheint der Reiter <strong>🎓 Termine</strong>.</li>
+<li>Oben die <strong>Vorgaben für neue Termine</strong> ausfüllen: höchste Teilnehmerzahl, Mindestzahl (leer = keine), Buchungsschluss (zum Beispiel 2 Tage vorher), Kursort, übliche Beginnzeit und Dauer, „vor Ort zahlen möglich“, „Material inklusive“ und was mitzubringen ist.</li>
+<li><kbd class="knopf">Speichern</kbd>. Neue Termine übernehmen diese Werte, Sie können sie je Termin ändern.</li>
+</ol>
+<h2 id="termine-eintragen">Termine eintragen</h2>
+<ol>
+<li>Im Reiter <strong>🎓 Termine</strong> <kbd class="knopf">+ Termin</kbd> oder einfach im Kalender auf einen Tag klicken.</li>
+<li>Datum und Uhrzeit prüfen. Für mehrteilige Kurse <kbd class="knopf">+ weiteren Teil hinzufügen</kbd>.</li>
+<li>Für regelmäßige Kurse stattdessen <kbd class="knopf">+ Serie …</kbd>: Anzahl und Abstand (zum Beispiel 4 Termine, alle 7 Tage).</li>
+<li>Plätze, Buchungsschluss, Ort und <strong>Kursleitung</strong> prüfen und <kbd class="knopf">Speichern</kbd>.</li>
+</ol>
+<p>Der Kalender zeigt alle Termine farbig: grün = Plätze frei, orange = Mindestzahl noch nicht erreicht, rot = voll, grau = abgesagt oder vorbei.</p>
+<div class="admonition info">
+<p class="admonition-title">Kursleitung</p>
+<ul>
+<li><strong>eigene Leitung</strong>: eine Person aus Ihrem Team.</li>
+<li><strong>Gast mit Honorar</strong>: Sie verkaufen den Kurs und zahlen der Kursleitung ein Honorar (je Termin oder je Teilnehmer). Die Planung rechnet die Summe aus.</li>
+<li><strong>Gast auf eigene Rechnung</strong>: Die Kursleitung ist als <strong>Partner</strong> angelegt und verkauft auf eigene Rechnung. Der Termin gehört dann dem Partner und wird wie Partnerware abgerechnet (<a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Partner &amp; Mietfächer</a>).</li>
+</ul>
+</div>
+<h3 id="termin-aendern-absagen-loeschen">Termin ändern, absagen, löschen</h3>
+<ul>
+<li><strong>Ändern</strong> geht jederzeit. Die Plätze lassen sich aber nicht unter die Zahl der Anmeldungen senken.</li>
+<li><strong>Absagen</strong> (mit Grund): Der Termin bleibt sichtbar, ist aber nicht mehr buchbar. Die Angemeldeten bleiben in der Liste, damit Sie sie verständigen und umbuchen können. Ein abgesagter Termin lässt sich wieder aktivieren.</li>
+<li><strong>Löschen</strong> geht nur, solange niemand angemeldet ist.</li>
+</ul>
+<h2 id="verkaufen">Verkaufen</h2>
+<h3 id="per-auftrag-telefon-mail">Per Auftrag (Telefon, Mail)</h3>
+<ol>
+<li><strong>Verkauf → Neuer Auftrag</strong>, Kunde wählen.</li>
+<li>Bei der Position den Workshop suchen. Die Liste zeigt jeden kommenden Termin mit den <strong>freien Plätzen</strong>. Vergangene und abgesagte Termine erscheinen nicht.</li>
+<li>Menge = Anzahl der Plätze, Auftrag anlegen.</li>
+<li>In der Auftragsansicht erscheint die Karte <strong>🎓 Workshop-Teilnehmer</strong>. Der erste Platz trägt den Namen der Kundin, die weiteren „Name folgt“: einfach die Namen eintragen, sie werden sofort gespeichert.</li>
+</ol>
+<p>Ändern Sie später die Menge, kommen Plätze dazu oder fallen weg. Wird der Auftrag storniert, werden alle Plätze frei. Reichen die Plätze nicht, kann der Auftrag nicht gespeichert werden.</p>
+<div class="admonition tipp">
+<p class="admonition-title">Zahlt vor Ort</p>
+<p>Wählen Sie im Auftrag die Zahlungsart <strong>Bar</strong>. Am Kurstag laden Sie den Auftrag an der Kasse und kassieren dort. Die Planung zeigt bis dahin „zahlt vor Ort“.</p>
+</div>
+<h3 id="an-der-kasse">An der Kasse</h3>
+<p>Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Vor dem Bezahlen prüft die Kasse, ob genug Plätze frei sind. Danach sind die Plätze gebucht. Ist eine Kundin auf dem Bon, steht ihr Name beim ersten Platz. Die weiteren Namen tragen Sie in der Planung nach (die Kasse erinnert daran).</p>
+<h3 id="ohne-beleg">Ohne Beleg</h3>
+<p>Für Gäste, Freikarten oder Reservierungen: in der Planung beim Termin <kbd class="knopf">+ Platz ohne Beleg</kbd> und die Namen mit Komma getrennt eintragen.</p>
+<h2 id="die-planung">Die Planung</h2>
+<p><strong>Verkauf → 🎓 Workshops</strong> zeigt alle Termine in einer Liste: Datum, Ort, Kursleitung, Belegung, Mindestzahl und Zahlungsstand. Filtern können Sie nach Workshop und Zeitraum (nächste 8 Wochen, 6 Monate, alle kommenden, vergangene).</p>
+<p>Ein Klick auf einen Termin klappt die Teilnehmer auf:</p>
+<ul>
+<li><strong>Name</strong> direkt ändern.</li>
+<li><strong>Da</strong>-Häkchen am Kurstag setzen.</li>
+<li><kbd class="knopf">umbuchen</kbd> auf einen anderen Termin desselben Workshops (der Beleg bleibt gleich).</li>
+<li><kbd class="knopf">abmelden</kbd>: Der Platz wird frei.</li>
+<li><kbd class="knopf">Teilnehmerliste</kbd>: Liste zum Ausdrucken mit Kästchen zum Abhaken je Kursteil.</li>
+</ul>
+<h2 id="kursorte">Kursorte</h2>
+<p>Über <kbd class="knopf">Kursorte</kbd> in der Planung legen Sie die Orte an, an denen Kurse stattfinden: Ihr Geschäft, Veranstaltungen, ein Seminarraum. Der <strong>Standard-Ort</strong> wird bei neuen Workshops vorgeschlagen. Orte, die schon verwendet werden, können Sie nicht löschen, nur auf „inaktiv“ setzen.</p>
+<h2 id="datenschutz">Datenschutz</h2>
+<p>Teilnehmernamen werden verschlüsselt gespeichert und <strong>12 Monate nach dem Termin automatisch gelöscht</strong>. Anmeldung, Beleg und Zählung bleiben erhalten. Die ausgedruckte Teilnehmerliste enthält Namen: nach dem Kurs vernichten.</p>
+<div class="admonition info">
+<p class="admonition-title">Kommt noch</p>
+<p>Buchung im Online-Shop (Termin wählen, Namen je Platz), Anmeldebestätigung mit Kalendereintrag, Erinnerungsmail, Warteliste und Stornoregeln folgen in den nächsten Ausbaustufen.</p>
+</div><nav class="blaettern"><a class="zurueck" href="gutscheine.html"><small>Zurück</small>🎁 Gutscheine</a><a class="weiter" href="partner.html"><small>Weiter</small>🤝 Partner &amp; Händler</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#so-ist-ein-workshop-aufgebaut">So ist ein Workshop aufgebaut</a></li><li><a href="#einen-workshop-anlegen">Einen Workshop anlegen</a></li><li><a href="#termine-eintragen">Termine eintragen</a></li><li><a href="#verkaufen">Verkaufen</a></li><li><a href="#die-planung">Die Planung</a></li><li><a href="#kursorte">Kursorte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>
