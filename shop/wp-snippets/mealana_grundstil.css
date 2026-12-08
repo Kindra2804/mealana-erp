@@ -1,0 +1,228 @@
+/* MEALANA – Grundstil (Claude 2026-12-08, aus Bio/SOW abgeleitet). Logo-Farben: Dunkelblau #1d4076, Himmelblau #98cce9, Hellblau #c7e6f5, Eis #eef7fc · Akzente Koralle #e2674f (Sale), Senf #e3a83a · Text #1f2a37 · Schriften Quicksand (Überschriften) + Nunito */
+@font-face { font-family: "MlNunito"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(/wp-content/uploads/2026/12/nunito-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MlNunito"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(/wp-content/uploads/2026/12/nunito-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MlQuicksand"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/wp-content/uploads/2026/12/quicksand-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MlQuicksand"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/wp-content/uploads/2026/12/quicksand-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+body { background: #ffffff; }
+/* Leiste oben */
+[data-header] [data-row*="top"] { background: #1d4076 !important; --height: 36px; }
+[data-header] [data-row*="top"] .ct-header-text, [data-header] [data-row*="top"] .ct-header-text p { color: #fff; font-size: 13.5px; letter-spacing: .03em; margin: 0; font-weight: 600; }
+@media (max-width: 689px) { [data-header] [data-row*="top"] .ct-header-text p { font-size: 12px; letter-spacing: 0; } }
+/* Kopfzeile: Logo + Icons (mittlere Zeile), Menü in eigener unterer Zeile wie Entwurf v2 */
+[data-header] [data-row*="middle"] { background: #fff; }
+[data-header] [data-device="desktop"] [data-row*="middle"] { --height: 92px; }
+[data-header] [data-row*="bottom"] { background: #fff !important; border-bottom: 1px solid #c7e6f5; --height: 50px; }
+[data-header] [data-id="menu"] > ul > li > a { font-size: 15.5px; font-weight: 700; color: #1f2a37; text-transform: none !important; letter-spacing: 0 !important; border-bottom: 3px solid transparent; }
+[data-header] [data-id="menu"] > ul > li > a:hover, [data-header] [data-id="menu"] > ul > li.current-menu-item > a, [data-header] [data-id="menu"] > ul > li.current-menu-ancestor > a { color: #1d4076; border-bottom-color: #1d4076; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li:first-child > a { padding-left: 0; }
+/* Buttons: weich gerundet */
+.button, button.button, .wp-element-button, .wp-block-button__link, input[type="submit"], button[type="submit"] { border-radius: 999px !important; font-weight: 700; }
+.wp-block-button.is-style-outline .wp-block-button__link { border-color: #1d4076; color: #1d4076; }
+.ml-kicker { font-size: 14px !important; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #e2674f !important; margin-bottom: 12px !important; }
+/* Preise + Sale */
+.price, .woocommerce-Price-amount { color: #1d4076; }
+.onsale { background: #e2674f !important; color: #fff !important; border-radius: 999px; }
+/* Fußzeile Espresso */
+.ct-footer, .ct-footer [data-row] { background: #16325d !important; color: #c7e6f5; }
+.ct-footer [data-row*="bottom"] { background: #0f2445 !important; border-top: 1px solid #2b5a9a; }
+.ct-footer a { color: #c7e6f5; } .ct-footer a:hover { color: #98cce9; }
+.ct-footer .widget-title { color: #98cce9; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 800; }
+.ct-footer .widget_nav_menu li { margin-bottom: 6px; }
+.ml-footer-marke img { margin-bottom: 16px; } .ml-footer-marke p { font-size: 14px; line-height: 1.7; color: #c3d3e6; }
+.ct-footer-copyright, .ct-footer-copyright p { color: #a9bfd8; font-size: 14px; }
+/* NAHTLOS-Kacheln aus dem ERP */
+.nahtlos-kacheln { --ns-kicker: #e2674f; }
+.nahtlos-kachel__titel { color: #1f2a37; }
+.home [data-vertical-spacing*="top"] { padding-top: 0 !important; }
+/* Social-Icons in der Fußzeile hell */
+.ct-footer [data-id="socials"] svg, .ct-footer .ct-social-box svg { fill: #98cce9 !important; } .ct-footer .ct-social-box a:hover svg { fill: #fff !important; }
+/* ── Startseite (Entwurf v2) ── */
+.nahtlos-slider { --ns-akzent: #1d4076; margin-bottom: 0; }
+.nahtlos-slide--dunkel { --ns-schleier: rgba(255, 255, 255, .86); color: #1f2a37; }
+.nahtlos-slide__kicker { color: #1d4076; font-weight: 800; letter-spacing: .2em; opacity: 1; }
+.nahtlos-slide__titel { font-weight: 800; color: #1f2a37; letter-spacing: -.01em; }
+.nahtlos-slide__text { font-weight: 400; color: #475467; }
+.nahtlos-slider .nahtlos-btn { border-radius: 999px; text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 1rem; padding: .95rem 1.9rem; }
+.nahtlos-slider .nahtlos-link { color: #1d4076; font-weight: 700; text-decoration: none; border-bottom: 2px solid #e2674f; padding-bottom: 2px; }
+.nahtlos-slider__punkt.ist-aktiv { background: #1d4076; }
+.ml-staerken { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; padding: 30px 0; border-bottom: 1px solid #dde7ef; margin-bottom: 10px; }
+.ml-staerken__titel { font-weight: 700; margin-right: 6px; color: #1f2a37; }
+.ml-chip { border: 2px solid #1d4076; color: #1d4076; font-weight: 700; border-radius: 999px; padding: 8px 20px; font-size: 15px; text-decoration: none; transition: background .15s, color .15s; }
+.ml-chip:hover, .ml-chip--voll { background: #1d4076; color: #fff; }
+.ml-chip--voll:hover { background: #2b5a9a; }
+.ml-kopfzeile { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 54px 0 22px; }
+.ml-kopfzeile h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; color: #1f2a37; }
+.ml-kopfzeile a { font-weight: 700; color: #1d4076; text-decoration: none; white-space: nowrap; }
+.nahtlos-kacheln { justify-content: flex-start; gap: 22px; }
+.nahtlos-kachel { flex-basis: calc(25% - 16.5px); border-radius: 12px; background: #eef7fc; box-shadow: none; }
+.nahtlos-kachel__text { text-align: left; padding: 14px 18px 18px; }
+.nahtlos-kachel__kicker { font-size: .72rem; font-weight: 700; letter-spacing: .14em; opacity: 1; }
+.nahtlos-kachel__titel { font-weight: 700; font-size: 1.12rem; margin-top: 0; }
+@media (max-width: 999px) { .nahtlos-kachel { flex-basis: calc(33.333% - 15px); } }
+@media (max-width: 767px) { .nahtlos-kacheln { gap: 12px; } .nahtlos-kachel { flex-basis: calc(50% - 6px); } }
+.home .woocommerce ul.products { margin-bottom: 0; }
+.ml-marken { background: #eef7fc; margin: 60px 0 0; padding: 26px 0; overflow: hidden; }
+.ml-marken__spur { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 46px; max-width: 1290px; margin: 0 auto; padding: 0 20px; }
+.ml-marken a { font-weight: 800; font-size: 19px; color: #7a8799; text-decoration: none; letter-spacing: .02em; }
+.ml-marken a:hover { color: #1d4076; }
+.ml-willkommen { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; margin: 64px 0 50px; }
+.ml-willkommen h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; color: #1f2a37; margin-bottom: 16px; }
+.ml-willkommen p { line-height: 1.7; }
+.ml-gruss { font-weight: 700; color: #1d4076; }
+.ml-wollbox { background: #e3f1fa; border-radius: 16px; padding: 28px 32px; }
+.ml-wollbox h3 { color: #1d4076; font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+.ml-wollbox p { margin-bottom: 10px; font-size: 15px; }
+.ml-wollbox table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; border: 0; }
+.ml-wollbox th, .ml-wollbox td { text-align: left; padding: 9px 4px; border: 0; border-bottom: 1px solid #b9d3e6; background: none; }
+.ml-wollbox thead th { font-size: 13px; font-weight: 600; color: #64748b; }
+.ml-wollbox tbody th { font-weight: 800; color: #1f2a37; }
+.ml-wollbox a { font-weight: 700; color: #1d4076; text-decoration: none; border-bottom: 2px solid #e2674f; }
+.ml-vorteile { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0 0 70px; }
+.ml-vorteil { background: #fff; border: 1px solid #dde7ef; border-radius: 14px; padding: 28px 22px; text-align: center; }
+.ml-vorteil svg { width: 34px; height: 34px; fill: none; stroke: #e2674f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.ml-vorteil h3 { font-size: 1.15rem; font-weight: 800; color: #1f2a37; margin-bottom: 6px; }
+.ml-vorteil p { margin: 0; font-size: 15px; color: #5b6676; }
+@media (max-width: 767px) {
+  .ml-staerken { gap: 10px; padding: 22px 0; } .ml-staerken__titel { width: 100%; text-align: center; margin: 0; } .ml-chip { font-size: 14px; padding: 7px 14px; }
+  .ml-kopfzeile { margin: 40px 0 16px; }
+  .ml-willkommen { grid-template-columns: 1fr; gap: 28px; margin: 44px 0 36px; }
+  .ml-vorteile { grid-template-columns: 1fr; gap: 14px; margin-bottom: 44px; }
+  .ml-marken__spur { gap: 10px 26px; } .ml-marken a { font-size: 16px; }
+}
+.nahtlos-slider .nahtlos-link { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+/* Germanized: Widerrufs-Button + EU-Gewährleistungsetikett als Band unter der Fußzeile */
+p.eu-owb-order-withdraw-from-contract-button { background: #0f2445; margin: 0; padding: 22px 16px 10px; }
+p.eu-owb-order-withdraw-from-contract-button .button { background: transparent; border: 1.5px solid #98cce9; color: #c7e6f5; font-size: 14px; padding: 8px 20px; min-height: 0; }
+p.eu-owb-order-withdraw-from-contract-button .button:hover { background: #1d4076; border-color: #1d4076; color: #fff; }
+.wc-gzd-legal-guarantee-footer { background: #0f2445; margin: 0; padding: 10px 16px 26px; text-align: center; }
+.wc-gzd-legal-guarantee-footer .wc-gzd-legal-guarantee-image-preview { width: 150px; height: auto; border-radius: 4px; display: inline-block; }
+/* Produktkarten: Germanized-Zusatzinfos kompakt */
+ul.products .wc-gzd-additional-info { font-size: 13px; color: #64748b; margin: 2px 0 0; }
+ul.products .wc-gzd-additional-info.price-unit { color: #1d4076; }
+ul.products li.product .price { margin-bottom: 0; }
+ul.products .ct-woo-card-actions { margin-top: 12px; }
+.wc-gzd-legal-guarantee-footer img.wc-gzd-legal-guarantee-image-preview { width: 130px !important; max-width: 130px !important; min-width: 0 !important; }
+@media (max-width: 689px) {
+  ul.products[data-products], .woocommerce ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 12px !important; row-gap: 26px !important; }
+  ul.products li.product .woocommerce-loop-product__title { font-size: 14px; }
+  ul.products .ct-woo-card-actions .button { padding: 8px 12px; font-size: 13px; }
+  .nahtlos-kachel__kicker { font-size: .6rem; letter-spacing: .06em; }
+}
+/* Produktkarten wie indra-design: Titel max. 2 Zeilen (feste Höhe) → Button → Preis + Angaben */
+ul.products li.product { display: flex; flex-direction: column; }
+ul.products li.product > figure { order: 0; }
+ul.products li.product > .woocommerce-loop-product__title { order: 1; min-height: calc(2 * 1.35em); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 10px; }
+ul.products li.product > .ct-woo-card-actions { order: 2; margin: 0 0 12px; }
+ul.products li.product > .price { order: 3; font-weight: 700; }
+ul.products li.product > .price-unit { order: 4; }
+ul.products li.product > .wc-gzd-additional-info:not(.price-unit) { order: 5; }
+ul.products li.product > *:not(figure):not(.woocommerce-loop-product__title):not(.ct-woo-card-actions):not(.price):not(.wc-gzd-additional-info) { order: 6; }
+ul.products li.product > .price-unit { font-weight: 400; font-size: 13px; }
+
+/* Überschriften in Quicksand (Entwurf), Text Nunito */
+h1, h2, h3, .entry-title, .page-title, .woocommerce-products-header__title, .ml-kopfzeile h2, .nahtlos-slide__titel { font-family: "MlQuicksand", "MlNunito", sans-serif !important; font-weight: 700 !important; letter-spacing: 0; }
+p.footer-info.vat-info { background: #0f2445; color: #a9bfd8; margin: 0; padding: 18px 16px 0; font-size: 13px; text-align: center; }
+
+/* Startseite: Siegel-Reihe + GOTS-Liste */
+.ml-siegel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 30px 0; border-bottom: 1px solid #dde7ef; margin-bottom: 10px; }
+.ml-siegel__punkt { display: flex; gap: 12px; align-items: center; }
+.ml-siegel__punkt svg { flex: 0 0 44px; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: #c7e6f5; fill: none; stroke: #1d4076; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ml-siegel__punkt b { display: block; color: #1f2a37; font-size: 15px; } .ml-siegel__punkt span { display: block; color: #64748b; font-size: 13.5px; line-height: 1.35; }
+.ml-liste { list-style: none; margin: 0 0 18px; padding: 0; font-size: 15px; } .ml-liste li { padding: 7px 0 7px 26px; border-bottom: 1px solid #b9d3e6; position: relative; line-height: 1.45; }
+.ml-liste li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 10px; height: 10px; border-radius: 0 60% 0 60%; background: #1d4076; }
+#ml-boutique { scroll-margin-top: 140px; }
+@media (max-width: 999px) { .ml-siegel { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .ml-siegel { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; } }
+
+/* ══ MeaLana-eigen (Entwurf 2026-11-05) ══ */
+/* Leiste oben hellblau mit dunkelblauer Schrift */
+[data-header] [data-row*="top"] { background: #c7e6f5 !important; }
+[data-header] [data-row*="top"] .ct-header-text, [data-header] [data-row*="top"] .ct-header-text p { color: #1d4076; }
+/* Menüleiste dunkelblau, Schrift weiß */
+[data-header] [data-row*="bottom"] { background: #1d4076 !important; border-bottom: 0; --height: 52px; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a { color: #fff; border-bottom: 3px solid transparent; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a:hover,
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.current-menu-item > a,
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.current-menu-ancestor > a { color: #fff; border-bottom-color: #98cce9; }
+[data-header] [data-row*="bottom"] [data-id="menu"] .ct-toggle-dropdown-desktop svg, [data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a svg { fill: #fff; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.ml-sale > a { background: #e2674f; padding: 0 18px; }
+[data-header] .sub-menu { border-top: 4px solid #98cce9; box-shadow: 0 18px 40px rgba(29, 64, 118, .18); }
+/* Kopf: Logo etwas größer, Icons dunkelblau */
+[data-header] [data-row*="middle"] .ct-header-search svg, [data-header] [data-row*="middle"] .ct-header-cart svg, [data-header] [data-row*="middle"] .ct-header-account svg { fill: #1d4076; }
+[data-header] [data-row*="middle"] .ct-cart-item .ct-label { color: #1d4076; font-weight: 700; }
+/* Preise: Sale koralle */
+ins .woocommerce-Price-amount, .price ins { color: #e2674f; }
+/* Startseite: Slider + Boxen Neu/Sale daneben */
+.ml-hero { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 24px; }
+.ml-hero .nahtlos-slider { border-radius: 20px; overflow: hidden; }
+.ml-hero__boxen { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.ml-box { border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; min-height: 180px; }
+.ml-box--neu { background: #c7e6f5; color: #1d4076; }
+.ml-box--sale { background: #e2674f; color: #fff; }
+.ml-box small { font-weight: 800; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+.ml-box b { font-family: "MlQuicksand", sans-serif; font-size: 26px; line-height: 1.15; margin: 6px 0 10px; }
+.ml-box span { font-weight: 700; }
+.ml-box:hover { filter: brightness(.97); }
+/* 4 Vorteile unter dem Slider */
+.ml-siegel__punkt svg { background: #eef7fc; stroke: #1d4076; }
+/* Runde Kategorie-Kacheln (ERP-Kacheln) */
+.ml-rund .nahtlos-kacheln { gap: 18px; justify-content: space-between; }
+.ml-rund .nahtlos-kachel { flex: 1 1 0; min-width: 110px; background: none; border-radius: 0; text-align: center; }
+.ml-rund .nahtlos-kachel img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid #c7e6f5; background: #fff; transition: border-color .15s; }
+.ml-rund .nahtlos-kachel:hover img { border-color: #1d4076; }
+.ml-rund .nahtlos-kachel__text { text-align: center; padding: 10px 4px 0; background: none; }
+.ml-rund .nahtlos-kachel__kicker { display: none; }
+.ml-rund .nahtlos-kachel__titel { color: #1d4076; font-size: 15.5px; }
+/* Reiter Bestseller / Sonderangebote / Neuheiten */
+.ml-reiter { margin: 54px 0 0; }
+.ml-reiter__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-bottom: 22px; }
+.ml-reiter__kopf h2 { margin: 0 12px 0 0; font-size: clamp(1.5rem, 2.4vw, 2rem); color: #1f2a37; }
+.ml-reiter__knopf { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 2px; font: 800 16px "MlNunito", sans-serif; color: #64748b; cursor: pointer; border-radius: 0 !important; }
+.ml-reiter__knopf.ist-aktiv { color: #1d4076; border-bottom-color: #e3a83a; }
+.ml-reiter__seite[hidden] { display: none; }
+/* Drei Akzent-Boxen */
+.ml-akzente { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 64px 0 0; }
+.ml-akzent { border-radius: 18px; padding: 30px 28px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; min-height: 200px; }
+.ml-akzent:nth-child(1) { background: #1d4076; color: #fff; }
+.ml-akzent:nth-child(2) { background: #eef7fc; color: #1d4076; }
+.ml-akzent:nth-child(3) { background: #fdf1d9; color: #6b4a07; }
+.ml-akzent small { font-weight: 800; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.ml-akzent b { font-family: "MlQuicksand", sans-serif; font-size: 24px; line-height: 1.2; }
+.ml-akzent p { margin: 0; font-size: 15px; opacity: .9; }
+.ml-akzent span { margin-top: auto; font-weight: 800; }
+/* Wollboutique-Band mit Foto */
+.ml-boutique { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 70px 0 0; border-radius: 20px; overflow: hidden; background: #1d4076; color: #fff; }
+.ml-boutique img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 320px; }
+.ml-boutique__text { padding: 44px 46px; display: flex; flex-direction: column; justify-content: center; }
+.ml-boutique__text small { color: #98cce9; font-weight: 800; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; }
+.ml-boutique__text h2 { color: #fff; margin: 8px 0 14px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.ml-boutique__text p { color: #dbe8f5; line-height: 1.7; }
+.ml-boutique__zeiten { font-size: 14.5px; color: #c7e6f5 !important; }
+.ml-boutique__text a { align-self: flex-start; background: #98cce9; color: #1d4076; font-weight: 800; padding: 12px 24px; border-radius: 999px; text-decoration: none; margin-top: 8px; }
+/* Spezialshops */
+.ml-spezial { margin: 64px 0 0; }
+.ml-spezial__reihe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.ml-spezial__shop { border: 1px solid #dde7ef; border-radius: 16px; padding: 22px 24px; text-decoration: none; display: flex; align-items: center; gap: 18px; background: #fff; transition: box-shadow .15s; }
+.ml-spezial__shop:hover { box-shadow: 0 10px 26px rgba(29, 64, 118, .12); }
+.ml-spezial__shop img { width: 120px; height: 60px; object-fit: contain; }
+.ml-spezial__shop b { display: block; color: #1f2a37; font-size: 16px; } .ml-spezial__shop span { color: #64748b; font-size: 14px; }
+/* Newsletter-Band */
+.ml-newsletter { background: #c7e6f5; border-radius: 20px; padding: 34px 40px; margin: 64px 0 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: center; }
+.ml-newsletter h2 { margin: 0 0 6px; color: #1d4076; font-size: clamp(1.4rem, 2.2vw, 1.8rem); } .ml-newsletter p { margin: 0; color: #1d4076; }
+@media (max-width: 999px) {
+  .ml-hero { grid-template-columns: 1fr; } .ml-hero__boxen { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .ml-akzente, .ml-spezial__reihe { grid-template-columns: 1fr; } .ml-boutique { grid-template-columns: 1fr; } .ml-newsletter { grid-template-columns: 1fr; }
+  .ml-rund .nahtlos-kacheln { flex-wrap: wrap; justify-content: center; } .ml-rund .nahtlos-kachel { flex: 0 0 calc(25% - 14px); }
+}
+@media (max-width: 600px) {
+  .ml-hero__boxen { grid-template-columns: 1fr; } .ml-box { min-height: 120px; } .ml-box b { font-size: 21px; }
+  .ml-rund .nahtlos-kachel { flex: 0 0 calc(33.333% - 12px); min-width: 0; } .ml-rund .nahtlos-kachel__titel { font-size: 13px; }
+  .ml-boutique__text { padding: 28px 24px; } .ml-newsletter { padding: 26px 22px; }
+}
+/* Fußzeile: NAHTLOS-Hinweis kommt später */
+/* Fußzeile: 3 Spalten (Blocksy erzeugt sie hier nicht selbst) */
+.ct-footer [data-row*="middle"] > .ct-container { grid-template-columns: 1.6fr 1fr 1fr; gap: 50px; padding-top: 56px; padding-bottom: 44px; }
+.ml-footer-marke img { width: 160px; height: auto; margin-bottom: 14px; }
+.ml-footer-marke p { font-size: 14px; line-height: 1.7; color: #c3d3e6; }
+@media (max-width: 999px) { .ct-footer [data-row*="middle"] > .ct-container { grid-template-columns: 1fr 1fr; } .ct-footer [data-column="widget-area-1"] { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .ct-footer [data-row*="middle"] > .ct-container { grid-template-columns: 1fr; gap: 30px; } }

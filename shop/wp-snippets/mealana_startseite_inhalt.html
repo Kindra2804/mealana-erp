@@ -1,0 +1,76 @@
+<!-- wp:html -->
+<div class="ml-hero">
+<div class="nahtlos-hero">[nahtlos_slider]</div>
+<div class="ml-hero__boxen">
+<a class="ml-box ml-box--neu" href="/neuheiten/"><small>Neu eingetroffen</small><b>Frische Farben und neue Garne</b><span>Neuheiten ansehen →</span></a>
+<a class="ml-box ml-box--sale" href="/sale/"><small>Sale</small><b>Restposten &amp; Einzelstücke</b><span>Zum Sale →</span></a>
+</div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-siegel">
+<div class="ml-siegel__punkt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="7"/><path d="M6 10c3 0 7 2 9 7M8 7c2 1 6 4 6 9M15 6l5-3M16 8l5-2"/></svg><div><b>Riesige Auswahl</b><span>Garne, Nadeln &amp; Zubehör</span></div></div>
+<div class="ml-siegel__punkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><div><b>Beratung vom Fach</b><span>Unser Team hilft gern</span></div></div>
+<div class="ml-siegel__punkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><div><b>Versand aus Österreich</b><span>persönlich verpackt in Wiener Neustadt</span></div></div>
+<div class="ml-siegel__punkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg><div><b>Abholung im Geschäft</b><span>Wollboutique Wiener Neustadt</span></div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-kopfzeile"><h2>Stöbern nach Kategorie</h2><a href="/shop/">Alle Produkte →</a></div>
+<div class="ml-rund">[nahtlos_kacheln]</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-reiter">
+<div class="ml-reiter__kopf"><h2>Unsere Lieblinge</h2>
+<button type="button" class="ml-reiter__knopf ist-aktiv" data-reiter="best">Bestseller</button>
+<button type="button" class="ml-reiter__knopf" data-reiter="sale">Sonderangebote</button>
+<button type="button" class="ml-reiter__knopf" data-reiter="neu">Neuheiten</button></div>
+<div class="ml-reiter__seite" data-seite="best">[best_selling_products limit="8" columns="4"]</div>
+<div class="ml-reiter__seite" data-seite="sale" hidden>[sale_products limit="8" columns="4"]</div>
+<div class="ml-reiter__seite" data-seite="neu" hidden>[products limit="8" columns="4" orderby="date" order="DESC"]</div>
+</div>
+<script>document.addEventListener('click', function (e) { var k = e.target.closest('.ml-reiter__knopf'); if (!k) return; var r = k.closest('.ml-reiter');
+r.querySelectorAll('.ml-reiter__knopf').forEach(function (x) { x.classList.toggle('ist-aktiv', x === k); });
+r.querySelectorAll('.ml-reiter__seite').forEach(function (s) { s.hidden = s.dataset.seite !== k.dataset.reiter; }); });</script>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-akzente">
+<a class="ml-akzent" href="/kategorie/buecher-anleitungen/"><small>Inspiration</small><b>Bücher &amp; Anleitungen</b><p>Ideen und Anleitungen für dein nächstes Projekt</p><span>Jetzt stöbern →</span></a>
+<a class="ml-akzent" href="/workshops/"><small>Workshops</small><b>Stricken lernen in der Wollboutique</b><p>Kurse für Anfänger und Fortgeschrittene</p><span>Termine ansehen →</span></a>
+<a class="ml-akzent" href="/gutscheine/"><small>Gutscheine</small><b>Freude verschenken</b><p>Online und im Geschäft einlösbar</p><span>Gutschein kaufen →</span></a>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-boutique" id="ml-boutique">
+<img src="{{BOUTIQUE}}" alt="Die Wollboutique MeaLana in der Bahngasse 13 in Wiener Neustadt" loading="lazy">
+<div class="ml-boutique__text"><small>Besuch uns</small><h2>Unsere Wollboutique</h2>
+<p>Fühlen, vergleichen, fragen: In der Bahngasse 13 in Wiener Neustadt findest du einen großen Teil unseres Sortiments zum Angreifen. Online bestellt? Gratis abholen!</p>
+<p class="ml-boutique__zeiten">{{ZEITEN}}</p>
+<a href="/kontakt/">Anfahrt &amp; Kontakt</a></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-marken alignfull"><div class="ml-marken__spur">
+<a href="/hersteller/drops-design/">DROPS</a><a href="/hersteller/lang-yarns/">Lang Yarns</a><a href="/hersteller/rellana/">Rellana</a><a href="/hersteller/katia/">Katia</a><a href="/hersteller/scheepjes/">Scheepjes</a><a href="/hersteller/regia/">Regia</a><a href="/hersteller/opal/">Opal</a><a href="/hersteller/addi/">addi</a><a href="/hersteller/knitpro/">KnitPro</a>
+</div></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-spezial"><div class="ml-kopfzeile"><h2>Unsere Spezialshops</h2></div>
+<div class="ml-spezial__reihe">
+<a class="ml-spezial__shop" href="https://sockenwolle-online.at/" target="_blank" rel="noopener"><img src="{{SOW}}" alt="Sockenwolle-online" loading="lazy"><div><b>Sockenwolle-online</b><span>Alles für Sockenstricker</span></div></a>
+<a class="ml-spezial__shop" href="https://bio-wolle.at/" target="_blank" rel="noopener"><img src="{{BIO}}" alt="Bio-Wolle" loading="lazy"><div><b>Bio-Wolle</b><span>Wolle, die der Natur gut tut</span></div></a>
+<a class="ml-spezial__shop" href="https://indra-design.at/" target="_blank" rel="noopener"><img src="{{INDRA}}" alt="Indra Design" loading="lazy"><div><b>Indra Design</b><span>Schilder &amp; Lasergravuren</span></div></a>
+</div></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="ml-newsletter"><div><h2>Neuigkeiten &amp; Aktionen zuerst</h2><p>Newsletter abonnieren – jederzeit abbestellbar.</p></div>
+<div>[nahtlos_newsletter portal="https://beleg.mealana.at" shop="mealana" name="MeaLana" titel="" text="" datenschutz="/datenschutzerklaerung/"]</div></div>
+<!-- /wp:html -->
