@@ -7,6 +7,7 @@
  *
  * Optionen:
  *   filter="1"      Filter-Knöpfe nach Produktkategorie der Workshops (erscheinen erst ab 2 Kategorien)
+ *   suche="0"       Suchfeld ausblenden (Standard: an; fehlertolerant über Titel, Kurzbeschreibung, Kategorien, Schlagwörter)
  *   ansicht="liste" immer als Liste (Standard: Monat am Computer, Liste am Handy, umschaltbar)
  *   monate="6"      wie weit in die Zukunft (1–24)
  *   versteckte="1"  auch Workshops mit Sichtbarkeit „versteckt“ (nur zum Testen)
@@ -20,7 +21,7 @@ if (!defined('ABSPATH')) exit;
 const NAHTLOS_KAL_WENIGE = 2;   // ab so wenigen freien Plätzen: „nur noch x Plätze“
 
 add_shortcode('nahtlos_workshop_kalender', function ($atts) {
-    $a = shortcode_atts(['filter' => '0', 'ansicht' => '', 'monate' => '6', 'versteckte' => '0'], $atts, 'nahtlos_workshop_kalender');
+    $a = shortcode_atts(['filter' => '0', 'suche' => '1', 'ansicht' => '', 'monate' => '6', 'versteckte' => '0'], $atts, 'nahtlos_workshop_kalender');
     $haupt = dirname(__DIR__) . '/nahtlos-connector.php';
     wp_enqueue_style('nahtlos-ws-kalender', plugins_url('assets/workshop-kalender.css', $haupt), [], NAHTLOS_VERSION);
     wp_enqueue_script('nahtlos-ws-kalender', plugins_url('assets/workshop-kalender.js', $haupt), [], NAHTLOS_VERSION, true);
@@ -29,6 +30,7 @@ add_shortcode('nahtlos_workshop_kalender', function ($atts) {
         'versteckte' => $a['versteckte'] === '1' ? 1 : 0,
     ], rest_url('nahtlos/v1/workshop/kalender'));
     return '<div class="nahtlos-kal" data-url="' . esc_url($url) . '" data-filter="' . ($a['filter'] === '1' ? '1' : '0') . '"'
+         . ' data-suche="' . ($a['suche'] === '0' ? '0' : '1') . '"'
          . ' data-ansicht="' . esc_attr($a['ansicht'] === 'liste' ? 'liste' : '') . '">'
          . '<p class="nahtlos-kal-laden">Termine werden geladen …</p>'
          . '<noscript>Bitte JavaScript einschalten, um die Termine zu sehen.</noscript></div>';
@@ -76,11 +78,15 @@ function nahtlos_kal_daten(int $monate, bool $versteckte): array
         $ws = json_decode((string) get_post_meta($pid, '_nahtlos_workshop', true), true) ?: [];
 
         $katIds = [];
+        $such   = [$p->get_name(), wp_strip_all_tags($p->get_short_description())];
         foreach (wp_get_post_terms($pid, 'product_cat') as $t) {
             if ($t->slug === 'uncategorized' || (int) $t->term_id === (int) get_option('default_product_cat')) continue;
             $katIds[] = (int) $t->term_id;
             $kats[(int) $t->term_id] = $t->name;
+            $such[] = $t->name;
         }
+        foreach (wp_get_post_terms($pid, 'product_tag') as $t) $such[] = $t->name;   // Schlagwörter = zusätzliche Suchbegriffe
+        $suchText = mb_substr(trim(preg_replace('/\s+/u', ' ', html_entity_decode(implode(' ', $such), ENT_QUOTES, 'UTF-8'))), 0, 600);
 
         foreach ($p->get_children() as $vid) {
             $v = wc_get_product($vid);
@@ -124,6 +130,7 @@ function nahtlos_kal_daten(int $monate, bool $versteckte): array
                 'frei'     => $frei,
                 'status'   => $status,
                 'kat'      => $katIds,
+                'such'     => $suchText,
                 'sort'     => $teile[0]['ts'],
             ];
         }

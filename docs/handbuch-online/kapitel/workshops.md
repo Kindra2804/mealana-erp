@@ -77,6 +77,7 @@ Den Termin wie jeden Artikel suchen oder scannen und bezahlen. Statt des Lagerbe
 - Ein Klick auf einen Termin öffnet eine Karte mit Termin, Ort, Preis und dem Knopf **Zur Anmeldung**. Er führt zur Produktseite, der Termin ist dort schon ausgewählt.
 - **Am Handy** erscheinen die nächsten Termine als Liste, nach Monaten gruppiert.
 - Wenige freie Plätze (2 oder weniger) sind orange markiert. Ausgebuchte Termine sind grau und führen zur Warteliste. Bei mehrteiligen Workshops steht jeder Teil im Kalender („Teil 1/2“), in der Liste steht der Workshop einmal mit allen Terminen.
+- Über dem Kalender steht ein **Suchfeld**. Es verzeiht Tippfehler („hekeln“ findet „Häkeln“, „sokcen“ findet „Socken“) und findet auch angefangene Wörter. Durchsucht werden Titel, Kurzbeschreibung, Kategorien und Schlagwörter des Workshops. Zusätzliche Suchbegriffe tragen Sie im Shop als **Schlagwörter** beim Produkt ein. Die Treffer erscheinen als Liste, „Alle Termine anzeigen“ führt zurück.
 - Die freien Plätze holt sich der Kalender beim Öffnen der Seite frisch aus dem Shop. Er zeigt also auch Buchungen, die gerade erst gemacht wurden.
 
 ![Workshop-Kalender am Computer: Monatsansicht mit geöffneter Karte](workshops-kalender-monat.png)
@@ -88,6 +89,7 @@ Zusätze im Shortcode, z. B. `[nahtlos_workshop_kalender filter="1" monate="12"]
 | Zusatz | Wirkung |
 |---|---|
 | `filter="1"` | Knöpfe zum Filtern nach Art (Stricken, Häkeln …). Grundlage sind die Kategorien der Workshops. Die Knöpfe erscheinen erst, wenn die Workshops in mindestens zwei Kategorien liegen. |
+| `suche="0"` | Suchfeld ausblenden (Standard: eingeblendet) |
 | `monate="12"` | so viele Monate im Voraus zeigen (Standard 6) |
 | `ansicht="liste"` | immer als Liste, auch am Computer |
 

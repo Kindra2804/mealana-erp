@@ -43,6 +43,43 @@
         }
         return p.length + ' Termine: ' + p.map(function (x) { return x.wt + ' ' + tagMonat(x.datum) + ' ' + x.von; }).join(', ');
     }
+    /** Für die Suche: klein, ohne Umlaute/Akzente, ß → ss, nur Buchstaben/Ziffern */
+    function norm(s) {
+        return String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    /** Tippfehler-Abstand (Levenshtein mit vertauschten Nachbarn = 1 Fehler), bricht ab über max */
+    function abstand(a, b, max) {
+        if (Math.abs(a.length - b.length) > max) return max + 1;
+        var d = [], i, j;
+        for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+        for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+        for (i = 1; i <= a.length; i++) {
+            var zeileMin = max + 1;
+            for (j = 1; j <= b.length; j++) {
+                var k = a[i - 1] === b[j - 1] ? 0 : 1;
+                d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + k);
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+                if (d[i][j] < zeileMin) zeileMin = d[i][j];
+            }
+            if (zeileMin > max) return max + 1;
+        }
+        return d[a.length][b.length];
+    }
+    /** Passt jedes Suchwort (≥ 2 Zeichen) zu einem Wort im Text? Erlaubt 1 Fehler ab 4, 2 Fehler ab 7 Zeichen, auch angefangene Wörter */
+    function passt(suchWoerter, text) {
+        var w = text.split(' '), ganz = text.replace(/ /g, '');
+        return suchWoerter.every(function (q) {
+            if (q.length >= 4 && ganz.indexOf(q) >= 0) return true;          // auch in zusammengesetzten Wörtern
+            var tol = q.length <= 3 ? 0 : (q.length <= 6 ? 1 : 2);
+            return w.some(function (t) {
+                if (t.indexOf(q) === 0) return true;
+                if (!tol) return false;
+                return abstand(q, t, tol) <= tol || (t.length > q.length && abstand(q, t.slice(0, q.length), tol) <= tol);
+            });
+        });
+    }
+
     function knopfText(t) {
         if (t.status === 'voll') return 'Zur Warteliste →';
         if (t.status === 'frei' || t.status === 'wenige') return 'Zur Anmeldung →';
@@ -52,6 +89,8 @@
     function Kalender(box) {
         this.box = box;
         this.filterAn = box.getAttribute('data-filter') === '1';
+        this.sucheAn = box.getAttribute('data-suche') !== '0';
+        this.q = [];
         this.nurListe = box.getAttribute('data-ansicht') === 'liste';
         this.mobil = window.matchMedia('(max-width: 720px)');
         this.kat = 0;
@@ -81,22 +120,49 @@
         d.termine.forEach(function (t) {
             t.teile.forEach(function (p) { if (ym(p.datum) > self.letzterMonat) self.letzterMonat = ym(p.datum); });
         });
+        d.termine.forEach(function (t) { t._such = norm(t.such || t.titel); });
+        this.box.innerHTML = '';
+        if (this.sucheAn && d.termine.length) this.box.appendChild(this.suchzeile());
+        this.inhalt = el('div', 'nahtlos-kal-inhalt');
+        this.box.appendChild(this.inhalt);
         this.zeichnen();
     };
 
+    Kalender.prototype.suchzeile = function () {
+        var self = this, z = el('div', 'nahtlos-kal-suche'), timer;
+        var f = el('input');
+        f.type = 'search';
+        f.placeholder = 'Workshop suchen … z. B. Socken, Häkeln';
+        f.setAttribute('aria-label', 'Workshops durchsuchen');
+        f.autocomplete = 'off';
+        f.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                self.q = norm(f.value).split(' ').filter(function (x) { return x.length >= 2; });
+                self.zeichnen();
+            }, 150);
+        });
+        f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { f.value = ''; self.q = []; self.zeichnen(); } });
+        this.sucheEl = f;
+        z.appendChild(f);
+        return z;
+    };
+
     Kalender.prototype.termine = function () {
-        var k = this.kat;
-        return this.daten.termine.filter(function (t) { return !k || t.kat.indexOf(k) >= 0; });
+        var k = this.kat, q = this.q;
+        return this.daten.termine.filter(function (t) {
+            return (!k || t.kat.indexOf(k) >= 0) && (!q.length || passt(q, t._such));
+        });
     };
 
     Kalender.prototype.zeichnen = function () {
         this.karteZu();
-        var b = this.box;
+        var b = this.inhalt, sucht = this.q.length > 0;
         b.innerHTML = '';
-        b.classList.toggle('ist-liste', this.liste);
-        b.appendChild(this.leiste());
+        this.box.classList.toggle('ist-liste', this.liste || sucht);
+        b.appendChild(sucht ? this.suchKopf() : this.leiste());
         if (this.filterAn && this.daten.kategorien.length >= 2) b.appendChild(this.filterLeiste());
-        b.appendChild(this.liste ? this.listeAnsicht() : this.monatAnsicht());
+        b.appendChild(this.liste || sucht ? this.listeAnsicht() : this.monatAnsicht());
     };
 
     Kalender.prototype.leiste = function () {
@@ -126,6 +192,17 @@
             });
             l.appendChild(u);
         }
+        return l;
+    };
+
+    Kalender.prototype.suchKopf = function () {
+        var self = this, l = el('div', 'nahtlos-kal-leiste');
+        var n = this.termine().filter(function (t) { return t.status !== 'vorbei'; }).length;
+        l.appendChild(el('span', 'nahtlos-kal-monat', n ? (n === 1 ? '1 Termin gefunden' : n + ' Termine gefunden') : 'Nichts gefunden'));
+        var zurueck = el('button', 'nahtlos-kal-mehr', 'Alle Termine anzeigen');
+        zurueck.type = 'button';
+        zurueck.onclick = function () { self.sucheEl.value = ''; self.q = []; self.zeichnen(); self.sucheEl.focus(); };
+        l.appendChild(zurueck);
         return l;
     };
 
@@ -247,8 +324,13 @@
     Kalender.prototype.listeAnsicht = function () {
         var self = this, w = el('div', 'nahtlos-kal-listenansicht');
         var kommend = this.termine().filter(function (t) { return t.status !== 'vorbei'; });
-        if (!kommend.length) { w.appendChild(el('p', 'nahtlos-kal-leer', 'Gerade sind keine Workshops geplant – schau bald wieder vorbei!')); return w; }
-        var zeigen = this.listeAlle ? kommend : kommend.slice(0, LISTE_ANFANG), monat = '';
+        if (!kommend.length) {
+            w.appendChild(el('p', 'nahtlos-kal-leer', this.q.length
+                ? 'Dazu haben wir gerade keinen Workshop. Versuch es mit einem anderen Wort – oder schau dir alle Termine an.'
+                : 'Gerade sind keine Workshops geplant – schau bald wieder vorbei!'));
+            return w;
+        }
+        var zeigen = this.listeAlle || this.q.length ? kommend : kommend.slice(0, LISTE_ANFANG), monat = '';
         zeigen.forEach(function (t) {
             var p0 = t.teile[0];
             if (ym(p0.datum) !== monat) {
@@ -270,7 +352,7 @@
             a.appendChild(el('span', 'nahtlos-kal-pfeil-r', '›'));
             w.appendChild(a);
         });
-        if (!this.listeAlle && kommend.length > LISTE_ANFANG) {
+        if (!this.listeAlle && !this.q.length && kommend.length > LISTE_ANFANG) {
             var mehr = el('button', 'nahtlos-kal-mehr', 'Weitere Termine');
             mehr.type = 'button';
             mehr.onclick = function () { self.listeAlle = true; self.zeichnen(); };
