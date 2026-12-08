@@ -163,3 +163,7 @@ Grund: MeaLana-Shop + Laden bleiben auf JTL → Import wird wiederholt (für Liv
 - **Fund:** `AuftragRepository::insertPosition()` verlangt seit dem Konfigurator `konfig_freitext` → Archiv-Import (auch CLI) scheiterte mit HY093. Behoben.
 - Tests: Dev-Kunden-Export 6.775 übersprungen (1,6 s), 6 TEST-CL-Aufträge (5 neu/2 alt bezahlt/2 Prüfliste/1 Angebot) + Prüfliste im Browser, aufgeräumt; 92-MB-Voll-Export Probelauf 20,6 s (39.190 vorhanden, 12 Angebote). Klicktests `.claude-browser-tools/jtl_import_test.js` (`gross` = Voll-Export) + `jtl_pruefliste_test.js` — legen TEST-CL-Aufträge an, danach aufräumen!
 - Live: mit Paket 1.0.27 (Migr. 256 + 257). Ablauf am Live: frische JTL-Exporte (Kundendaten + Aufträge seit 01.09.2013), erst Kunden, dann Aufträge, dann Prüfliste mit Babsi. Nächste Migration **258**.
+
+## 2026-12-04: Erneuter Lauf + Kundengruppe (Jacky)
+- **Erneuter Auftragsimport** (9e8ca8a, `JtlArchivImportService::zahlungNachziehen`): vorhandene `jtl_archiv`-Aufträge, im ERP noch `ausstehend` und ohne `auftrag_zahlungen` → bezahlt, wenn JTL jetzt „Datum Zahlungseingang“ hat ODER inzwischen älter als 365 Tage. **Auch Prüfliste „bleibt offen“** wird so nachgeprüft (Jacky: sonst bei jedem Lauf nochmal kontrollieren, falls inzwischen im Geschäft abgeholt). Im ERP (teil)bezahlt/kassiert → nie anfassen. Positionen/Beträge nie. Zähler `nach_bezahlt`, Notiz + Statuslog.
+- **Kundengruppe:** Import setzte keine → seit Migr. 275 Standard-Gruppe (Endkunde) in `KundenService::anlegen` für alle Wege + Bestand nachgetragen.

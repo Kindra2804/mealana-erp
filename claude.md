@@ -565,6 +565,15 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-08: Umzug der Woo-Shops, MeaLana-Woo vorab, schwarze JTL-Bilder, Connector 1.14.2, Paket 1.0.42 LIVE
+
+Details in `.claude/memory/project_wp_server_neu.md`, `project_1_0_check.md`.
+- **Neuer WP-Server** 193.109.57.4 (hosttech Plesk, LiteSpeed): bio-wolle, SOW, indra umgezogen und abgeglichen. MeaLana-Woo vorab aufgebaut (öffentlich noch JTL, Live-ERP-Kanal über https://neu.mealana.at, „Bald verfügbar“), Design nach Entwurf, Filter-Seitenleiste.
+- **Connector 1.14.2** (Filterfenster-Teile am Computer unsichtbar) in SOW/Bio/indra. MeaLana: Plugin-Upload gibt 403, Plugin-Editor scheitert an der Loopback-Prüfung (mealana.at = JTL) → Jacky lädt per Plesk hoch.
+- **Paket 1.0.42 LIVE** (keine Migration): Einstellungen → Kanäle „Verbindung testen“ (`ShopVerbindungstest::AKTUELLER_CONNECTOR` bei jedem Connector mitziehen), WebP mit Transparenz auf Weiß (`BildVerarbeitung::aufWeiss`), Skript `scripts/bilder_ersetzen.php` (reparierte Bilder per JTL-CSV + Bildvergleich dem richtigen ERP-Bild zuordnen, Sicherung, Shops neu markieren).
+- **Schwarze Bilder aus dem JTL-Export** (Transparenz → Schwarz): 404 per Flood-Fill repariert (`import/Bilder_repariert`), am Live 285 ersetzt, Rest = Artikel auf Babsis Ausschlussliste.
+- **Offen:** Bilder in den Shops prüfen, MeaLana 1.14.2 per Plesk, Mega-Menü + ERP-Hauptmenü MeaLana nach vollem Upload, Garn des Monats, Logo-Vektor, Fußzeile „Shop connected with NahtlOS“, cron/workshops.php, Online-Handbuch hochladen.
+
 ## Update 2026-12-07: Neues Modul Workshops & Kurse – Schritt 1 (Termine, Planung, Auftrag, Kasse) + Schritt 2 (Shop) gebaut
 
 Details in `.claude/memory/project_workshop_modul.md`. Migration **276** (nicht live, nach Abnahme auf Dev mit ALTER um `workshop_teilnehmer.storno_art` ergänzt), nächste **277**. Lizenzmodul `workshops`. Notiz `docs/versionen/1.0.41.md`.
