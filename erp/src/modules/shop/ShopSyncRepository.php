@@ -20,11 +20,17 @@ class ShopSyncRepository
      */
     // Merkmale des Artikels + Farbfamilien seiner aktiven Farben (Migration 269, gehen gesammelt ans Produkt).
     // NULLIF/CONCAT_WS: ohne Farbfamilien ergibt sich exakt der bisherige Wert (kein Massen-Neuabgleich).
-    private const MERKMALE_HASH_AUSDRUCK = "MD5(NULLIF(CONCAT_WS('|', GROUP_CONCAT(am_h.merkmal_wert_id ORDER BY am_h.merkmal_wert_id), "
+    // Prüfwert der Merkmale (Woo-Attribute) eines Vaters/Einzelartikels: eigene Merkmalwerte | Farbfamilien der aktiven Kinder.
+    // Bewusst ZWEI getrennte Unterabfragen auf oberster Ebene: Vorher steckte die Kinder-Abfrage IN der Aggregat-Abfrage
+    // und griff zwei Ebenen hoch auf a.id zu – MariaDB merkte sich deren Ergebnis über Zeilen hinweg (Subquery-Cache) und
+    // rechnete in der Fällig-Liste mit dem Wert eines ANDEREN Artikels, beim Speichern (eine Zeile) aber richtig →
+    // Komplettabgleich lief endlos mit denselben Artikeln (Live neu.mealana 2026-12-09, CB-Bride/HN-safe-col).
+    // Ergebnis ist Zeichen für Zeichen dasselbe wie vorher (CONCAT_WS überspringt NULL) → gespeicherte Werte bleiben gültig.
+    private const MERKMALE_HASH_SQL = "MD5(NULLIF(CONCAT_WS('|', "
+        . "(SELECT GROUP_CONCAT(am_h.merkmal_wert_id ORDER BY am_h.merkmal_wert_id) FROM artikel_merkmale am_h WHERE am_h.artikel_id = a.id), "
         . "(SELECT GROUP_CONCAT(DISTINCT am_k.merkmal_wert_id ORDER BY am_k.merkmal_wert_id) FROM artikel k_h "
         . "JOIN artikel_merkmale am_k ON am_k.artikel_id = k_h.id JOIN merkmale m_k ON m_k.id = am_k.merkmal_id AND m_k.slug = 'farbfamilie' "
-        . "WHERE k_h.vaterartikel_id = a.id AND k_h.aktiv = 1)), '')) FROM artikel_merkmale am_h WHERE am_h.artikel_id = a.id";
-    private const MERKMALE_HASH_SQL = "(SELECT " . self::MERKMALE_HASH_AUSDRUCK . ")";
+        . "WHERE k_h.vaterartikel_id = a.id AND k_h.aktiv = 1)), ''))";
 
     /** Merkmale, die NIE in den Shop gehen: Farbe ist dort eine Varianten-Achse, ohne Slug = Altlast */
     private const MERKMALE_NICHT_IM_SHOP = ['farbe', ''];
@@ -1251,7 +1257,7 @@ class ShopSyncRepository
         $this->db->prepare("
             UPDATE artikel_shops
             SET external_id = :external_id, sync_status = 'synced', synced_at = NOW(), fehler_meldung = NULL,
-                merkmale_hash = (SELECT " . str_replace('a.id', 'artikel_shops.artikel_id', self::MERKMALE_HASH_AUSDRUCK) . ")
+                merkmale_hash = " . str_replace('a.id', 'artikel_shops.artikel_id', self::MERKMALE_HASH_SQL) . "
             WHERE id = :id
         ")->execute(['external_id' => $externalId, 'id' => $artikelShopId]);
     }
