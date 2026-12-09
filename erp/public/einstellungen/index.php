@@ -484,6 +484,10 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                     <input type="checkbox" data-mit-bildern checked>
                     mit Bildern
                 </label>
+                <label style="display:flex;align-items:center;gap:4px;font-size:12px" title="Sonst überträgt der Komplettabgleich nur Artikel, die sich seit dem letzten Abgleich geändert haben. Angehakt gehen alle Artikel dieses Shops neu hinaus (dauert entsprechend länger) – z. B. nach einem Update, das neue Angaben wie die Lieferzeit mitschickt.">
+                    <input type="checkbox" data-alle-neu>
+                    alle Artikel neu
+                </label>
                 <button type="button" class="btn btn-primary btn-sm" data-btn-start
                     <?= $sh['bulk_import_aktiv'] ? 'disabled' : '' ?>>Komplettabgleich starten</button>
                 <button type="button" class="btn btn-danger btn-sm" data-btn-abbrechen
@@ -589,6 +593,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                 body.append('shop_id', shopId);
                 body.append('batch_groesse', batch);
                 body.append('mit_bildern', bilder);
+                body.append('alle_neu', card.querySelector('[data-alle-neu]').checked ? '1' : '0');
                 fetch('shop_sync_start.php', { method: 'POST', body })
                     .then(r => r.json())
                     .then(d => {

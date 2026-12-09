@@ -49,6 +49,14 @@ if ((int)$shop['bulk_import_aktiv'] === 1) {
 // Sofort setzen (nicht erst dem gestarteten Skript überlassen) -- sonst könnte
 // ein zweiter Klick in der kurzen Zeitspanne, bevor der Hintergrundprozess
 // tatsächlich zu laufen beginnt, denselben Shop ein zweites Mal starten.
+// „alle Artikel neu“: alle Artikel dieses Shops als geändert markieren, dann nimmt der Abgleich sie alle mit
+// (z. B. nach einem Update mit neuen Angaben wie der Lieferzeit, Migr. 282)
+if (($_POST['alle_neu'] ?? '0') === '1') {
+    Database::getInstance()->prepare("UPDATE artikel a JOIN artikel_shops ash ON ash.artikel_id = a.id AND ash.shop_id = ? SET a.aktualisiert_am = NOW()")
+        ->execute([$shopId]);
+    Logger::log('shop.komplettabgleich_alle', 'shops', $shopId, []);
+}
+
 $repo->setBulkImportAktiv($shopId, true);
 
 $logDir = __DIR__ . '/../../storage/shop_sync_logs';
