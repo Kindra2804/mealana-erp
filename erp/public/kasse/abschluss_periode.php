@@ -400,7 +400,7 @@ function mailSenden() {
         if (d.erfolg) alert('✓ Erfolgreich gesendet an: ' + (d.empfaenger || '—'));
         else alert('Fehler: ' + (d.fehler || 'Unbekannt'));
     })
-    .catch(() => { btn.disabled = false; btn.textContent = '📧 Per E-Mail senden'; alert('Verbindungsfehler'); });
+    .catch(() => { btn.disabled = false; btn.textContent = '📧 Per E-Mail senden'; alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'); });
 }
 </script>
 

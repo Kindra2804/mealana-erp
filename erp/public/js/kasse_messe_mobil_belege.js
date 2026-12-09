@@ -18,7 +18,7 @@ async function mbAlleNacherfassen() {
             const r = await fetch(window.BASE_PATH + '/kasse/ajax_messe.php', { method: 'POST', body: fd });
             d = await r.json();
         } catch (e) {
-            d = { erfolg: false, fehler: 'Netzwerkfehler.' };
+            d = { erfolg: false, fehler: 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.' };
         }
         if (!d.erfolg) {
             status.innerHTML = '<span style="color:#dc2626">Angehalten: ' + (d.fehler || 'unbekannter Fehler')

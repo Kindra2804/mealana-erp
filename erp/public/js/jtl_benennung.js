@@ -32,7 +32,7 @@
                         if (s.textContent === 'noch nicht geprüft') s.remove();
                     });
                 })
-                .catch(function () { cb.disabled = false; cb.checked = !an; alert('Netzwerkfehler – nicht gespeichert'); });
+                .catch(function () { cb.disabled = false; cb.checked = !an; alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. (Nicht gespeichert.)'); });
         });
     });
 
@@ -92,7 +92,7 @@
                         if (!r.erfolg) { speichern.disabled = zurueck.disabled = false; alert(r.fehler || 'Fehler'); return; }
                         location.reload();
                     })
-                    .catch(function () { speichern.disabled = zurueck.disabled = false; alert('Netzwerkfehler – nicht gespeichert'); });
+                    .catch(function () { speichern.disabled = zurueck.disabled = false; alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. (Nicht gespeichert.)'); });
             }
 
             speichern.addEventListener('click', function () {
@@ -119,7 +119,7 @@
                     if (!d.erfolg) { knopf.disabled = false; alert(d.fehler || 'Fehler'); return; }
                     location.reload();
                 })
-                .catch(function () { knopf.disabled = false; alert('Netzwerkfehler'); });
+                .catch(function () { knopf.disabled = false; alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'); });
         });
     }
 })();

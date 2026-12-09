@@ -163,7 +163,7 @@ async function obVorbereitungLaden() {
         fb.innerHTML = '<div class="ob-feedback ok">' + data.artikel.length + ' Artikel geladen — bereit für Offline-Betrieb.</div>';
         obBereitSchalten();
     } catch (e) {
-        fb.innerHTML = '<div class="ob-feedback fehler">Netzwerkfehler: ' + e.message + '</div>';
+        fb.innerHTML = '<div class="ob-feedback fehler">Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. (' + e.message + ')</div>';
     }
 }
 

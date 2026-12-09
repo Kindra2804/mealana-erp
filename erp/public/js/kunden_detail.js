@@ -40,6 +40,6 @@ if (debChip) {
                     alert('Fehler: ' + (ergebnis.fehler || 'Unbekannter Fehler'));
                 }
             })
-            .catch(function () { alert('Netzwerkfehler — bitte nochmal versuchen.'); });
+            .catch(function () { alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'); });
     });
 }

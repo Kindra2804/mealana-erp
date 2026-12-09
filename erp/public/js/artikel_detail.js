@@ -486,7 +486,7 @@ function achsenSpeichern() {
             if (d.erfolg) { window.location.reload(); }
             else { showFlash(d.fehler || 'Fehler beim Speichern', 'fehler'); btn.disabled = false; }
         })
-        .catch(function () { showFlash('Verbindungsfehler', 'fehler'); btn.disabled = false; });
+        .catch(function () { showFlash('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'); btn.disabled = false; });
 }
 
 // Stammdaten-Formular: Unsaved-Banner

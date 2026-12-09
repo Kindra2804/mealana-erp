@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 })
                 .catch(function () {
-                    alert('Netzwerkfehler — bitte nochmal versuchen.');
+                    alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
                     btn.disabled = false;
                     btn.textContent = alterText;
                 });

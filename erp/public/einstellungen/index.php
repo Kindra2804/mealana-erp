@@ -848,7 +848,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                 })
                 .catch(() => {
                     res.style.color = 'var(--color-danger)';
-                    res.textContent = 'Verbindungsfehler.';
+                    res.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.';
                     btn.disabled = false;
                     btn.textContent = label;
                 });
@@ -1078,7 +1078,7 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
             fetch('paperless_test.php', { method: 'POST', body: fd })
                 .then(r => r.json())
                 .then(d => { res.style.color = d.erfolg ? 'var(--color-success)' : 'var(--color-danger)'; res.textContent = d.meldung; })
-                .catch(() => { res.style.color = 'var(--color-danger)'; res.textContent = 'Verbindungsfehler.'; })
+                .catch(() => { res.style.color = 'var(--color-danger)'; res.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'; })
                 .finally(() => { btn.disabled = false; });
         }
         </script>

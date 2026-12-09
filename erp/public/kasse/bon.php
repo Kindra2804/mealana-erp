@@ -1854,7 +1854,7 @@ function scannenOK() {
                 artikelHinzufuegen(d);
             }
         })
-        .catch(() => feedback('Verbindungsfehler', 'fehler'));
+        .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 // ── Artikel hinzufügen ────────────────────────────────────────────────────────
@@ -2887,7 +2887,7 @@ function gutscheinAbfragen() {
         })
         .catch(function() {
             el.style.color = '#dc2626';
-            el.textContent = 'Verbindungsfehler bei der Abfrage.';
+            el.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.';
         });
 }
 
@@ -2991,7 +2991,7 @@ function rzSuchen() {
             });
             if (d.treffer.length === 1 && d.treffer[0].offen > 0.004 && !d.treffer[0].ohne_rechnung) rzWaehlen(d.treffer[0], el.querySelector('.rz-treffer'));
         })
-        .catch(() => { el.textContent = 'Verbindungsfehler.'; });
+        .catch(() => { el.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'; });
 }
 function rzWaehlen(t, div) {
     // Noch keine Rechnung (z.B. Zahlart Rechnung + Abholung): normal als Auftrag laden --
@@ -3004,7 +3004,7 @@ function rzWaehlen(t, div) {
                 var a = (liste || []).filter(function(x) { return x.id === t.auftrag_id; })[0];
                 if (a) auftragWaehlen(a); else feedback('Auftrag ' + t.auftrag_nr + ' kann an der Kasse nicht geladen werden', 'fehler');
             })
-            .catch(() => feedback('Verbindungsfehler', 'fehler'));
+            .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
         return;
     }
     rzAuswahl = t;
@@ -3102,7 +3102,7 @@ function mitgebenSpeichern() {
         } else {
             feedback('❌ ' + (d.fehler || 'Fehler'), 'fehler');
         }
-    }).catch(() => feedback('Verbindungsfehler', 'fehler'));
+    }).catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 // ── Ausgabe nach Zahlung ──────────────────────────────────────────────────────
@@ -3317,7 +3317,7 @@ function bonParken() {
         parkenKnopfSetzen(d.id); // sofort umschalten, ohne auf den Server zu warten
         feedback('Bon geparkt (#' + d.id + ')', 'ok');
     })
-    .catch(() => feedback('Verbindungsfehler', 'fehler'));
+    .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 function bonAbrufen() {
@@ -3331,7 +3331,7 @@ function bonAbrufen() {
             renderGeparktListe(d.liste);
             ov('ov-geparkt');
         })
-        .catch(() => feedback('Verbindungsfehler', 'fehler'));
+        .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 function renderGeparktListe(liste) {
@@ -3394,7 +3394,7 @@ function geparktenLaden(id) {
             renderBon();
             feedback('Bon geladen', 'ok');
         })
-        .catch(() => feedback('Verbindungsfehler', 'fehler'));
+        .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 function geparktenLoeschen(id, btn) {
@@ -3412,7 +3412,7 @@ function geparktenLoeschen(id, btn) {
             geparktStatusLaden();
             feedback('Gelöscht', 'ok');
         })
-        .catch(() => feedback('Verbindungsfehler', 'fehler'));
+        .catch(() => feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'));
 }
 
 // ── Artikel-Suche ─────────────────────────────────────────────────────────────
@@ -3798,7 +3798,7 @@ function _mitnahmeChargeFragen(idx) {
             _mitnahmeChargeZeile = idx;
             zeigeKasseChargePopup(Object.assign({}, d, { bezeichnung: p.bezeichnung }), p.menge);
         })
-        .catch(function() { feedback('Verbindungsfehler beim Laden der Chargen', 'fehler'); });
+        .catch(function() { feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.', 'fehler'); });
 }
 function _mitnahmeChargeUebernehmen(eintraege) {
     var idx = _mitnahmeChargeZeile; _mitnahmeChargeZeile = null;
@@ -3972,7 +3972,7 @@ function gsPruefen() {
         })
         .catch(function() {
             info.style.color = '#dc2626';
-            info.textContent = 'Verbindungsfehler beim Prüfen.';
+            info.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.';
         });
 }
 function gsRueckgeld() {
@@ -4129,7 +4129,7 @@ function bonSpeichern(zahlDaten) {
     })
     .catch(function() {
         document.getElementById('spinner').classList.remove('offen');
-        feedback('Netzwerkfehler — bitte erneut versuchen', 'fehler');
+        feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. Wichtig: vorher im Bon-Journal nachsehen, ob der Bon schon gespeichert ist.', 'fehler');
     });
 }
 
@@ -4163,7 +4163,7 @@ function abschliessenOhneBon() {
     })
     .catch(function() {
         document.getElementById('spinner').classList.remove('offen');
-        feedback('Netzwerkfehler', 'fehler');
+        feedback('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. Wichtig: vorher nachsehen, ob der Auftrag schon abgeschlossen ist.', 'fehler');
     });
 }
 

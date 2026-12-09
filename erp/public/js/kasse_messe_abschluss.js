@@ -26,7 +26,7 @@
                 location.reload();
             })
             .catch(function () {
-                status.textContent = 'Netzwerkfehler — bitte nochmal versuchen.';
+                status.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.';
                 knopf.disabled = false;
             });
     });

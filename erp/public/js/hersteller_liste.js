@@ -100,7 +100,7 @@ async function modalSpeichern() {
             document.getElementById('h-fehler').textContent = Array.isArray(data.fehler) ? data.fehler.join(' · ') : (data.fehler || 'Unbekannter Fehler');
         }
     } catch (e) {
-        document.getElementById('h-fehler').textContent = 'Netzwerkfehler – bitte nochmal versuchen';
+        document.getElementById('h-fehler').textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.';
     }
     btn.disabled = false;
     btn.textContent = 'Speichern';

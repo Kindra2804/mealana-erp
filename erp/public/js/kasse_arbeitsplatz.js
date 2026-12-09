@@ -114,7 +114,7 @@ function apAuswahlBestaetigen() {
             }
         })
         .catch(function () {
-            apZeigeFehler('ap-fehler', 'Netzwerkfehler — bitte erneut versuchen.');
+            apZeigeFehler('ap-fehler', 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
         });
 }
 
@@ -157,7 +157,7 @@ function apSignaturGeraetBinden() {
             }
         })
         .catch(function () {
-            apZeigeFehler('ap-gesperrt-fehler', 'Netzwerkfehler — bitte erneut versuchen.');
+            apZeigeFehler('ap-gesperrt-fehler', 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
         });
 }
 
@@ -199,6 +199,6 @@ function apKollisionUebernehmen() {
             }
         })
         .catch(function () {
-            apZeigeFehler('ap-kollision-fehler', 'Netzwerkfehler — bitte erneut versuchen.');
+            apZeigeFehler('ap-kollision-fehler', 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
         });
 }

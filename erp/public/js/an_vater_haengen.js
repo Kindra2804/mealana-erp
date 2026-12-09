@@ -38,7 +38,7 @@
             if (!d.erfolg) { ergebnis.innerHTML = `<div class="error-banner">✗ ${esc(d.fehler)}</div>`; return; }
             zeilen = d.zeilen;
             zeichne();
-        }).catch(() => { ergebnis.innerHTML = '<div class="error-banner">✗ Netzwerkfehler</div>'; });
+        }).catch(() => { ergebnis.innerHTML = '<div class="error-banner">✗ Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.</div>'; });
     }
 
     function zeichne() {
@@ -120,7 +120,7 @@
                 }
             } catch (e) {
                 fehler++;
-                status.innerHTML = '<span style="color:#9B2C2C">✗ Netzwerkfehler</span>';
+                status.innerHTML = '<span style="color:#9B2C2C">✗ Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.</span>';
             }
         }
         document.getElementById('avh-zusammenfassung').textContent =

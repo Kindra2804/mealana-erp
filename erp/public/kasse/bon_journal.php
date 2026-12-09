@@ -207,7 +207,7 @@ function stornoAusfuehren(bonId) {
             }
         })
         .catch(function() {
-            alert('Netzwerkfehler — bitte erneut versuchen.');
+            alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
         });
 }
 </script>

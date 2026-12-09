@@ -34,7 +34,7 @@
                 const weg = [...document.querySelectorAll('.li-wahl')].filter(r => !r.querySelector('.li-wahl-cb').checked)
                     .reduce((s, r) => s + parseInt(r.dataset.anzahl, 10), 0);
                 document.getElementById('li-abgewaehlt-info').textContent = weg ? weg + ' Artikel abgewählt.' : '';
-            }).catch(() => { cb.disabled = false; cb.checked = ab; alert('Netzwerkfehler'); });
+            }).catch(() => { cb.disabled = false; cb.checked = ab; alert('Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'); });
         });
     });
 

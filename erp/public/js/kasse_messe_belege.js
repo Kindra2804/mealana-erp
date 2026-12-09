@@ -115,7 +115,7 @@ function mbErfassen() {
             location.reload();
         })
         .catch(function () {
-            fb.innerHTML = '<div class="ks-feedback fehler">Netzwerkfehler — bitte prüfen, ob der Beleg schon in der Liste steht, bevor erneut erfasst wird.</div>';
+            fb.innerHTML = '<div class="ks-feedback fehler">Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen. Vor dem erneuten Erfassen prüfen, ob der Beleg schon in der Liste steht.</div>';
             btn.disabled = false;
         });
 }

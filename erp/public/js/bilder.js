@@ -148,7 +148,7 @@
                     zeigeUploadFehler(file.name, data.fehler);
                 }
             } catch {
-                zeigeUploadFehler(file.name, 'Netzwerkfehler');
+                zeigeUploadFehler(file.name, 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.');
             }
         }
 

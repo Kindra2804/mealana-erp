@@ -43,7 +43,7 @@ function mrAbschliessen(syncId, vonLagerId, nachLagerId) {
             setTimeout(() => { window.location = 'messe_rueckkehr.php'; }, 1200);
         })
         .catch(() => {
-            fb.innerHTML = '<div class="ks-feedback fehler">Netzwerkfehler.</div>';
+            fb.innerHTML = '<div class="ks-feedback fehler">Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.</div>';
         });
 }
 
@@ -142,7 +142,7 @@ function mrPapierAbschliessen(syncId, vonLagerId, nachLagerId) {
             setTimeout(() => { window.location = window.MR_NACH_URL || ('messe_belege.php?sync_id=' + syncId); }, 1000);
         })
         .catch(() => {
-            fb.innerHTML = '<div class="ks-feedback fehler">Netzwerkfehler.</div>';
+            fb.innerHTML = '<div class="ks-feedback fehler">Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.</div>';
             btn.disabled = false;
         });
 }

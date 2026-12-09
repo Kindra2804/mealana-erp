@@ -29,7 +29,7 @@ function azBuchen(partnerId, von, bis) {
             window.open(window.BASE_PATH + '/partner/abrechnung_pdf.php?id=' + partnerId + '&aviso=' + d.id, '_blank');
             location.reload();
         })
-        .catch(function () { fehler.textContent = 'Netzwerkfehler.'; });
+        .catch(function () { fehler.textContent = 'Keine Verbindung zum Server – bitte Netzwerk/WLAN prüfen und nochmal versuchen. Hält es länger an: Server prüfen bzw. Support anrufen.'; });
 }
 
 function azStorno(id, nummer) {
