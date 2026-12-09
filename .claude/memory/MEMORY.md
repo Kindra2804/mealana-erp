@@ -5,6 +5,7 @@
 - [📦 Verpackungen am Packplatz](project_verpackungen.md) — ✅ 2026-12-09 gebaut (e09f92f, Migr. 280 → nächste 281), ARA-Mengen, Schalter aus; dazu Systemwächter + verständliche Fehlermeldungen (1.0.43)
 - [🏢 Gewerbe Indranet](project_gewerbe_indranet.md) — ✅ 2026-11-25 angemeldet, GISA 40403656 (IT-Dienstleistungen, WN); Firma für Lizenzver …
 - [🧺 Mietfach-Artikel-Import](project_mietfach_artikel_import.md) — ✅ 2026-11-25 gebaut (Export-Massenaktion + Partner-Import, Migr. 264 → nächste 265); …
+- [⏱️ Lieferzeit wie JTL](project_lieferzeit.md) — 2026-12-09 ERP gebaut (Migr. 282, 1.0.45), Shop-Übertragung aus bis Germanized-REST-Test
 - [🎓 Workshop-Modul](project_workshop_modul.md) — ✅ komplett + LIVE 2026-12-08 (1.0.41, Lizenz, JTL-Übernahme), Connector 1.14.1 (Block-Kasse, Kalender+Suche), Migr. →280; offen: Cron nach Umzug, Kalender-Seite MeaLana-Shop
 - [🖥️ Neuer WP-Server](project_wp_server_neu.md) — IP 193.109.57.4; bio+SOW+indra umgezogen, Connector 1.14.2 dort ✅ (MeaLana per Plesk offen); 2026-12-08 schwarze JTL-Bilder am Live ersetzt (285); MeaLana neu vorab (hosts/neu.mealana.at); 2026-12-09 neues Grafiker-Logo in Shop + Live-ERP
 - [🧘 Woolness](project_woolness.md) — Idee 2026-12-07: eigenes Veranstaltungs-Projekt, Anmeldeseite + Hotel-Portal, eigener Ordner
