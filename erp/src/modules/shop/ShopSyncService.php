@@ -86,8 +86,8 @@ class ShopSyncService
     // Werte nicht jedes Mal den Code ändern muss (siehe setBatchGroesse()).
     private int $batchGroesse = 75;
 
-    /** Lieferzeit an Germanized schicken (Migr. 282) – erst nach dem Test des REST-Formats einschalten. */
-    private const LIEFERZEIT_SENDEN = false;
+    /** Germanized-Lieferzeit-IDs je Shop: [shopId => [Text => Begriffs-ID]] oder false (Connector zu alt). */
+    private array $lieferzeitIds = [];
 
     /** Für Tests mit unterschiedlichen Batch-Größen (siehe komplettabgleich.php) -- betrifft nur diesen einen Service-Lauf. */
     /** @var int[]|null Test-Übertragung: nur diese Väter/Einzelartikel (+ ihre Kinder), sonst nichts */
@@ -986,7 +986,7 @@ class ShopSyncService
         // gesamten Vater als "ausverkauft", unabhängig vom Bestand der Kinder.
         if (!$istVariable) {
             $payload += $this->baueBestandsFelder((int)$artikel['artikel_id']);
-            $payload += $this->baueLieferzeitFelder((int)$artikel['artikel_id'], $shopId);
+            $payload += $this->baueLieferzeitFelder($client, (int)$artikel['artikel_id'], $shopId);
             $payload += $this->baueGrundpreisFelder($client, $shopId, (int)$artikel['artikel_id'], $preisErgebnis['regularPreis'], $preisErgebnis['salePreis']);
             $payload = $this->mergeMetaData($payload, $this->baueMindestabnahmeFelder((int)$artikel['artikel_id']));
         } else {
@@ -996,6 +996,7 @@ class ShopSyncService
             // hat, bliebe sonst dauerhaft "ausverkauft". Mit manage_stock=false
             // leitet WooCommerce die Verfügbarkeit korrekt aus den Variationen ab.
             $payload['manage_stock'] = false;
+            $payload += $this->baueLieferzeitVaterFelder($client, (int)$artikel['artikel_id'], $shopId);
             // Grundpreis-Einheit + Bezugsmenge gehören bei Variable Products an
             // den Vater, siehe baueGrundpreisVaterFelder() -- die variationseigenen
             // Zahlen (Inhaltsmenge/Preis) kommen weiterhin pro Kind aus
@@ -1210,7 +1211,7 @@ class ShopSyncService
         // der DB vorgesehen, aber nirgends im System tatsächlich verdrahtet
         // (siehe project_shop_sync.md), darum hier bewusst nicht extra beachtet.
         $payload += $this->baueBestandsFelder((int)$kind['artikel_id']);
-        $payload += $this->baueLieferzeitFelder((int)$kind['artikel_id'], $shopId);
+        $payload += $this->baueLieferzeitFelder($client, (int)$kind['artikel_id'], $shopId);
         $payload += $this->baueGrundpreisFelder($client, $shopId, (int)$kind['artikel_id'], $preisErgebnis['regularPreis'], $preisErgebnis['salePreis']);
         $payload = $this->mergeMetaData($payload, $this->baueMindestabnahmeFelder((int)$kind['artikel_id']));
         // Workshop-Termin: virtuell + Termin/Ort/Buchungsschluss fürs Plugin
@@ -1233,16 +1234,43 @@ class ShopSyncService
     /**
      * Germanized-Lieferzeit (Migration 282, LieferzeitService): lagernd → Text des Kanals („2–4 Werktage“),
      * nicht lagernd → Lieferant + Bearbeitung / Standard / manuell. Ausverkauft ohne Überverkauf bekommt
-     * trotzdem die Nachbestell-Lieferzeit (Germanized blendet sie bei „nicht vorrätig“ aus) – so bleibt kein
-     * alter Wert stehen, und beim nächsten Wareneingang stimmt sie wieder. Workshops/Downloads: nichts.
+     * trotzdem die Nachbestell-Lieferzeit (Connector 1.15.1 schaltet „bei nicht auf Lager ausblenden“ ein) –
+     * so bleibt kein alter Wert stehen. Workshops/Downloads: nichts.
+     * Germanized nimmt nur die Begriffs-ID → Connector POST lieferzeiten legt den Begriff an (Cache je Lauf).
+     * Alter Connector ohne diese Route: Lieferzeit wird in diesem Lauf einfach weggelassen.
      */
-    private function baueLieferzeitFelder(int $artikelId, int $shopId): array
+    private function baueLieferzeitFelder(WooCommerceClient $client, int $artikelId, int $shopId): array
     {
-        if (!self::LIEFERZEIT_SENDEN) return [];
         if ((new WorkshopService())->shopBestand($artikelId) !== null) return [];   // Workshop-Termin: keine Lieferung
         $lz = (new LieferzeitService())->ermittle($artikelId, $shopId);
-        $text = $lz['text'] ?? $lz['nachbestellt'];
-        return $text ? ['delivery_time' => ['name' => $text]] : [];
+        return $this->lieferzeitFeld($client, $shopId, $lz['text'] ?? $lz['nachbestellt']);
+    }
+
+    /**
+     * Variables Produkt (Vater): Germanized zeigt die Lieferzeit des Vaters, bis eine Farbe gewählt ist, und
+     * tauscht sie dann gegen die der Variante – ohne Wert am Vater fehlt der Platz dafür ganz (Test 2026-12-09).
+     */
+    private function baueLieferzeitVaterFelder(WooCommerceClient $client, int $artikelId, int $shopId): array
+    {
+        $lz = (new LieferzeitService())->ermittle($artikelId, $shopId, true);
+        return $this->lieferzeitFeld($client, $shopId, $lz['text']);
+    }
+
+    private function lieferzeitFeld(WooCommerceClient $client, int $shopId, ?string $text): array
+    {
+        if (!$text) return [];
+        if (($this->lieferzeitIds[$shopId] ?? null) === false) return [];   // Connector kann es nicht
+        if (!isset($this->lieferzeitIds[$shopId][$text])) {
+            try {
+                $antwort = $client->connector('POST', 'lieferzeiten', ['namen' => [$text]]);
+                $this->lieferzeitIds[$shopId] = ($this->lieferzeitIds[$shopId] ?? []) + (array)($antwort['ids'] ?? []);
+            } catch (Throwable $e) {
+                $this->lieferzeitIds[$shopId] = false;   // still: „Verbindung testen“ meldet den veralteten Connector
+                return [];
+            }
+        }
+        $id = $this->lieferzeitIds[$shopId][$text] ?? null;
+        return $id ? ['delivery_time' => ['id' => (int)$id]] : [];
     }
 
     private function baueBestandsFelder(int $artikelId): array

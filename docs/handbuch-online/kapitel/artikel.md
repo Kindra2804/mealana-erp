@@ -75,6 +75,12 @@ Klicken Sie in der Liste auf die unterstrichene Artikelnummer. Die Artikelseite 
     - **Hervorheben** – im Shop als „Featured“ markiert.
     - **Chargenpflicht** – beim Wareneingang muss die Charge (Färbepartie) angegeben werden. Bei Garn wichtig, damit Kunden gleichfarbige Knäuel bekommen.
 5. **Kategorie** – mit [[Ändern]] zuordnen. Die kleinen Kästchen S1/S2 darunter zeigen die Shops.
+6. **Lieferzeit** – was Kunden als voraussichtliche Lieferzeit sehen, im Shop und auf Auftragsbestätigung und Belegen. Lagernde Artikel zeigen die Lieferzeit für Lagerware (z. B. „2–4 Werktage“). Ist ein Artikel nicht lagernd, aber Überverkauf erlaubt, gilt:
+    - **berechnet** (Standard) – Lieferzeit beim Standard-Lieferanten (Reiter Lieferanten, sonst beim Lieferanten selbst) plus Bearbeitungszeit des Shops,
+    - **Standard** – immer die Standard-Lieferzeit des Shops (z. B. 14 Werktage, etwa für Anfertigung),
+    - **manuell** – eine Zahl (Werktage) oder ein Text wie „ab KW 38“.
+
+    Darunter steht, was gerade herauskommt und woher. Die Einstellung gilt beim Vater-Artikel für alle Farben. Die Werte für Lagerware, Bearbeitung und Standard stellen Sie je Shop unter [Einstellungen → Kanäle](einstellungen.html#kanaele-online-shops) ein.
 
 Die anderen Reiter:
 

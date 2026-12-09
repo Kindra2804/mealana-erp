@@ -31,7 +31,9 @@ In der **Artikelliste** anhaken → **Aktion** → „Kanal zuweisen“ → Shop
 | Kategorien | Shop-Kategorien – werden bei Bedarf angelegt |
 | Farben und Größen | Auswahl auf der Produktseite |
 | Preis, Sale-Preis, Mengen-Aktionen | Preis, durchgestrichener alter Preis, Hinweis „3 für 2“ |
-| Bestand | lieferbar bzw. ausverkauft |
+| Bestand | lieferbar bzw. ausverkauft; bei den Farben: ausverkauft = blass und durchgestrichen (mit „Benachrichtigen, wenn wieder verfügbar“), nicht lagernd mit Überverkauf = gestrichelter Rahmen und Hinweis „wird nachbestellt“ |
+| Lieferzeit | „Lieferzeit: 2–4 Werktage“ bzw. die berechnete Lieferzeit – auf der Produktseite, im Warenkorb und in den Bestellmails |
+| Variantenbilder | Bilder statt Farbnamen in der Farbauswahl |
 | Merkmale (Zusammensetzung, Nadelstärke, Pflege …) | Filter und Angaben auf der Produktseite |
 | Hersteller | Herstellerfilter und Herstellerangaben |
 | EAN | für Google Shopping |
