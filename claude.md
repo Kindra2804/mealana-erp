@@ -565,6 +565,16 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-09: Verpackungen, Farbbilder + Lagerstatus im Shop, Lieferzeit wie JTL, Komplettabgleich-Fixes – 1.0.43 bis 1.0.47 LIVE
+
+Details in `.claude/memory/project_verpackungen.md`, `project_mealana_shop_design.md`, `project_lieferzeit.md`. Migrationen **280–282**, nächste **283**.
+- **Verpackungen am Packplatz** (Migr. 280, ARA-Mengen, Schalter aus) + Systemwächter/verständliche Fehlermeldungen (1.0.43).
+- **Farbauswahl im Shop (Connector 1.15.0/1.15.1, alle 4 Shops):** Variantenbilder statt Namen bei Achsen „Farbe…“, Raster N je Reihe je Kanal (Migr. 281, Standard 6 / Handy 4), festes Fenster mit senkrechtem Scrollbalken, eigene Tooltips. Lagerstatus: ÜV bei Bestand 0 = grau gestrichelt + Hinweis „wird nachbestellt“ (Produkt, Warenkorb, Bestellung/Mail); ohne ÜV = blass + schwarze Diagonale, klickbar mit Benachrichtigung; Auslauf bei 0 = weg.
+- **Lieferzeit wie JTL** (Migr. 282, `src/modules/shop/LieferzeitService.php`): lagernd = Kanaltext („2–4 Werktage“), nicht lagernd + ÜV = Lieferanten-Tage + Bearbeitung (4), ohne Lieferanten-Tage Standard (14); Modus am Vater berechnet/standard/manuell, alles Werktage, je Kanal einstellbar. Shop über Germanized `delivery_time {id}` (Connector-Route `nahtlos/v1/lieferzeiten`), variabler Vater braucht den Lagerware-Text. Belege + AB-Mail nehmen die berechnete Lieferzeit.
+- **1.0.46:** Komplettabgleich „alle Artikel neu“ (sonst gehen nur fällige Artikel hinaus).
+- **1.0.47:** Endlosschleife im Komplettabgleich (neu.mealana): Merkmal-Prüfwert hatte eine zwei Ebenen tief korrelierte Unterabfrage → MariaDB-Subquery-Cache rechnete in der Fällig-Liste mit Werten anderer Artikel. Jetzt zwei getrennte Unterabfragen (gleiche Werte); Abbruch nach 3 gleichen Durchläufen mit Artikelnummern. **Lehre:** keine über mehrere Ebenen korrelierten Unterabfragen.
+- Alle 4 Shops abgeglichen + geprüft; ohne Lieferzeit nur Downloads, Workshops, Entwürfe.
+
 ## Update 2026-12-08: Umzug der Woo-Shops, MeaLana-Woo vorab, schwarze JTL-Bilder, Connector 1.14.2, Paket 1.0.42 LIVE
 
 Details in `.claude/memory/project_wp_server_neu.md`, `project_1_0_check.md`.
