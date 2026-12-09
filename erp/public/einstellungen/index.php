@@ -380,6 +380,28 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                         Website leer = Shop-Adresse oben. Die Hausfarbe nutzen Newsletter, Anmelde-/Abmeldeseiten und Bestätigungs-Mails.
                     </div>
                 </div>
+                <div style="display:grid;grid-template-columns:120px 1fr 1fr 120px auto;gap:12px;align-items:end;margin-top:10px">
+                    <div></div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Farbfelder pro Reihe – Computer</label>
+                        <select name="farbfelder_reihe" class="erp-input">
+                            <?php for ($n = 4; $n <= 12; $n++): ?>
+                                <option value="<?= $n ?>" <?= (int)($shop['farbfelder_reihe'] ?? 6) === $n ? 'selected' : '' ?>><?= $n ?><?= $n === 6 ? ' (Standard)' : '' ?></option>
+                            <?php endfor; ?>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Farbfelder pro Reihe – Handy</label>
+                        <select name="farbfelder_reihe_handy" class="erp-input">
+                            <?php for ($n = 3; $n <= 8; $n++): ?>
+                                <option value="<?= $n ?>" <?= (int)($shop['farbfelder_reihe_handy'] ?? 4) === $n ? 'selected' : '' ?>><?= $n ?><?= $n === 4 ? ' (Standard)' : '' ?></option>
+                            <?php endfor; ?>
+                        </select>
+                    </div>
+                    <div style="grid-column:span 2;font-size:11px;color:var(--color-text-muted)">
+                        Farbauswahl auf der Produktseite (Bilder der Farben). Das Fenster ist immer gleich hoch: mehr pro Reihe = kleinere Felder, mehr Farben auf einen Blick. Wird beim Speichern an den Shop geschickt (NAHTLOS Connector ab 1.15.0).
+                    </div>
+                </div>
             </form>
         <?php endforeach; ?>
     </div>

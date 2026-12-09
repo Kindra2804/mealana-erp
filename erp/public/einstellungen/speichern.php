@@ -178,6 +178,30 @@ if ($tab === 'kanaele_update') {
                       preg_match('/^#[0-9a-f]{6}$/i', $farbe) ? strtolower($farbe) : null, $shopId]);
     }
 
+    // Farbfelder pro Reihe (Migration 281) → an den Connector schicken, wenn geändert
+    $darstellungHinweis = null;
+    if (array_key_exists('farbfelder_reihe', $_POST)) {
+        $reihe = max(4, min(12, (int)$_POST['farbfelder_reihe']));
+        $reiheHandy = max(3, min(8, (int)($_POST['farbfelder_reihe_handy'] ?? 4)));
+        $alt = $db->prepare("SELECT farbfelder_reihe, farbfelder_reihe_handy, wc_url, wc_key, wc_secret, wp_username, wp_app_password, ist_aktiv FROM shops WHERE id = ?");
+        $alt->execute([$shopId]);
+        $alt = $alt->fetch(PDO::FETCH_ASSOC);
+        if ((int)$alt['farbfelder_reihe'] !== $reihe || (int)$alt['farbfelder_reihe_handy'] !== $reiheHandy) {
+            $db->prepare("UPDATE shops SET farbfelder_reihe = ?, farbfelder_reihe_handy = ? WHERE id = ?")->execute([$reihe, $reiheHandy, $shopId]);
+            if ($alt['ist_aktiv'] && $alt['wc_url'] && $alt['wp_username'] && $alt['wp_app_password']) {
+                try {
+                    require_once __DIR__ . '/../../src/modules/shop/WooCommerceClient.php';
+                    $client = new WooCommerceClient($alt['wc_url'], (string)$alt['wc_key'], (string)$alt['wc_secret'], $alt['wp_username'], $alt['wp_app_password']);
+                    $client->connector('POST', 'darstellung', ['farbfelder_reihe' => $reihe, 'farbfelder_reihe_handy' => $reiheHandy]);
+                } catch (Throwable $e) {
+                    $darstellungHinweis = 'Farbfelder gespeichert, aber nicht an den Shop übertragen: '
+                        . (str_contains($e->getMessage(), 'nicht installiert') || str_contains($e->getMessage(), '404')
+                            ? 'der Shop braucht den NAHTLOS Connector ab 1.15.0.' : $e->getMessage());
+                }
+            }
+        }
+    }
+
     // Wurzelkategorie: bei Änderung alle Kategorien dieses Shops neu übertragen,
     // damit WooCommerce die neue Oberkategorie (parent) bekommt
     $wurzelNeu = (int)($_POST['wurzel_kategorie_id'] ?? 0) ?: null;
@@ -190,6 +214,7 @@ if ($tab === 'kanaele_update') {
     // (Kanal hat schon Aufträge) wird hier trotzdem nochmal geprüft
     $fehler = $logoFehler ? [$logoFehler] : [];
     if (!empty($lizenzHinweis)) $fehler[] = $lizenzHinweis;
+    if ($darstellungHinweis) $fehler[] = $darstellungHinweis;
     if (isset($_POST['nr_kuerzel'])) {
         $kuerzel = strtoupper(trim($_POST['nr_kuerzel']));
         if ($kuerzel !== $shop['nr_kuerzel']) {
