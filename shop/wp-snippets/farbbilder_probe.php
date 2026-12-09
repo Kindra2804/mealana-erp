@@ -33,8 +33,9 @@ add_action('wp_head', function () {
     $pc    = max(4, min(12, (int)get_option('nahtlos_farbfelder_reihe', 6)));
     $handy = max(3, min(8, (int)get_option('nahtlos_farbfelder_reihe_handy', 4))); ?>
 <style id="nahtlos-farbbilder">
-ul.variable-items-wrapper.nahtlos-farbgitter { display: grid !important; grid-template-columns: repeat(<?php echo $pc; ?>, minmax(0, 1fr)); gap: 8px; overflow-x: hidden !important; padding: 4px !important; }
-@media (max-width: 689px) { ul.variable-items-wrapper.nahtlos-farbgitter { grid-template-columns: repeat(<?php echo $handy; ?>, minmax(0, 1fr)); gap: 6px; } }
+ul.variable-items-wrapper.nahtlos-farbgitter { display: grid !important; grid-template-columns: repeat(<?php echo $pc; ?>, minmax(0, 1fr)); gap: 8px; overflow-x: hidden !important; padding: 4px !important; max-height: 424px !important; }
+/* Fensterhöhe fest (Jacky): bei 6 pro Reihe 4 Reihen = 24 Farben + ein Streifen der nächsten Reihe; andere Anzahl → mehr/weniger im Fenster */
+@media (max-width: 689px) { ul.variable-items-wrapper.nahtlos-farbgitter { grid-template-columns: repeat(<?php echo $handy; ?>, minmax(0, 1fr)); gap: 6px; max-height: 360px !important; } }
 ul.nahtlos-farbgitter > .variable-item { width: auto !important; height: auto !important; aspect-ratio: 1 / 1; margin: 0 !important; padding: 2px !important; border-radius: 8px !important; min-width: 0 !important; }
 ul.nahtlos-farbgitter > .variable-item .variable-item-contents { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 ul.nahtlos-farbgitter > .variable-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
