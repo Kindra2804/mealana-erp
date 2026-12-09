@@ -93,6 +93,25 @@ Mit [[🏷 Etiketten drucken]] drucken Sie Fach-Etiketten mit QR-Code (A4-Bogen,
 !!! info "Bestand je Lager, nicht je Fach"
     Der Lagerplatz zeigt nur, *wo* etwas liegt. Gezählt wird der Bestand weiterhin je Lager. Beim Verkaufen müssen Sie also nie ein Fach angeben.
 
+## Verpackungen (Kartons, Kuverts, Sackerl)
+
+Wer seine Versandkartons und Kuverts mitzählen will, schaltet unter **Einstellungen → System → Verpackungen** [[Verpackungen erfassen]] ein. Dann gibt es den Menüpunkt **Lager → 📦 Verpackungen**, und am Packplatz wird beim Abschließen gefragt, welche Verpackung verwendet wurde.
+
+**Verpackung anlegen:** [[+ Neue Verpackung]], Name (z. B. „Karton M 30×20×15“), Material und Gewicht je Stück in Gramm – beides braucht die ARA-Meldung. Der **Meldebestand** sagt, ab wann nachbestellt werden soll; dann steht der Bestand rot. Die Artikelnummer vergibt NAHTLOS selbst (VP-0001 …).
+
+Verpackungen sind ganz normale Artikel, stehen aber nicht in der Artikelliste und nie im Shop. Darum geht alles wie gewohnt:
+
+- **Bestand einbuchen** über den Wareneingang (mit oder ohne Bestellung).
+- **Nachbestellen** über eine Bestellung beim Lieferanten – Lieferant, Einkaufspreis und EAN pflegen Sie über [[Artikel öffnen]].
+- **Inventur** und **Lagerwert** zählen Verpackungen mit.
+
+**Verbrauch und ARA-Mengen:** Unten auf der Seite Zeitraum wählen – Sie sehen je Verpackung die verwendeten Stück und je Material die Summe in kg. [[⬇ CSV]] lädt die Liste herunter, z. B. für die ARA-Meldung. Verpackungen ohne Gewicht oder Material werden extra genannt, weil sie in der Summe fehlen.
+
+**Weitere Schalter:**
+
+- [[Verpackung ist Pflicht]] – ohne gewählte Verpackung lässt sich am Packplatz kein Paket abschließen.
+- [[Verpackungen an der Kasse]] – Verpackungen wie die Tragetasche dürfen auf eine Schnellwahl-Taste der Kasse. Verkauft wird sie wie ein Artikel, mit Preis oder gratis (Preis 0 über [[Artikel öffnen]]). Sie zählt im Verbrauch und bei den ARA-Mengen mit.
+
 ## Lagerwert
 
 Unter **Lager → Lagerwert** sehen Sie, was Ihr Lager zu Einkaufspreisen (netto) wert ist – gesamt, je Lager und bei Händlern. Am Monatsende sowie beim Start und Abschluss jeder Inventur wird der Wert festgehalten. Zu jedem Stichtag gibt es eine CSV-Datei für die Steuerberatung.

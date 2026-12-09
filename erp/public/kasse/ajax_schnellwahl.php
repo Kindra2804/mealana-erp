@@ -23,6 +23,16 @@ switch ($aktion) {
             echo json_encode(['erfolg' => false, 'fehler' => 'Slot muss 1–9 sein.']);
             exit;
         }
+        // Verpackungen (Migration 280) nur, wenn „Verpackungen an der Kasse“ eingeschaltet ist
+        if ($artikelId) {
+            require_once __DIR__ . '/../../src/modules/verpackung/VerpackungService.php';
+            $st = Database::getInstance()->prepare("SELECT t.code FROM artikel a JOIN artikel_typen t ON t.id = a.artikeltyp_id WHERE a.id = ?");
+            $st->execute([$artikelId]);
+            if ($st->fetchColumn() === 'VERPACKUNG' && !VerpackungService::kasse()) {
+                echo json_encode(['erfolg' => false, 'fehler' => 'Verpackungen an der Kasse sind ausgeschaltet (Einstellungen → System → Verpackungen).']);
+                exit;
+            }
+        }
         $svc->setSchnellwahl($kasseId, $slot, $artikelId, $label);
         echo json_encode(['erfolg' => true]);
         break;

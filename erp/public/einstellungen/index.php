@@ -874,6 +874,28 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
             </div>
         </div>
 
+        <div class="card" style="margin-bottom:12px" id="verpackungen">
+            <div class="card-header">Verpackungen (Kartons, Kuverts, Sackerl)</div>
+            <div style="padding:16px">
+                <label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px">
+                    <input type="checkbox" name="verpackung_aktiv" value="1" <?= ($rows['verpackung_aktiv'] ?? '0') === '1' ? 'checked' : '' ?>>
+                    <span><strong>Verpackungen erfassen</strong><br>
+                        <span style="color:var(--color-text-muted);font-size:12px">Menüpunkt Lager → 📦 Verpackungen; am Packplatz wird beim Abschließen
+                        gefragt, welche Verpackung verwendet wurde, und vom Lager abgebucht. Ergibt Nachbestell-Übersicht und ARA-Mengen.</span></span>
+                </label>
+                <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px 24px">
+                    <input type="checkbox" name="verpackung_pflicht" value="1" <?= ($rows['verpackung_pflicht'] ?? '0') === '1' ? 'checked' : '' ?>>
+                    <span>Verpackung ist Pflicht <span style="color:var(--color-text-muted);font-size:12px">– ohne Auswahl kann ein Paket nicht abgeschlossen werden</span></span>
+                </label>
+                <label style="display:flex;gap:8px;align-items:flex-start">
+                    <input type="checkbox" name="verpackung_kasse" value="1" <?= ($rows['verpackung_kasse'] ?? '0') === '1' ? 'checked' : '' ?>>
+                    <span><strong>Verpackungen an der Kasse</strong><br>
+                        <span style="color:var(--color-text-muted);font-size:12px">Verpackungen (z.B. Tragetasche) dürfen auf eine Schnellwahl-Taste und werden wie ein Artikel
+                        verkauft – mit Preis oder gratis (Preis 0). Zählt mit in Verbrauch und ARA-Mengen.</span></span>
+                </label>
+            </div>
+        </div>
+
         <div class="card" style="margin-bottom:12px">
             <div class="card-header">Kundenansprache</div>
             <div style="padding:16px">

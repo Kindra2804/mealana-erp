@@ -333,6 +333,10 @@ if ($tab === 'system') {
     setSetting($db, 'preisanzeige_auftrag', $preisanzeige);
     setSetting($db, 'kleinunternehmer',     $kleinunternehmer);
     setSetting($db, 'kunden_anrede', ($_POST['kunden_anrede'] ?? 'sie') === 'du' ? 'du' : 'sie');
+    // Verpackungen (Migration 280)
+    setSetting($db, 'verpackung_aktiv',   !empty($_POST['verpackung_aktiv'])   ? '1' : '0');
+    setSetting($db, 'verpackung_pflicht', !empty($_POST['verpackung_pflicht']) ? '1' : '0');
+    setSetting($db, 'verpackung_kasse',   !empty($_POST['verpackung_kasse'])   ? '1' : '0');
     // Gutschein-Vorsilbe (Migration 272): nur Buchstaben/Ziffern, ungültige Eingabe ändert nichts
     $gsVorsilbe = strtoupper(trim($_POST['gutschein_vorsilbe'] ?? ''));
     if (preg_match('/^[A-Z0-9]{1,5}$/', $gsVorsilbe)) {

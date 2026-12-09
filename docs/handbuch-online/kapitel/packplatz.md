@@ -75,12 +75,13 @@ Sie sehen die Artikel des Auftrags und rechts Kunde, Lieferadresse und Zahlungss
 
 1. Sind alle Zeilen grün, wird [[✓ Verpacken]] aktiv. Tippen Sie darauf.
 2. Prüfen Sie das **Gewicht**. Es ist aus den Artikelgewichten vorausgefüllt – rechnen Sie den Karton dazu.
-3. Scannen Sie die **Sendungsnummer** vom Paketaufkleber.
-4. [[✓ Abschließen]].
+3. Sind Verpackungen eingeschaltet (siehe Kapitel Lager → Verpackungen), tippen Sie die verwendete **Verpackung** an. Zweimal antippen = 2 Stück, [[−]] nimmt eins weg. Ist die Verpackung Pflicht, wird [[✓ Abschließen]] erst danach aktiv.
+4. Scannen Sie die **Sendungsnummer** vom Paketaufkleber.
+5. [[✓ Abschließen]].
 
 Damit passiert automatisch:
 
-- Der Auftrag steht auf **versendet**, der Bestand ist abgebucht.
+- Der Auftrag steht auf **versendet**, der Bestand ist abgebucht – auch der der gewählten Verpackung.
 - Für genau die verschickten Artikel entsteht eine **Rechnung**. Sie geht per Mail an den Kunden, zusammen mit der Versandbestätigung und der Sendungsnummer.
 - Hat der Kunde keine E-Mail-Adresse, erscheint [[🖨 Rechnung drucken]] – legen Sie die Rechnung ins Paket.
 
@@ -92,7 +93,7 @@ Fehlt ein Artikel, aber der Rest soll schon raus:
 
 1. Scannen Sie, was da ist.
 2. Tippen Sie auf [[Teillieferung]] statt auf Verpacken.
-3. Gewicht und Sendungsnummer wie gewohnt.
+3. Gewicht, Verpackung und Sendungsnummer wie gewohnt.
 
 Die Rechnung umfasst nur die verschickte Ware, darunter steht „Noch ausständig“. Der Auftrag bleibt auf **teilgeliefert** und taucht wieder auf, wenn der Rest da ist.
 

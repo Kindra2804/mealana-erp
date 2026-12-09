@@ -164,6 +164,8 @@ final class Zugriffsregeln
 
         'lager' => [
             'uebersicht.php'                 => 'bestand.anzeigen',
+            'verpackungen.php'               => 'bestand.anzeigen',      // Verpackungen (Migr. 280)
+            'verpackungen_speichern.php'     => 'artikel.bearbeiten',
             'wareneingang.php'                => 'wareneingang.buchen',
             'wareneingang_speichern.php'       => 'wareneingang.buchen',
             'variante_suche.php'               => 'bestand.anzeigen',

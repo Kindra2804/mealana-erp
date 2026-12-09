@@ -162,9 +162,14 @@ function abholungAbschliessen() {
 const trackingInput = document.getElementById('overlay-tracking');
 const btnTrackingOk = document.getElementById('btn-tracking-ok');
 
-trackingInput.addEventListener('input', () => {
-    btnTrackingOk.disabled = trackingInput.value.trim().length < 3;
-});
+// Abschließen erst mit Tracking – und mit Verpackung, wenn sie Pflicht ist (Migration 280)
+function knopfFreigeben() {
+    btnTrackingOk.disabled = trackingInput.value.trim().length < 3
+        || (VP_PFLICHT && Object.keys(vpAuswahl('vp')).length === 0);
+    btnTlOk.disabled = tlTrackingInput.value.trim().length < 3
+        || (VP_PFLICHT && Object.keys(vpAuswahl('vptl')).length === 0);
+}
+trackingInput.addEventListener('input', knopfFreigeben);
 trackingInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !btnTrackingOk.disabled) verpackenAbschliessen(false);
 });
@@ -172,9 +177,7 @@ trackingInput.addEventListener('keydown', (e) => {
 // Teillieferung-Overlay
 const tlTrackingInput = document.getElementById('overlay-tl-tracking');
 const btnTlOk         = document.getElementById('btn-tl-ok');
-tlTrackingInput.addEventListener('input', () => {
-    btnTlOk.disabled = tlTrackingInput.value.trim().length < 3;
-});
+tlTrackingInput.addEventListener('input', knopfFreigeben);
 tlTrackingInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !btnTlOk.disabled) verpackenAbschliessen(true);
 });
@@ -206,6 +209,11 @@ function verpackenAbschliessen(istTeillieferung) {
 
     if (!tracking) return;
 
+    if (VP_PFLICHT && Object.keys(vpAuswahl(istTeillieferung ? 'vptl' : 'vp')).length === 0) {
+        alert('Bitte zuerst die verwendete Verpackung antippen.');
+        return;
+    }
+
     const posData = bauePosData();
 
     const form = document.createElement('form');
@@ -220,6 +228,7 @@ function verpackenAbschliessen(istTeillieferung) {
         gewicht:             gewicht,
         teillieferung:       istTeillieferung ? '1' : '0',
         positionen_json:     JSON.stringify(posData),
+        verpackungen_json:   JSON.stringify(vpAuswahl(istTeillieferung ? 'vptl' : 'vp')),
     };
 
     for (const [k, v] of Object.entries(felder)) {
@@ -488,4 +497,26 @@ async function eanNacherfassenSpeichern() {
     if (hinweis) hinweis.remove();
 
     eanNacherfassenSchliessen();
+}
+
+// ─── Verpackung wählen (Migration 280) ──────────────────────────────────────
+// Kachel antippen = +1 Stück, „−“ = eins weniger. Ohne eingeschaltete Verpackungen gibt es keine Kacheln.
+function vpSetzeMenge(kachel, menge) {
+    kachel.dataset.menge = String(Math.max(0, Math.min(99, menge)));
+    const m = Number(kachel.dataset.menge);
+    kachel.classList.toggle('gewaehlt', m > 0);
+    kachel.querySelector('.vp-kachel-menge').textContent = m > 0 ? '× ' + m : '';
+    if (typeof knopfFreigeben === 'function') knopfFreigeben();
+}
+function vpKachelPlus(kachel)  { vpSetzeMenge(kachel, Number(kachel.dataset.menge) + 1); }
+function vpKachelMinus(kachel) { vpSetzeMenge(kachel, Number(kachel.dataset.menge) - 1); }
+
+/** Auswahl eines Fensters als {artikel_id: menge}; praefix 'vp' (Paket fertig) oder 'vptl' (Teillieferung). */
+function vpAuswahl(praefix) {
+    const auswahl = {};
+    document.querySelectorAll('#' + praefix + '-auswahl .vp-kachel').forEach((k) => {
+        const m = Number(k.dataset.menge);
+        if (m > 0) auswahl[k.dataset.id] = m;
+    });
+    return auswahl;
 }

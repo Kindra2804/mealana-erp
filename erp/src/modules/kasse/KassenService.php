@@ -114,7 +114,7 @@ class KassenService
                 )                     AS bild_dateiname
             FROM artikel a
             LEFT JOIN steuerklassen sk ON sk.id = a.steuerklasse_id
-            WHERE a.aktiv = 1
+            WHERE a.aktiv = 1" . self::verpackungFilter() . "
               AND (
                   EXISTS (SELECT 1 FROM artikel_codes ac WHERE ac.artikel_id = a.id AND ac.code = :code AND ac.typ = 'GTIN13')
                   OR a.artikelnummer = :code2
@@ -1772,6 +1772,18 @@ class KassenService
     // Ein Slot ist entweder Artikel-Taste (artikel_id) oder Gruppen-Taste
     // (artikel_gruppe_id → öffnet den Divers-Dialog mit vorgewählter Gruppe).
 
+    /**
+     * Verpackungen (Migration 280, Typ VERPACKUNG) findet die Kasse nur, wenn Einstellungen → System →
+     * „Verpackungen an der Kasse“ an ist (z.B. Tragetasche auf der Schnellwahl). Fester SQL-Teil ohne Eingaben.
+     */
+    private static function verpackungFilter(): string
+    {
+        require_once __DIR__ . '/../verpackung/VerpackungService.php';
+        return VerpackungService::kasse()
+            ? ''
+            : " AND a.artikeltyp_id NOT IN (SELECT id FROM artikel_typen WHERE code = 'VERPACKUNG')";
+    }
+
     public function getSchnellwahl(int $kasseId): array
     {
         try {
@@ -1878,7 +1890,7 @@ class KassenService
                 )                   AS ean
             FROM artikel a
             LEFT JOIN steuerklassen sk ON sk.id = a.steuerklasse_id
-            WHERE a.aktiv = 1
+            WHERE a.aktiv = 1" . self::verpackungFilter() . "
               AND (
                   a.name LIKE :q
                   OR a.artikelnummer LIKE :q2

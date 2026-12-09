@@ -51,6 +51,7 @@ $sidebarItems = match ($activeModule ?? '') {
         ['icon' => '🔖', 'label' => 'Chargen-Nachtrag',  'href' => BASE_PATH . '/lager/nachtrag_liste.php'],
         ['icon' => '🔍', 'label' => 'Chargen-Suche',      'href' => BASE_PATH . '/lager/chargen_nachverfolgung.php'],
         ['icon' => '📋', 'label' => 'Picklisten',         'href' => BASE_PATH . '/lager/picklisten.php'],
+        ['icon' => '📦', 'label' => 'Verpackungen',        'href' => BASE_PATH . '/lager/verpackungen.php', 'nur_verpackung' => true],
         ['icon' => '🗄️', 'label' => 'Lagerverwaltung',    'href' => BASE_PATH . '/lager/verwaltung.php'],
         ['icon' => '📍', 'label' => 'Lagerplätze',         'href' => BASE_PATH . '/lager/lagerplaetze.php'],
         ['icon' => '🔢', 'label' => 'Inventur',            'href' => BASE_PATH . '/inventur/liste.php'],
@@ -158,6 +159,7 @@ $currentPath = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
 require_once __DIR__ . '/../../src/core/Lizenz.php';
 // Einrichtungs-Assistent: Superadmin sieht, wie viele Schritte (je Lizenz) noch offen sind
 require_once __DIR__ . '/../../src/modules/einrichtung/OnboardingService.php';
+require_once __DIR__ . '/../../src/modules/verpackung/VerpackungService.php';   // Menüpunkt Lager → Verpackungen
 $einrichtungOffen = Auth::kann('lizenz.verwalten') ? OnboardingService::anzahlOffen() : 0;
 $lzSperre = fn(string $href): string => Lizenz::linkGesperrt($href)
     ? ' style="opacity:.45" title="Modul nicht lizenziert"'
@@ -252,6 +254,7 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                 <?php foreach ($sidebarItems as $item): ?>
                     <?php if (!empty($item['recht']) && !Auth::kann($item['recht'])) continue; ?>
                     <?php if (!empty($item['nur_jtl']) && !Firma::jtlUebernahme()) continue; ?>
+                    <?php if (!empty($item['nur_verpackung']) && !VerpackungService::aktiv()) continue; ?>
                     <?php $typ = $item['type'] ?? 'nav'; ?>
                     <?php if ($typ === 'gruppe'): ?>
                         <?php

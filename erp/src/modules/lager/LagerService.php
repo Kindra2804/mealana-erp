@@ -317,7 +317,7 @@ class LagerService
             'menge'           => $menge,
             'charge'          => $charge,
             'bestand_nachher' => $bestandNachher,
-        ]);
+        ], $data['benutzer_id'] ?? null);   // ohne Sitzung (Cron/CLI) sonst Absturz im Logger
 
         return ['erfolg' => true];
     }

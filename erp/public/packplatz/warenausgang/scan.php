@@ -166,6 +166,11 @@ foreach ($positionen as $pos) {
 }
 $gewichtBerechnet = round($gewichtBerechnet, 3);
 
+// Verpackungen (Migration 280): Abfrage beim Abschließen, nur wenn eingeschaltet
+require_once __DIR__ . '/../../../src/modules/verpackung/VerpackungService.php';
+$vpListe   = VerpackungService::aktiv() ? (new VerpackungService())->alle(true) : [];
+$vpPflicht = VerpackungService::pflicht() && $vpListe;
+
 // Picklisten-Kontext für Navigations-Button
 $picklisteParam = $pickliste ? '?pickliste_id=' . $pickliste['id'] : '';
 
@@ -333,6 +338,8 @@ require_once __DIR__ . '/../shell_top.php';
             </div>
         </div>
 
+        <?php if ($vpListe) { $vpPraefix = 'vp'; require __DIR__ . '/_verpackung_auswahl.php'; } ?>
+
         <div style="margin-bottom:16px">
             <label style="display:block;font-size:13px;color:#aaa;margin-bottom:6px">Versanddienstleister:</label>
             <select id="overlay-dl" class="pp-overlay-input" style="cursor:pointer">
@@ -368,6 +375,7 @@ require_once __DIR__ . '/../shell_top.php';
             Nur die gescannten Positionen werden jetzt versendet.<br>
             Fehlende Artikel bleiben im Auftrag und kommen erneut auf die Pickliste.
         </div>
+        <?php if ($vpListe) { $vpPraefix = 'vptl'; require __DIR__ . '/_verpackung_auswahl.php'; } ?>
         <div>
             <label style="display:block;font-size:13px;color:#aaa;margin-bottom:6px">Gewicht (kg):</label>
             <input type="number" id="overlay-tl-gewicht" class="pp-overlay-input"
@@ -459,6 +467,7 @@ const REST_OFFEN    = <?= json_encode($restOffen) ?>; // > 0 -> "wirklich versen
 const PICKLISTE_ID  = <?= $pickliste ? $pickliste['id'] : 'null' ?>;
 const IS_VERSAND    = <?= json_encode($aktuellerAuftrag['lieferart'] === 'versand') ?>;
 const IS_ABHOLUNG   = <?= json_encode($aktuellerAuftrag['lieferart'] === 'abholung') ?>;
+const VP_PFLICHT    = <?= json_encode((bool)$vpPflicht) ?>; // Verpackung muss gewählt sein (Migration 280)
 </script>
 <script src="<?= BASE_PATH ?>/js/packplatz_scan.js?v=<?= filemtime(__DIR__ . '/../../js/packplatz_scan.js') ?>"></script>
 

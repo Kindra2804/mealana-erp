@@ -170,6 +170,17 @@
     .pp-btn-primary:hover { background: #c73450; }
     .pp-btn-secondary { background: #0f3460; color: #eee; }
     .pp-btn-secondary:hover { background: #1a4a8a; }
+    /* Verpackung wählen (Migration 280, warenausgang/_verpackung_auswahl.php) */
+    .vp-kachel { position: relative; min-width: 110px; padding: 10px 28px 10px 12px; border-radius: 8px; cursor: pointer;
+                 background: #16213e; border: 2px solid #0f3460; user-select: none; }
+    .vp-kachel:hover { border-color: #1a4a8a; }
+    .vp-kachel.gewaehlt { border-color: #00b4d8; background: #0f3460; }
+    .vp-kachel-name { font-size: 14px; font-weight: 600; color: #eee; }
+    .vp-kachel-bestand { font-size: 11px; color: #888; margin-top: 2px; }
+    .vp-kachel-menge { font-size: 16px; font-weight: 700; color: #00b4d8; min-height: 18px; }
+    .vp-kachel-minus { display: none; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
+                       border: none; border-radius: 50%; background: #1a4a8a; color: #fff; cursor: pointer; line-height: 1; }
+    .vp-kachel.gewaehlt .vp-kachel-minus { display: block; }
     .pp-btn-success { background: #2e7d32; color: #fff; font-size: 20px; padding: 18px 40px; }
     .pp-btn-success:hover { background: #388e3c; }
     .pp-btn-warning { background: #e65100; color: #fff; }

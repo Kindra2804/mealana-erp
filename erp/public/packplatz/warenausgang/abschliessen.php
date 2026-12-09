@@ -57,6 +57,18 @@ if (!$isAbholung && !$tracking) {
 
 $benutzerId  = (int)($_SESSION['benutzer']['id'] ?? 0);
 $lagerService = new LagerService();
+
+// Verpackungen (Migration 280): Auswahl aus dem Fenster, nur bei Versand und eingeschaltetem Schalter
+require_once __DIR__ . '/../../../src/modules/verpackung/VerpackungService.php';
+$vpService = new VerpackungService();
+$vpZeilen  = (!$isAbholung && VerpackungService::aktiv())
+    ? $vpService->auswahlPruefen(json_decode($_POST['verpackungen_json'] ?? '{}', true) ?: [])
+    : [];
+if (!$isAbholung && VerpackungService::pflicht() && !$vpZeilen && $vpService->alle(true)) {
+    $_SESSION['fehler'] = 'Bitte die verwendete Verpackung auswählen.';
+    header('Location: scan.php?modus=auftrag&auftrag_id=' . $auftragId);
+    exit;
+}
 $auftragRepo  = new AuftragRepository();
 
 // ─── Auftrag-Positionen laden (GLEICHER Filter wie scan.php!) ────────────────
@@ -210,6 +222,11 @@ try {
                 $stmtLp->execute([$lieferungId, $lp['position_id'], $lp['menge'], $lp['charge']]);
             }
         }
+
+        // Verwendete Verpackungen vom Lager abbuchen (Referenz = Auftragsnummer) + für Auswertung/ARA merken
+        if ($vpZeilen) {
+            $vpService->verbrauchBuchen($vpZeilen, $auftragId, (string)$auftrag['auftrag_nr'], $lieferungId, $benutzerId ?: null);
+        }
     }
 
     // Reservierungen schließen
@@ -244,7 +261,7 @@ try {
     $db->commit();
 } catch (Throwable $e) {
     $db->rollBack();
-    $_SESSION['fehler'] = 'Fehler beim Speichern: ' . $e->getMessage();
+    $_SESSION['fehler'] = 'Fehler beim Speichern: ' . Fehlerseite::meldung($e);
     header('Location: scan.php?modus=auftrag&auftrag_id=' . $auftragId);
     exit;
 }
@@ -389,7 +406,7 @@ if (!$isAbholung) {
         }
     } catch (Throwable $e) {
         error_log('[VersandRechnung] Fehler: ' . $e->getMessage());
-        $_SESSION['fehler'] = 'Versand gebucht, aber Rechnung konnte nicht erstellt werden: ' . $e->getMessage();
+        $_SESSION['fehler'] = 'Versand gebucht, aber Rechnung konnte nicht erstellt werden: ' . Fehlerseite::meldung($e);
     }
 }
 AuftragAbschluss::pruefe($auftragId, $benutzerId);
