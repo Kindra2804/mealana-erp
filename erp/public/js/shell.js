@@ -228,3 +228,59 @@ document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     document.querySelectorAll('details.actionbar-menue[open]').forEach(function (d) { d.open = false; });
 });
+
+// Systemwächter: offene Tabs fragen stündlich nach, ob Shop-Abgleich & Co. noch laufen
+// (beim Seitenaufruf prüft shell_top.php schon am Server). Ist der Server gar nicht
+// erreichbar, zeigt der Browser das selbst an. Abgelaufene Anmeldung → nichts ändern.
+(function () {
+    var INTERVALL = 60 * 60 * 1000;
+    var zuletzt = Date.now();
+
+    function zeichne(probleme) {
+        var box = document.getElementById('systemwaechter');
+        if (!box) return;
+        box.innerHTML = '';
+        probleme.forEach(function (p) {
+            var zeile = document.createElement('div');
+            zeile.className = 'systemwaechter-hinweis';
+            var zeichen = document.createElement('span');
+            zeichen.className = 'systemwaechter-zeichen';
+            zeichen.textContent = '!';
+            var text = document.createElement('span');
+            text.textContent = p.text + ' ';
+            if (p.link) {
+                var a = document.createElement('a');
+                a.href = (window.BASE_PATH || '') + p.link;
+                a.textContent = 'öffnen';
+                text.appendChild(a);
+            }
+            zeile.appendChild(zeichen);
+            zeile.appendChild(text);
+            box.appendChild(zeile);
+        });
+    }
+
+    function pruefe() {
+        var box = document.getElementById('systemwaechter');
+        if (!box || box.dataset.aktiv !== '1') return;
+        zuletzt = Date.now();
+        fetch((window.BASE_PATH || '') + '/system_status.php', { cache: 'no-store', credentials: 'same-origin' })
+            .then(function (r) {
+                // Weiterleitung zum Login oder PHP-Fehler: kein Urteil über den Server möglich
+                if (r.redirected || !r.ok) return null;
+                return r.json().catch(function () { return null; });
+            })
+            .then(function (d) { if (d && d.erfolg) zeichne(d.probleme || []); })
+            .catch(function () {
+                zeichne([{ text: 'Der ERP-Server ist nicht erreichbar (seit ' +
+                    new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) +
+                    ') – bitte Server und Netzwerk prüfen. Ungespeicherte Eingaben auf dieser Seite nicht verwerfen.', link: null }]);
+            });
+    }
+
+    setInterval(pruefe, INTERVALL);
+    // Laptop aus dem Ruhezustand / Tab lange im Hintergrund: beim Zurückkommen gleich prüfen
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && Date.now() - zuletzt >= INTERVALL) pruefe();
+    });
+})();

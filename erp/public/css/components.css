@@ -1208,3 +1208,14 @@ button.btn {
 }
 
 .katv-kinder { border-left: 2px solid var(--color-border); margin-left: 28px; }
+/* ===== SYSTEMWÄCHTER (shell_top.php + shell.js) ===== */
+.systemwaechter-hinweis {
+    display: flex; gap: 8px; align-items: flex-start;
+    margin-bottom: 10px; padding: 8px 12px; font-size: 13px;
+    border-left: 3px solid #2563eb; background: #eff6ff; color: #1e3a8a;
+}
+.systemwaechter-zeichen {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+    background: #2563eb; color: #fff; font-weight: 700; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+}

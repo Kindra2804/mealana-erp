@@ -32,6 +32,11 @@ require_once __DIR__ . '/../src/modules/shop/ShopBestellungSyncService.php';
 require_once __DIR__ . '/../src/modules/shop/WiderrufService.php';
 require_once __DIR__ . '/../src/modules/shop/VerfuegbarWunschService.php';
 require_once __DIR__ . '/../src/modules/gutscheine/GutscheinService.php';
+require_once __DIR__ . '/../src/core/Systemwaechter.php';
+
+// Herzschlag für den Systemwächter: jede ERP-Seite warnt, wenn dieser Cron nicht mehr startet
+// oder nie fertig wird (z.B. nach einem Server-Neustart durch Windows-Updates)
+Systemwaechter::herzschlag('shop_sync', 'start');
 
 $jarvisId = (int)Database::getInstance()
     ->query("SELECT id FROM benutzer WHERE username = 'system'")
@@ -235,3 +240,5 @@ try {
     Logger::log('newsletter.cron_fehler', null, null, ['fehler' => $e->getMessage()], $jarvisId, 'error');
     echo "Newsletter-Abgleich abgebrochen: {$e->getMessage()}\n";
 }
+
+Systemwaechter::herzschlag('shop_sync', 'ende');

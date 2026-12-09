@@ -450,6 +450,21 @@ $lzSchloss = fn(string $href): string => Lizenz::linkGesperrt($href) ? ' <span s
                     <a href="<?= BASE_PATH ?>/einrichtung/index.php">← zum Assistenten</a>
                 </div>
             <?php endif; ?>
+            <?php
+            // Systemwächter: Shop-Abgleich läuft nicht / Komplettabgleich hängt (shell.js prüft danach stündlich nach)
+            require_once __DIR__ . '/../../src/core/Systemwaechter.php';
+            $sbSystemProbleme = Demo::aktiv() ? [] : Systemwaechter::probleme();
+            ?>
+            <div id="systemwaechter" data-aktiv="<?= Demo::aktiv() ? '0' : '1' ?>">
+                <?php foreach ($sbSystemProbleme as $sbP): ?>
+                    <div class="systemwaechter-hinweis">
+                        <span class="systemwaechter-zeichen">!</span>
+                        <span><?= htmlspecialchars($sbP['text']) ?>
+                            <?php if ($sbP['link']): ?><a href="<?= BASE_PATH . htmlspecialchars($sbP['link']) ?>">öffnen</a><?php endif; ?>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
             <?php if (Lizenz::wartungAbgelaufen() && Auth::kann('lizenz.verwalten')): ?>
                 <div style="margin-bottom:10px;padding:6px 12px;font-size:12px;border-left:3px solid #2563eb;background:var(--color-surface,#fff)">
                     Wartung abgelaufen seit <?= date('d.m.Y', strtotime(Lizenz::wartungBis())) ?> — das ERP läuft weiter, neue Updates gibt es erst nach Verlängerung.
