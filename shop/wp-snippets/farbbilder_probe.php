@@ -26,13 +26,21 @@ add_action('woocommerce_after_variations_table', function () {
     if ($karte) echo '<script type="application/json" class="nahtlos-farbbilder">' . wp_json_encode($karte) . '</script>';
 });
 
+// Farbfelder pro Reihe (Einstellung, Jacky 2026-12-09): Option nahtlos_farbfelder_reihe (Computer, Standard 6)
+// und nahtlos_farbfelder_reihe_handy (Standard 4). Die Feldgröße ergibt sich aus der Breite → wächst mit.
 add_action('wp_head', function () {
-    if (!function_exists('is_product') || !is_product()) return; ?>
+    if (!function_exists('is_product') || !is_product()) return;
+    $pc    = max(4, min(12, (int)get_option('nahtlos_farbfelder_reihe', 6)));
+    $handy = max(3, min(8, (int)get_option('nahtlos_farbfelder_reihe_handy', 4))); ?>
 <style id="nahtlos-farbbilder">
-.variable-item.nahtlos-farbbild { width: 58px !important; height: 58px !important; padding: 2px !important; border-radius: 8px !important; }
-.variable-item.nahtlos-farbbild .variable-item-contents { width: 100%; height: 100%; }
-.variable-item.nahtlos-farbbild img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
-.variable-item.nahtlos-farbbild.selected { box-shadow: 0 0 0 2px #1d4076 !important; }
+ul.variable-items-wrapper.nahtlos-farbgitter { display: grid !important; grid-template-columns: repeat(<?php echo $pc; ?>, minmax(0, 1fr)); gap: 8px; overflow-x: hidden !important; padding: 4px !important; }
+@media (max-width: 689px) { ul.variable-items-wrapper.nahtlos-farbgitter { grid-template-columns: repeat(<?php echo $handy; ?>, minmax(0, 1fr)); gap: 6px; } }
+ul.nahtlos-farbgitter > .variable-item { width: auto !important; height: auto !important; aspect-ratio: 1 / 1; margin: 0 !important; padding: 2px !important; border-radius: 8px !important; min-width: 0 !important; }
+ul.nahtlos-farbgitter > .variable-item .variable-item-contents { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+ul.nahtlos-farbgitter > .variable-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
+/* Farben ohne Bild: Name im gleichen Feld, umgebrochen */
+ul.nahtlos-farbgitter > .variable-item:not(.nahtlos-farbbild) .variable-item-span { white-space: normal; text-align: center; font-size: 12px; line-height: 1.25; padding: 2px; overflow-wrap: anywhere; }
+ul.nahtlos-farbgitter > .variable-item.selected { box-shadow: 0 0 0 2px #1d4076 !important; }
 </style>
 <?php });
 
@@ -52,6 +60,7 @@ function nahtlosFarbbilder() {
                 c.innerHTML = '';
                 var img = document.createElement('img'); img.src = url; img.alt = name; img.loading = 'lazy'; c.appendChild(img);
                 li.classList.add('nahtlos-farbbild', 'image-variable-item');
+                li.parentElement.classList.add('nahtlos-farbgitter');
                 if (!li.title) li.title = name;
                 if (!li.getAttribute('data-wvstooltip')) li.setAttribute('data-wvstooltip', name);
             });
