@@ -97,7 +97,11 @@ Mit [[🏷 Etiketten drucken]] drucken Sie Fach-Etiketten mit QR-Code (A4-Bogen,
 
 Wer seine Versandkartons und Kuverts mitzählen will, schaltet unter **Einstellungen → System → Verpackungen** [[Verpackungen erfassen]] ein. Dann gibt es den Menüpunkt **Lager → 📦 Verpackungen**, und am Packplatz wird beim Abschließen gefragt, welche Verpackung verwendet wurde.
 
+![Die Schalter für Verpackungen unter Einstellungen → System](lager_verpackungen_einstellungen.png)
+
 **Verpackung anlegen:** [[+ Neue Verpackung]], Name (z. B. „Karton M 30×20×15“), Material und Gewicht je Stück in Gramm – beides braucht die ARA-Meldung. Der **Meldebestand** sagt, ab wann nachbestellt werden soll; dann steht der Bestand rot. Die Artikelnummer vergibt NAHTLOS selbst (VP-0001 …).
+
+![Verpackungen mit Bestand, Meldebestand und darunter Verbrauch und ARA-Mengen](lager_verpackungen.png)
 
 Verpackungen sind ganz normale Artikel, stehen aber nicht in der Artikelliste und nie im Shop. Darum geht alles wie gewohnt:
 

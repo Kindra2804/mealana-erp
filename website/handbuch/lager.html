@@ -41,7 +41,7 @@
 <li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
 </li>
 <li><a href="lager.html" class=aktiv>📦 Lager &amp; Wareneingang</a>
-<ul class="abschnitt-liste"><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
+<ul class="abschnitt-liste"><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#verpackungen-kartons-kuverts-sackerl">Verpackungen (Kartons, Kuverts, Sackerl)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul>
 </li>
 <li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
 </li>
@@ -151,6 +151,23 @@
 <p class="admonition-title">Bestand je Lager, nicht je Fach</p>
 <p>Der Lagerplatz zeigt nur, <em>wo</em> etwas liegt. Gezählt wird der Bestand weiterhin je Lager. Beim Verkaufen müssen Sie also nie ein Fach angeben.</p>
 </div>
+<h2 id="verpackungen-kartons-kuverts-sackerl">Verpackungen (Kartons, Kuverts, Sackerl)</h2>
+<p>Wer seine Versandkartons und Kuverts mitzählen will, schaltet unter <strong>Einstellungen → System → Verpackungen</strong> <kbd class="knopf">Verpackungen erfassen</kbd> ein. Dann gibt es den Menüpunkt <strong>Lager → 📦 Verpackungen</strong>, und am Packplatz wird beim Abschließen gefragt, welche Verpackung verwendet wurde.</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_verpackungen_einstellungen.png" alt="Die Schalter für Verpackungen unter Einstellungen → System" width="1228" height="248" loading="lazy"></button><figcaption>Die Schalter für Verpackungen unter Einstellungen → System</figcaption></figure>
+<p><strong>Verpackung anlegen:</strong> <kbd class="knopf">+ Neue Verpackung</kbd>, Name (z. B. „Karton M 30×20×15“), Material und Gewicht je Stück in Gramm – beides braucht die ARA-Meldung. Der <strong>Meldebestand</strong> sagt, ab wann nachbestellt werden soll; dann steht der Bestand rot. Die Artikelnummer vergibt NAHTLOS selbst (VP-0001 …).</p>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/lager_verpackungen.png" alt="Verpackungen mit Bestand, Meldebestand und darunter Verbrauch und ARA-Mengen" width="1440" height="900" loading="lazy"></button><figcaption>Verpackungen mit Bestand, Meldebestand und darunter Verbrauch und ARA-Mengen</figcaption></figure>
+<p>Verpackungen sind ganz normale Artikel, stehen aber nicht in der Artikelliste und nie im Shop. Darum geht alles wie gewohnt:</p>
+<ul>
+<li><strong>Bestand einbuchen</strong> über den Wareneingang (mit oder ohne Bestellung).</li>
+<li><strong>Nachbestellen</strong> über eine Bestellung beim Lieferanten – Lieferant, Einkaufspreis und EAN pflegen Sie über <kbd class="knopf">Artikel öffnen</kbd>.</li>
+<li><strong>Inventur</strong> und <strong>Lagerwert</strong> zählen Verpackungen mit.</li>
+</ul>
+<p><strong>Verbrauch und ARA-Mengen:</strong> Unten auf der Seite Zeitraum wählen – Sie sehen je Verpackung die verwendeten Stück und je Material die Summe in kg. <kbd class="knopf">⬇ CSV</kbd> lädt die Liste herunter, z. B. für die ARA-Meldung. Verpackungen ohne Gewicht oder Material werden extra genannt, weil sie in der Summe fehlen.</p>
+<p><strong>Weitere Schalter:</strong></p>
+<ul>
+<li><kbd class="knopf">Verpackung ist Pflicht</kbd> – ohne gewählte Verpackung lässt sich am Packplatz kein Paket abschließen.</li>
+<li><kbd class="knopf">Verpackungen an der Kasse</kbd> – Verpackungen wie die Tragetasche dürfen auf eine Schnellwahl-Taste der Kasse. Verkauft wird sie wie ein Artikel, mit Preis oder gratis (Preis 0 über <kbd class="knopf">Artikel öffnen</kbd>). Sie zählt im Verbrauch und bei den ARA-Mengen mit.</li>
+</ul>
 <h2 id="lagerwert">Lagerwert</h2>
 <p>Unter <strong>Lager → Lagerwert</strong> sehen Sie, was Ihr Lager zu Einkaufspreisen (netto) wert ist – gesamt, je Lager und bei Händlern. Am Monatsende sowie beim Start und Abschluss jeder Inventur wird der Wert festgehalten. Zu jedem Stichtag gibt es eine CSV-Datei für die Steuerberatung.</p>
 <p>Artikel ohne Einkaufspreis zählen mit 0 €. Die Kachel „Artikel ohne EK“ führt direkt zur Liste zum Nachpflegen.</p>
@@ -193,7 +210,7 @@ Buchen Sie mit „unbekannt“ ein und tragen Sie die Charge später unter <stro
 Reiter Lager → <strong>Letzte Lagerbewegungen</strong>. Jede Buchung steht dort mit Beleg und Person.</p><nav class="blaettern"><a class="zurueck" href="preise.html"><small>Zurück</small>🏷️ Preise &amp; Aktionen</a><a class="weiter" href="packplatz.html"><small>Weiter</small>📮 Packplatz &amp; Versand</a></nav>
   </main>
   <aside class="rechts">
-    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#lager-bestand-und-charge-kurz-erklaert">Lager, Bestand und Charge – kurz erklärt</a></li><li><a href="#bestandsuebersicht">Bestandsübersicht</a></li><li><a href="#bestand-eines-artikels">Bestand eines Artikels</a></li><li><a href="#bestand-korrigieren">Bestand korrigieren</a></li><li><a href="#ware-einbuchen-ohne-bestellung">Ware einbuchen ohne Bestellung</a></li><li><a href="#charge-nachtragen-und-suchen">Charge nachtragen und suchen</a></li><li><a href="#lagerplaetze-regale-und-faecher">Lagerplätze (Regale und Fächer)</a></li><li><a href="#verpackungen-kartons-kuverts-sackerl">Verpackungen (Kartons, Kuverts, Sackerl)</a></li><li><a href="#lagerwert">Lagerwert</a></li><li><a href="#weitere-seiten-unter-lager">Weitere Seiten unter Lager</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li></ul></div>
   </aside>
 </div>
 <footer class="fuss">

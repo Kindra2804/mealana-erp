@@ -293,6 +293,10 @@ const AUFRAEUMEN = `
     await geh('/lager/lagerplaetze.php');
     await p.evaluate(() => window.modalSerieOeffnen && modalSerieOeffnen()); await p.waitForTimeout(700);
     await bild('lager_lagerplaetze');
+    // Verpackungen (Migration 280): Liste + Verbrauch/ARA, dazu die Schalter in den Einstellungen
+    await geh('/lager/verpackungen.php', 1200); await bild('lager_verpackungen');
+    await geh('/einstellungen/index.php?tab=system', 1000);
+    await p.locator('#verpackungen').scrollIntoViewIfNeeded(); await bild('lager_verpackungen_einstellungen', p.locator('#verpackungen'));
   }
 
   // ════════════════════════════ PACKPLATZ ════════════════════════════
@@ -301,7 +305,14 @@ const AUFRAEUMEN = `
     await geh('/packplatz/index.php'); await bild('packplatz_start');
     await geh('/packplatz/warenausgang/index.php', 1200); await bild('packplatz_auswahl');
     const a = p.locator('a:has-text("A-20"), button:has-text("A-20"), div[onclick]:has-text("A-20")').first();
-    if (await a.count()) { await a.click(); await p.waitForLoadState('load'); await p.addStyleTag({ content: AUFRAEUMEN }); await p.waitForTimeout(1200); await bild('packplatz_scan'); }
+    if (await a.count()) { await a.click(); await p.waitForLoadState('load'); await p.addStyleTag({ content: AUFRAEUMEN }); await p.waitForTimeout(1200); await bild('packplatz_scan');
+      // Fenster „Paket fertig“ mit gewählter Verpackung (nur ansehen, nichts abschließen)
+      if (await p.locator('#vp-auswahl .vp-kachel').count()) {
+        await p.evaluate(() => document.getElementById('overlay-verpacken').classList.add('aktiv'));
+        await p.locator('#vp-auswahl .vp-kachel').nth(1).click(); await p.waitForTimeout(300);
+        await bild('packplatz_verpackung', p.locator('#overlay-verpacken .pp-overlay-box'));
+        await p.evaluate(() => document.getElementById('overlay-verpacken').classList.remove('aktiv'));
+      } }
     await geh('/packplatz/retoure/index.php', 1200); await bild('packplatz_retoure');
     { const r = p.locator('a:has-text("A-2026-"), div[onclick]:has-text("A-2026-")').first();
       if (await r.count()) { await r.click(); await p.waitForLoadState('load'); await p.addStyleTag({ content: AUFRAEUMEN }); await p.waitForTimeout(1200); await bild('packplatz_retoure_detail'); } }

@@ -4,12 +4,13 @@ require_once __DIR__ . '/../../src/core/Encryption.php';
 require_once __DIR__ . '/../../src/modules/gutscheine/GutscheinService.php';
 require_once __DIR__ . '/../../src/modules/haendler/HaendlerService.php';
 require_once __DIR__ . '/../../src/modules/partner/MietRechnungService.php';
+require_once __DIR__ . '/../../src/modules/verpackung/VerpackungService.php';
 
 /**
  * Demo-Teil 4: Beispiele für Seiten, die sonst leer blieben (Auffälligkeiten #20/#30).
  *
  * Gutscheine, Preis-Aktion, Mengen-Aktion, Inventur, Partner mit Mietfach, Händler-Außenlager,
- * Lagerplätze, Newsletter mit Empfängern, Shop-Bilder (Slider + Kacheln) und Shop-Menü.
+ * Lagerplätze, Newsletter mit Empfängern, Shop-Bilder (Slider + Kacheln), Shop-Menü und Verpackungen.
  * Läuft NACH DemoVerkauf (Lagerbestand steht dann fest). Datum immer relativ zu heute.
  */
 class DemoExtras
@@ -38,9 +39,10 @@ class DemoExtras
         $this->haendler();
         $this->newsletter();
         $this->shopBilderUndMenue();
+        $this->verpackungen();
         // Die Dienste oben loggen mit „jetzt“ – im Laufband sähe das aus, als wäre alles gerade passiert
         $this->db->prepare("DELETE FROM aktivitaeten WHERE id > ?")->execute([$logStart]);
-        $this->b->log('Extras: Gutscheine, Aktionen, Lagerplätze, Inventur, Partner/Mietfach, Händler, Newsletter, Shop-Bilder + Menü');
+        $this->b->log('Extras: Gutscheine, Aktionen, Lagerplätze, Inventur, Partner/Mietfach, Händler, Newsletter, Shop-Bilder + Menü, Verpackungen');
     }
 
     // ── Gutscheine ────────────────────────────────────────────────────────
@@ -311,6 +313,40 @@ class DemoExtras
     }
 
     /** Einfaches Bild: Farbverlauf mit ein paar „Knäueln“ rechts */
+    // ── Verpackungen (Migration 280) ──────────────────────────────────────
+
+    /**
+     * Vier Verpackungen im Zentrallager (eine unter dem Meldebestand → rot), Verbrauch für jeden
+     * versendeten Auftrag (Karton nach Anzahl Positionen) → Liste und ARA-Auswertung sind gefüllt.
+     */
+    private function verpackungen(): void
+    {
+        $this->b->einstellung('verpackung_aktiv', '1');
+        $this->b->einstellung('verpackung_pflicht', '1');
+        $this->b->einstellung('verpackung_kasse', '1');
+        $svc = new VerpackungService();
+        $zentral = $this->b->ids['lager']['zentral'];
+        $vp = [];
+        //        Schlüssel   Name                                  Material    g    Melde Bestand
+        foreach ([['kuvert', 'Luftpolsterkuvert C4',               'verbund',   22,  50,  140],
+                  ['s',      'Karton S 25×17×10',                  'papier',   140,  30,   85],
+                  ['m',      'Karton M 35×25×15',                  'papier',   260,  30,   22],
+                  ['l',      'Karton L 45×35×25',                  'papier',   480,  15,   40]] as [$k, $name, $mat, $g, $melde, $bestand]) {
+            $id = $svc->speichern(['name' => $name, 'ara_material' => $mat, 'gewicht_g' => $g, 'meldebestand' => $melde, 'aktiv' => 1])['id'];
+            $this->b->ins('lagerbestand', ['artikel_id' => $id, 'lager_id' => $zentral, 'bestand' => $bestand, 'charge_status' => 'unbekannt']);
+            $vp[$k] = ['id' => $id, 'kg' => $g / 1000, 'mat' => $mat];
+        }
+        $st = $this->db->query("SELECT a.id, a.versand_datum, COUNT(p.id) AS pos FROM auftraege a
+            JOIN auftrag_positionen p ON p.auftrag_id = a.id
+            WHERE a.lieferart = 'versand' AND a.versand_datum IS NOT NULL GROUP BY a.id");
+        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $a) {
+            $k = match (true) { $a['pos'] <= 1 => 'kuvert', $a['pos'] <= 3 => 's', $a['pos'] <= 6 => 'm', default => 'l' };
+            $this->b->ins('verpackung_verbrauch', ['artikel_id' => $vp[$k]['id'], 'menge' => 1, 'lager_id' => $zentral,
+                'auftrag_id' => $a['id'], 'gewicht_kg' => $vp[$k]['kg'], 'ara_material' => $vp[$k]['mat'],
+                'benutzer_id' => $this->b->ids['mitarbeiter'][2], 'erstellt_am' => $a['versand_datum']]);
+        }
+    }
+
     private function slideBild(string $pfad, int $w, int $h, string $hex): void
     {
         [$r, $g, $bl] = sscanf($hex, '#%02x%02x%02x');

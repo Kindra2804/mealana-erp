@@ -79,6 +79,8 @@ Sie sehen die Artikel des Auftrags und rechts Kunde, Lieferadresse und Zahlungss
 4. Scannen Sie die **Sendungsnummer** vom Paketaufkleber.
 5. [[✓ Abschließen]].
 
+![Paket fertig: Verpackung antippen, dann Sendungsnummer scannen](packplatz_verpackung.png)
+
 Damit passiert automatisch:
 
 - Der Auftrag steht auf **versendet**, der Bestand ist abgebucht – auch der der gewählten Verpackung.
