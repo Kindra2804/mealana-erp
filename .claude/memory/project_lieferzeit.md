@@ -20,4 +20,8 @@ Wunsch Jacky 2026-12-09 (wie JTL). Entscheidungen: Lieferzeit **immer** anzeigen
 
 **Befund 2026-12-09 spät:** Komplettabgleich SOW/Bio änderte nichts (indra ok, weil dort Artikel fällig waren) – der Komplettabgleich schickt nur fällige Artikel (`aktualisiert_am > synced_at`). Lösung **1.0.46** (74436cd): Kästchen „alle Artikel neu“ in der Sync-Karte (`shop_sync_start.php` markiert alle Artikel des Shops, Log `shop.komplettabgleich_alle`). Sofort-Umweg ohne Paket: Kanal → Bearbeitung 4→5 speichern, zurück auf 4 speichern (markiert alle), dann Komplettabgleich.
 
-**Offen:** SOW, Bio, MeaLana neu abgleichen → Stichprobe mit `scratchpad/lz_live_check.js` (Lieferzeit am Vater + Varianten, Option ausblenden an).
+**Endlosschleife neu.mealana (2026-12-09):** CB-Bride + HN-safe-col blieben nach jedem Durchlauf fällig, einzeln geprüft aber nicht. Ursache: Merkmal-Prüfwert (`MERKMALE_HASH_*`) hatte die Kinder-Farbfamilien-Abfrage IN der Aggregat-Abfrage, zwei Ebenen hoch auf a.id → MariaDB-Subquery-Cache rechnet in der Fällig-Liste mit Werten eines anderen Artikels. Fix **1.0.47** (ff191d9): zwei getrennte Unterabfragen, gleiche Werte (Dev 7.213 Väter geprüft); dazu Abbruch nach 3 gleichen Durchläufen mit Artikelnummern + Zeitstempeln (42ffa75). **Lehre:** keine verschachtelten korrelierten Unterabfragen, die über mehrere Ebenen auf die äußere Zeile zeigen.
+
+SOW/Bio/indra 2026-12-09 geprüft ✅ (indra: 21 Holzschilder ID-W ohne Lieferzeit → nochmal „alle Artikel neu“).
+
+**Offen:** MeaLana nach 1.0.47 abgleichen → Stichprobe mit `scratchpad/lz_live_check.js` (Lieferzeit am Vater + Varianten, Option ausblenden an).
