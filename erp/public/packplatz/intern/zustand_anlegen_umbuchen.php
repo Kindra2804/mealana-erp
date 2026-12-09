@@ -82,7 +82,7 @@ if ($bestand < $menge) {
 try {
     $zs = (new RetourService())->findeOderLegeZustandsartikelAn($originalId, $zustand, $benutzerId);
 } catch (Throwable $e) {
-    echo json_encode(["erfolg" => false, "fehler" => $e->getMessage()]); exit;
+    echo json_encode(["erfolg" => false, "fehler" => Fehlerseite::meldung($e)]); exit;
 }
 $zustandsArtikelId = $zs["id"];
 $neuAngelegt       = $zs["neu_angelegt"];

@@ -52,7 +52,7 @@ try {
         'benutzer_id' => $benutzerId,
     ]);
 } catch (Throwable $e) {
-    $r = ['erfolg' => false, 'fehler' => $e->getMessage()];
+    $r = ['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)];
 }
 if (!$r['erfolg']) {
     $_SESSION['fehler'] = 'Einbuchen fehlgeschlagen: ' . ($r['fehler'] ?? 'unbekannter Fehler');

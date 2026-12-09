@@ -35,5 +35,5 @@ try {
     );
     echo json_encode(['erfolg' => true, 'meldung' => 'Test-Mail gesendet an: ' . $an . ' (Absender ' . $abs['adresse'] . ' über ' . $abs['smtp'] . ')']);
 } catch (Throwable $e) {
-    echo json_encode(['erfolg' => false, 'meldung' => 'SMTP-Fehler: ' . $e->getMessage()]);
+    echo json_encode(['erfolg' => false, 'meldung' => 'SMTP-Fehler: ' . Fehlerseite::meldung($e)]);
 }

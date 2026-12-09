@@ -26,7 +26,7 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
         }
         echo json_encode(['erfolg' => true] + $erg);
     } catch (Throwable $e) {
-        echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
+        echo json_encode(['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)]);
     }
     exit;
 }

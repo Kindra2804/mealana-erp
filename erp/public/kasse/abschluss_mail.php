@@ -187,5 +187,5 @@ try {
 } catch (MailException $e) {
     echo json_encode(['erfolg' => false, 'fehler' => 'Mail-Fehler: ' . $mail->ErrorInfo]);
 } catch (\Exception $e) {
-    echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
+    echo json_encode(['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)]);
 }

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         };
         echo json_encode(['erfolg' => true] + $antwort, JSON_UNESCAPED_UNICODE);
     } catch (Throwable $e) {
-        echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)], JSON_UNESCAPED_UNICODE);
     }
     exit;
 }

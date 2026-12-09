@@ -86,7 +86,7 @@ switch ($aktion) {
             // erzwingen: Testmail auch, wenn der allgemeine Mailversand (noch) aus ist — geht nur an die eingegebene Adresse
             (new Mailer())->fuerShop((int)$n['shop_id'])->sende($an, '[TEST] ' . (($n['betreff'] ?? '') ?: $n['titel']), $r->html($n, $empf), $r->text($n, $empf), true);
         } catch (Throwable $e) {
-            $json(['erfolg' => false, 'fehler' => 'Versand fehlgeschlagen: ' . $e->getMessage()]);
+            $json(['erfolg' => false, 'fehler' => 'Versand fehlgeschlagen: ' . Fehlerseite::meldung($e)]);
         }
         Database::getInstance()->prepare("UPDATE newsletter SET testmail_am = NOW() WHERE id = ?")->execute([$id]);
         Logger::log('newsletter.testmail', 'newsletter', $id, ['an' => $an], $uid);

@@ -629,7 +629,7 @@ if ($nurAbschliessen && $webAuftraege) {
     } catch (Throwable $e) {
         if ($db->inTransaction()) $db->rollBack();
         error_log('[AbholungOhneBon] ' . $e->getMessage());
-        echo json_encode(['erfolg' => false, 'fehler' => 'Fehler beim Abschließen: ' . $e->getMessage()]);
+        echo json_encode(['erfolg' => false, 'fehler' => 'Fehler beim Abschließen: ' . Fehlerseite::meldung($e)]);
     }
     exit;
 }

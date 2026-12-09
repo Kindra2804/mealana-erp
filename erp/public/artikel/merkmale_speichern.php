@@ -20,5 +20,5 @@ try {
     Logger::log('artikel.merkmale_aktualisieren', 'artikel', $artikelId, ['merkmal_count' => count($merkmale), 'an_kinder' => $kinder]);
     echo json_encode(['erfolg' => true, 'kinder' => $kinder]);
 } catch (Exception $e) {
-    echo json_encode(['fehler' => $e->getMessage()]);
+    echo json_encode(['fehler' => Fehlerseite::meldung($e)]);
 }

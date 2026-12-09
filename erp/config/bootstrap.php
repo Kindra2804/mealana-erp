@@ -1,5 +1,9 @@
 <?php
 
+// Verständliche Fehlermeldung statt „HTTP 500“/SQL-Text (Seite → Fehlerseite, AJAX → JSON)
+require_once __DIR__ . '/../src/core/Fehlerseite.php';
+Fehlerseite::register();
+
 $pfad = $_SERVER['SCRIPT_NAME'];
 $pfadTeile = array_filter(explode('/', $pfad));
 $base = ('/' . reset($pfadTeile));

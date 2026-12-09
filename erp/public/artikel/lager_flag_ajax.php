@@ -34,5 +34,5 @@ try {
             echo json_encode(['erfolg' => false, 'fehler' => 'Ungültige Funktion']);
     }
 } catch (Exception $e) {
-    echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
+    echo json_encode(['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)]);
 }

@@ -24,6 +24,6 @@ try {
         default     => ['erfolg' => false, 'fehler' => 'Unbekannte Aktion'],
     };
 } catch (Throwable $e) {
-    $erg = ['erfolg' => false, 'fehler' => $e->getMessage()];
+    $erg = ['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)];
 }
 echo json_encode($erg, JSON_UNESCAPED_UNICODE);

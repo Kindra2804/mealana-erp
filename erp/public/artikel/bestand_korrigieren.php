@@ -23,5 +23,5 @@ try {
         (float)str_replace(',', '.', (string)($in['neu'] ?? '')), (string)($in['grund'] ?? ''),
         trim((string)($in['notiz'] ?? '')) ?: null, (int)$_SESSION['benutzer']['id']));
 } catch (Throwable $e) {
-    echo json_encode(['erfolg' => false, 'fehler' => $e->getMessage()]);
+    echo json_encode(['erfolg' => false, 'fehler' => Fehlerseite::meldung($e)]);
 }

@@ -26,6 +26,6 @@ try {
         $wert('wc_url'), $wert('wc_key'), $wert('wc_secret'), $wert('wp_username'), $wert('wp_app_password')
     );
 } catch (Throwable $e) {
-    $erg = ['erfolg' => false, 'schritte' => [['name' => 'Test', 'ok' => false, 'text' => $e->getMessage(), 'ms' => null]]];
+    $erg = ['erfolg' => false, 'schritte' => [['name' => 'Test', 'ok' => false, 'text' => Fehlerseite::meldung($e), 'ms' => null]]];
 }
 echo json_encode($erg, JSON_UNESCAPED_UNICODE);
