@@ -1,6 +1,6 @@
 ---
 name: project_lieferzeit
-description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 ERP gebaut (Migr. 282), Shop-Übertragung an Germanized noch AUS bis REST-Test
+description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut (Migr. 282, Paket 1.0.45, Connector 1.15.1), Shop-Test neu.mealana ok
 metadata:
   type: project
 ---
@@ -12,6 +12,8 @@ Wunsch Jacky 2026-12-09 (wie JTL). Entscheidungen: Lieferzeit **immer** anzeigen
 - `src/modules/shop/LieferzeitService.php`: lagernd → Kanaltext; nicht lagernd + ÜV → Modus (Kind nimmt Modus/Text vom Vater; Lieferanten-Tage: Standard-Lieferant-Zeile Kind → Vater → lieferanten.lieferzeit_tage; + Bearbeitung; sonst Ersatz); ohne ÜV → null; Typ ohne Lager → null; keine_lagerbestandsfuehrung → immer Nachbestell-Lieferzeit.
 - Artikel → Stammdaten „Lieferzeit“: Auswahl + Anzeige Ergebnis/Quelle (Kind: „kommt vom Vater“). Einstellungen → Kanäle: 3 Felder, Änderung markiert alle Artikel des Kanals für den Abgleich. Lieferanten-Lieferzeit / Artikel-Lieferant geändert → betroffene Artikel markiert.
 - Belege (DokumentService::ladePositionen, nur lagergeführte Artikel mit Bestand ≤ 0) + AB-Mail (dokument_erstellen.php) nehmen die berechnete Lieferzeit.
-- Shop: `ShopSyncService::baueLieferzeitFelder()` → Germanized `delivery_time: {name: …}` je Variante/Einzelartikel (nicht am variablen Vater, nicht Workshops). **Schalter `LIEFERZEIT_SENDEN = false`** – REST-Format (Anlegen per name, Löschen) erst an einem Shop testen (Test gegen echten SOW wurde blockiert → Jacky um OK für neu.mealana.at gefragt). Ausverkauft ohne ÜV bekommt die Nachbestell-Zeit (Germanized soll sie bei „nicht vorrätig“ ausblenden – Einstellung prüfen).
+- Shop (0294eef): Germanized-REST nimmt `delivery_time` NUR als `{id}` (oder slug – unbekannter Slug legt Begriff mit Slug als Namen an; `{name}` wird ignoriert; `''` löscht), Taxonomie product_delivery_time hat keine REST-Route → **Connector 1.15.1** `POST nahtlos/v1/lieferzeiten {namen:[…]}` → `{ids:{name:id}}` (wp_insert_term, term_exists abgefangen) und setzt `woocommerce_gzd_delivery_time_disable_not_in_stock=yes`. ERP cached IDs je Lauf (`lieferzeitIds`, false = alter Connector → still weglassen). Variante: Lieferzeit (ausverkauft = Nachbestellzeit, wird ausgeblendet); **variabler Vater: Lagerware-Text nötig**, sonst fehlt der Platz, in den Germanized die Varianten-Lieferzeit einsetzt. Workshops nichts.
+- Test neu.mealana.at 2026-12-09 (Jacky-OK) an Merino 19334: nachbestellt „Lieferzeit: ca. 24 Werktage“, lagernd „2–4 Werktage“, ausverkauft versteckt ✅; Varianten + Vater zurückgestellt. Begriffe 7525–7527 bleiben (werden ohnehin gebraucht), Test-Begriffe 7515/7516 gelöscht, Option disable_not_in_stock dort jetzt yes. **Probe-Snippet 24820** (Route lieferzeiten, Funktionsname nahtlos_lz_probe_anlegen) auf MeaLana → mit 19490 löschen, sobald 1.15.1 hochgeladen.
+- Alle 4 Shops: Germanized zeigt Lieferzeit auf Produktseite/Liste/Warenkorb/Kasse/Bestellung/Mails (an), disable_not_in_stock war überall aus.
 
-**Offen:** REST-Test + Schalter an, Germanized-Option „Lieferzeit bei nicht vorrätig ausblenden“ je Shop, Handbuch (Kanäle + Artikel), Paket 1.0.45; nach Live-Einspielen läuft ein voller Abgleich (alle Artikel markiert), wenn Kanal gespeichert wird.
+**Offen:** Connector 1.15.1 in SOW/Bio/indra (Einspielen von Claude blockiert → Jacky-OK nötig), MeaLana per Plesk; Paket **1.0.45** gebaut (enthält 1.0.44) → Live; danach Komplettabgleich je Shop; Handbuch gebaut (website/handbuch), noch nicht hochgeladen.
