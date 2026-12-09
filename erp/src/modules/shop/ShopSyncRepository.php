@@ -1221,6 +1221,31 @@ class ShopSyncRepository
         return $stmt->fetchAll();
     }
 
+    /**
+     * Warum bleiben diese Artikel fällig? Zeitstempel für die Schleifen-Meldung im Komplettabgleich.
+     * @param int[] $artikelIds
+     */
+    public function faelligGrund(int $shopId, array $artikelIds): array
+    {
+        if (!$artikelIds) return [];
+        $ph = implode(',', array_fill(0, count($artikelIds), '?'));
+        $stmt = $this->db->prepare("
+            SELECT a.artikelnummer, ash.synced_at, a.aktualisiert_am, NOW() AS jetzt,
+                   (SELECT MAX(lb.geaendert_am) FROM lagerbestand lb WHERE lb.artikel_id = a.id AND lb.geaendert_am > ash.synced_at) AS bestand_geaendert,
+                   (SELECT MAX(r.geaendert_am) FROM reservierungen r WHERE r.artikel_id = a.id AND r.geaendert_am > ash.synced_at) AS reserv_geaendert,
+                   (SELECT MAX(GREATEST(COALESCE(kkb.geaendert_am, '2000-01-01'), COALESCE(klb.geaendert_am, '2000-01-01')))
+                      FROM varianten_achse_werte kw
+                      LEFT JOIN konfig_bausteine kkb ON kkb.achse_id = kw.achse_id AND kkb.wert = kw.wert
+                      LEFT JOIN lagerbestand klb ON klb.artikel_id = COALESCE(kw.rohmaterial_artikel_id, kkb.rohmaterial_artikel_id)
+                     WHERE a.ist_konfigurierbar = 1 AND kw.artikel_id = a.id
+                       AND (kkb.geaendert_am > ash.synced_at OR klb.geaendert_am > ash.synced_at)) AS konfig_geaendert
+            FROM artikel_shops ash JOIN artikel a ON a.id = ash.artikel_id
+            WHERE ash.shop_id = ? AND a.id IN ($ph)
+        ");
+        $stmt->execute(array_merge([$shopId], $artikelIds));
+        return $stmt->fetchAll();
+    }
+
     public function markiereSynced(int $artikelShopId, string $externalId): void
     {
         $this->db->prepare("

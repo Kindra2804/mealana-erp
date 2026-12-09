@@ -57,6 +57,7 @@ const UEBERLASTUNG_ERSTE_PAUSE_SEKUNDEN = 60;
 const UEBERLASTUNG_MAX_PAUSE_SEKUNDEN   = 600;
 const UEBERLASTUNG_MIN_BATCH            = 5;
 const UEBERLASTUNG_MAX_IN_FOLGE         = 6;
+const SCHLEIFE_MAX                       = 3;   // gleiche fällige Artikel nach so vielen Durchläufen → Abbruch
 
 $shopSlug      = $argv[1] ?? null;
 $limit         = isset($argv[2]) ? (int)$argv[2] : 200;
@@ -153,6 +154,12 @@ try {
     // Shop-Kanal gar nicht zugewiesen waren, ihre Kinder aber schon).
     $leerDurchlaeufeInFolge = 0;
 
+    // Schutz gegen Endlosschleife (Fund 2026-12-09, Live): Bleiben nach einem erfolgreichen Durchlauf
+    // GENAU dieselben Artikel fällig (z.B. Zeitstempel in der Zukunft), dreht sich der Abgleich sonst
+    // ewig im Kreis. Nach SCHLEIFE_MAX gleichen Durchläufen: Abbruch mit Artikelnummern + Zeitstempeln.
+    $letzteFaellige = null;
+    $gleicheInFolge = 0;
+
     while (true) {
         $durchlauf++;
         $ergebnis = $service->syncShop($shop, $limit, $fortschritt, $mitBildern);
@@ -202,6 +209,23 @@ try {
 
         if ($ergebnis['erfolg'] > 0) {
             $leerDurchlaeufeInFolge = 0;
+            $jetztFaellig = array_column($repo->findFaelligeArtikel((int)$shop['id'], $limit, $mitBildern), 'artikel_id');
+            sort($jetztFaellig);
+            $gleicheInFolge = ($jetztFaellig && $jetztFaellig === $letzteFaellige) ? $gleicheInFolge + 1 : 0;
+            $letzteFaellige = $jetztFaellig;
+            if ($gleicheInFolge >= SCHLEIFE_MAX) {
+                echo "  ⚠ Dieselben Artikel bleiben nach jedem Durchlauf fällig -- Abbruch, damit der Abgleich nicht endlos läuft:
+";
+                foreach ($repo->faelligGrund((int)$shop['id'], $jetztFaellig) as $g) {
+                    echo "    {$g['artikelnummer']}: abgeglichen {$g['synced_at']}, Artikel geändert {$g['aktualisiert_am']}"
+                        . ($g['bestand_geaendert'] ? ", Bestand geändert {$g['bestand_geaendert']}" : '')
+                        . ($g['reserv_geaendert'] ? ", Reservierung geändert {$g['reserv_geaendert']}" : '')
+                        . ($g['konfig_geaendert'] ? ", Schild-Bausteine/Rohmaterial geändert {$g['konfig_geaendert']}" : '')
+                        . " (jetzt {$g['jetzt']})
+";
+                }
+                break;
+            }
             continue;
         }
 
