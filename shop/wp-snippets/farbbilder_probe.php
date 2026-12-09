@@ -170,3 +170,40 @@ add_action('wp_enqueue_scripts', function () {
     if (!wp_script_is('wp-hooks', 'registered')) return;
     wp_add_inline_script('wp-hooks', "wp.hooks.addFilter('i18n.gettext_woocommerce','nahtlos/nachbestellt',function(t,o){return o==='Available on backorder'?'Wird nachbestellt – längere Lieferzeit':t;});");
 }, 99);
+
+// Eigene Namensschilder für das Farbgitter (2026-12-09): die des Plugins hängen IM Scrollfenster und werden
+// am Rand abgeschnitten. Unseres hängt am <body> (position: fixed) und darf über das Fenster hinausragen.
+add_action('wp_head', function () {
+    if (!function_exists('is_product') || !is_product()) return; ?>
+<style id="nahtlos-farbtipp">
+ul.nahtlos-farbgitter > .variable-item[data-wvstooltip]::before,
+ul.nahtlos-farbgitter > .variable-item[data-wvstooltip]::after { display: none !important; }
+.nahtlos-farbtipp { position: fixed; z-index: 99999; pointer-events: none; background: #1d1d1d; color: #fff; font-size: 13px; line-height: 1.3;
+    padding: 6px 10px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -8px; display: none; }
+.nahtlos-farbtipp::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #1d1d1d; }
+</style>
+<?php });
+add_action('wp_footer', function () {
+    if (!function_exists('is_product') || !is_product()) return; ?>
+<script>
+(function () {
+    var tip;
+    function zeige(li) {
+        if (li.title) { li.setAttribute('data-wvstooltip', li.title); li.removeAttribute('title'); }   // kein doppeltes Browser-Schild
+        var t = li.getAttribute('data-wvstooltip') || li.getAttribute('data-title'); if (!t) return;
+        if (!tip) { tip = document.createElement('div'); tip.className = 'nahtlos-farbtipp'; document.body.appendChild(tip); }
+        tip.textContent = t; tip.style.display = 'block';
+        var r = li.getBoundingClientRect(), halb = tip.offsetWidth / 2, x = r.left + r.width / 2;
+        x = Math.max(halb + 6, Math.min(window.innerWidth - halb - 6, x));   // nicht aus dem Bildschirm
+        tip.style.left = x + 'px'; tip.style.top = r.top + 'px';
+    }
+    function weg() { if (tip) tip.style.display = 'none'; }
+    document.addEventListener('mouseover', function (e) {
+        var li = e.target.closest && e.target.closest('ul.nahtlos-farbgitter > .variable-item');
+        if (li) zeige(li); else weg();
+    });
+    document.addEventListener('scroll', weg, true);
+    document.addEventListener('click', weg);
+})();
+</script>
+<?php }, 7);
