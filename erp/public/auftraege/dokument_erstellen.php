@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
+require_once __DIR__ . '/../../src/modules/shop/LieferzeitService.php';
 require_once __DIR__ . '/../../src/modules/dokumente/DokumentService.php';
 require_once __DIR__ . '/../../src/modules/dokumente/RechnungMailService.php';
 require_once __DIR__ . '/../../src/modules/auftraege/AuftragAbschluss.php';
@@ -124,7 +125,10 @@ function versendeDokumentMail(int $auftragId, string $typ, array $ergebnis): voi
                     'artikelnummer'     => $pos['artikelnummer'] ?? '',
                     'einzelpreis_brutto'=> $einzelBrutto,
                     'gesamt_brutto'     => $gesamtBrutto,
-                    'lieferzeit_text'   => $istUv ? 'bestellbar / Lieferverzögerung möglich' : '',
+                    // Migr. 282: voraussichtliche Lieferzeit wie im Shop (Lieferant + Bearbeitung / Standard / manuell)
+                    'lieferzeit_text'   => $istUv
+                        ? ($pos['artikel_id'] ? ((new LieferzeitService())->ermittle((int)$pos['artikel_id'], ((int)($auftrag['shop_id'] ?? 0)) ?: null, false)['nachbestellt'] ?? '') : '') ?: 'bestellbar / Lieferverzögerung möglich'
+                        : '',
                 ];
 
                 if ($istUv) {

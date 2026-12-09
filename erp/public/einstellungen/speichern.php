@@ -202,6 +202,22 @@ if ($tab === 'kanaele_update') {
         }
     }
 
+    // Lieferzeit (Migration 282): bei Änderung alle Artikel des Kanals neu an den Shop schicken
+    if (array_key_exists('lieferzeit_lager_text', $_POST)) {
+        $lzLager = mb_substr(trim((string)$_POST['lieferzeit_lager_text']), 0, 50) ?: '2–4 Werktage';
+        $lzBearb = max(0, min(60, (int)($_POST['bearbeitungszeit_tage'] ?? 4)));
+        $lzErsatz = max(1, min(365, (int)($_POST['ersatz_lieferzeit_tage'] ?? 14)));
+        $alt = $db->prepare("SELECT lieferzeit_lager_text, bearbeitungszeit_tage, ersatz_lieferzeit_tage FROM shops WHERE id = ?");
+        $alt->execute([$shopId]);
+        $alt = $alt->fetch(PDO::FETCH_ASSOC);
+        if ($alt['lieferzeit_lager_text'] !== $lzLager || (int)$alt['bearbeitungszeit_tage'] !== $lzBearb || (int)$alt['ersatz_lieferzeit_tage'] !== $lzErsatz) {
+            $db->prepare("UPDATE shops SET lieferzeit_lager_text = ?, bearbeitungszeit_tage = ?, ersatz_lieferzeit_tage = ? WHERE id = ?")
+               ->execute([$lzLager, $lzBearb, $lzErsatz, $shopId]);
+            $db->prepare("UPDATE artikel a JOIN artikel_shops ash ON ash.artikel_id = a.id AND ash.shop_id = ? SET a.aktualisiert_am = NOW()")
+               ->execute([$shopId]);
+        }
+    }
+
     // Wurzelkategorie: bei Änderung alle Kategorien dieses Shops neu übertragen,
     // damit WooCommerce die neue Oberkategorie (parent) bekommt
     $wurzelNeu = (int)($_POST['wurzel_kategorie_id'] ?? 0) ?: null;

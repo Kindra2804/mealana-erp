@@ -736,11 +736,32 @@ require_once __DIR__ . '/../includes/shell_top.php';
                         <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-sm) 0">
 
                         <div class="form-section-header" style="margin-top:var(--space-sm)">Lieferzeit</div>
-                        <input type="text" name="lieferzeit_text" class="erp-input" style="width:100%"
-                            placeholder="z.B. ca. 3–5 Werktage"
-                            value="<?= htmlspecialchars($artikel['lieferzeit_text'] ?? '') ?>">
-                        <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px">
-                            Wird auf Dokumenten angezeigt wenn Lagerbestand = 0
+                        <?php
+                        // Migr. 282: am Vater/Einzelartikel einstellbar, Kinder übernehmen sie vom Vater
+                        require_once __DIR__ . '/../../src/modules/shop/LieferzeitService.php';
+                        $lzInfo  = (new LieferzeitService())->ermittle($id);
+                        $lzModus = $artikel['lieferzeit_modus'] ?? 'berechnet';
+                        ?>
+                        <?php if ($istKind): ?>
+                            <input type="hidden" name="lieferzeit_text" value="<?= htmlspecialchars($artikel['lieferzeit_text'] ?? '') ?>">
+                            <div style="font-size:12px">Kommt vom Vater-Artikel.</div>
+                        <?php else: ?>
+                            <select name="lieferzeit_modus" class="erp-input" style="width:100%"
+                                    onchange="document.getElementById('lz-text').style.display = this.value === 'manuell' ? '' : 'none'">
+                                <?php foreach (LieferzeitService::MODI as $wert => $label): ?>
+                                    <option value="<?= $wert ?>" <?= $lzModus === $wert ? 'selected' : '' ?>><?= $label ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <input type="text" name="lieferzeit_text" id="lz-text" class="erp-input" style="width:100%;margin-top:4px;<?= $lzModus === 'manuell' ? '' : 'display:none' ?>"
+                                placeholder="Werktage (z.B. 21) oder Text (z.B. ab KW 38)"
+                                value="<?= htmlspecialchars($artikel['lieferzeit_text'] ?? '') ?>">
+                        <?php endif; ?>
+                        <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px;line-height:1.5">
+                            Lagernd: <?= htmlspecialchars($lzInfo['lagernd'] ? (string)$lzInfo['text'] : (new LieferzeitService())->text($id, null, true)) ?><br>
+                            Nicht lagernd: <?= htmlspecialchars((string)$lzInfo['nachbestellt']) ?>
+                            <span title="<?= htmlspecialchars($lzInfo['quelle']) ?>">(<?= htmlspecialchars($lzInfo['quelle']) ?>)</span>
+                            <?= empty($artikel['ueberverkauf_erlaubt']) ? '<br><em>Ohne Überverkauf: nicht lagernd = ausverkauft, keine Lieferzeit.</em>' : '' ?><br>
+                            Gilt im Shop und auf Belegen. Bearbeitungszeit + Standard-Lieferzeit: Einstellungen → Kanäle.
                         </div>
                     </div>
                 </div>

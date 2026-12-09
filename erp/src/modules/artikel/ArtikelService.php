@@ -114,6 +114,13 @@ class ArtikelService
         $this->repo->syncGutscheinFlag((int) $data['id']);
         $this->repo->propagiereZuKindern((int) $data['id']);
 
+        // Lieferzeit (Migr. 282) gilt vom Vater für alle Kinder → bei Änderung die Kinder für den Shop markieren
+        $nachher = $this->repo->findById((int) $data['id']);
+        if (($nachher['lieferzeit_modus'] ?? null) !== ($vorher['lieferzeit_modus'] ?? null)
+            || ($nachher['lieferzeit_text'] ?? null) !== ($vorher['lieferzeit_text'] ?? null)) {
+            Database::getInstance()->prepare("UPDATE artikel SET aktualisiert_am = NOW() WHERE vaterartikel_id = ?")->execute([(int) $data['id']]);
+        }
+
         // Auslauf an die Kinder nur, wenn sich die Markierung des Vaters ÄNDERT.
         // Einzeln markierte Kinder bleiben erhalten: entfernt werden nur Markierungen,
         // die vom Vater kamen (auslauf_mit_vater = 1). Bei Kindern trifft das 0 Zeilen.

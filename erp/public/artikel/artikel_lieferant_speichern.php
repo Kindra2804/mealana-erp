@@ -112,4 +112,7 @@ if ($al_id) {
     Logger::log('artikel.lieferant.anlegen', 'artikel_lieferanten', $artikel_id, ['lieferant_id' => $lieferant_id]);
 }
 
+// Lieferzeit im Shop (Migr. 282) hängt am Standard-Lieferanten → Artikel + Kinder neu an den Shop
+$pdo->prepare("UPDATE artikel SET aktualisiert_am = NOW() WHERE id = ? OR vaterartikel_id = ?")->execute([$artikel_id, $artikel_id]);
+
 echo json_encode(['erfolg' => true]);

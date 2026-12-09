@@ -402,6 +402,29 @@ $s = fn(string $key, string $fallback = '') => htmlspecialchars($rows[$key] ?? $
                         Farbauswahl auf der Produktseite (Bilder der Farben). Das Fenster ist immer gleich hoch: mehr pro Reihe = kleinere Felder, mehr Farben auf einen Blick. Wird beim Speichern an den Shop geschickt (NAHTLOS Connector ab 1.15.0).
                     </div>
                 </div>
+                <div style="display:grid;grid-template-columns:120px 1fr 1fr 120px auto;gap:12px;align-items:end;margin-top:10px">
+                    <div></div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Lieferzeit lagernd</label>
+                        <input type="text" name="lieferzeit_lager_text" class="erp-input" maxlength="50" placeholder="2–4 Werktage"
+                               value="<?= htmlspecialchars($shop['lieferzeit_lager_text'] ?? '2–4 Werktage') ?>">
+                    </div>
+                    <div style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div class="form-group" style="margin:0">
+                            <label class="form-label" title="Werktage, die zur Lieferzeit des Lieferanten dazukommen">Bearbeitung</label>
+                            <input type="number" name="bearbeitungszeit_tage" class="erp-input" min="0" max="60" style="width:100%"
+                                   value="<?= (int)($shop['bearbeitungszeit_tage'] ?? 4) ?>">
+                        </div>
+                        <div class="form-group" style="margin:0">
+                            <label class="form-label" title="Werktage, wenn beim Lieferanten nichts eingetragen ist">Standard</label>
+                            <input type="number" name="ersatz_lieferzeit_tage" class="erp-input" min="1" max="365" style="width:100%"
+                                   value="<?= (int)($shop['ersatz_lieferzeit_tage'] ?? 14) ?>">
+                        </div>
+                    </div>
+                    <div style="grid-column:span 2;font-size:11px;color:var(--color-text-muted)">
+                        In Werktagen. Nicht lagernde Artikel mit Überverkauf: Lieferzeit des Standard-Lieferanten + Bearbeitungszeit; ist beim Lieferanten nichts eingetragen (oder am Artikel „Standard“ gewählt), gilt die Standard-Lieferzeit. Erscheint im Shop (Produktseite, Warenkorb, Mails) und auf Belegen.
+                    </div>
+                </div>
             </form>
         <?php endforeach; ?>
     </div>

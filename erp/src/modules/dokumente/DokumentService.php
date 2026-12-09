@@ -1038,16 +1038,31 @@ class DokumentService
             SELECT p.*,
                    a.artikelnummer,
                    a.lieferzeit_text,
+                   COALESCE(a.keine_lagerbestandsfuehrung, 0) AS ohne_lager,
                    COALESCE(SUM(lb.bestand), 0) AS lagerbestand
             FROM auftrag_positionen p
             LEFT JOIN artikel a ON a.id = p.artikel_id
             LEFT JOIN lagerbestand lb ON lb.artikel_id = p.artikel_id
             WHERE p.auftrag_id = :id
-            GROUP BY p.id, a.artikelnummer, a.lieferzeit_text
+            GROUP BY p.id, a.artikelnummer, a.lieferzeit_text, a.keine_lagerbestandsfuehrung
             ORDER BY p.sort_order, p.id
         ");
         $stmt->execute([':id' => $auftragId]);
         $positionen = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        // Lieferzeit (Migr. 282): bei Positionen ohne Bestand die voraussichtliche Lieferzeit wie im Shop
+        require_once __DIR__ . '/../shop/LieferzeitService.php';
+        $lz = new LieferzeitService();
+        $shopSt = $this->db->prepare("SELECT shop_id FROM auftraege WHERE id = ?");
+        $shopSt->execute([$auftragId]);
+        $lzShop = ((int)$shopSt->fetchColumn()) ?: null;
+        foreach ($positionen as &$pos) {
+            // nur lagergeführte Artikel (Versandkosten-/Dienstleistungsartikel ohne Lagerführung nie)
+            if ($pos['artikel_id'] && !$pos['ohne_lager'] && (float)$pos['lagerbestand'] <= 0) {
+                $pos['lieferzeit_text'] = $lz->ermittle((int)$pos['artikel_id'], $lzShop, false)['nachbestellt'] ?: $pos['lieferzeit_text'];
+            }
+        }
+        unset($pos);
 
         // Konfigurator-Auswahl (z.B. auf Bestellung gefertigte Schilder) auf Rechnung/AB/
         // Lieferschein sichtbar machen -- konfig_freitext (Shop-Bestellungen) hat Vorrang,

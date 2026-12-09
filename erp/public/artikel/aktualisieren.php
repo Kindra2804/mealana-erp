@@ -72,7 +72,8 @@ $artikelData = array_intersect_key($data, array_flip([
     'aktiv',
     'zustand',
     'zustand_vater_id',
-    'lieferzeit_text'
+    'lieferzeit_text',
+    'lieferzeit_modus'
 ]));
 
 $artikelData['brutto_vk'] = $data['brutto_vk'] ?? null;

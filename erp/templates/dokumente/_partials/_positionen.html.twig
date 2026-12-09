@@ -70,7 +70,7 @@
               Rabatt: {{ pos.rabatt_prozent|number_format(2, ',', '.') }} %
             </span>
           {% endif %}
-          {% if pos.lagerbestand is defined and pos.lagerbestand == 0 and pos.lieferzeit_text %}
+          {% if pos.lagerbestand is defined and pos.lagerbestand <= 0 and pos.lieferzeit_text %}
             <br><span style="font-size:7.5pt; color:#888;">
               Lieferzeit: {{ pos.lieferzeit_text }}
             </span>

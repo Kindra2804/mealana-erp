@@ -1048,7 +1048,8 @@ class ArtikelRepository
                 aktiv                  = :aktiv,
                 zustand                = :zustand,
                 zustand_vater_id       = :zustand_vater_id,
-                lieferzeit_text        = :lieferzeit_text
+                lieferzeit_text        = :lieferzeit_text,
+                lieferzeit_modus       = COALESCE(:lieferzeit_modus, lieferzeit_modus)
             WHERE id = :id
         ");
 
@@ -1058,6 +1059,8 @@ class ArtikelRepository
         $data['zustand']          = $data['zustand']          ?? 'neu';
         $data['zustand_vater_id'] = $data['zustand_vater_id'] ?? null;
         $data['lieferzeit_text']    = $data['lieferzeit_text']    ?? null;
+        // Lieferzeit-Modus (Migr. 282): fehlt er im Formular (z. B. bearbeiten.php, Kind), bleibt der alte
+        $data['lieferzeit_modus']   = in_array($data['lieferzeit_modus'] ?? null, ['berechnet', 'standard', 'manuell'], true) ? $data['lieferzeit_modus'] : null;
         $data['artikel_gruppe_id']  = $data['artikel_gruppe_id']  ?? null;
         $data['mindestabnahme_modus'] = $data['mindestabnahme_modus'] ?? 'erbt_typ';
         $data['mindestabnahme']       = $data['mindestabnahme']       ?? null;
@@ -1102,6 +1105,7 @@ class ArtikelRepository
             'zustand',
             'zustand_vater_id',
             'lieferzeit_text',
+            'lieferzeit_modus',
         ];
         $stmt->execute(array_intersect_key($data, array_flip($erlaubt)));
         return true;

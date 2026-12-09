@@ -131,6 +131,15 @@ class LieferantenRepository
 
     public function update(array $data): bool
     {
+        // Lieferzeit im Shop (Migr. 282): geänderte Standard-Lieferzeit → Artikel dieses Lieferanten neu an den Shop
+        $alt = $this->db->prepare("SELECT lieferzeit_tage FROM lieferanten WHERE id = ?");
+        $alt->execute([$data['id']]);
+        $altTage = $alt->fetchColumn();
+        $neuTage = ($data['lieferzeit_tage'] ?? null) === '' ? null : ($data['lieferzeit_tage'] ?? null);
+        if ((string)$altTage !== (string)$neuTage) {
+            $this->db->prepare("UPDATE artikel a JOIN artikel_lieferanten al ON al.artikel_id IN (a.id, a.vaterartikel_id)
+                                SET a.aktualisiert_am = NOW() WHERE al.lieferant_id = ?")->execute([$data['id']]);
+        }
         $stmt = $this->db->prepare("
             UPDATE lieferanten SET
                 name                  = :name,

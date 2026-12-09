@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/LieferzeitService.php';
 require_once __DIR__ . '/ShopSyncRepository.php';
 require_once __DIR__ . '/WooCommerceClient.php';
 require_once __DIR__ . '/../../core/Logger.php';
@@ -84,6 +85,9 @@ class ShopSyncService
     // const), damit komplettabgleich.php beim Austesten größerer/kleinerer
     // Werte nicht jedes Mal den Code ändern muss (siehe setBatchGroesse()).
     private int $batchGroesse = 75;
+
+    /** Lieferzeit an Germanized schicken (Migr. 282) – erst nach dem Test des REST-Formats einschalten. */
+    private const LIEFERZEIT_SENDEN = false;
 
     /** Für Tests mit unterschiedlichen Batch-Größen (siehe komplettabgleich.php) -- betrifft nur diesen einen Service-Lauf. */
     /** @var int[]|null Test-Übertragung: nur diese Väter/Einzelartikel (+ ihre Kinder), sonst nichts */
@@ -982,6 +986,7 @@ class ShopSyncService
         // gesamten Vater als "ausverkauft", unabhängig vom Bestand der Kinder.
         if (!$istVariable) {
             $payload += $this->baueBestandsFelder((int)$artikel['artikel_id']);
+            $payload += $this->baueLieferzeitFelder((int)$artikel['artikel_id'], $shopId);
             $payload += $this->baueGrundpreisFelder($client, $shopId, (int)$artikel['artikel_id'], $preisErgebnis['regularPreis'], $preisErgebnis['salePreis']);
             $payload = $this->mergeMetaData($payload, $this->baueMindestabnahmeFelder((int)$artikel['artikel_id']));
         } else {
@@ -1205,6 +1210,7 @@ class ShopSyncService
         // der DB vorgesehen, aber nirgends im System tatsächlich verdrahtet
         // (siehe project_shop_sync.md), darum hier bewusst nicht extra beachtet.
         $payload += $this->baueBestandsFelder((int)$kind['artikel_id']);
+        $payload += $this->baueLieferzeitFelder((int)$kind['artikel_id'], $shopId);
         $payload += $this->baueGrundpreisFelder($client, $shopId, (int)$kind['artikel_id'], $preisErgebnis['regularPreis'], $preisErgebnis['salePreis']);
         $payload = $this->mergeMetaData($payload, $this->baueMindestabnahmeFelder((int)$kind['artikel_id']));
         // Workshop-Termin: virtuell + Termin/Ort/Buchungsschluss fürs Plugin
@@ -1224,6 +1230,21 @@ class ShopSyncService
      * Wenn Artikel hat_lagerstand = 0 (nur Artikeltyp DOWNLOAD) hat wird manage_stock => false und stock_status => 'instock' gesetzt 
      * -- Artikel bleibt dann einfach immer kaufbar und wird als verfügbar angezeigt.
      */
+    /**
+     * Germanized-Lieferzeit (Migration 282, LieferzeitService): lagernd → Text des Kanals („2–4 Werktage“),
+     * nicht lagernd → Lieferant + Bearbeitung / Standard / manuell. Ausverkauft ohne Überverkauf bekommt
+     * trotzdem die Nachbestell-Lieferzeit (Germanized blendet sie bei „nicht vorrätig“ aus) – so bleibt kein
+     * alter Wert stehen, und beim nächsten Wareneingang stimmt sie wieder. Workshops/Downloads: nichts.
+     */
+    private function baueLieferzeitFelder(int $artikelId, int $shopId): array
+    {
+        if (!self::LIEFERZEIT_SENDEN) return [];
+        if ((new WorkshopService())->shopBestand($artikelId) !== null) return [];   // Workshop-Termin: keine Lieferung
+        $lz = (new LieferzeitService())->ermittle($artikelId, $shopId);
+        $text = $lz['text'] ?? $lz['nachbestellt'];
+        return $text ? ['delivery_time' => ['name' => $text]] : [];
+    }
+
     private function baueBestandsFelder(int $artikelId): array
     {
         // Workshop-Termin (Migration 276): Bestand = freie Plätze, nach Buchungsschluss 0
