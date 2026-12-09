@@ -1,6 +1,6 @@
 ---
 name: project_lieferzeit
-description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut + LIVE (1.0.45, Connector 1.15.1 überall); 1.0.46 „alle Artikel neu“ für SOW/Bio/MeaLana
+description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut + LIVE (1.0.45, Connector 1.15.1 überall); ✅ alle 4 Shops abgeglichen (1.0.47)
 metadata:
   type: project
 ---
@@ -24,4 +24,4 @@ Wunsch Jacky 2026-12-09 (wie JTL). Entscheidungen: Lieferzeit **immer** anzeigen
 
 SOW/Bio/indra 2026-12-09 geprüft ✅ (indra: 21 Holzschilder ID-W ohne Lieferzeit → nochmal „alle Artikel neu“).
 
-**Offen:** MeaLana nach 1.0.47 abgleichen → Stichprobe mit `scratchpad/lz_live_check.js` (Lieferzeit am Vater + Varianten, Option ausblenden an).
+**✅ Abgeschlossen 2026-12-09:** 1.0.47 LIVE, alle 4 Shops mit „alle Artikel neu“ abgeglichen. Ohne Lieferzeit nur gewollt: Downloads (MEA-123Hase …), Workshops (MEA-WS-*), Entwürfe. Option ausblenden überall an. (alte Zeile:) MeaLana nach 1.0.47 abgleichen → Stichprobe mit `scratchpad/lz_live_check.js` (Lieferzeit am Vater + Varianten, Option ausblenden an).
