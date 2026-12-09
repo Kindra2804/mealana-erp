@@ -1,6 +1,6 @@
 ---
 name: project_lieferzeit
-description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut (Migr. 282, Paket 1.0.45, Connector 1.15.1), Shop-Test neu.mealana ok
+description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut + LIVE (1.0.45, Connector 1.15.1 überall); offen Komplettabgleich je Shop
 metadata:
   type: project
 ---
@@ -16,4 +16,6 @@ Wunsch Jacky 2026-12-09 (wie JTL). Entscheidungen: Lieferzeit **immer** anzeigen
 - Test neu.mealana.at 2026-12-09 (Jacky-OK) an Merino 19334: nachbestellt „Lieferzeit: ca. 24 Werktage“, lagernd „2–4 Werktage“, ausverkauft versteckt ✅; Varianten + Vater zurückgestellt. Begriffe 7525–7527 bleiben (werden ohnehin gebraucht), Test-Begriffe 7515/7516 gelöscht, Option disable_not_in_stock dort jetzt yes. **Probe-Snippet 24820** (Route lieferzeiten, Funktionsname nahtlos_lz_probe_anlegen) auf MeaLana → mit 19490 löschen, sobald 1.15.1 hochgeladen.
 - Alle 4 Shops: Germanized zeigt Lieferzeit auf Produktseite/Liste/Warenkorb/Kasse/Bestellung/Mails (an), disable_not_in_stock war überall aus.
 
-**Offen:** Connector 1.15.1 in SOW/Bio/indra (Einspielen von Claude blockiert → Jacky-OK nötig), MeaLana per Plesk; Paket **1.0.45** gebaut (enthält 1.0.44) → Live; danach Komplettabgleich je Shop; Handbuch gebaut (website/handbuch), noch nicht hochgeladen.
+**Stand 2026-12-09 abends:** 1.0.45 LIVE (Jacky), Connector 1.15.1 in allen 4 Shops (MeaLana per Plesk), Probe-Snippets 19490 + 24820 auf MeaLana im Papierkorb, Farbfelder kommen dort aus dem Connector ✅. Handbuch hochgeladen (121 Dateien). Bis dahin noch kein Shop-Artikel mit Lieferzeit (Komplettabgleich ausständig); disable_not_in_stock nur auf MeaLana an – die anderen setzt der Connector beim ersten Lieferzeit-Abruf.
+
+**Offen:** Jacky startet je Shop einen Komplettabgleich im Live-ERP → danach Stichprobe (Lieferzeit am Vater + Varianten, Option ausblenden an).
