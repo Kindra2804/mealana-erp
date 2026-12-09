@@ -1,6 +1,6 @@
 ---
 name: project_lieferzeit
-description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut + LIVE (1.0.45, Connector 1.15.1 überall); offen Komplettabgleich je Shop
+description: Voraussichtliche Lieferzeit wie JTL (Lieferant + Bearbeitung / Standard 14 / manuell, je Kanal) – 2026-12-09 gebaut + LIVE (1.0.45, Connector 1.15.1 überall); 1.0.46 „alle Artikel neu“ für SOW/Bio/MeaLana
 metadata:
   type: project
 ---
@@ -18,4 +18,6 @@ Wunsch Jacky 2026-12-09 (wie JTL). Entscheidungen: Lieferzeit **immer** anzeigen
 
 **Stand 2026-12-09 abends:** 1.0.45 LIVE (Jacky), Connector 1.15.1 in allen 4 Shops (MeaLana per Plesk), Probe-Snippets 19490 + 24820 auf MeaLana im Papierkorb, Farbfelder kommen dort aus dem Connector ✅. Handbuch hochgeladen (121 Dateien). Bis dahin noch kein Shop-Artikel mit Lieferzeit (Komplettabgleich ausständig); disable_not_in_stock nur auf MeaLana an – die anderen setzt der Connector beim ersten Lieferzeit-Abruf.
 
-**Offen:** Jacky startet je Shop einen Komplettabgleich im Live-ERP → danach Stichprobe (Lieferzeit am Vater + Varianten, Option ausblenden an).
+**Befund 2026-12-09 spät:** Komplettabgleich SOW/Bio änderte nichts (indra ok, weil dort Artikel fällig waren) – der Komplettabgleich schickt nur fällige Artikel (`aktualisiert_am > synced_at`). Lösung **1.0.46** (74436cd): Kästchen „alle Artikel neu“ in der Sync-Karte (`shop_sync_start.php` markiert alle Artikel des Shops, Log `shop.komplettabgleich_alle`). Sofort-Umweg ohne Paket: Kanal → Bearbeitung 4→5 speichern, zurück auf 4 speichern (markiert alle), dann Komplettabgleich.
+
+**Offen:** SOW, Bio, MeaLana neu abgleichen → Stichprobe mit `scratchpad/lz_live_check.js` (Lieferzeit am Vater + Varianten, Option ausblenden an).
