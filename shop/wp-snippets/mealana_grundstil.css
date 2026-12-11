@@ -145,7 +145,11 @@ p.footer-info.vat-info { background: #0f2445; color: #a9bfd8; margin: 0; padding
 [data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.current-menu-item > a,
 [data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.current-menu-ancestor > a { color: #fff; border-bottom-color: #98cce9; }
 [data-header] [data-row*="bottom"] [data-id="menu"] .ct-toggle-dropdown-desktop svg, [data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a svg { fill: #fff; }
-[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li.ml-sale > a { background: #e2674f; padding: 0 18px; }
+/* 11 Hauptpunkte in einer Zeile (ab ~1280 px), Sale in Koralle (Menü aus dem ERP, 2026-12-11) */
+[data-header] [data-row*="bottom"] [data-id="menu"] { --menu-items-spacing: 16px !important; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a { font-size: 15px !important; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a[href*="/product-category/sale/"] { background: #e2674f; padding: 0 16px !important; border-bottom-color: transparent !important; }
+[data-header] [data-row*="bottom"] [data-id="menu"] > ul > li > a[href*="/product-category/sale/"]:hover { background: #cf5640; }
 [data-header] .sub-menu { border-top: 4px solid #98cce9; box-shadow: 0 18px 40px rgba(29, 64, 118, .18); }
 /* Kopf: Logo etwas größer, Icons dunkelblau */
 [data-header] [data-row*="middle"] .ct-header-search svg, [data-header] [data-row*="middle"] .ct-header-cart svg, [data-header] [data-row*="middle"] .ct-header-account svg { fill: #1d4076; }

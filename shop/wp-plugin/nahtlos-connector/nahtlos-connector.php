@@ -296,7 +296,12 @@ add_filter('wp_nav_menu_objects', function ($items) {
     foreach ($items as $it) {
         if (!in_array('nahtlos-nur-mit-artikeln', (array)$it->classes, true) || $it->type !== 'taxonomy') continue;
         $term = get_term((int)$it->object_id, $it->object);
-        if (!$term || is_wp_error($term) || (int)$term->count === 0) $weg[(int)$it->db_id] = true;
+        if (!$term || is_wp_error($term)) { $weg[(int)$it->db_id] = true; continue; }
+        // term->count zählt nur direkt zugeordnete Artikel; Woo führt für Kategorien die Zahl inkl. Unterkategorien
+        // als Term-Meta (wie im Kategorie-Widget). Sonst verschwinden Überkategorien wie „Zusammensetzung“ (MeaLana 2026-12-11).
+        $anzahl = (int)$term->count;
+        if ($anzahl === 0 && $it->object === 'product_cat') $anzahl = (int)get_term_meta($term->term_id, 'product_count_product_cat', true);
+        if ($anzahl === 0) $weg[(int)$it->db_id] = true;
     }
     do {
         $neu = 0;
