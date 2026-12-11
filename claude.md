@@ -565,6 +565,16 @@ $result = $service->wareneingang([
 // lager_bewegungen: Immutable log of movement (bestand_vorher, bestand_nachher always tracked)
 ```
 
+## Update 2026-12-11: MeaLana-Startseite (Menü, Kacheln, Slider), Mega-Menü, NahtlOS-Fußleiste, Hersteller-Namen – 1.0.48 + 1.0.49 LIVE, Connector 1.15.2 überall
+
+Details in `.claude/memory/project_mealana_shop_design.md`, `feedback_connector_gleich.md`. Migrationen **283–284**, nächste **285**.
+- **MeaLana (neu.mealana.at) aus dem Live-ERP:** Menü mit 11 Hauptpunkten (ERP #90–119, „Bücher“ gekürzt, damit ab 1280 px alles in eine Zeile passt, Sale in Koralle), 8 runde Kategorie-Kacheln mit Produktfotos (JTL-Kategoriebilder nur 150×150), 4 Slides als fertige Bilder 16:9 (Willkommen neu gerendert, Amigurumi, neue Telefonnummer, Woolness mit getauschtem Datum bis 07.03.2027). Grundstil: Slider in `.ml-hero` nicht 100vw, nur Snippet 72 neu schreiben mit `mealana_grundstil.js`.
+- **„Shop connected with NahtlOS“** im Copyright aller 4 Shops (Link nahtlos.indranet.at).
+- **1.0.48:** Hersteller-Umbenennung überträgt den Namen des pa_hersteller-Terms (vorher nur Beschreibung) + Migr. 283 (alle Hersteller einmal neu). ✅ Namen angekommen.
+- **1.0.49 + Connector 1.15.2:** Mega-Menü je Hauptpunkt (eigenes Feld `shop_menue_punkte.mega`, Migr. 284 – NICHT `spalten`, das ist bei allen Nicht-Hersteller-Punkten fest 1), 2. Ebene = Spaltenüberschriften, max. 10 + „Alle anzeigen →“. Connector: „nur wenn Artikel drin“ zählt Unterkategorien (product_count_product_cat). Handbuch hochgeladen.
+- **Regel (Jacky):** Connector immer in allen 4 Shops gleich – SOW/Bio/indra per Skript, MeaLana per Plesk.
+- Systemwächter „Shop-Abgleich läuft seit 58 Min nicht mehr“ direkt nach dem Update = kein Start (Wartungsmodus + langer Hersteller-Lauf), danach von selbst weg.
+
 ## Update 2026-12-09: Verpackungen, Farbbilder + Lagerstatus im Shop, Lieferzeit wie JTL, Komplettabgleich-Fixes – 1.0.43 bis 1.0.47 LIVE
 
 Details in `.claude/memory/project_verpackungen.md`, `project_mealana_shop_design.md`, `project_lieferzeit.md`. Migrationen **280–282**, nächste **283**.
