@@ -10,6 +10,8 @@ function menueTyp() {
     mnForm.querySelectorAll('.mn-nur').forEach(el => {
         el.style.display = el.dataset.typ.split(' ').includes(typ) ? '' : 'none';
     });
+    // Mega-Menü gibt es nur bei Hauptpunkten
+    if (mnFeld('parent_id').value) document.querySelector('.mn-mega').style.display = 'none';
     document.getElementById('mn-bez-label').textContent = ['url', 'hersteller_alle'].includes(typ)
         ? 'Bezeichnung im Menü' : 'Bezeichnung im Menü (leer = Name der Kategorie / des Herstellers / Artikels)';
 }
@@ -28,6 +30,7 @@ function menueFuellen(p) {
     mnFeld('unterkategorien_auto').checked = !!Number(p.unterkategorien_auto);
     mnFeld('nur_mit_artikeln').checked = !!Number(p.nur_mit_artikeln);
     mnFeld('spalten').checked = p.spalten === undefined ? true : !!Number(p.spalten);
+    mnFeld('mega').checked = !!Number(p.mega);
     mnFeld('ist_aktiv').checked = p.ist_aktiv === undefined ? true : !!Number(p.ist_aktiv);
     // Ein Punkt kann nicht unter sich selbst hängen
     [...mnFeld('parent_id').options].forEach(o => { o.disabled = p.id && Number(o.value) === Number(p.id); });

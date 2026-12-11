@@ -54,7 +54,7 @@ class MenueService
         $d = array_intersect_key($d, array_flip(MenueRepository::FELDER));
         foreach ($d as $k => $v) if (is_string($v)) $d[$k] = trim($v) === '' ? null : trim($v);
         if ($alt) $d['shop_id'] = $alt['shop_id'];
-        foreach (['unterkategorien_auto', 'nur_mit_artikeln', 'spalten', 'ist_aktiv'] as $k) $d[$k] = !empty($d[$k]) ? 1 : 0;
+        foreach (['unterkategorien_auto', 'nur_mit_artikeln', 'spalten', 'mega', 'ist_aktiv'] as $k) $d[$k] = !empty($d[$k]) ? 1 : 0;
         foreach (['parent_id', 'ziel_id'] as $k) $d[$k] = !empty($d[$k]) ? (int)$d[$k] : null;
 
         $f = [];
@@ -87,6 +87,8 @@ class MenueService
         if ($typ !== 'kategorie') $d['unterkategorien_auto'] = 0;
         if (!in_array($typ, ['kategorie', 'hersteller'], true)) $d['nur_mit_artikeln'] = 0;
         if ($typ !== 'hersteller_alle') $d['spalten'] = 1;
+        // Mega-Menü nur bei Hauptpunkten (die 2. Ebene wird zu Spaltenüberschriften), nicht bei „Alle Hersteller“
+        if (!empty($d['parent_id']) || $typ === 'hersteller_alle') $d['mega'] = 0;
 
         if ($alt) {
             // Wechsel des Elternpunkts: ans Ende der neuen Ebene
@@ -171,7 +173,8 @@ class MenueService
                 $ziel = $p['url'];
             }
             $punkte[] = ['schluessel' => $schluessel, 'eltern' => $eltern, 'titel' => $titel, 'typ' => $typ, 'ziel' => $ziel,
-                         'nur_mit_artikeln' => (bool)$p['nur_mit_artikeln'], 'spalten' => (bool)$p['spalten']];
+                         'nur_mit_artikeln' => (bool)$p['nur_mit_artikeln'], 'spalten' => (bool)$p['spalten'],
+                         'mega' => (bool)($p['mega'] ?? false)];
             foreach ($p['kinder'] as $k) if ($ebene < self::MAX_EBENEN) $add($k, $ebene + 1, $schluessel);
             if ($p['typ'] === 'kategorie' && $p['unterkategorien_auto']) $this->unterkategorien((int)$p['ziel_id'], $shopId, $ebene + 1, $schluessel, $punkte);
         };
@@ -186,7 +189,7 @@ class MenueService
         foreach ($this->repo->findShopUnterkategorien($kategorieId, $shopId) as $k) {
             $schluessel = $eltern . '-k' . $k['id'];
             $punkte[] = ['schluessel' => $schluessel, 'eltern' => $eltern, 'titel' => $k['name'], 'typ' => 'kategorie',
-                         'ziel' => (int)$k['externe_kategorie_id'], 'nur_mit_artikeln' => false, 'spalten' => false];
+                         'ziel' => (int)$k['externe_kategorie_id'], 'nur_mit_artikeln' => false, 'spalten' => false, 'mega' => false];
             $this->unterkategorien((int)$k['id'], $shopId, $ebene + 1, $schluessel, $punkte);
         }
     }

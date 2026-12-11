@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NAHTLOS Connector
  * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy; Farbfelder mit Bildern und Lagerstatus (ausverkauft / wird nachbestellt); Lieferzeiten aus dem ERP (Germanized); Workshops (Termine mit freien Plätzen, Namen je Platz, Hinweis Rücktrittsrecht).
- * Version:           1.15.1
+ * Version:           1.15.2
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            MEALANA KG
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') || exit;
 
-const NAHTLOS_VERSION = '1.15.1';
+const NAHTLOS_VERSION = '1.15.2';
 const NAHTLOS_OPTION_SLIDER = 'nahtlos_slider';
 
 // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise) – eigene Datei, Rechenkern = Kopie aus dem ERP
@@ -263,6 +263,9 @@ function nahtlos_menue_empfangen(WP_REST_Request $request)
             default:
                 continue 2;
         }
+        // Mega-Menü (1.15.2): Hauptpunkt mit „großes Aufklappfeld“ (ERP-Feld mega, NICHT spalten – das steht bei
+        // alten Punkten oft auf 1) → breites Feld, 2. Ebene = Spaltenüberschriften, 3. Ebene = Listen
+        if (!empty($p['mega']) && !$eltern) $klassen[] = 'nahtlos-mega';
         $args['menu-item-classes'] = implode(' ', $klassen);
         $id = wp_update_nav_menu_item($menueId, 0, $args);
         if (is_wp_error($id)) { $fehler[] = $titel . ': ' . $id->get_error_message(); continue; }
@@ -287,7 +290,7 @@ function nahtlos_menue_empfangen(WP_REST_Request $request)
 add_filter('wp_nav_menu_objects', function ($items) {
     $hatUnsere = false;
     foreach ($items as $it) {
-        if (array_intersect(['nahtlos-hersteller-alle', 'nahtlos-nur-mit-artikeln'], (array)$it->classes)) { $hatUnsere = true; break; }
+        if (array_intersect(['nahtlos-hersteller-alle', 'nahtlos-nur-mit-artikeln', 'nahtlos-mega'], (array)$it->classes)) { $hatUnsere = true; break; }
     }
     if (!$hatUnsere) return $items;
 
@@ -335,8 +338,45 @@ add_filter('wp_nav_menu_objects', function ($items) {
             $ergebnis[] = $k;
         }
     }
-    return $ergebnis;
+
+    // 3. Mega-Menü: Spalten mit mehr als NAHTLOS_MEGA_MAX Einträgen zeigen die ersten (CSS) + „Alle anzeigen →“
+    $megaIds = [];
+    foreach ($ergebnis as $it) if (in_array('nahtlos-mega', (array)$it->classes, true)) $megaIds[(int)$it->db_id] = true;
+    if (!$megaIds) return $ergebnis;
+    $kinder = [];
+    foreach ($ergebnis as $it) $kinder[(int)$it->menu_item_parent][] = $it;
+    $mitAlle = [];
+    foreach ($ergebnis as $it) {
+        $mitAlle[] = $it;
+        $eltern = (int)$it->menu_item_parent;
+        if (!$eltern || !isset($megaIds[$eltern])) continue;                       // nur Spaltenüberschriften (2. Ebene)
+        if (count($kinder[(int)$it->db_id] ?? []) <= NAHTLOS_MEGA_MAX) continue;
+        $letztes = end($kinder[(int)$it->db_id]);
+        $a = clone $letztes;
+        $a->ID = $a->db_id = 2100000000 + (int)$it->db_id;                           // virtuelle ID
+        $a->menu_item_parent = (string)$it->db_id;
+        $a->title = __('Alle anzeigen →', 'nahtlos-connector');
+        $a->url = $it->url;
+        $a->type = $it->type; $a->object = $it->object; $a->object_id = $it->object_id;
+        $a->classes = ['menu-item', 'nahtlos-alle'];
+        $a->current = false;
+        $a->nahtlos_nach = (int)$letztes->db_id;
+        $mitAlle[] = $a;
+    }
+    // „Alle anzeigen“ direkt hinter den letzten Unterpunkt seiner Spalte setzen (Reihenfolge = Ausgabe-Reihenfolge)
+    $fertig = [];
+    $warten = [];
+    foreach ($mitAlle as $it) if (isset($it->nahtlos_nach)) $warten[$it->nahtlos_nach][] = $it;
+    foreach ($mitAlle as $it) {
+        if (isset($it->nahtlos_nach)) continue;
+        $fertig[] = $it;
+        foreach ($warten[(int)$it->db_id] ?? [] as $w) $fertig[] = $w;
+    }
+    return $fertig;
 }, 20);
+
+/** Mega-Menü: so viele Unterpunkte je Spalte, danach „Alle anzeigen →“ (CSS blendet den Rest aus). */
+const NAHTLOS_MEGA_MAX = 10;
 
 /** Nimmt die Slide-Liste vom ERP an, bereinigt sie und ersetzt den bisherigen Stand komplett. */
 function nahtlos_slider_empfangen(WP_REST_Request $request)

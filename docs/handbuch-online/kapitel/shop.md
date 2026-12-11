@@ -100,7 +100,9 @@ Der große Bildwechsler oben auf der Startseite, die Kacheln darunter und die Ba
 3. Höchstens drei Ebenen. Reihenfolge am Griff ≡ ziehen.
 4. [[An Shop übertragen]].
 
-**Nur zeigen, wenn Artikel drin sind:** z. B. „Sale“ erscheint nur, solange es Sale-Artikel gibt.
+**Nur zeigen, wenn Artikel drin sind:** z. B. „Sale“ erscheint nur, solange es Sale-Artikel gibt. Artikel in Unterkategorien zählen mit (ab Connector 1.15.2).
+
+**Großes Aufklappfeld (Mega-Menü):** Bei einem Hauptpunkt anhaken. Er klappt dann über die ganze Menüzeile auf: Seine Unterpunkte werden zu Spalten-Überschriften, deren Unterpunkte stehen als Liste darunter. Lange Listen zeigen die ersten 10 Einträge und [[Alle anzeigen →]]. Gut für Hauptpunkte mit Gruppen wie „Wolle & Garne“ → „nach Stärke“, „nach Material“. Braucht im Shop den NAHTLOS Connector ab Version 1.15.2.
 
 ## Newsletter
 

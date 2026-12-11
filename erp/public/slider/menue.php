@@ -128,6 +128,7 @@ require_once __DIR__ . '/../includes/shell_top.php';
            . ($p['unterkategorien_auto'] ? '<span class="mn-chip">+ Unterkategorien automatisch</span>' : '')
            . ($p['nur_mit_artikeln'] ? '<span class="mn-chip">nur wenn Artikel drin</span>' : '')
            . ($p['typ'] === 'hersteller_alle' && $p['spalten'] ? '<span class="mn-chip">in Spalten</span>' : '')
+           . (!empty($p['mega']) ? '<span class="mn-chip">großes Aufklappfeld</span>' : '')
            . ($p['ist_aktiv'] ? '' : '<span class="mn-chip">aus</span>') . '</span>'
            . '<span style="white-space:nowrap">'
            . ($ebene < MenueService::MAX_EBENEN && $p['typ'] !== 'hersteller_alle' ? '<button type="button" class="btn btn-secondary btn-xs" onclick="menueNeu(' . $p['id'] . ')">+ Unterpunkt</button> ' : '')
@@ -172,11 +173,12 @@ require_once __DIR__ . '/../includes/shell_top.php';
       <div class="mn-feld mn-nur" data-typ="url"><label>Adresse</label><input type="text" name="url" placeholder="https://… oder /seite/"></div>
       <div class="mn-feld"><label id="mn-bez-label">Bezeichnung im Menü</label><input type="text" name="bezeichnung" maxlength="100"></div>
       <div class="mn-feld"><label>Übergeordneter Menüpunkt</label>
-        <select name="parent_id"><option value="">– keiner (Hauptpunkt) –</option>
+        <select name="parent_id" onchange="menueTyp()"><option value="">– keiner (Hauptpunkt) –</option>
           <?php foreach ($elternWahl as $e): ?><option value="<?= $e['id'] ?>"><?= str_repeat('— ', $e['ebene'] - 1) . htmlspecialchars((string)$e['name']) ?></option><?php endforeach; ?></select></div>
       <label class="mn-check mn-nur" data-typ="kategorie"><input type="checkbox" name="unterkategorien_auto" value="1"> Unterkategorien automatisch als Unterpunkte</label>
       <label class="mn-check mn-nur" data-typ="kategorie hersteller"><input type="checkbox" name="nur_mit_artikeln" value="1"> nur zeigen, wenn Artikel drin sind (z. B. Sale)</label>
       <label class="mn-check mn-nur" data-typ="hersteller_alle"><input type="checkbox" name="spalten" value="1"> Hersteller in Spalten anzeigen (großes Aufklappfeld)</label>
+      <label class="mn-check mn-nur mn-mega" data-typ="kategorie url"><input type="checkbox" name="mega" value="1"> Großes Aufklappfeld (Mega-Menü): Unterpunkte als Spalten-Überschriften, deren Unterpunkte als Listen darunter – nur bei Hauptpunkten, braucht Connector ab 1.15.2</label>
       <label class="mn-check"><input type="checkbox" name="ist_aktiv" value="1"> eingeschaltet</label>
       <div id="mn-fehler" style="color:var(--color-danger);font-size:13px;margin-top:10px"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">

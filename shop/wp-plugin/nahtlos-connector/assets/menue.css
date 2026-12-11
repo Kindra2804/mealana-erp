@@ -16,3 +16,33 @@
         white-space: nowrap;
     }
 }
+
+/* Mega-Menü (1.15.2): Hauptpunkt mit „großes Aufklappfeld“ im ERP → breites Feld über die ganze Menüzeile,
+   2. Ebene = Spaltenüberschrift, 3. Ebene = Liste (max. 10, danach „Alle anzeigen →“ aus dem Menüfilter). Nur Desktop. */
+@media (min-width: 1000px) {
+    [data-id="menu"] > ul.menu { position: relative; }
+    [data-id="menu"] > ul.menu > li.nahtlos-mega { position: static !important; }
+    [data-id="menu"] > ul.menu > li.nahtlos-mega > .sub-menu {
+        left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important;
+        display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 26px;
+        padding: 22px 26px 24px !important; align-items: start;
+    }
+    .nahtlos-mega > .sub-menu > li { width: auto !important; display: block !important; }
+    .nahtlos-mega > .sub-menu li, .nahtlos-mega > .sub-menu li > a { border-top: 0 !important; }
+    .nahtlos-mega > .sub-menu li::before, .nahtlos-mega > .sub-menu li::after { display: none !important; }
+    .nahtlos-mega > .sub-menu > li > a {
+        font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px !important;
+        padding: 4px 0 8px !important; border-bottom: 1px solid rgba(152, 204, 233, .35) !important; margin-bottom: 6px;
+    }
+    .nahtlos-mega > .sub-menu > li > a .ct-toggle-dropdown-desktop, .nahtlos-mega > .sub-menu > li > .ct-toggle-dropdown-desktop-ghost,
+    .nahtlos-mega > .sub-menu > li > a > svg, .nahtlos-mega > .sub-menu > li > .ct-toggle-dropdown-desktop { display: none !important; }
+    .nahtlos-mega > .sub-menu .sub-menu {
+        position: static !important; opacity: 1 !important; visibility: visible !important; transform: none !important;
+        display: block !important; box-shadow: none !important; border: 0 !important; background: transparent !important;
+        width: auto !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; inset: auto !important;
+        pointer-events: auto;
+    }
+    .nahtlos-mega > .sub-menu .sub-menu > li > a { padding: 4px 0 !important; font-size: 14px !important; border: 0 !important; white-space: normal; }
+    .nahtlos-mega > .sub-menu .sub-menu > li:nth-child(n+11):not(.nahtlos-alle) { display: none !important; }
+    .nahtlos-mega .nahtlos-alle > a { font-weight: 700 !important; }
+}

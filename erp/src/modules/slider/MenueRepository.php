@@ -10,7 +10,7 @@ class MenueRepository
 {
     private PDO $db;
 
-    public const FELDER = ['shop_id', 'parent_id', 'typ', 'ziel_id', 'url', 'bezeichnung', 'unterkategorien_auto', 'nur_mit_artikeln', 'spalten', 'ist_aktiv'];
+    public const FELDER = ['shop_id', 'parent_id', 'typ', 'ziel_id', 'url', 'bezeichnung', 'unterkategorien_auto', 'nur_mit_artikeln', 'spalten', 'mega', 'ist_aktiv'];
 
     public function __construct()
     {
