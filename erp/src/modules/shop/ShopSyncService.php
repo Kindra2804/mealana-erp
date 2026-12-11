@@ -1906,7 +1906,9 @@ class ShopSyncService
             ?? (string)$this->findeOderErstelleAttribut($client, 'Hersteller', ['has_archives' => true]);
 
         if ($termId) {
-            $client->aktualisiereAttributTerm((int)$attributId, $termId, ['description' => $beschreibung]);
+            // Name mitschicken: sonst bleibt eine Umbenennung im ERP (z. B. „SCHEEPJES“ → „Scheepjes“) im Filter und
+            // im Menü „Marken“ unsichtbar (Jacky 2026-12-11). Der Slug bleibt, die Adressen ändern sich also nicht.
+            $client->aktualisiereAttributTerm((int)$attributId, $termId, ['name' => $hersteller['name'], 'description' => $beschreibung]);
             return [$attributId, $termId];
         }
 
