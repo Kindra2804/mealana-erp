@@ -21,7 +21,7 @@ class ShopVerbindungstest
      * Neueste Connector-Version, die mit dem ERP ausgeliefert wird (D:/ERP/pakete/nahtlos-connector-x.y.z.zip).
      * Bei jedem neuen Connector-Paket hier mitziehen – sonst meldet der Test keinen Hinweis „veraltet“.
      */
-    public const AKTUELLER_CONNECTOR = '1.15.2';
+    public const AKTUELLER_CONNECTOR = '1.15.3';
 
     /**
      * @return array{erfolg: bool, schritte: list<array{name: string, ok: ?bool, text: string, ms: ?int}>}

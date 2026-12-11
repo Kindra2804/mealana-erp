@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NAHTLOS Connector
  * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy; Farbfelder mit Bildern und Lagerstatus (ausverkauft / wird nachbestellt); Lieferzeiten aus dem ERP (Germanized); Workshops (Termine mit freien Plätzen, Namen je Platz, Hinweis Rücktrittsrecht).
- * Version:           1.15.2
+ * Version:           1.15.3
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            MEALANA KG
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') || exit;
 
-const NAHTLOS_VERSION = '1.15.2';
+const NAHTLOS_VERSION = '1.15.3';
 const NAHTLOS_OPTION_SLIDER = 'nahtlos_slider';
 
 // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise) – eigene Datei, Rechenkern = Kopie aus dem ERP
