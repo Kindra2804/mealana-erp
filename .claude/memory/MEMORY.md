@@ -74,6 +74,7 @@
 - [Feedback: Scope ohne validierten Bedarf](feedback_scope_ohne_bedarf.md) — erst Bedarf prüfen
 - [📱 Tablet per WireGuard ans Live-ERP](project_tablet_wireguard.md) — Idee Jacky 2026-11-15, zwischendurch probieren (Android-App, Anhang …); 2026-12-07 Id …
 - [Feedback: Demo + Webseite nachziehen](feedback_demo_nachziehen.md) — bei neuen Seiten/Funktionen Demo-Generator + Teaser-Webseite anpassen, bei Kleinigkei …
+- [Feedback: Connector überall gleich](feedback_connector_gleich.md) — jede Connector-Version in alle 4 Woo-Shops (MeaLana per Plesk)
 - [Feedback: Dedup Intra-Gruppe prüfen](feedback_dedup_intra_gruppe_pruefen.md) — gegen autoritative Quelle prüfen
 
 ## Referenzen
