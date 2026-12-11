@@ -159,6 +159,18 @@ ins .woocommerce-Price-amount, .price ins { color: #e2674f; }
 /* Startseite: Slider + Boxen Neu/Sale daneben */
 .ml-hero { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 24px; }
 .ml-hero .nahtlos-slider { border-radius: 20px; overflow: hidden; }
+.ml-hero .nahtlos-slider--startseite { width: auto; margin: 0; } /* Connector: Startseiten-Slider sonst 100vw */
+/* Slider im Format 16:9 (fertige Bilder von Babsi), fertige Bilder nie beschneiden (2026-12-11) */
+@media (min-width: 1000px) {
+.ml-hero .nahtlos-slider { --ns-hoehe: auto; }
+.ml-hero .nahtlos-slider__spur { height: auto; aspect-ratio: 16 / 9; }
+}
+.ml-hero .nahtlos-slide--fertig .nahtlos-slide__bild { background: #fff; }
+.ml-hero .nahtlos-slide--fertig .nahtlos-slide__bild img { object-fit: contain; }
+/* Gestaltete Slides: Text links auf ruhigem, weißem Verlauf (Fotos wie die Hausfassade sind unruhig) */
+@media (min-width: 1000px) {
+.ml-hero .nahtlos-slide--links.nahtlos-slide--dunkel::before { background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 38%, rgba(255,255,255,0) 68%) !important; }
+}
 .ml-hero__boxen { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
 .ml-box { border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; min-height: 180px; }
 .ml-box--neu { background: #c7e6f5; color: #1d4076; }
