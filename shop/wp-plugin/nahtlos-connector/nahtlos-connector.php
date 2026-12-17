@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       NAHTLOS Connector
- * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy; Farbfelder mit Bildern und Lagerstatus (ausverkauft / wird nachbestellt); Lieferzeiten aus dem ERP (Germanized); Workshops (Termine mit freien Plätzen, Namen je Platz, Hinweis Rücktrittsrecht).
- * Version:           1.15.3
+ * Description:       Verbindung zwischen NAHTLOS ERP und WooCommerce: Hero-Slider, Kategorie-Kacheln, Kategorie-Banner und Hauptmenü, gepflegt im ERP; Widerrufe (Germanized) aus dem ERP bestätigen/ablehnen; Mengen-Aktionen (4 für 12 €, 3 für 2, Paketpreise) im Warenkorb; Pflegehinweise mit Symbolen und Auszeichnungs-Badges (GOTS/BIO) aus den ERP-Merkmalen; Sale-Badge mit Prozent und „Alter Preis“; „Benachrichtigen, wenn wieder verfügbar“ (Anmeldungen gehen ins ERP); Filter-Knopf am Handy; Farbfelder mit Bildern und Lagerstatus (ausverkauft / wird nachbestellt); Lieferzeiten aus dem ERP (Germanized); Workshops (Termine mit freien Plätzen, Namen je Platz, Hinweis Rücktrittsrecht); Produktbilder in den Übersichten immer ganz; „derzeit nicht erhältlich“ statt Fehlerseite bei aus dem Shop genommenen Artikeln.
+ * Version:           1.15.4
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            MEALANA KG
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') || exit;
 
-const NAHTLOS_VERSION = '1.15.3';
+const NAHTLOS_VERSION = '1.15.4';
 const NAHTLOS_OPTION_SLIDER = 'nahtlos_slider';
 
 // Mengen-Aktionen (4 für 12 / 3 für 2 / Paketpreise) – eigene Datei, Rechenkern = Kopie aus dem ERP
@@ -44,6 +44,8 @@ require_once __DIR__ . '/includes/filter-handy.php';          // Knopf „Filter
 require_once __DIR__ . '/includes/workshops.php';             // Workshops: freie Plätze je Termin, Namen je Platz, FAGG-Hinweis (1.12.0, ERP-Migration 276)
 require_once __DIR__ . '/includes/workshop-warteliste.php';   // Workshops: Warteliste bei ausgebuchten Terminen (1.13.0, ERP-Migration 279)
 require_once __DIR__ . '/includes/workshop-kalender.php';     // Workshops: [nahtlos_workshop_kalender] Monat/Liste, optional Filter (1.14.0), Suche mit Tippfehlern (1.14.1)
+require_once __DIR__ . '/includes/bilder-uebersicht.php';     // Produktbilder in Übersichten ganz zeigen: Vorschaubilder ungeschnitten + Karte 1:1 contain (1.15.4)
+require_once __DIR__ . '/includes/nicht-erhaeltlich.php';     // Aus dem Kanal genommen (Entwurf): „derzeit nicht erhältlich“ + ähnliche Artikel statt Fehlerseite (1.15.4)
 require_once __DIR__ . '/includes/workshop-vor-ort.php';     // Workshops: Zahlungsart „Bezahlung vor Ort“, nur bei reinen Workshop-Warenkörben (1.13.0; 1.13.1 Block-Kasse + FAGG über Germanized)
 
 // ── REST-Schnittstelle für das ERP ─────────────────────────────────────────

@@ -75,6 +75,12 @@ Der übliche Weg. Das Scan-Feld ist immer bereit – Sie müssen nicht erst hine
 2. Geben Sie einen Teil des Namens ein, z. B. „merino“.
 3. Tippen Sie auf den passenden Artikel in der Liste.
 
+### Artikel abfragen, ohne ihn zu verkaufen
+
+Die Kundin fragt, ob die Farbe noch da ist, welche Nadelstärke passt oder wann Nachschub kommt? Tippen Sie oben auf [[🔍 Artikelabfrage]] und scannen oder suchen Sie den Artikel. Sie sehen Bilder, Preis, wie viel im Geschäft liegt (verkaufbar und reserviert), den Stammplatz, die Merkmale, die lagernden Chargen mit Lagerplatz, was beim Lieferanten bestellt ist (mit erwartetem Datum) und die anderen Farben mit ihrem Bestand. Ein Tipp auf eine Farbe zeigt diese an.
+
+Der Artikel kommt **nicht** auf den Bon. Soll er doch mit, tippen Sie auf [[In den Bon]]. Die Kundenanzeige zeigt während der Abfrage das Bild der Farbe und des Garns, die Merkmale, den Preis und wie viel lagernd ist, ohne Chargen und Lieferanten. Nach [[Schließen]] zeigt sie wieder den Bon.
+
 ### Artikel mit Farben (Varianten)
 
 Scannen oder suchen Sie einen Artikel, den es in mehreren Farben gibt, fragt die Kasse nach der Farbe. Unter jeder Farbe stehen Preis und Bestand – **rot** heißt: laut Programm keiner mehr da.
@@ -180,6 +186,10 @@ Tippen Sie auf [[+ Kunde suchen]] und suchen Sie nach Name oder E-Mail. Der Kauf
 ### Bon parken
 
 Der Kunde will noch schnell etwas holen, und der nächste wartet schon? Tippen Sie oben auf [[⏸ Parken]]. Der Warenkorb wird beiseitegelegt, die Kasse ist frei. Zum Weitermachen: [[⚙ Menü]] → [[⏸ Geparkten Bon abrufen]].
+
+### Bon abbrechen
+
+Soll der ganze Bon weg, tippen Sie oben auf [[✖ Bon abbrechen]] und bestätigen. Alle Zeilen, Rabatt, Kunde, geladene Aufträge und eine angefangene Rückgabe sind dann leer, Sie müssen nicht mehr jede Zeile einzeln löschen. Es entsteht kein Beleg, geladene Aufträge bleiben unverändert. Jeder Abbruch steht mit Zeilen und Betrag im Protokoll.
 
 ### Ware mitgeben (zur Ansicht)
 
