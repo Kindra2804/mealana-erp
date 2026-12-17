@@ -23,7 +23,19 @@ class KundenanzeigeService
     /** Schreibt den aktuellen Anzeige-Zustand einer Kasse (Upsert). */
     public function schreibeStatus(int $kasseId, string $zustand, array $payload): void
     {
-        if (!in_array($zustand, ['idle', 'warenkorb', 'abrechnen'], true)) return;
+        if (!in_array($zustand, ['idle', 'warenkorb', 'abrechnen', 'abfrage'], true)) return;
+
+        // Artikelabfrage (Migr. 285): Kasse schickt nur die ID, der Inhalt für die Kundin wird hier
+        // einmal gebaut – nur kundentaugliche Angaben, keine Lieferanten/Chargen aus dem Browser.
+        if ($zustand === 'abfrage') {
+            require_once __DIR__ . '/ArtikelAbfrageService.php';
+            $lagerStmt = $this->db->prepare("SELECT lager_id FROM kassen WHERE id = ?");
+            $lagerStmt->execute([$kasseId]);
+            $lagerId = (int)$lagerStmt->fetchColumn();
+            $info = $lagerId ? (new ArtikelAbfrageService())->fuerKundenanzeige((int)($payload['artikel_id'] ?? 0), $lagerId) : null;
+            if (!$info) return;
+            $payload = $info;
+        }
 
         $this->db->prepare("
             INSERT INTO kassen_live_state (kasse_id, zustand, payload, aktualisiert_am)

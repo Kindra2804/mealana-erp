@@ -105,6 +105,44 @@ body {
 .ph-btn-mitgeb  { background: #b45309; color: #fff; }
 .ph-btn-parken  { background: #334155; color: #e2e8f0; }
 .ph-btn-abbrechen { background: #334155; color: #fca5a5; }
+.ph-btn-abfrage { background: #0e7490; color: #fff; }
+
+/* ── Artikelabfrage (2026-12-17) ── */
+.abf-box { max-width: 1100px !important; width: 94vw; max-height: 92vh; display: flex; flex-direction: column; padding: 22px 26px !important; }
+.abf-suche { display: flex; gap: 8px; margin-bottom: 10px; }
+.abf-suche input { flex: 1; font-size: 16px; padding: 10px 12px; border: 2px solid #0e7490; border-radius: 8px; }
+.abf-treffer { max-height: 40vh; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; }
+.abf-treffer div { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 14px; display: flex; justify-content: space-between; }
+.abf-treffer div:hover { background: #f0f9ff; }
+.abf-inhalt { overflow-y: auto; flex: 1; min-height: 0; }
+.abf-kopf { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+.abf-bild { width: 260px; height: 260px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+.abf-bild-leer { width: 260px; height: 260px; display: flex; align-items: center; justify-content: center; font-size: 60px; background: #f8fafc; border-radius: 10px; }
+.abf-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.abf-thumbs img { width: 48px; height: 48px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; background: #fff; }
+.abf-thumbs .abf-vaterbild { border-color: #0e7490; }
+.abf-name { font-size: 20px; font-weight: 700; color: #0f172a; }
+.abf-meta { font-size: 13px; color: #64748b; margin-top: 2px; }
+.abf-preis { font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 8px; }
+.abf-preis s { font-size: 16px; color: #94a3b8; font-weight: 400; margin-left: 8px; }
+.abf-kacheln { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.abf-kachel { background: #f1f5f9; border-radius: 8px; padding: 8px 14px; min-width: 100px; }
+.abf-kachel b { display: block; font-size: 22px; color: #0f172a; }
+.abf-kachel span { font-size: 11px; color: #64748b; text-transform: uppercase; }
+.abf-kachel.gruen { background: #dcfce7; } .abf-kachel.rot { background: #fee2e2; }
+.abf-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+.abf-h { font-size: 13px; font-weight: 700; color: #0e7490; text-transform: uppercase; margin: 16px 0 6px; }
+.abf-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.abf-tab td, .abf-tab th { padding: 5px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.abf-tab th { color: #64748b; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+.abf-farben { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.abf-farbe { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; cursor: pointer; font-size: 12px; text-align: center; background: #fff; }
+.abf-farbe:hover { border-color: #0e7490; }
+.abf-farbe.aktiv { border: 2px solid #0e7490; }
+.abf-farbe.leer { opacity: .45; }
+.abf-farbe img { width: 100%; height: 70px; object-fit: contain; }
+.abf-farbe b { display: block; font-size: 13px; }
+.abf-fuss { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
 .ph-btn-close   { background: #dc2626; color: #fff; }
 .ph-btn:hover   { filter: brightness(1.15); }
 
@@ -834,6 +872,7 @@ body {
   <div class="ph-right">
     <button class="ph-btn ph-btn-menu" onclick="toggleMenue(event)">⚙ Menü</button>
     <button class="ph-btn ph-btn-mitgeb" onclick="mitgebenDialog()">Mitgeben ▷</button>
+    <button class="ph-btn ph-btn-abfrage" onclick="abfrageOeffnen()" title="Artikel abfragen, ohne ihn auf den Bon zu legen">🔍 Artikelabfrage</button>
     <button class="ph-btn ph-btn-abbrechen" onclick="bonAbbrechenDialog()" title="Bon leeren, nichts wird gebucht">✖ Bon abbrechen</button>
     <button class="ph-btn ph-btn-parken" id="btn-parken" onclick="bonParken()">⏸ Parken</button>
     <button class="ph-btn ph-btn-close" onclick="location.href='<?= BASE_PATH ?>/kasse/index.php'">✕ Schließen</button>
@@ -1476,6 +1515,21 @@ require __DIR__ . '/_hinweise.php'; ?>
     <div class="ov-grid2">
       <button class="ov-btn ov-btn-ok" onclick="nullbonBestaetigen()">Nullbon erstellen</button>
       <button class="ov-btn ov-btn-sec" onclick="ovSchliessen('ov-nullbon')">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ov-abfrage">
+  <div class="ov-box abf-box">
+    <div class="ov-title" style="margin-bottom:10px">🔍 Artikelabfrage <span style="font-size:12px;font-weight:400;color:#64748b">– kommt nicht auf den Bon</span></div>
+    <div class="abf-suche">
+      <input id="abf-input" type="text" autocomplete="off" placeholder="Scannen oder Name / Artikelnummer eingeben + Enter">
+    </div>
+    <div class="abf-treffer" id="abf-treffer" style="display:none"></div>
+    <div class="abf-inhalt" id="abf-inhalt"><div style="color:#94a3b8;font-size:14px;padding:20px 4px">Artikel scannen oder suchen …</div></div>
+    <div class="abf-fuss">
+      <button class="ov-btn ov-btn-ok" id="abf-in-bon" style="display:none" onclick="abfrageInDenBon()">In den Bon</button>
+      <button class="ov-btn ov-btn-sec" onclick="abfrageSchliessen()">Schließen</button>
     </div>
   </div>
 </div>
@@ -4658,6 +4712,179 @@ function kasseladeOeffnen() {
         .then(r => r.json())
         .then(d => { feedback(d.hinweis || '⊟ Kassenlade geöffnet', 'ok'); })
         .catch(() => feedback('⊟ Kassenlade-Befehl gesendet', 'ok'));
+}
+
+// ── Artikelabfrage (2026-12-17): Infos ohne Bon, Kundenanzeige zeigt den Artikel ──
+var abfArtikel = null, abfSucheTimer = null;
+var abfInput = document.getElementById('abf-input');
+
+function abfrageOeffnen() {
+    document.getElementById('ph-dropdown').classList.remove('offen');
+    abfArtikel = null;
+    abfInput.value = '';
+    document.getElementById('abf-treffer').style.display = 'none';
+    document.getElementById('abf-inhalt').innerHTML = '<div style="color:#94a3b8;font-size:14px;padding:20px 4px">Artikel scannen oder suchen …</div>';
+    document.getElementById('abf-in-bon').style.display = 'none';
+    ov('ov-abfrage');
+    setTimeout(function() { abfInput.focus(); }, 100);
+}
+
+function abfrageSchliessen() {
+    ovSchliessen('ov-abfrage');
+    abfArtikel = null;
+    kdSyncWarenkorb();   // Kundenanzeige zurück zum Bon (oder Willkommen)
+}
+
+abfInput.addEventListener('keyup', function(e) {
+    if (e.key === 'Escape') { abfrageSchliessen(); return; }
+    if (e.key === 'Enter') { clearTimeout(abfSucheTimer); abfrageCode(abfInput.value.trim()); return; }
+    // Namenssuche während des Tippens – nicht bei reinen Ziffern (Scanner tippt die EAN)
+    var v = abfInput.value.trim();
+    clearTimeout(abfSucheTimer);
+    if (v.length >= 2 && /\D/.test(v)) abfSucheTimer = setTimeout(function() { abfrageSuche(v); }, 300);
+});
+
+function abfrageCode(code) {
+    if (!code) return;
+    code = code.replace(/^\d+[×*xX]/, '');   // Mengen-Vorsatz hat hier keine Bedeutung
+    fetch('<?= BASE_PATH ?>/kasse/ajax_artikel.php?code=' + encodeURIComponent(code) + '&lager_id=' + LAGER_ID)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (d.erfolg) { abfrageLaden(d.id); return; }
+            if (code.length >= 2) abfrageSuche(code);
+            else feedback('Artikel nicht gefunden: ' + code, 'fehler');
+        })
+        .catch(function() { feedback('Keine Verbindung zum Server', 'fehler'); });
+}
+
+function abfrageSuche(text) {
+    var box = document.getElementById('abf-treffer');
+    fetch('<?= BASE_PATH ?>/kasse/ajax_artikel.php?suche=' + encodeURIComponent(text) + '&lager_id=' + LAGER_ID)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            box.style.display = 'block';
+            if (!d.erfolg || !d.ergebnisse || !d.ergebnisse.length) {
+                box.innerHTML = '<div style="color:#94a3b8;cursor:default">Keine Treffer für „' + esc(text) + '“</div>';
+                return;
+            }
+            box.innerHTML = '';
+            d.ergebnisse.forEach(function(a) {
+                var div = document.createElement('div');
+                div.innerHTML = '<span><b>' + esc(a.bezeichnung) + '</b> <span style="color:#64748b">' + esc(a.artikelnummer || '') + '</span></span>'
+                    + '<span style="color:#64748b">Lager ' + (parseFloat(a.bestand_physisch || 0)).toFixed(0) + '</span>';
+                div.addEventListener('click', function() { abfrageLaden(a.id); });
+                box.appendChild(div);
+            });
+        });
+}
+
+function abfrageLaden(id) {
+    document.getElementById('abf-treffer').style.display = 'none';
+    fetch('<?= BASE_PATH ?>/kasse/ajax_artikel_abfrage.php?id=' + encodeURIComponent(id) + '&lager_id=' + LAGER_ID)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            if (!d.erfolg) { feedback(d.fehler || 'Fehler bei der Abfrage', 'fehler'); return; }
+            abfArtikel = d.artikel;
+            abfrageZeigen(d.artikel);
+            kdSync('abfrage', { artikel_id: d.artikel.id });
+            abfInput.value = '';
+            abfInput.focus();
+        })
+        .catch(function() { feedback('Keine Verbindung zum Server', 'fehler'); });
+}
+
+function abfMenge(n) { n = parseFloat(n) || 0; return (Math.round(n * 1000) / 1000).toString().replace('.', ','); }
+function abfDatum(d) { if (!d) return '–'; var t = d.substr(0, 10).split('-'); return t[2] + '.' + t[1] + '.' + t[0]; }
+
+function abfrageZeigen(a) {
+    var bilder = a.bilder || [];
+    var hauptbild = bilder[0] || a.vater_bild;
+    var h = '<div class="abf-kopf"><div>'
+        + (hauptbild ? '<img class="abf-bild" id="abf-hauptbild" src="' + esc(hauptbild) + '">' : '<div class="abf-bild-leer">🧶</div>')
+        + '<div class="abf-thumbs">';
+    bilder.forEach(function(b) { h += '<img src="' + esc(b) + '" onclick="document.getElementById(\'abf-hauptbild\').src=this.src">'; });
+    if (a.vater_bild && bilder.length) h += '<img class="abf-vaterbild" title="Bild des Vaterartikels" src="' + esc(a.vater_bild) + '" onclick="document.getElementById(\'abf-hauptbild\').src=this.src">';
+    h += '</div></div><div>';
+
+    h += '<div class="abf-name">' + esc(a.name) + '</div>'
+       + '<div class="abf-meta">' + esc(a.artikelnummer || '') + (a.ean ? ' · EAN ' + esc(a.ean) : '')
+       + (a.hersteller ? ' · ' + esc(a.hersteller) : '') + '</div>';
+    if (a.vater) h += '<div class="abf-meta">Vater: <a href="#" onclick="abfrageLaden(' + a.vater.id + ');return false">' + esc(a.vater.name) + ' (' + esc(a.vater.artikelnummer) + ')</a></div>';
+    h += '<div style="margin-top:6px">'
+       + (a.auslauf ? '<span class="abf-badge" style="background:#ffedd5;color:#c2410c">Auslauf</span>' : '')
+       + (a.ueberverkauf ? '<span class="abf-badge" style="background:#e0f2fe;color:#0369a1">Überverkauf erlaubt</span>' : '')
+       + (a.partner_lager ? '<span class="abf-badge" style="background:#f3e8ff;color:#7e22ce">Partnerware</span>' : '')
+       + (a.preis_info ? '<span class="abf-badge" style="background:#fee2e2;color:#b91c1c">' + esc(a.preis_info) + '</span>' : '')
+       + '</div>';
+    h += '<div class="abf-preis">' + (a.preis_ab ? 'ab ' : '') + '€ ' + fmt(a.preis)
+       + (a.preis_normal ? '<s>€ ' + fmt(a.preis_normal) + '</s>' : '') + '</div>';
+
+    if (a.keine_bestandsfuehrung) {
+        h += '<div class="abf-meta" style="margin-top:10px">Ohne Lagerbestandsführung</div>';
+    } else {
+        h += '<div class="abf-kacheln">'
+           + '<div class="abf-kachel ' + (a.verkaufbar > 0 ? 'gruen' : 'rot') + '"><b>' + abfMenge(a.verkaufbar) + '</b><span>verkaufbar</span></div>'
+           + '<div class="abf-kachel"><b>' + abfMenge(a.bestand) + '</b><span>Bestand ' + esc(a.lager_name) + '</span></div>'
+           + '<div class="abf-kachel"><b>' + abfMenge(a.reserviert) + '</b><span>reserviert</span></div>'
+           + (a.stammplatz ? '<div class="abf-kachel"><b style="font-size:16px">' + esc(a.stammplatz) + '</b><span>Stammplatz</span></div>' : '')
+           + '</div>';
+    }
+    if ((a.merkmale || []).length) {
+        h += '<div class="abf-h">Merkmale</div><table class="abf-tab">';
+        a.merkmale.forEach(function(m) { h += '<tr><td style="width:150px;color:#64748b">' + esc(m.name) + '</td><td>' + esc(m.werte) + '</td></tr>'; });
+        h += '</table>';
+    }
+
+    h += '</div></div>';
+
+    if ((a.chargen || []).length) {
+        h += '<div class="abf-h">Lagernde Chargen</div><table class="abf-tab"><tr><th>Charge</th><th>Menge</th><th>Lagerplatz</th></tr>';
+        a.chargen.forEach(function(c) {
+            h += '<tr><td>' + (c.charge ? esc(c.charge) : '<span style="color:#94a3b8">ohne Charge</span>') + '</td><td>' + abfMenge(c.bestand) + '</td><td>' + esc(c.plaetze || '–') + '</td></tr>';
+        });
+        h += '</table>';
+    }
+
+    h += '<div class="abf-h">Zulauf (beim Lieferanten bestellt)</div>';
+    if ((a.zulauf || []).length) {
+        h += '<table class="abf-tab"><tr>' + (a.ist_vater ? '<th>Artikel</th>' : '') + '<th>Menge offen</th><th>Lieferant</th><th>Bestellt</th><th>Erwartet</th></tr>';
+        a.zulauf.forEach(function(z) {
+            h += '<tr>' + (a.ist_vater ? '<td>' + esc(z.artikel) + '</td>' : '') + '<td>' + abfMenge(z.offen) + '</td><td>' + esc(z.lieferant || '–') + '</td><td>' + abfDatum(z.bestelldatum)
+               + '</td><td>' + (z.erwartet_am ? abfDatum(z.erwartet_am) : esc(z.lieferzeit || 'offen')) + '</td></tr>';
+        });
+        h += '</table>';
+    } else {
+        h += '<div class="abf-meta">Nichts bestellt.</div>';
+    }
+
+    var farben = a.ist_vater ? (a.kinder || []) : (a.geschwister || []);
+    if (farben.length) {
+        h += '<div class="abf-h">' + (a.ist_vater ? 'Varianten' : 'Andere Varianten') + ' (' + farben.length + ')</div><div class="abf-farben">';
+        farben.forEach(function(k) {
+            var kurz = a.vater && k.name.indexOf(a.vater.name) === 0 ? k.name.substr(a.vater.name.length).trim()
+                     : (a.ist_vater && k.name.indexOf(a.name) === 0 ? k.name.substr(a.name.length).trim() : k.name);
+            h += '<div class="abf-farbe' + (k.id === a.id ? ' aktiv' : '') + (k.verkaufbar > 0 ? '' : ' leer') + '" onclick="abfrageLaden(' + k.id + ')" title="' + esc(k.name) + '">'
+               + (k.bild ? '<img src="' + esc(k.bild) + '" loading="lazy">' : '')
+               + '<div>' + esc(kurz || k.name) + '</div><b>' + abfMenge(k.verkaufbar) + '</b>'
+               + (k.auslauf ? '<span style="color:#c2410c;font-size:11px">Auslauf</span>' : '')
+               + '</div>';
+        });
+        h += '</div>';
+    }
+
+    document.getElementById('abf-inhalt').innerHTML = h;
+    document.getElementById('abf-in-bon').style.display = '';
+    document.getElementById('abf-in-bon').textContent = a.ist_vater ? 'Variante wählen …' : 'In den Bon';
+}
+
+function abfrageInDenBon() {
+    if (!abfArtikel) return;
+    var nr = abfArtikel.artikelnummer;
+    ovSchliessen('ov-abfrage');
+    abfArtikel = null;
+    scanInput.value = nr;
+    scannenOK();          // gleicher Weg wie ein Scan: Vater-Auswahl, Chargen, Menge vom Ziffernblock
+    kdSyncWarenkorb();
 }
 
 // ── Bon abbrechen (2026-12-17): alles leeren, nichts buchen, nur protokollieren ──

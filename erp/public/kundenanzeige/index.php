@@ -96,6 +96,21 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
     .kd-abrechnen-zeile { font-size:28px; margin-top:6px; }
     .kd-abrechnen-rueckgeld { color:#4ade80; font-weight:700; }
     .kd-dank { margin-top:22px; font-size:22px; color:#94a3b8; }
+
+    /* ── Zustand: Artikelabfrage (Migr. 285) ── */
+    .kd-abf-bilder { display:flex; flex-direction:column; align-items:center; gap:16px; }
+    .kd-abf-bild { max-width:90%; max-height:58vh; object-fit:contain; border-radius:12px; background:#fff; }
+    .kd-abf-vater { display:flex; align-items:center; gap:12px; color:#94a3b8; font-size:16px; }
+    .kd-abf-vater img { width:110px; height:110px; object-fit:contain; border-radius:10px; background:#fff; }
+    .kd-abf-info { width:100%; max-width:560px; }
+    .kd-abf-name { font-size:34px; font-weight:800; line-height:1.15; }
+    .kd-abf-untername { font-size:18px; color:#94a3b8; margin-top:6px; }
+    .kd-abf-preis { font-size:48px; font-weight:800; color:#4ade80; margin:18px 0 6px; }
+    .kd-abf-preis s { font-size:24px; color:#64748b; font-weight:400; margin-left:12px; }
+    .kd-abf-menge { font-size:22px; margin-bottom:18px; }
+    .kd-abf-merkmale { width:100%; border-collapse:collapse; font-size:18px; }
+    .kd-abf-merkmale td { padding:8px 4px; border-bottom:1px solid #1e293b; vertical-align:top; }
+    .kd-abf-merkmale td:first-child { color:#94a3b8; width:42%; }
 </style>
 </head>
 <body>
@@ -230,8 +245,41 @@ $logoUrl = BASE_PATH . '/' . (Firmenlogo::haupt() ?? 'img/logos/kein_logo.png');
             + '</div>';
     }
 
+    function renderAbfrage(p) {
+        const hauptbild = p.bild || p.vater_bild;
+        let links = hauptbild
+            ? '<img class="kd-abf-bild" src="' + esc(hauptbild) + '">'
+            : '<div class="kd-artikelbild-platzhalter">🧶</div>';
+        if (p.bild && p.vater_bild && p.vater_name) {
+            links += '<div class="kd-abf-vater"><img src="' + esc(p.vater_bild) + '"><span>' + esc(p.vater_name) + '</span></div>';
+        }
+        let menge = '';
+        if (p.verkaufbar !== null && p.verkaufbar !== undefined) {
+            const n = parseFloat(p.verkaufbar) || 0;
+            menge = n > 0
+                ? '<span style="color:#4ade80">●</span> ' + n.toLocaleString('de-AT') + ' Stück lagernd'
+                : '<span style="color:#f87171">●</span> derzeit nicht lagernd' + (p.nachbestellbar ? ' – gerne bestellen wir nach' : '');
+        }
+        const merkmale = (p.merkmale || []).map(function(m) {
+            return '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.werte) + '</td></tr>';
+        }).join('');
+        root.innerHTML = '<div class="kd-split">'
+            + '<div class="kd-links"><div class="kd-abf-bilder">' + links + '</div></div>'
+            + '<div class="kd-rechts"><div class="kd-abf-info">'
+            +   '<div class="kd-abf-name">' + esc(p.name) + '</div>'
+            +   (p.vater_name && p.name.indexOf(p.vater_name) !== 0 ? '<div class="kd-abf-untername">' + esc(p.vater_name) + '</div>' : '')
+            +   '<div class="kd-abf-preis">' + (p.preis_ab ? 'ab ' : '') + '€ ' + fmt(p.preis)
+            +     (p.preis_normal ? '<s>€ ' + fmt(p.preis_normal) + '</s>' : '') + '</div>'
+            +   (menge ? '<div class="kd-abf-menge">' + menge + '</div>' : '')
+            +   (merkmale ? '<table class="kd-abf-merkmale">' + merkmale + '</table>' : '')
+            + '</div></div>'
+            + '</div>';
+    }
+
     function render(data) {
-        if (data.zustand === 'warenkorb') {
+        if (data.zustand === 'abfrage') {
+            renderAbfrage(data.payload);
+        } else if (data.zustand === 'warenkorb') {
             renderWarenkorb(data.payload);
         } else if (data.zustand === 'abrechnen') {
             renderAbrechnen(data.payload, !!data.qr_aktiv);
