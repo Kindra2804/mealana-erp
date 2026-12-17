@@ -104,6 +104,7 @@ body {
 .ph-btn-menu    { background: #334155; color: #e2e8f0; }
 .ph-btn-mitgeb  { background: #b45309; color: #fff; }
 .ph-btn-parken  { background: #334155; color: #e2e8f0; }
+.ph-btn-abbrechen { background: #334155; color: #fca5a5; }
 .ph-btn-close   { background: #dc2626; color: #fff; }
 .ph-btn:hover   { filter: brightness(1.15); }
 
@@ -833,6 +834,7 @@ body {
   <div class="ph-right">
     <button class="ph-btn ph-btn-menu" onclick="toggleMenue(event)">⚙ Menü</button>
     <button class="ph-btn ph-btn-mitgeb" onclick="mitgebenDialog()">Mitgeben ▷</button>
+    <button class="ph-btn ph-btn-abbrechen" onclick="bonAbbrechenDialog()" title="Bon leeren, nichts wird gebucht">✖ Bon abbrechen</button>
     <button class="ph-btn ph-btn-parken" id="btn-parken" onclick="bonParken()">⏸ Parken</button>
     <button class="ph-btn ph-btn-close" onclick="location.href='<?= BASE_PATH ?>/kasse/index.php'">✕ Schließen</button>
   </div>
@@ -1474,6 +1476,17 @@ require __DIR__ . '/_hinweise.php'; ?>
     <div class="ov-grid2">
       <button class="ov-btn ov-btn-ok" onclick="nullbonBestaetigen()">Nullbon erstellen</button>
       <button class="ov-btn ov-btn-sec" onclick="ovSchliessen('ov-nullbon')">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ov-bon-abbrechen">
+  <div class="ov-box">
+    <div class="ov-title">Bon abbrechen</div>
+    <p id="bon-abbrechen-text" style="font-size:13px;color:#64748b;margin-bottom:16px"></p>
+    <div class="ov-grid2">
+      <button class="ov-btn ov-btn-ok" style="background:#dc2626" onclick="bonAbbrechenBestaetigen()">Ja, Bon verwerfen</button>
+      <button class="ov-btn ov-btn-sec" onclick="ovSchliessen('ov-bon-abbrechen')">Zurück</button>
     </div>
   </div>
 </div>
@@ -4645,6 +4658,42 @@ function kasseladeOeffnen() {
         .then(r => r.json())
         .then(d => { feedback(d.hinweis || '⊟ Kassenlade geöffnet', 'ok'); })
         .catch(() => feedback('⊟ Kassenlade-Befehl gesendet', 'ok'));
+}
+
+// ── Bon abbrechen (2026-12-17): alles leeren, nichts buchen, nur protokollieren ──
+function bonAbbrechenDialog() {
+    document.getElementById('ph-dropdown').classList.remove('offen');
+    if (warenkorb.length === 0 && geladeneAuftraege.length === 0 && retourePositionen.length === 0 && !kundeId) {
+        feedback('Bon ist schon leer', 'info');
+        return;
+    }
+    var text = warenkorb.length + (warenkorb.length === 1 ? ' Zeile' : ' Zeilen')
+             + ' über € ' + fmt(getGesamt()) + ' werden verworfen.';
+    if (geladeneAuftraege.length) text += ' Geladene Aufträge bleiben unverändert und werden nur wieder abgelegt.';
+    if (retourePositionen.length) text += ' Die Retoure wird nicht gebucht.';
+    document.getElementById('bon-abbrechen-text').textContent = text + ' Es entsteht kein Beleg.';
+    ov('ov-bon-abbrechen');
+}
+
+function bonAbbrechenBestaetigen() {
+    ovSchliessen('ov-bon-abbrechen');
+    var protokoll = {
+        kasse_id:   KASSE_ID,
+        summe:      getGesamt(),
+        positionen: warenkorb.map(function(p) {
+            return { artnr: p.artnr, bezeichnung: p.bezeichnung, menge: p.menge, summe: posSumme(p) };
+        }),
+        auftraege:  geladeneAuftraege.map(function(a) { return a.id; }),
+        kunden_id:  kundeId,
+        retouren:   retourePositionen.length,
+    };
+    // Protokoll im Hintergrund – das Leeren darf nie am Netz hängen
+    fetch('<?= BASE_PATH ?>/kasse/ajax_bon_abbrechen.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(protokoll)
+    }).catch(function() {});
+    _resetKasseState();
+    kdSync('idle', {});
+    feedback('Bon abgebrochen', 'ok');
 }
 
 function nullbonDialog() {

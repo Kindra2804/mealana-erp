@@ -19,7 +19,7 @@ $druckerPort = defined('KASSENLADE_PORT') ? KASSENLADE_PORT : null;
 if ($druckerPort && file_exists($druckerPort)) {
     $ok = @file_put_contents($druckerPort, $befehl) !== false;
     if ($ok) {
-        Logger::log('kasse', 'kassenlade', 'Kassenlade geöffnet via ' . $druckerPort);
+        Logger::log('kasse.kassenlade', null, null, ['port' => $druckerPort]);
         echo json_encode(['erfolg' => true, 'hinweis' => '⊟ Kassenlade geöffnet']);
     } else {
         echo json_encode(['erfolg' => false, 'fehler' => 'Kassenlade-Befehl fehlgeschlagen (Port: ' . $druckerPort . ')']);
@@ -27,7 +27,7 @@ if ($druckerPort && file_exists($druckerPort)) {
 } else {
     // Kein Port konfiguriert — Platzhalter (Drucker noch nicht eingerichtet)
     // TODO: KASSENLADE_PORT in config/config.php setzen (z.B. 'LPT1', '/dev/usb/lp0', oder TCP-Socket)
-    Logger::log('kasse', 'kassenlade', 'Kassenlade geöffnet (kein Port konfiguriert — Platzhalter)');
+    Logger::log('kasse.kassenlade', null, null, ['port' => null, 'hinweis' => 'kein Port konfiguriert']);
     echo json_encode([
         'erfolg' => true,
         'hinweis' => '⊟ Kassenlade (Drucker noch nicht konfiguriert — KASSENLADE_PORT in config.php setzen)'
