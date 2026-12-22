@@ -194,3 +194,10 @@ a.sb-fein { margin-left: auto; }
 .rollen-tabelle td.sehen { color: #5b6b7f; }
 .rollen-tabelle td.nein { color: #c3ccd7; }
 @media (max-width: 640px) { .sb-titel { min-width: 100%; } a.sb-fein { margin-left: 4px; } }
+
+/* Aufklappbare Abschnitte (Datensatzbeschreibung, E 131) */
+.inhalt details { border: 1px solid #dfe6ee; border-radius: 8px; padding: 8px 14px; margin: 8px 0; background: #fff; }
+.inhalt details > summary { cursor: pointer; font-weight: 600; color: #17325a; }
+.inhalt details[open] > summary { margin-bottom: 8px; }
+pre.e131 { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.5; background: #f8fafc;
+           border: 1px solid #dfe6ee; border-radius: 6px; padding: 14px; max-width: 100%; box-sizing: border-box; }

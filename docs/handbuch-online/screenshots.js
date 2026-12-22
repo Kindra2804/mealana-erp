@@ -179,6 +179,12 @@ const AUFRAEUMEN = `
   await geh('/kasse/bon_journal.php'); await bild('kasse_journal');
   }
 
+  // ════════════════════════════ FINANZPRÜFUNG ════════════════════════════
+  if (teil('finanzpruefung')) {
+  await geh('/kasse/nacherfassung.php', 1200);
+  await bild('finanzpruefung_rksv', p.locator('div[style*="max-width:1000px"]').first(), 16);
+  }
+
   // ════════════════════════════ AUFTRÄGE ════════════════════════════
   if (teil('auftraege')) {
   await geh('/auftraege/liste.php', 1500);

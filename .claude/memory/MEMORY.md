@@ -1,6 +1,8 @@
 # Memory Index
 
 ## Aktuell / Steuerung
+- [⚖️ Finanzprüfung-Export](project_finanzpruefung_export.md) — ✅ 2026-12-22 §131-ZIP mit Datensatzbeschreibung/E131/Protokoll/Lückenkontrolle, Nullbelege-QR, Handbuch-Kapitel; offen: hochladen, Paket 1.0.51, Live-Cron Z-Bon, Jahresbeleg-Frage BONit
+- [🔍 Kasse Abfrage/Abbrechen + Shopbilder](project_kasse_abfrage_shopbilder.md) — ✅ 2026-12-17 gebaut (Migr. 285 → nächste 286), Paket 1.0.50 gebaut, Connector 1.15.4 in allen 4 Shops ✅ (MeaLana alte 1.7.0-Kopie entfernt), indra Zusatz-CSS KU/Lieferzeit-Reihenfolge; 1.0.50 LIVE ✅ 2026-12-17; offen: Klicktest Kasse
 - [🔗 An Vater hängen + ÜV-Massenaktion](project_an_vater_haengen.md) — ✅ 2026-12-02 gebaut (5e62bb1, 8407e13), + „alle Treffer“/„alle“ je Seite, Baum-Kanal …
 - [📦 Verpackungen am Packplatz](project_verpackungen.md) — ✅ 2026-12-09 gebaut (e09f92f, Migr. 280 → nächste 281), ARA-Mengen, Schalter aus; dazu Systemwächter + verständliche Fehlermeldungen (1.0.43)
 - [🏢 Gewerbe Indranet](project_gewerbe_indranet.md) — ✅ 2026-11-25 angemeldet, GISA 40403656 (IT-Dienstleistungen, WN); Firma für Lizenzver …

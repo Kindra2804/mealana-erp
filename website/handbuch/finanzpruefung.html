@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzprüfung – NAHTLOS Handbuch</title>
+<meta name="description" content="Ich habe eine Finanzprüfung – was muss ich tun? Export § 131, DEP, Datensatzbeschreibung, E 131, Jahresbeleg">
+
+<link rel="icon" href="bilder/logo.png">
+<link rel="stylesheet" href="handbuch.css">
+<!-- Erzeugt von docs/handbuch-online/bauen.py – hier nicht von Hand ändern. Ohne externe Schriften/Skripte. -->
+</head>
+<body data-seite="finanzpruefung">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <button type="button" class="menue-knopf" aria-label="Kapitel anzeigen" aria-expanded="false">☰</button>
+  <a class="marke" href="index.html"><img src="bilder/logo.png" alt="" width="34" height="34"><span>NAHTLOS <b>Handbuch</b></span></a>
+  <div class="suche" role="search">
+    <input type="search" id="suchfeld" placeholder="Im Handbuch suchen …  ( / )" autocomplete="off" aria-label="Im Handbuch suchen" aria-controls="treffer">
+    <div class="treffer" id="treffer" role="listbox" hidden></div>
+  </div>
+  <nav class="kopf-links">
+    <a href="https://nahtlos.indranet.at/demo/">Demo</a>
+    <a href="https://nahtlos.indranet.at/">Zur Webseite</a>
+  </nav>
+</header>
+<div class="gitter">
+  <aside class="seitenleiste" id="seitenleiste">
+    <ul class="kapitel-liste">
+<li><a href="index.html">🏠 Übersicht</a></li>
+<li><a href="erste-schritte.html">👋 Erste Schritte</a>
+</li>
+<li><a href="module.html">🔑 Module &amp; Rollen</a>
+</li>
+<li><a href="kasse.html">🛒 Kasse</a>
+</li>
+<li><a href="auftraege.html">📋 Aufträge</a>
+</li>
+<li><a href="artikel.html">🧶 Artikel</a>
+</li>
+<li><a href="preise.html">🏷️ Preise &amp; Aktionen</a>
+</li>
+<li><a href="lager.html">📦 Lager &amp; Wareneingang</a>
+</li>
+<li><a href="packplatz.html">📮 Packplatz &amp; Versand</a>
+</li>
+<li><a href="kunden.html">👥 Kunden</a>
+</li>
+<li><a href="einkauf.html">🚚 Einkauf</a>
+</li>
+<li><a href="messe.html">🎪 Messe</a>
+</li>
+<li><a href="inventur.html">🔢 Inventur</a>
+</li>
+<li><a href="gutscheine.html">🎁 Gutscheine</a>
+</li>
+<li><a href="workshops.html">🎓 Workshops &amp; Kurse</a>
+</li>
+<li><a href="partner.html">🤝 Partner &amp; Händler</a>
+</li>
+<li><a href="shop.html">🌐 Online-Shops</a>
+</li>
+<li><a href="buchhaltung.html">📒 Buchhaltung</a>
+</li>
+<li><a href="finanzpruefung.html" class=aktiv>⚖️ Finanzprüfung</a>
+<ul class="abschnitt-liste"><li><a href="#das-wichtigste-in-kuerze">Das Wichtigste in Kürze</a></li><li><a href="#was-der-pruefer-verlangt">Was der Prüfer verlangt</a></li><li><a href="#datenexport-erstellen-131-bao">Datenexport erstellen (§ 131 BAO)</a></li><li><a href="#dep-7-rksv-holen">DEP (§ 7 RKSV) holen</a></li><li><a href="#die-finanzpolizei-ist-im-geschaeft">Die Finanzpolizei ist im Geschäft</a></li><li><a href="#jahresbeleg-pruefen">Jahresbeleg prüfen</a></li><li><a href="#vorsorge-solange-keine-pruefung-ist">Vorsorge – solange keine Prüfung ist</a></li><li><a href="#internes-kontrollsystem-vorlage">Internes Kontrollsystem – Vorlage</a></li><li><a href="#datensatzbeschreibung">Datensatzbeschreibung</a></li><li><a href="#beschreibung-der-einrichtung-e-131">Beschreibung der Einrichtung (E 131)</a></li></ul>
+</li>
+<li><a href="einstellungen.html">⚙️ Einstellungen</a>
+</li>
+</ul>
+  </aside>
+  <main class="inhalt" id="inhalt">
+    <div class="pfad"><a href="index.html">Handbuch</a> › Finanzprüfung</div><h1 id="finanzpruefung">Finanzprüfung</h1><div class="steckbrief"><div><span class="sb-titel">Modul</span><a class="chip chip-modul" href="module.html#die-zusatzmodule" title="Zusatzmodul – nur sichtbar, wenn es freigeschaltet ist">🔑 Kasse</a></div><div><span class="sb-titel">Wer darf das?</span><span class="chip chip-rolle">👤 Kassier</span><span class="chip chip-rolle">👤 Manager und höher</span> <a class="sb-fein" href="module.html#wer-darf-was">ab Werk – änderbar</a></div></div>
+<p>Kündigt das Finanzamt eine Betriebsprüfung an oder steht die Finanzpolizei für eine Nachschau im Geschäft, will man vor allem eines: die richtigen Unterlagen rasch und vollständig vorlegen. Dieses Kapitel zeigt, was verlangt wird, wo es in NAHTLOS liegt und wie Sie es in wenigen Minuten selbst erstellen, ohne auf den Support zu warten.</p>
+<div class="admonition info">
+<p class="admonition-title">Keine Steuerberatung</p>
+<p>Dieses Kapitel beschreibt, was NAHTLOS dafür bereitstellt. Ob Ihre Aufzeichnungen im Einzelfall vollständig sind, klärt Ihre Steuerberatung. Am besten zeigen Sie ihr einen Probe-Export, bevor eine Prüfung kommt.</p>
+</div>
+<h2 id="das-wichtigste-in-kuerze">Das Wichtigste in Kürze</h2>
+<ol>
+<li>In der Kasse <strong>🔏 RKSV</strong> öffnen.</li>
+<li>Unter <strong>Datenexport für die Betriebsprüfung (§ 131 BAO)</strong> den Zeitraum der Prüfung wählen, <strong>Alle Kassen</strong>, Häkchen <strong>DEP vom BFR dazulegen</strong> → <kbd class="knopf">⬇ ZIP erstellen</kbd>.</li>
+<li>In der Datei <strong>LIESMICH.txt</strong> im ZIP prüfen: Steht bei jeder Kasse „Nummernfolge: lückenlos“? Fehlt ein DEP, steht ein Hinweis unten (dann siehe <a href="#dep-direkt-am-geraet-holen">DEP direkt am Gerät holen</a>).</li>
+<li>Das ZIP auf einen USB-Stick kopieren bzw. dem Prüfer übergeben. Darin sind auch die <strong>Datensatzbeschreibung</strong> und die <strong>Beschreibung der Kasse (E 131)</strong>.</li>
+<li>Dazu die Unterlagen auf Papier aus der Liste unten bereitlegen.</li>
+</ol>
+<p>Das Recht dazu: „Kasse schließen“ (ab Werk ab der Rolle Kassier). Siehe <a href="module.html">Module &amp; Rollen</a>.</p>
+<h2 id="was-der-pruefer-verlangt">Was der Prüfer verlangt</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Unterlage</th>
+<th>Wozu</th>
+<th>Wo in NAHTLOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Datenexport nach § 131 BAO</strong> („DEP 131“)</td>
+<td>Alle Kassendaten eines Zeitraums zum Auswerten: Belege, Positionen, Tagesabschlüsse, Kassenbuch, Protokoll</td>
+<td>Kasse → 🔏 RKSV → Datenexport (ZIP)</td>
+</tr>
+<tr>
+<td><strong>DEP nach § 7 RKSV</strong> („DEP 7“)</td>
+<td>Datenerfassungsprotokoll der Signatureinrichtung (JSON), prüft Signaturen und Umsatzzähler</td>
+<td>Kasse → 🔏 RKSV → DEP herunterladen, oder im ZIP</td>
+</tr>
+<tr>
+<td><strong>Datensatzbeschreibung</strong></td>
+<td>Erklärt jede Datei und jede Spalte des Exports</td>
+<td>im ZIP (<code>Datensatzbeschreibung.txt</code>), unten im Kapitel, <a href="dateien/Datensatzbeschreibung.txt">Download</a></td>
+</tr>
+<tr>
+<td><strong>Beschreibung der Einrichtung (E 131)</strong></td>
+<td>Wie die Kasse vollständige und unveränderbare Aufzeichnung sicherstellt</td>
+<td>im ZIP (<code>E131_Beschreibung.txt</code>, mit Ihren Firmendaten), unten im Kapitel</td>
+</tr>
+<tr>
+<td><strong>Tagesabschlüsse (Z-Bons)</strong></td>
+<td>Tageslosung je Kasse</td>
+<td>Kasse → 📊 Kassenstand → 📋 Abschluss-Archiv; im ZIP <code>abschluesse.csv</code></td>
+</tr>
+<tr>
+<td><strong>Kassenbuch</strong></td>
+<td>Einlagen, Entnahmen, Anfangsbestand</td>
+<td>Kasse → 💰 Kassenbuch; im ZIP <code>kassenbuch.csv</code></td>
+</tr>
+<tr>
+<td><strong>Startbeleg und Jahresbelege</strong> samt Prüfergebnis der BMF-App</td>
+<td>Nachweis der ordnungsgemäßen Inbetriebnahme und Jahresprüfung</td>
+<td>Papier-Ordner (siehe <a href="#jahresbeleg-pruefen">Jahresbeleg prüfen</a>)</td>
+</tr>
+<tr>
+<td><strong>Ausfälle der Signatureinrichtung</strong></td>
+<td>Zeiträume ohne Signatur</td>
+<td>Kasse → 🔏 RKSV → Historie; im ZIP <code>rksv_ausfaelle.csv</code></td>
+</tr>
+<tr>
+<td><strong>Buchhaltungsdaten</strong></td>
+<td>Erlöse, Rechnungen, Zahlungen</td>
+<td><a href="buchhaltung.html">Buchhaltung</a> → Export für die Steuerberatung</td>
+</tr>
+<tr>
+<td><strong>Bedienungsanleitung</strong></td>
+<td>Wie die Kasse bedient wird</td>
+<td>dieses Handbuch</td>
+</tr>
+<tr>
+<td><strong>Internes Kontrollsystem</strong></td>
+<td>Wie Sie im Betrieb mit Kasse, Wechselgeld und Belegen umgehen</td>
+<td>Ihr eigenes Blatt, <a href="#internes-kontrollsystem-vorlage">Vorlage unten</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="datenexport-erstellen-131-bao">Datenexport erstellen (§ 131 BAO)</h2>
+<figure class="bild"><button type="button" class="bild-zoom" aria-label="Bild vergrößern"><img src="bilder/finanzpruefung_rksv.png" alt="Kasse → RKSV mit DEP-Export und Datenexport für die Betriebsprüfung" width="1032" height="569" loading="lazy"></button><figcaption>Kasse → RKSV mit DEP-Export und Datenexport für die Betriebsprüfung</figcaption></figure>
+<ol>
+<li>Kasse öffnen → oben <strong>🔏 RKSV</strong>.</li>
+<li>Im Kasten <strong>Datenexport für die Betriebsprüfung (§ 131 BAO)</strong>:<ul>
+<li><strong>Von / Bis</strong>: den Prüfungszeitraum, meist ganze Kalenderjahre (z. B. 01.01.2025 bis 31.12.2027).</li>
+<li><strong>Kasse</strong>: in der Regel <strong>Alle Kassen</strong>. Auch stillgelegte Kassen stehen zur Auswahl.</li>
+<li><strong>DEP vom BFR dazulegen</strong>: angehakt lassen.</li>
+</ul>
+</li>
+<li><kbd class="knopf">⬇ ZIP erstellen</kbd>. Bei mehreren Jahren und mit DEP dauert das ein bis zwei Minuten. Danach lädt der Browser die Datei <code>Kassendaten_alle_&lt;von&gt;_bis_&lt;bis&gt;.zip</code> herunter.</li>
+<li>ZIP öffnen und <strong>LIESMICH.txt</strong> lesen (siehe <a href="#vollstaendigkeitskontrolle-lesen">Vollständigkeitskontrolle lesen</a>).</li>
+<li>Das ZIP unverändert weitergeben. Jede Datei hat in LIESMICH.txt eine Prüfsumme (SHA-256). Daran sieht der Prüfer, dass nichts nachträglich verändert wurde.</li>
+</ol>
+<div class="admonition tipp">
+<p class="admonition-title">Öffnen in Excel</p>
+<p>Die Dateien sind CSV mit Tabulator als Trennzeichen. In Excel: <strong>Daten → Aus Text/CSV</strong>, Dateiursprung „65001: Unicode (UTF-8)“, Trennzeichen „Tabstopp“. Beträge haben einen Dezimal<strong>punkt</strong>. Prüfer verwenden meist das Prüfprogramm IDEA, das die Dateien direkt liest.</p>
+</div>
+<h3 id="was-im-zip-steht">Was im ZIP steht</h3>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LIESMICH.txt</code></td>
+<td>Firma, Zeitraum, Kassen, Vollständigkeitskontrolle, Liste aller Dateien mit Zeilenzahl und Prüfsumme</td>
+</tr>
+<tr>
+<td><code>Datensatzbeschreibung.txt</code></td>
+<td>Bedeutung und Datentyp jeder Spalte</td>
+</tr>
+<tr>
+<td><code>E131_Beschreibung.txt</code></td>
+<td>Beschreibung der Einrichtung nach § 131 BAO, mit Ihren Firmen- und Kassendaten</td>
+</tr>
+<tr>
+<td><code>bons.csv</code>, <code>bon_positionen.csv</code></td>
+<td>Alle Belege mit allen Positionen (Bezeichnung, Menge, Preis, Rabatt, Steuer)</td>
+</tr>
+<tr>
+<td><code>abschluesse.csv</code>, <code>kassenbuch.csv</code></td>
+<td>Tagesabschlüsse und Bargeldbewegungen</td>
+</tr>
+<tr>
+<td><code>protokoll.csv</code></td>
+<td>Journal aller Kassenvorgänge, auch <strong>ohne</strong> Beleg: abgebrochene Bons, gelöschte geparkte Bons, Kassenlade geöffnet, Freigaben per Manager-PIN</td>
+</tr>
+<tr>
+<td><code>nullbelege.csv</code>, <code>rksv_*.csv</code></td>
+<td>Nullbelege, Registrierung, Ausfälle der Signatureinrichtung</td>
+</tr>
+<tr>
+<td><code>messen.csv</code>, <code>messe_mobilbelege.csv</code></td>
+<td>Messe-Einsätze und Belege vom Handgerät</td>
+</tr>
+<tr>
+<td><code>gutscheine.csv</code>, <code>gutschein_buchungen.csv</code></td>
+<td>Gutscheine, die an der Kasse verkauft oder eingelöst wurden</td>
+</tr>
+<tr>
+<td><code>kassen.csv</code>, <code>benutzer.csv</code>, <code>artikelgruppen.csv</code>, <code>partner.csv</code></td>
+<td>Kleine Stammdaten zum Lesen der Schlüssel</td>
+</tr>
+<tr>
+<td><code>DEP_&lt;Kassen-ID&gt;_&lt;Datum&gt;.json</code></td>
+<td>DEP nach § 7 RKSV je Kasse mit Signatur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nicht enthalten sind Artikelstammdaten (Bezeichnung, EAN und Artikelnummer stehen ohnehin auf jeder Position) und Kundendaten (Datenschutz, nur die interne Kundennummer). Verlangt der Prüfer mehr, z. B. Rechnungen aus dem Online-Shop, kommt das aus dem <a href="buchhaltung.html">Buchhaltungs-Export</a>.</p>
+<h3 id="vollstaendigkeitskontrolle-lesen">Vollständigkeitskontrolle lesen</h3>
+<p>In LIESMICH.txt steht je Kasse:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Belege</strong></td>
+<td>Anzahl der Verkaufs- und Stornobelege, erste und letzte Nummer</td>
+</tr>
+<tr>
+<td><strong>Summe brutto</strong></td>
+<td>Summe aller Belege im Zeitraum (Stornos zählen negativ)</td>
+</tr>
+<tr>
+<td><strong>Nummernfolge</strong></td>
+<td>„lückenlos“ oder die Liste der <strong>fehlenden</strong> Nummern. Verkauf und Storno teilen sich einen Zähler je Kasse und Jahr.</td>
+</tr>
+<tr>
+<td><strong>Tagesabschlüsse</strong></td>
+<td>Anzahl der Z-Bons, erste und letzte Nummer, lückenlos oder fehlende Nummern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Steht dort <strong>FEHLEND</strong>, klären Sie das, bevor Sie den Export abgeben: Melden Sie sich beim Support. Eine fehlende Nummer muss erklärbar sein (z. B. Testbelege vor der Inbetriebnahme).</p>
+<h2 id="dep-7-rksv-holen">DEP (§ 7 RKSV) holen</h2>
+<p>Das DEP führt die Signatureinrichtung (BFR) selbst, getrennt von NAHTLOS. Es enthält jeden signierten Beleg seit der Inbetriebnahme und lässt sich mit dem Prüfwerkzeug des BMF prüfen. Ein kürzerer Zeitraum lässt sich nur im BFR-Programm selbst einstellen; der Prüfer filtert sonst selbst.</p>
+<ol>
+<li>Kasse → <strong>🔏 RKSV</strong> → Kasten <strong>DEP-Export für die Finanzprüfung</strong>.</li>
+<li>Bei der Kasse <kbd class="knopf">⬇ DEP herunterladen</kbd>. Datei: <code>DEP_&lt;Kassen-ID&gt;_&lt;Datum&gt;.json</code>.</li>
+</ol>
+<p>Beim § 131-Export mit Häkchen <strong>DEP vom BFR dazulegen</strong> ist das DEP schon im ZIP.</p>
+<h3 id="dep-direkt-am-geraet-holen">DEP direkt am Gerät holen</h3>
+<p>Erreicht NAHTLOS die Signatureinrichtung nicht (z. B. Messe-Laptop ausgeschaltet oder in einem anderen Netz), zeigt die Seite einen Hinweis. Dann:</p>
+<ol>
+<li>Den PC einschalten, an dem der BFR läuft (die Kasse mit der Signaturkarte).</li>
+<li>Dort im Browser <code>http://127.0.0.1:8787/control/export</code> aufrufen. Der Browser speichert die Datei <code>DEP.json</code>.</li>
+<li>Die Datei mit ins ZIP bzw. auf den USB-Stick legen.</li>
+</ol>
+<div class="admonition achtung">
+<p class="admonition-title">DEP vierteljährlich sichern</p>
+<p>Die RKSV verlangt, das DEP mindestens <strong>vierteljährlich</strong> auf einem externen Datenträger zu sichern. Am einfachsten: Anfang Jänner, April, Juli und Oktober <strong>⬇ DEP herunterladen</strong> und die Datei auf den Sicherungsdatenträger bzw. einen USB-Stick legen, der nicht am Kassen-PC steckt.</p>
+</div>
+<h2 id="die-finanzpolizei-ist-im-geschaeft">Die Finanzpolizei ist im Geschäft</h2>
+<p>Bei einer unangekündigten Nachschau:</p>
+<ul>
+<li><strong>Sie oder eine beauftragte Person bedienen die Kasse.</strong> Die Prüfer schauen zu und dürfen die Kasse nicht selbst bedienen.</li>
+<li>Die Prüfer machen oft einen <strong>Testkauf</strong> und prüfen den Beleg (QR-Code, Belegnummer). Den Beleg aus NAHTLOS bekommen sie wie jeder Kunde, gedruckt oder per QR-Code.</li>
+<li>Verlangen sie einen Export, gehen Sie wie oben vor: <a href="#datenexport-erstellen-131-bao">Datenexport erstellen</a>. Halten Sie dafür einen <strong>leeren USB-Stick</strong> im Geschäft bereit.</li>
+<li>Zeigen Sie auf Wunsch den <strong>heutigen Kassenstand</strong> (Kasse → 📊 Kassenstand) und das Kassenbuch. Ein Kassensturz geht über die Zählhilfe im Kassenstand.</li>
+<li>Fragen nach der Kasse selbst beantwortet die <strong>E 131-Beschreibung</strong> im ZIP (und ausgedruckt im Ordner).</li>
+</ul>
+<h2 id="jahresbeleg-pruefen">Jahresbeleg prüfen</h2>
+<p>Bei Registrierkassenpflicht muss der Jahresbeleg (der Nullbeleg Ende Dezember) <strong>ausgedruckt, aufbewahrt und bis 15. Februar</strong> mit der App <strong>BMF Belegcheck</strong> geprüft werden.</p>
+<ol>
+<li>Am <strong>letzten Verkaufstag des Jahres</strong> nach dem letzten Verkauf: in der Kasse oben auf die grüne Anzeige <strong>RKSV aktiv</strong> tippen → <kbd class="knopf">Nullbon erstellen</kbd>.</li>
+<li>Kasse → <strong>🔏 RKSV</strong> → <strong>🧾 Nullbelege / Jahresbeleg</strong> → beim neuesten Nullbeleg <kbd class="knopf">🖨 QR anzeigen / drucken</kbd> → drucken.</li>
+<li>Mit der App <strong>BMF Belegcheck</strong> (Zugangsdaten aus FinanzOnline, Menü Registrierkassen) den QR-Code scannen. Grünes Häkchen = in Ordnung.</li>
+<li>Beleg samt Ergebnis (Bildschirmfoto der App) in den Ordner legen. Aufbewahrung sieben Jahre.</li>
+</ol>
+<p>Die Signatureinrichtung erstellt Monats- und Jahresbelege zusätzlich selbst; sie stehen im DEP.</p>
+<div class="admonition wichtig">
+<p class="admonition-title">Ausfall der Signatureinrichtung</p>
+<p>Fällt die Signatureinrichtung länger als 48 Stunden aus, muss das über FinanzOnline gemeldet werden. NAHTLOS weist ab 24 Stunden auf der RKSV-Seite rot darauf hin. Jeder Ausfall steht mit Beginn, Ende und betroffenen Belegnummern in der Historie und im Export.</p>
+</div>
+<h2 id="vorsorge-solange-keine-pruefung-ist">Vorsorge – solange keine Prüfung ist</h2>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Wann</th>
+<th>Was</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jetzt einmal</strong></td>
+<td>Probe-Export für das laufende Jahr erstellen und der Steuerberatung zeigen. E 131-Beschreibung ausdrucken und in den Kassenordner legen.</td>
+</tr>
+<tr>
+<td><strong>Täglich</strong></td>
+<td>Datensicherung des Servers (macht die Einrichtung automatisch; ab und zu prüfen, ob sie läuft). Tagesabschluss jeden Abend (fehlende holt NAHTLOS nachts nach).</td>
+</tr>
+<tr>
+<td><strong>Vierteljährlich</strong></td>
+<td>DEP herunterladen und extern sichern.</td>
+</tr>
+<tr>
+<td><strong>Bis 15. Februar</strong></td>
+<td>Jahresbeleg prüfen.</td>
+</tr>
+<tr>
+<td><strong>Bei neuen Mitarbeitenden</strong></td>
+<td>Eigenen Benutzer anlegen (nie gemeinsam anmelden), Rolle passend wählen, in die Kasse einweisen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kassendaten werden in NAHTLOS nie gelöscht. Sie bleiben über die Aufbewahrungsfrist von sieben Jahren hinaus erhalten.</p>
+<h2 id="internes-kontrollsystem-vorlage">Internes Kontrollsystem – Vorlage</h2>
+<p>Die Kassenrichtlinie erwartet, dass Sie die Abläufe im Betrieb kurz schriftlich festhalten. Ein bis zwei Seiten genügen. Gehen Sie diese Punkte durch und schreiben Sie auf, wie es bei Ihnen ist:</p>
+<ul>
+<li><strong>Wer kassiert?</strong> Namen und Rollen; jede Person meldet sich mit eigenem Benutzer an.</li>
+<li><strong>Wechselgeld:</strong> Anfangsbestand am Morgen, wer zählt am Abend, was passiert mit Differenzen (Kassenbuch: Einlage/Entnahme mit Grund).</li>
+<li><strong>Belege:</strong> Jeder Kunde bekommt einen Beleg (gedruckt oder per QR-Code).</li>
+<li><strong>Storno und Rückgabe:</strong> Storno nur am selben Tag; danach Rückgabe über die Kasse. Wer darf Geld auszahlen (Manager-PIN)?</li>
+<li><strong>Bon abbrechen:</strong> nur, wenn der Kunde doch nicht kauft. Wird protokolliert.</li>
+<li><strong>Bargeld zur Bank:</strong> Entnahme im Kassenbuch mit Datum und Betrag.</li>
+<li><strong>Messen und Märkte:</strong> welche Variante (Handgerät, Papier, Messe-Kasse), wer erfasst nach.</li>
+<li><strong>Tagesabschluss:</strong> wer macht ihn wann.</li>
+<li><strong>Datensicherung:</strong> wo, wer prüft sie.</li>
+<li><strong>Datenexport:</strong> wer kann ihn erstellen (Recht „Kasse schließen“), wo liegt der USB-Stick.</li>
+<li><strong>Schulung:</strong> wann wurden Mitarbeitende eingewiesen. Unterschreiben lassen.</li>
+</ul>
+<h2 id="datensatzbeschreibung">Datensatzbeschreibung</h2>
+<p>Die Datensatzbeschreibung liegt jedem Export als <code>Datensatzbeschreibung.txt</code> bei. Hier dieselbe Beschreibung zum Nachschlagen, und als <a href="dateien/Datensatzbeschreibung.txt">Download (Text)</a>.</p>
+<p><strong>Allgemein:</strong> CSV, Zeichensatz UTF-8 mit BOM, Trennzeichen Tabulator, erste Zeile = Spaltennamen. Werte unverändert aus der Datenbank: Dezimalpunkt, Beträge in EUR brutto, Datum <code>JJJJ-MM-TT</code>, Datum/Zeit <code>JJJJ-MM-TT hh:mm:ss</code> (österreichische Ortszeit), leeres Feld = kein Wert. „→ datei.csv“ heißt: Schlüssel auf die Spalte <code>id</code> dieser Datei.</p>
+<!-- DATENSATZ:START -->
+<details>
+<summary><code>kassen.csv</code> – Kassen</summary>
+<p>Stammdaten der Kassen. Eine Zeile je Kasse, auch inaktive Kassen.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel der Kasse (Verweis kasse_id in allen anderen Dateien)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Bezeichnung der Kasse</td>
+<td>Text (bis 100)</td>
+</tr>
+<tr>
+<td><code>kasse_nr</code></td>
+<td>Kassennummer, Vorsilbe der Belegnummern (z. B. K1)</td>
+<td>Text (bis 10)</td>
+</tr>
+<tr>
+<td><code>lager_id</code></td>
+<td>Lager, aus dem die Kasse verkauft (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>modus</code></td>
+<td>online = Kasse am Server, offline = Messe-/Offline-Kasse</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>ausgabe_format</code></td>
+<td>Belegausgabe: 80mm-Bondrucker, A4 oder Auswahl nach der Zahlung</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>rksv_kassen_id</code></td>
+<td>Kassenidentifikationsnummer nach RKSV (bei FinanzOnline gemeldet)</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>bfr_url</code></td>
+<td>Netzwerkadresse der Signatureinrichtung (BFR) dieser Kasse</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>bfr_umsatzzaehler</code></td>
+<td>Stand des Umsatzzählers laut Kasse in EUR (zur Kontrolle, maßgeblich ist der Zähler im BFR)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>bfr_aktiv_seit</code></td>
+<td>Beginn der Signierung (Inbetriebnahme der Signatureinrichtung)</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>aktiv</code></td>
+<td>1 = Kasse in Verwendung, 0 = stillgelegt</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td><code>bon_logo</code></td>
+<td>1 = Logo auf dem Bon drucken</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Anlagezeitpunkt der Kasse</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>rksv_registrierungen.csv</code> – RKSV-Registrierungen</summary>
+<p>Protokoll der Inbetriebnahme je Kasse (Meldung Signaturerstellungseinheit und Kasse bei FinanzOnline, Prüfung des Startbelegs). Die Meldung selbst erfolgt im Programm der Signatureinrichtung.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>rksv_kassen_id</code></td>
+<td>Gemeldete Kassenidentifikationsnummer</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>bfr_url</code></td>
+<td>Netzwerkadresse der Signatureinrichtung bei der Registrierung</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>uid_nummer</code></td>
+<td>UID-Nummer, auf die das Signaturzertifikat lautet</td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>vertrauensdiensteanbieter</code></td>
+<td>Kennung des Vertrauensdiensteanbieters (z. B. AT1 = A-Trust)</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>zertifikat_seriennr_dez</code></td>
+<td>Seriennummer des Signaturzertifikats, dezimal</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>zertifikat_seriennr_hex</code></td>
+<td>Seriennummer des Signaturzertifikats, hexadezimal</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>zertifikat_gemeldet_am</code></td>
+<td>Zeitpunkt der Meldung der Signaturerstellungseinheit</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>zertifikat_gueltig_bis</code></td>
+<td>Ablaufdatum des Zertifikats</td>
+<td>Datum JJJJ-MM-TT</td>
+</tr>
+<tr>
+<td><code>kasse_gemeldet_am</code></td>
+<td>Zeitpunkt der Meldung der Kasse</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>startbeleg_geprueft_am</code></td>
+<td>Zeitpunkt der Prüfung des Startbelegs</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>startbeleg_inhalt</code></td>
+<td>Inhalt (QR-Code-Daten) des Startbelegs</td>
+<td>Text (lang)</td>
+</tr>
+<tr>
+<td><code>abgeschlossen_am</code></td>
+<td>Registrierung abgeschlossen am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Durchgeführt von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Anlagezeitpunkt des Eintrags</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>bons.csv</code> – Belege</summary>
+<p>Alle Belege der Kasse im Zeitraum: Verkauf, Storno, Zahlbelege für offene Rechnungen und die Belege der Tagesabschlüsse (Z-Bon) und Zwischenberichte (X-Bon). Ein Storno ist ein eigener Beleg mit negativen Beträgen; der stornierte Beleg bleibt unverändert erhalten.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel des Belegs (Verweis bon_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_nr</code></td>
+<td>Belegnummer. Verkauf: <Kasse>-<Jahr>-<laufende Nr.>, Storno: <Kasse>-S-<Jahr>-<laufende Nr.> (gleicher Zähler wie Verkauf, je Kasse und Jahr fortlaufend), Z-Bon: <Kasse>-Z-<Nr.> (eigener Zähler), X-Bon: <Kasse>-X-<Datum>-<Uhrzeit></td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>verkauf, storno, x_bon (Zwischenbericht), z_bon (Tagesabschluss)</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>auftrag_id</code></td>
+<td>Zugehöriger Auftrag im Warenwirtschaftssystem (interner Spiegel-Auftrag, kein eigener Beleg)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kunden_id</code></td>
+<td>Kunde (interner Schlüssel, leer = Laufkunde). Kundendaten sind aus Datenschutzgründen nicht im Export.</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>zahlungsart</code></td>
+<td>bar, karte_extern (Bankomat/Kreditkarte über externes Terminal), gutschein, gutschein_ausgabe (Erstattung als Gutschein), kombi (Aufteilung, siehe bar_betrag/karten_betrag/gutschein_betrag)</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>bruttobetrag</code></td>
+<td>Belegsumme brutto in EUR (inkl. Fremd- und Spendenanteil)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>fremd_betrag</code></td>
+<td>Darin enthaltener Verkauf im Namen und auf Rechnung eines Partners (Fremdrechnung, nicht eigener Umsatz)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>spende_betrag</code></td>
+<td>Darin enthaltene Spende (durchlaufend, nicht eigener Umsatz)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>spende_bar</code></td>
+<td>Bar erhaltener Spendenanteil (kommt nicht in den Kassenstand, sondern in die Spendenlade)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>gegeben</code></td>
+<td>Vom Kunden gegebener Betrag (Barzahlung)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>rueckgeld</code></td>
+<td>Ausbezahltes Rückgeld</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>bar_betrag</code></td>
+<td>Baranteil bei Kombi- oder Gutscheinzahlung</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>karten_betrag</code></td>
+<td>Kartenanteil bei Kombizahlung</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>gutschein_code</code></td>
+<td>Code des eingelösten Gutscheins</td>
+<td>Text (bis 100)</td>
+</tr>
+<tr>
+<td><code>gutschein_id</code></td>
+<td>Eingelöster bzw. ausgegebener Gutschein → gutscheine.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>gutschein_betrag</code></td>
+<td>Mit Gutschein bezahlter Betrag</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>rksv_signatur</code></td>
+<td>Ergebnis der Signatureinrichtung je Beleg (signierter Beleg bzw. Kennzeichnung „Sicherheitseinrichtung ausgefallen“). Leer bei X-/Z-Bon (nicht signaturpflichtig) und bei Belegen vor bfr_aktiv_seit.</td>
+<td>Text (lang)</td>
+</tr>
+<tr>
+<td><code>rksv_qr</code></td>
+<td>Inhalt des maschinenlesbaren Codes (QR-Code) laut RKSV, wie auf dem Beleg gedruckt</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>steuer_a</code></td>
+<td>RKSV-Steuergruppe A: Bruttobetrag mit Normalsteuersatz 20 %</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>steuer_b</code></td>
+<td>RKSV-Steuergruppe B: Bruttobetrag mit ermäßigtem Satz 10 %</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>steuer_c</code></td>
+<td>RKSV-Steuergruppe C: Bruttobetrag mit ermäßigtem Satz 13 %</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>steuer_d</code></td>
+<td>RKSV-Steuergruppe D: Bruttobetrag mit 0 % (steuerfrei, z. B. Zahlbelege, Gutscheinverkauf)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>steuer_e</code></td>
+<td>RKSV-Steuergruppe E: Bruttobetrag mit besonderem Steuersatz</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>signiert_am</code></td>
+<td>Zeitpunkt der Signatur</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Kassier → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Belegdatum und -uhrzeit</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>storniert</code></td>
+<td>1 = dieser Beleg wurde durch einen Storno-Beleg aufgehoben</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td><code>storno_von_id</code></td>
+<td>Nur bei Storno-Belegen: der stornierte Beleg → bons.csv id</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>gedruckt</code></td>
+<td>1 = Beleg wurde gedruckt</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td><code>notiz</code></td>
+<td>Vermerk auf dem Beleg (z. B. „Nacherfassung Messe-Beleg Nr. …“)</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>web_auftrag_id</code></td>
+<td>An der Kasse abgeholter bzw. bezahlter Online-Auftrag (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>messe_sync_id</code></td>
+<td>Nacherfassung einer Messe → messen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>handbeleg_nr</code></td>
+<td>Nummer des nacherfassten Handbelegs bzw. Handgeräte-Belegs</td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>handbeleg_datum</code></td>
+<td>Datum des nacherfassten Handbelegs</td>
+<td>Datum JJJJ-MM-TT</td>
+</tr>
+<tr>
+<td><code>paperless_hochgeladen_am</code></td>
+<td>Beleg wurde elektronisch (QR-Code zum Abholen) bereitgestellt am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>paperless_abgerufen_am</code></td>
+<td>Erster Abruf des elektronischen Belegs durch den Kunden</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>bon_positionen.csv</code> – Belegpositionen</summary>
+<p>Einzelne Zeilen jedes Belegs aus bons.csv (handelsübliche Bezeichnung, Menge, Preis). Zeilensumme = menge × einzelpreis_brutto × (1 − rabatt_prozent/100).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_id</code></td>
+<td>Beleg → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td>Art der Zeile: auftrag (Ware eines abgeholten Auftrags), addon (zusätzlich verkauft), storno, retour (Rückgabe, negative Menge), gutschein_kauf (Gutschein verkauft), gutschein_verkauf, zahlung (Zahlung auf offene Rechnung, 0 %)</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>web_auftrag_id</code></td>
+<td>Zugehöriger Online-Auftrag (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>fremd_beleg_nr</code></td>
+<td>Bezahlte Fremdrechnung (z. B. Rechnungsnummer aus dem Vorgängersystem)</td>
+<td>Text (bis 40)</td>
+</tr>
+<tr>
+<td><code>artikel_id</code></td>
+<td>Artikel (interner Schlüssel; leer bei freier Eingabe)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>artikel_gruppe_id</code></td>
+<td>Warengruppe mit Erlöskonto → artikelgruppen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>partner_id</code></td>
+<td>Partner bei Partnerware → partner.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>partner_modus</code></td>
+<td>kommission, fremdrechnung (im Namen des Partners) oder spende</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>bezeichnung</code></td>
+<td>Handelsübliche Bezeichnung wie auf dem Beleg</td>
+<td>Text (bis 300)</td>
+</tr>
+<tr>
+<td><code>ean</code></td>
+<td>EAN/GTIN des Artikels</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>menge</code></td>
+<td>Menge (negativ bei Rückgabe/Storno)</td>
+<td>Zahl, 3 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>einzelpreis_brutto</code></td>
+<td>Einzelpreis brutto in EUR</td>
+<td>Zahl, 4 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>preis_vorher_brutto</code></td>
+<td>Ursprünglicher Einzelpreis vor Aktion oder Preisänderung an der Kasse</td>
+<td>Zahl, 4 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>mengen_aktion_id</code></td>
+<td>Angewendete Mengen-Aktion (z. B. „3 für 2“)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>aktion_hinweis</code></td>
+<td>Text der Aktion wie auf dem Beleg</td>
+<td>Text (bis 60)</td>
+</tr>
+<tr>
+<td><code>rabatt_prozent</code></td>
+<td>Rabatt in Prozent auf diese Zeile (Zeilen- oder Bonrabatt)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>steuer_prozent</code></td>
+<td>Umsatzsteuersatz in Prozent</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>charge</code></td>
+<td>Charge (Färbepartie) des verkauften Garns</td>
+<td>Text (bis 100)</td>
+</tr>
+<tr>
+<td><code>sort_order</code></td>
+<td>Reihenfolge der Zeile auf dem Beleg</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>artikelnummer</code></td>
+<td>Artikelnummer (aus dem Artikelstamm dazugelesen)</td>
+<td>Text</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>bon_auftraege.csv</code> – Beleg ↔ Auftrag</summary>
+<p>Welche Aufträge mit einem Beleg abgeholt oder bezahlt wurden (Sammelabholung: mehrere Aufträge auf einem Beleg).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_id</code></td>
+<td>Beleg → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>auftrag_id</code></td>
+<td>Auftrag (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>vorher_bezahlt</code></td>
+<td>1 = Auftrag war schon bezahlt (z. B. online), an der Kasse nur übergeben</td>
+<td>0/1</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>kassenbuch.csv</code> – Kassenbuch</summary>
+<p>Bargeldbewegungen ohne Verkauf: Anfangsbestand, Einlagen, Entnahmen (Kassensturzfähigkeit).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>anfangsbestand, einlage, entnahme</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>betrag</code></td>
+<td>Betrag in EUR</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>notiz</code></td>
+<td>Grund / Vermerk</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_id</code></td>
+<td>Zugehöriger Beleg, falls vorhanden → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Erfasst von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Zeitpunkt</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>abschluesse.csv</code> – Tagesabschlüsse</summary>
+<p>Tagesabschlüsse (Z) und Zwischenberichte (X). Ein Z-Abschluss umfasst lückenlos die Zeit seit dem vorigen Z-Abschluss; für denselben Zeitraum ist kein zweiter möglich. Die Spalte daten enthält alle Abschlusswerte als JSON (Kennzahlen, Zahlungsarten, Steuer je Satz, Umsatz je Warengruppe, erste/letzte Belegnummer, Nacherfassungen, Partnerumsätze).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_id</code></td>
+<td>Beleg des Abschlusses (Z-/X-Bon) → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kassierer_id</code></td>
+<td>Erstellt von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>z = Tagesabschluss, x = Zwischenbericht</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>datum</code></td>
+<td>Abschlusstag</td>
+<td>Datum JJJJ-MM-TT</td>
+</tr>
+<tr>
+<td><code>bis_zeitpunkt</code></td>
+<td>Ende des abgeschlossenen Zeitraums</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>kassenstand</code></td>
+<td>Gezählter bzw. errechneter Kassenstand in EUR</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>daten</code></td>
+<td>Vollständige Abschlusswerte als JSON (siehe Inhalt)</td>
+<td>Text (lang)</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Zeitpunkt der Erstellung</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>nullbelege.csv</code> – Nullbelege</summary>
+<p>Signierte Nullbelege (Monatsbeleg und manuell ausgelöste Kontroll-Nullbelege). Start-, Jahres- und Sammelbelege erstellt die Signatureinrichtung selbst; sie stehen im DEP.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>monat</code></td>
+<td>Monat, für den der Nullbeleg gilt (JJJJ-MM)</td>
+<td>Text (7)</td>
+</tr>
+<tr>
+<td><code>beleg_nr</code></td>
+<td>Belegnummer (eigener Nummernkreis)</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>ausgeloest_durch</code></td>
+<td>automatisch (Monatsbeleg) oder manuell</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>rksv_signatur</code></td>
+<td>Ergebnis der Signatureinrichtung</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>rksv_qr</code></td>
+<td>Inhalt des QR-Codes laut RKSV</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Ausgelöst von → benutzer.csv (leer = automatisch)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Zeitpunkt</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>signiert_am</code></td>
+<td>Zeitpunkt der Signatur</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>rksv_ausfaelle.csv</code> – Ausfälle der Signatureinrichtung</summary>
+<p>Zeiträume, in denen die Signatureinrichtung nicht erreichbar oder ausgefallen war (Ausfall-Episoden).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer (Verweis ausfall_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erste_erkennung_am</code></td>
+<td>Beginn des Ausfalls (erste Erkennung)</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>letzte_erkennung_am</code></td>
+<td>Letzte Erkennung während des Ausfalls</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>geloest_am</code></td>
+<td>Ende des Ausfalls (leer = noch offen)</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>anzahl_ereignisse</code></td>
+<td>Anzahl der Ereignisse → rksv_ausfall_ereignisse.csv</td>
+<td>Ganzzahl</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>rksv_ausfall_ereignisse.csv</code> – Ausfall-Ereignisse</summary>
+<p>Einzelereignisse je Ausfall mit den betroffenen Belegnummern.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>ausfall_id</code></td>
+<td>Ausfall → rksv_ausfaelle.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>dienst_nicht_erreichbar oder sicherheitseinrichtung_ausgefallen</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>bon_nr</code></td>
+<td>Betroffene Belegnummer</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>anzahl_versuche</code></td>
+<td>Anzahl der Signaturversuche</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>aufgetreten_am</code></td>
+<td>Zeitpunkt</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>messen.csv</code> – Messe-Einsätze</summary>
+<p>Einsätze außerhalb des Geschäfts: elektronisch (Offline-Kasse mit eigener Signatureinrichtung), papier (Handbelege, danach einzeln nacherfasst) und mobil (Handgerät ohne Signatureinrichtung, Belege danach nacherfasst, siehe messe_mobilbelege.csv).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer (Verweis messe_sync_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kasse_id</code></td>
+<td>Kasse → kassen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>lager_id</code></td>
+<td>Messelager (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>pre = Vorbereitung, post = Rückkehr</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>variante</code></td>
+<td>elektronisch, papier oder mobil</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>vorbereitet, abgeschlossen, fehler</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>artikel_count</code></td>
+<td>Anzahl mitgenommener Artikel</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_count</code></td>
+<td>Anzahl Belege</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>umsatz</code></td>
+<td>Umsatz in EUR</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>notiz</code></td>
+<td>Vermerk</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>differenz_begruendung</code></td>
+<td>Begründung einer Differenz beim Messe-Abschluss</td>
+<td>Text (bis 500)</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Durchgeführt von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Angelegt am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>abgeschlossen_am</code></td>
+<td>Abgeschlossen am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>rueckkehr_am</code></td>
+<td>Rückkehr gebucht am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>messe_mobilbelege.csv</code> – Handgeräte-Belege (Messe)</summary>
+<p>Belege, die auf einer Messe am Handgerät ohne Signatureinrichtung erteilt wurden, fortlaufend nummeriert je Messe und Gerät. Jeder Beleg wird danach in der Kasse als signierter Beleg nacherfasst (Verweis bon_id, dort handbeleg_nr).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>sync_id</code></td>
+<td>Messe → messen.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>beleg_nr</code></td>
+<td>Belegnummer am Handgerät</td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>geraet</code></td>
+<td>Gerätekennung</td>
+<td>Text (bis 10)</td>
+</tr>
+<tr>
+<td><code>beleg_zeit</code></td>
+<td>Zeitpunkt des Verkaufs am Handgerät</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>zahlungsart</code></td>
+<td>bar oder karte_extern</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>bruttobetrag</code></td>
+<td>Belegsumme brutto in EUR</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>daten</code></td>
+<td>Vollständiger Beleg vom Handgerät als JSON (Positionen, Preise, Steuer)</td>
+<td>Text (lang)</td>
+</tr>
+<tr>
+<td><code>hochgeladen_am</code></td>
+<td>Vom Handgerät übertragen am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>hochgeladen_von</code></td>
+<td>Übertragen von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>bon_id</code></td>
+<td>Nacherfasster, signierter Beleg → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>nacherfasst_am</code></td>
+<td>Nacherfasst am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>gutschein_buchungen.csv</code> – Gutschein-Buchungen</summary>
+<p>Bewegungen auf Gutscheinen, die von einem Beleg dieses Exports ausgelöst wurden (Verkauf, Einlösung, Erstattung).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>gutschein_id</code></td>
+<td>Gutschein → gutscheine.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>auftrag_id</code></td>
+<td>Zugehöriger Auftrag (interner Schlüssel)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>kassen_bon_id</code></td>
+<td>Beleg → bons.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>betrag</code></td>
+<td>Betrag in EUR: negativ = Einlösung, positiv = Aufladung/Erstattung</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>kanal</code></td>
+<td>kasse, erp oder woocommerce (Online-Shop)</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>notiz</code></td>
+<td>Vermerk</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Gebucht von → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Zeitpunkt</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>gutscheine.csv</code> – Gutscheine</summary>
+<p>Gutscheine, die in den Belegen oder Gutschein-Buchungen dieses Exports vorkommen (ohne Empfängerdaten).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel (Verweis gutschein_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Gutschein-Code</td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>betrag</code></td>
+<td>Ausgestellter Betrag in EUR</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>restguthaben</code></td>
+<td>Aktuelles Restguthaben in EUR (Stand beim Export)</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>gueltig_bis</code></td>
+<td>Gültig bis</td>
+<td>Datum JJJJ-MM-TT</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>aktiv, teilweise, eingeloest, abgelaufen, storniert</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>kanal_erstellt</code></td>
+<td>Wo ausgestellt: kasse, erp, woocommerce, manuell</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>auftrag_id_ursprung</code></td>
+<td>Auftrag/Beleg, aus dem der Gutschein entstand (Kauf oder Erstattung)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Ausgestellt am</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>protokoll.csv</code> – Protokoll (Journal der Kasse)</summary>
+<p>Fortlaufendes, im Programm nicht änderbares Protokoll aller Kassenvorgänge, auch derjenigen, die zu keinem Beleg geführt haben: abgebrochene Bons (mit Positionen und Betrag), gelöschte geparkte Bons, Öffnen der Kassenlade ohne Verkauf, Stornos, Kassenbuch, Tagesabschlüsse, Freigaben per Manager-PIN, Ausfälle der Signatureinrichtung, Registrierung, Exporte.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Laufende Nummer (fortlaufend über das ganze System)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>erstellt_am</code></td>
+<td>Zeitpunkt</td>
+<td>Datum/Zeit JJJJ-MM-TT hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>benutzer_id</code></td>
+<td>Benutzer → benutzer.csv</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>aktion</code></td>
+<td>Vorgang, z. B. kasse.bon.erstellt, kasse.bon.storniert, kasse.bon_abbrechen, kasse.bon_geparkt, kasse.bon_geparkt_geholt, kasse.kassenlade, kasse.kassenbuch.einlage/entnahme, kasse.z_bon, kasse.bfr.ausfall_begonnen/geloest, manager_override, kasse.rksv.dep_export, kasse.rksv.pruefexport</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>referenz_tabelle</code></td>
+<td>Bezugstabelle: kassen → kassen.csv, kassen_bons → bons.csv, kassen_abschluesse → abschluesse.csv, bfr_ausfaelle → rksv_ausfaelle.csv</td>
+<td>Text (bis 50)</td>
+</tr>
+<tr>
+<td><code>referenz_id</code></td>
+<td>Schlüssel in der Bezugstabelle</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td>Einzelheiten als JSON (bei kasse.bon_abbrechen: quelle, summe, positionen mit Artikelnummer, Bezeichnung, Menge, Summe)</td>
+<td>Text (lang)</td>
+</tr>
+<tr>
+<td><code>stufe</code></td>
+<td>info, warn, error</td>
+<td>Auswahlwert</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>artikelgruppen.csv</code> – Warengruppen</summary>
+<p>Warengruppen mit Erlöskonto (Schlüssel artikel_gruppe_id in bon_positionen.csv).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>konto_nr</code></td>
+<td>Erlöskonto in der Buchhaltung</td>
+<td>Text (bis 10)</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Bezeichnung</td>
+<td>Text (bis 100)</td>
+</tr>
+<tr>
+<td><code>standard_steuer_prozent</code></td>
+<td>Üblicher Steuersatz der Gruppe</td>
+<td>Zahl, 2 Nachkommastellen, Dezimalpunkt</td>
+</tr>
+<tr>
+<td><code>aktiv</code></td>
+<td>1 = in Verwendung</td>
+<td>0/1</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>benutzer.csv</code> – Benutzer</summary>
+<p>Benutzer und Kassiere (ohne Passwörter).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel (Verweis benutzer_id, kassierer_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>Anmeldename</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>formularname</code></td>
+<td>Angezeigter Name</td>
+<td>Text (bis 255)</td>
+</tr>
+<tr>
+<td><code>aktiv</code></td>
+<td>1 = aktiv, 0 = gesperrt (Benutzer werden nie gelöscht)</td>
+<td>0/1</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><code>partner.csv</code> – Partner</summary>
+<p>Partner, deren Ware an der Kasse verkauft wird (Kommission, Verkauf im fremden Namen, Spende).</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Interner Schlüssel (Verweis partner_id)</td>
+<td>Ganzzahl</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Name</td>
+<td>Text (bis 200)</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>fremdrechnung, kommission oder spende</td>
+<td>Auswahlwert</td>
+</tr>
+<tr>
+<td><code>uid_nummer</code></td>
+<td>UID-Nummer des Partners</td>
+<td>Text (bis 30)</td>
+</tr>
+<tr>
+<td><code>kleinunternehmer</code></td>
+<td>1 = Partner ist Kleinunternehmer</td>
+<td>0/1</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<!-- DATENSATZ:ENDE -->
+
+<h2 id="beschreibung-der-einrichtung-e-131">Beschreibung der Einrichtung (E 131)</h2>
+<p>Die Kassenrichtlinie verlangt eine Beschreibung, wie die Kasse die vollständige und unveränderbare Aufzeichnung sicherstellt („E 131“). Jeder Export enthält sie mit Ihren Firmen- und Kassendaten als <code>E131_Beschreibung.txt</code>. Drucken Sie sie aus und legen Sie sie in den Kassenordner. Hier der Wortlaut zum Nachlesen, und als <a href="dateien/E131_Beschreibung_Muster.txt">Download (Text)</a>.</p>
+<!-- E131:START -->
+<details>
+<summary>Wortlaut der E 131-Beschreibung anzeigen</summary>
+<pre class="e131">BESCHREIBUNG DER EINRICHTUNG NACH § 131 ABS. 2 UND 3 BAO (E 131)
+Kassensystem NAHTLOS – Kassenmodul
+=================================================================
+
+Hersteller:     Indranet, Karl Indra, Fliegergasse 49, 2700 Wiener Neustadt
+Software:       NAHTLOS 1.0.50 (ERP mit Kassenmodul)
+Betreiber:      (Ihr Unternehmen – im Export automatisch eingesetzt)
+Kassen:         (Ihre Kassen mit RKSV-Kassen-ID – im Export automatisch eingesetzt)
+Stand:          22.12.2026
+
+
+1. KASSENTYP
+------------
+NAHTLOS ist ein PC-Kassensystem auf Basis einer SQL-Datenbank (MariaDB) mit Bedienung im
+Webbrowser. Die Daten liegen auf einem Server des Betreibers im Geschäftsnetz. Nach der
+Kassenrichtlinie 2012 (Abschnitt 4) entspricht das System dem Kassentyp 3.
+
+Bei Registrierkassenpflicht ist jede Kasse mit einer Signatureinrichtung nach der
+Registrierkassensicherheitsverordnung (RKSV) verbunden: dem Programm BFR (Hersteller BONit)
+mit einer Signaturkarte eines Vertrauensdiensteanbieters. Signaturerstellungseinheit und
+Kasse sind bei FinanzOnline gemeldet, der Startbeleg ist geprüft.
+
+
+2. ERFASSUNG, BELEGE, NUMMERIERUNG
+----------------------------------
+2.1 Jeder abgeschlossene Barumsatz erzeugt einen Beleg mit den Angaben nach § 132a Abs. 3 BAO.
+    Der Beleg wird gedruckt (Bondrucker 80 mm oder A4) oder dem Kunden elektronisch über einen
+    QR-Code bereitgestellt. Einen Verkauf ohne Beleg sieht das Programm nicht vor.
+
+2.2 Belegnummern werden vom Programm vergeben und können nicht eingegeben oder geändert werden:
+    Verkauf und Storno haben je Kasse und Kalenderjahr einen gemeinsamen, fortlaufenden Zähler
+    (z. B. K1-2026-000001, Storno K1-S-2026-000002). Tagesabschlüsse (Z) haben einen eigenen,
+    fortlaufenden Zähler je Kasse, Zwischenberichte (X) eine Kennung aus Kasse, Datum und Uhrzeit.
+    Eine fehlende Nummer ist dadurch sofort erkennbar.
+
+2.3 Jeder Beleg wird mit allen Positionen gespeichert: handelsübliche Bezeichnung, EAN,
+    Artikelnummer, Menge, Einzelpreis, ursprünglicher Preis bei Aktion oder Preisänderung,
+    Rabatt, Steuersatz, Warengruppe, Charge, Kassier, Zeitpunkt, Zahlungsart und Aufteilung
+    (bar, Karte, Gutschein).
+
+2.4 Bei Registrierkassenpflicht wird jeder Beleg vor der Ausgabe an die Signatureinrichtung
+    übergeben (Umsatzzähler, Signaturkette, maschinenlesbarer Code auf dem Beleg). Die
+    Signatureinrichtung führt das Datenerfassungsprotokoll nach § 7 RKSV (DEP) selbständig und
+    getrennt von der Datenbank der Kasse. Monats-, Jahres- und Sammelbelege nach einem Ausfall
+    erstellt die Signatureinrichtung selbst; zusätzlich erstellt NAHTLOS je Monat einen
+    signierten Nullbeleg.
+
+2.5 Fällt die Signatureinrichtung aus, wird der Beleg mit dem Vermerk „Sicherheitseinrichtung
+    ausgefallen“ erteilt. Beginn, Ende und betroffene Belegnummern jedes Ausfalls werden
+    gespeichert; ab 24 Stunden weist das Programm auf die Meldepflicht (48 Stunden) hin.
+
+2.6 Einen Trainings- oder Schulungsmodus gibt es nicht. Jeder Beleg ist ein echter Beleg.
+
+
+3. UNVERÄNDERBARKEIT (ELEKTRONISCHES RADIERVERBOT)
+--------------------------------------------------
+3.1 Das Programm hat keine Funktion, mit der Belege, Belegpositionen, Kassenbuch-Einträge,
+    Tagesabschlüsse, Nullbelege oder Protokolleinträge geändert oder gelöscht werden können.
+
+3.2 Korrekturen sind nur durch neue Belege möglich:
+    - Storno: eigener Beleg mit negativen Beträgen und Verweis auf den stornierten Beleg.
+      Nur am selben Tag und solange der Beleg noch in keinem Tagesabschluss enthalten ist.
+    - Danach nur als Rückgabe (Retoure): neuer Beleg mit negativer Menge. Eine Barauszahlung
+      bei Rückgabe eines bezahlten Auftrags braucht das passende Recht oder die Freigabe
+      per Manager-PIN (protokolliert).
+
+3.3 Ein Tagesabschluss (Z) umfasst lückenlos den Zeitraum seit dem vorigen Tagesabschluss.
+    Für einen bereits abgeschlossenen Zeitraum kann kein zweiter Tagesabschluss erstellt werden.
+    Fehlende Tagesabschlüsse erstellt das System in der Nacht automatisch nach.
+
+3.4 Vorgänge ohne Beleg werden protokolliert (Journal, Datei protokoll.csv im Export):
+    abgebrochene Bons mit allen Positionen und Betrag, gelöschte und verworfene geparkte Bons,
+    Öffnen der Kassenlade ohne Verkauf, Freigaben per Manager-PIN, Einlagen und Entnahmen,
+    Stornos, Tagesabschlüsse, Ausfälle der Signatureinrichtung. Das Protokoll ist fortlaufend
+    nummeriert und im Programm nicht änderbar. Eine Erfassung, die vor dem Abschluss wieder
+    entfernt wird (einzelne Zeile vor dem Bezahlen), gilt nicht als Geschäftsfall.
+
+3.5 Eine Datensicherung kann im Programm nur zurückgespielt werden, wenn seit der Sicherung
+    kein Kassenbeleg und kein Nullbeleg entstanden ist. Damit können signierte Belege nicht
+    durch Zurückspielen verloren gehen.
+
+3.6 Zugriff auf Datenbank und Server hat nur der Betreiber bzw. dessen IT-Betreuung.
+    Eine Veränderung unter Umgehung des Programms wäre erkennbar durch:
+    - die Signaturkette und den Umsatzzähler der getrennt geführten Signatureinrichtung (DEP),
+    - die fortlaufenden Beleg-, Tagesabschluss- und Protokollnummern,
+    - die ausgehändigten Belege und die Tagesabschlüsse mit erster und letzter Belegnummer.
+
+
+4. TAGESABSCHLUSS UND KASSENSTURZ
+---------------------------------
+Der Tagesabschluss enthält Firmenname, Kasse, Zeitraum, erste und letzte Belegnummer,
+Anzahl der Belege, Umsatz je Zahlungsart, Umsatzsteuer je Steuersatz (netto, Steuer, brutto),
+Umsatz je Warengruppe, Stornos, Einlagen und Entnahmen, Nacherfassungen, Partnerumsätze
+(Verkauf im fremden Namen, Spenden) und den Kassenstand. Einlagen, Entnahmen und der
+Anfangsbestand werden im Kassenbuch erfasst; der Kassenstand ist jederzeit rechnerisch
+nachvollziehbar (Kassensturzfähigkeit).
+
+
+5. VERKAUF AUSSERHALB DES GESCHÄFTS (MESSE)
+------------------------------------------
+- Offline-Kasse: eigene Kasse mit eigener Signatureinrichtung am Messegerät.
+- Papier: Handbelege mit fortlaufender Nummer, danach einzeln als signierte Belege nacherfasst
+  (Vermerk mit Handbeleg-Nummer und -Datum).
+- Handgerät: Belege ohne Signatureinrichtung, fortlaufend nummeriert je Messe und Gerät,
+  danach als signierte Belege nacherfasst (Verweis in messe_mobilbelege.csv).
+
+
+6. BERECHTIGUNGEN
+-----------------
+Jeder Benutzer meldet sich persönlich an; jeder Beleg und jeder Protokolleintrag trägt den
+Benutzer. Rechte werden über Rollen vergeben (z. B. Kassier, Manager). Tagesabschluss,
+Kassenbuch und die Datenexporte erfordern das Recht „Kasse schließen“. Benutzer werden nicht
+gelöscht, sondern gesperrt.
+
+
+7. DATENEXPORT UND AUFBEWAHRUNG
+-------------------------------
+7.1 Der Betreiber kann die Exporte jederzeit selbst erstellen (Kasse → RKSV):
+    - Datenexport nach § 131 BAO: ZIP mit allen Kassendaten eines Zeitraums als CSV-Dateien,
+      mit Datensatzbeschreibung, Prüfsummen (SHA-256) und Vollständigkeitskontrolle der
+      Belegnummern.
+    - DEP nach § 7 RKSV: direkt aus der Signatureinrichtung im vorgeschriebenen JSON-Format,
+      prüfbar mit dem Prüfwerkzeug des BMF.
+
+7.2 Kassendaten werden im Programm nicht gelöscht; sie bleiben mindestens für die
+    Aufbewahrungsfrist von sieben Jahren (§ 132 BAO) verfügbar. Für die tägliche Sicherung
+    der Datenbank auf einen getrennten Datenträger ist der Betreiber verantwortlich.
+
+
+8. ERKLÄRUNG DES HERSTELLERS
+----------------------------
+Durch die beschriebenen Maßnahmen (fortlaufende Nummerierung, keine Änderungs- oder
+Löschfunktion, Korrektur nur durch neue Belege, Protokoll aller Vorgänge ohne Beleg,
+getrennt geführte Signatureinrichtung nach RKSV) ist das System im Auslieferungszustand
+als sicher im Sinne des § 131 BAO anzusehen.
+
+Indranet, Karl Indra
+</pre>
+</details>
+<!-- E131:ENDE --><nav class="blaettern"><a class="zurueck" href="buchhaltung.html"><small>Zurück</small>📒 Buchhaltung</a><a class="weiter" href="einstellungen.html"><small>Weiter</small>⚙️ Einstellungen</a></nav>
+  </main>
+  <aside class="rechts">
+    <div class="auf-seite"><div class="auf-seite-titel">Auf dieser Seite</div><ul><li><a href="#das-wichtigste-in-kuerze">Das Wichtigste in Kürze</a></li><li><a href="#was-der-pruefer-verlangt">Was der Prüfer verlangt</a></li><li><a href="#datenexport-erstellen-131-bao">Datenexport erstellen (§ 131 BAO)</a></li><li><a href="#dep-7-rksv-holen">DEP (§ 7 RKSV) holen</a></li><li><a href="#die-finanzpolizei-ist-im-geschaeft">Die Finanzpolizei ist im Geschäft</a></li><li><a href="#jahresbeleg-pruefen">Jahresbeleg prüfen</a></li><li><a href="#vorsorge-solange-keine-pruefung-ist">Vorsorge – solange keine Prüfung ist</a></li><li><a href="#internes-kontrollsystem-vorlage">Internes Kontrollsystem – Vorlage</a></li><li><a href="#datensatzbeschreibung">Datensatzbeschreibung</a></li><li><a href="#beschreibung-der-einrichtung-e-131">Beschreibung der Einrichtung (E 131)</a></li></ul></div>
+  </aside>
+</div>
+<footer class="fuss">
+  <span>© NAHTLOS · Indranet</span>
+  <span><a href="https://nahtlos.indranet.at/impressum.html">Impressum</a> · <a href="https://nahtlos.indranet.at/datenschutz.html">Datenschutz</a> · <a href="#" onclick="window.print();return false">Seite drucken</a></span>
+</footer>
+<div class="leuchtkasten" id="leuchtkasten" hidden><img alt=""><p></p><button type="button" aria-label="Schließen">✕</button></div>
+<script src="suche.js"></script>
+<script src="handbuch.js"></script>
+</body>
+</html>

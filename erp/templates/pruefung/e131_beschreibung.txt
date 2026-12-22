@@ -1,0 +1,137 @@
+BESCHREIBUNG DER EINRICHTUNG NACH § 131 ABS. 2 UND 3 BAO (E 131)
+Kassensystem NAHTLOS – Kassenmodul
+=================================================================
+
+Hersteller:     Indranet, Karl Indra, Fliegergasse 49, 2700 Wiener Neustadt
+Software:       NAHTLOS {{VERSION}} (ERP mit Kassenmodul)
+Betreiber:      {{FIRMA}}
+Kassen:         {{KASSEN}}
+Stand:          {{DATUM}}
+
+
+1. KASSENTYP
+------------
+NAHTLOS ist ein PC-Kassensystem auf Basis einer SQL-Datenbank (MariaDB) mit Bedienung im
+Webbrowser. Die Daten liegen auf einem Server des Betreibers im Geschäftsnetz. Nach der
+Kassenrichtlinie 2012 (Abschnitt 4) entspricht das System dem Kassentyp 3.
+
+Bei Registrierkassenpflicht ist jede Kasse mit einer Signatureinrichtung nach der
+Registrierkassensicherheitsverordnung (RKSV) verbunden: dem Programm BFR (Hersteller BONit)
+mit einer Signaturkarte eines Vertrauensdiensteanbieters. Signaturerstellungseinheit und
+Kasse sind bei FinanzOnline gemeldet, der Startbeleg ist geprüft.
+
+
+2. ERFASSUNG, BELEGE, NUMMERIERUNG
+----------------------------------
+2.1 Jeder abgeschlossene Barumsatz erzeugt einen Beleg mit den Angaben nach § 132a Abs. 3 BAO.
+    Der Beleg wird gedruckt (Bondrucker 80 mm oder A4) oder dem Kunden elektronisch über einen
+    QR-Code bereitgestellt. Einen Verkauf ohne Beleg sieht das Programm nicht vor.
+
+2.2 Belegnummern werden vom Programm vergeben und können nicht eingegeben oder geändert werden:
+    Verkauf und Storno haben je Kasse und Kalenderjahr einen gemeinsamen, fortlaufenden Zähler
+    (z. B. K1-2026-000001, Storno K1-S-2026-000002). Tagesabschlüsse (Z) haben einen eigenen,
+    fortlaufenden Zähler je Kasse, Zwischenberichte (X) eine Kennung aus Kasse, Datum und Uhrzeit.
+    Eine fehlende Nummer ist dadurch sofort erkennbar.
+
+2.3 Jeder Beleg wird mit allen Positionen gespeichert: handelsübliche Bezeichnung, EAN,
+    Artikelnummer, Menge, Einzelpreis, ursprünglicher Preis bei Aktion oder Preisänderung,
+    Rabatt, Steuersatz, Warengruppe, Charge, Kassier, Zeitpunkt, Zahlungsart und Aufteilung
+    (bar, Karte, Gutschein).
+
+2.4 Bei Registrierkassenpflicht wird jeder Beleg vor der Ausgabe an die Signatureinrichtung
+    übergeben (Umsatzzähler, Signaturkette, maschinenlesbarer Code auf dem Beleg). Die
+    Signatureinrichtung führt das Datenerfassungsprotokoll nach § 7 RKSV (DEP) selbständig und
+    getrennt von der Datenbank der Kasse. Monats-, Jahres- und Sammelbelege nach einem Ausfall
+    erstellt die Signatureinrichtung selbst; zusätzlich erstellt NAHTLOS je Monat einen
+    signierten Nullbeleg.
+
+2.5 Fällt die Signatureinrichtung aus, wird der Beleg mit dem Vermerk „Sicherheitseinrichtung
+    ausgefallen“ erteilt. Beginn, Ende und betroffene Belegnummern jedes Ausfalls werden
+    gespeichert; ab 24 Stunden weist das Programm auf die Meldepflicht (48 Stunden) hin.
+
+2.6 Einen Trainings- oder Schulungsmodus gibt es nicht. Jeder Beleg ist ein echter Beleg.
+
+
+3. UNVERÄNDERBARKEIT (ELEKTRONISCHES RADIERVERBOT)
+--------------------------------------------------
+3.1 Das Programm hat keine Funktion, mit der Belege, Belegpositionen, Kassenbuch-Einträge,
+    Tagesabschlüsse, Nullbelege oder Protokolleinträge geändert oder gelöscht werden können.
+
+3.2 Korrekturen sind nur durch neue Belege möglich:
+    - Storno: eigener Beleg mit negativen Beträgen und Verweis auf den stornierten Beleg.
+      Nur am selben Tag und solange der Beleg noch in keinem Tagesabschluss enthalten ist.
+    - Danach nur als Rückgabe (Retoure): neuer Beleg mit negativer Menge. Eine Barauszahlung
+      bei Rückgabe eines bezahlten Auftrags braucht das passende Recht oder die Freigabe
+      per Manager-PIN (protokolliert).
+
+3.3 Ein Tagesabschluss (Z) umfasst lückenlos den Zeitraum seit dem vorigen Tagesabschluss.
+    Für einen bereits abgeschlossenen Zeitraum kann kein zweiter Tagesabschluss erstellt werden.
+    Fehlende Tagesabschlüsse erstellt das System in der Nacht automatisch nach.
+
+3.4 Vorgänge ohne Beleg werden protokolliert (Journal, Datei protokoll.csv im Export):
+    abgebrochene Bons mit allen Positionen und Betrag, gelöschte und verworfene geparkte Bons,
+    Öffnen der Kassenlade ohne Verkauf, Freigaben per Manager-PIN, Einlagen und Entnahmen,
+    Stornos, Tagesabschlüsse, Ausfälle der Signatureinrichtung. Das Protokoll ist fortlaufend
+    nummeriert und im Programm nicht änderbar. Eine Erfassung, die vor dem Abschluss wieder
+    entfernt wird (einzelne Zeile vor dem Bezahlen), gilt nicht als Geschäftsfall.
+
+3.5 Eine Datensicherung kann im Programm nur zurückgespielt werden, wenn seit der Sicherung
+    kein Kassenbeleg und kein Nullbeleg entstanden ist. Damit können signierte Belege nicht
+    durch Zurückspielen verloren gehen.
+
+3.6 Zugriff auf Datenbank und Server hat nur der Betreiber bzw. dessen IT-Betreuung.
+    Eine Veränderung unter Umgehung des Programms wäre erkennbar durch:
+    - die Signaturkette und den Umsatzzähler der getrennt geführten Signatureinrichtung (DEP),
+    - die fortlaufenden Beleg-, Tagesabschluss- und Protokollnummern,
+    - die ausgehändigten Belege und die Tagesabschlüsse mit erster und letzter Belegnummer.
+
+
+4. TAGESABSCHLUSS UND KASSENSTURZ
+---------------------------------
+Der Tagesabschluss enthält Firmenname, Kasse, Zeitraum, erste und letzte Belegnummer,
+Anzahl der Belege, Umsatz je Zahlungsart, Umsatzsteuer je Steuersatz (netto, Steuer, brutto),
+Umsatz je Warengruppe, Stornos, Einlagen und Entnahmen, Nacherfassungen, Partnerumsätze
+(Verkauf im fremden Namen, Spenden) und den Kassenstand. Einlagen, Entnahmen und der
+Anfangsbestand werden im Kassenbuch erfasst; der Kassenstand ist jederzeit rechnerisch
+nachvollziehbar (Kassensturzfähigkeit).
+
+
+5. VERKAUF AUSSERHALB DES GESCHÄFTS (MESSE)
+------------------------------------------
+- Offline-Kasse: eigene Kasse mit eigener Signatureinrichtung am Messegerät.
+- Papier: Handbelege mit fortlaufender Nummer, danach einzeln als signierte Belege nacherfasst
+  (Vermerk mit Handbeleg-Nummer und -Datum).
+- Handgerät: Belege ohne Signatureinrichtung, fortlaufend nummeriert je Messe und Gerät,
+  danach als signierte Belege nacherfasst (Verweis in messe_mobilbelege.csv).
+
+
+6. BERECHTIGUNGEN
+-----------------
+Jeder Benutzer meldet sich persönlich an; jeder Beleg und jeder Protokolleintrag trägt den
+Benutzer. Rechte werden über Rollen vergeben (z. B. Kassier, Manager). Tagesabschluss,
+Kassenbuch und die Datenexporte erfordern das Recht „Kasse schließen“. Benutzer werden nicht
+gelöscht, sondern gesperrt.
+
+
+7. DATENEXPORT UND AUFBEWAHRUNG
+-------------------------------
+7.1 Der Betreiber kann die Exporte jederzeit selbst erstellen (Kasse → RKSV):
+    - Datenexport nach § 131 BAO: ZIP mit allen Kassendaten eines Zeitraums als CSV-Dateien,
+      mit Datensatzbeschreibung, Prüfsummen (SHA-256) und Vollständigkeitskontrolle der
+      Belegnummern.
+    - DEP nach § 7 RKSV: direkt aus der Signatureinrichtung im vorgeschriebenen JSON-Format,
+      prüfbar mit dem Prüfwerkzeug des BMF.
+
+7.2 Kassendaten werden im Programm nicht gelöscht; sie bleiben mindestens für die
+    Aufbewahrungsfrist von sieben Jahren (§ 132 BAO) verfügbar. Für die tägliche Sicherung
+    der Datenbank auf einen getrennten Datenträger ist der Betreiber verantwortlich.
+
+
+8. ERKLÄRUNG DES HERSTELLERS
+----------------------------
+Durch die beschriebenen Maßnahmen (fortlaufende Nummerierung, keine Änderungs- oder
+Löschfunktion, Korrektur nur durch neue Belege, Protokoll aller Vorgänge ohne Beleg,
+getrennt geführte Signatureinrichtung nach RKSV) ist das System im Auslieferungszustand
+als sicher im Sinne des § 131 BAO anzusehen.
+
+Indranet, Karl Indra

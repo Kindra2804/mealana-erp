@@ -2,6 +2,7 @@
 header('Cache-Control: no-store');
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../../src/core/Database.php';
+require_once __DIR__ . '/../../src/core/Logger.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -51,7 +52,11 @@ switch ($aktion) {
             'notiz'        => $notiz,
             'kontext'      => $kontext,
         ]);
-        echo json_encode(['erfolg' => true, 'id' => (int)$db->lastInsertId()]);
+        $neueId = (int)$db->lastInsertId();
+        Logger::log('kasse.bon_geparkt', 'kassen', $kasseId, [
+            'geparkt_id' => $neueId, 'positionen' => count($inp['warenkorb'] ?? []), 'auftrag_id' => $auftragId,
+        ]);
+        echo json_encode(['erfolg' => true, 'id' => $neueId]);
         break;
 
     case 'liste':
@@ -90,6 +95,36 @@ switch ($aktion) {
 
     case 'loeschen':
         $id   = (int)($_POST['id'] ?? $_GET['id'] ?? 0);
+        // grund=geholt: Bon wurde zurück in die Kasse geladen (läuft dort weiter).
+        // Sonst (✕ in der Liste) verschwindet er ohne Beleg → wie „Bon abbrechen“ protokollieren.
+        $geholt = ($_GET['grund'] ?? $_POST['grund'] ?? '') === 'geholt';
+        $alt = $db->prepare("SELECT * FROM kassen_geparkte_bons WHERE id = :id AND kasse_id = :kasse_id");
+        $alt->execute(['id' => $id, 'kasse_id' => $kasseId]);
+        if ($row = $alt->fetch(PDO::FETCH_ASSOC)) {
+            if ($geholt) {
+                Logger::log('kasse.bon_geparkt_geholt', 'kassen', $kasseId, ['geparkt_id' => $id]);
+            } else {
+                $positionen = [];
+                $summe = 0.0;
+                foreach (array_slice(json_decode($row['warenkorb'] ?? '[]', true) ?: [], 0, 100) as $z) {
+                    $rab = ($z['block'] ?? null) === 'gutschein_kauf' ? 0 : max((float)($z['rabatt_prozent'] ?? 0), (float)$row['global_rabatt']);
+                    $s   = round((float)($z['menge'] ?? 0) * (float)($z['einzelpreis_brutto'] ?? 0) * (1 - $rab / 100), 2);
+                    $summe += $s;
+                    $positionen[] = [
+                        'artnr'       => isset($z['artnr']) ? mb_substr((string)$z['artnr'], 0, 50) : null,
+                        'bezeichnung' => mb_substr((string)($z['bezeichnung'] ?? ''), 0, 120),
+                        'menge'       => (float)($z['menge'] ?? 0),
+                        'summe'       => $s,
+                    ];
+                }
+                Logger::log('kasse.bon_abbrechen', 'kassen', $kasseId, [
+                    'quelle' => 'geparkter Bon gelöscht', 'geparkt_id' => $id, 'geparkt_am' => $row['erstellt_am'],
+                    'summe' => round($summe, 2), 'anzahl' => count($positionen), 'positionen' => $positionen,
+                    'auftraege' => $row['auftrag_id'] ? [(int)$row['auftrag_id']] : [],
+                    'kunden_id' => $row['kunden_id'] ? (int)$row['kunden_id'] : null,
+                ]);
+            }
+        }
         $stmt = $db->prepare("DELETE FROM kassen_geparkte_bons WHERE id = :id AND kasse_id = :kasse_id");
         $stmt->execute(['id' => $id, 'kasse_id' => $kasseId]);
         echo json_encode(['erfolg' => true]);

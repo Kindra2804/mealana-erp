@@ -3425,6 +3425,7 @@ function renderGeparktListe(liste) {
 
 function geparktenLaden(id) {
     if (warenkorb.length > 0 && !confirm('Aktuellen Bon verwerfen und geparkten Bon laden?')) return;
+    if (warenkorb.length > 0) bonAbbruchProtokollieren('beim Laden eines geparkten Bons verworfen');
     fetch('<?= BASE_PATH ?>/kasse/ajax_parken.php?aktion=laden&id=' + id + '&kasse_id=' + KASSE_ID)
         .then(r => r.json())
         .then(d => {
@@ -3455,7 +3456,7 @@ function geparktenLaden(id) {
             aktiveZeile = -1;
             // Nach Laden aus DB löschen
             parkenKnopfSetzen(null);
-            fetch('<?= BASE_PATH ?>/kasse/ajax_parken.php?aktion=loeschen&id=' + id + '&kasse_id=' + KASSE_ID, { method: 'POST' })
+            fetch('<?= BASE_PATH ?>/kasse/ajax_parken.php?aktion=loeschen&grund=geholt&id=' + id + '&kasse_id=' + KASSE_ID, { method: 'POST' })
                 .then(geparktStatusLaden, geparktStatusLaden);
             ovSchliessen('ov-geparkt');
             renderBon();
@@ -4708,7 +4709,9 @@ function bonRabattAnwenden() {
 // ── Kassenlade öffnen ─────────────────────────────────────────────────────────
 function kasseladeOeffnen() {
     document.getElementById('ph-dropdown').classList.remove('offen');
-    fetch('<?= BASE_PATH ?>/kasse/ajax_kassenlade.php', { method: 'POST' })
+    fetch('<?= BASE_PATH ?>/kasse/ajax_kassenlade.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'kasse_id=' + KASSE_ID
+    })
         .then(r => r.json())
         .then(d => { feedback(d.hinweis || '⊟ Kassenlade geöffnet', 'ok'); })
         .catch(() => feedback('⊟ Kassenlade-Befehl gesendet', 'ok'));
@@ -4904,7 +4907,17 @@ function bonAbbrechenDialog() {
 
 function bonAbbrechenBestaetigen() {
     ovSchliessen('ov-bon-abbrechen');
+    bonAbbruchProtokollieren(null);
+    _resetKasseState();
+    kdSync('idle', {});
+    feedback('Bon abgebrochen', 'ok');
+}
+
+// Verworfener Warenkorb ins Protokoll (§ 131-Export „protokoll.csv“) – im Hintergrund,
+// das Leeren darf nie am Netz hängen
+function bonAbbruchProtokollieren(quelle) {
     var protokoll = {
+        quelle:     quelle,
         kasse_id:   KASSE_ID,
         summe:      getGesamt(),
         positionen: warenkorb.map(function(p) {
@@ -4914,13 +4927,9 @@ function bonAbbrechenBestaetigen() {
         kunden_id:  kundeId,
         retouren:   retourePositionen.length,
     };
-    // Protokoll im Hintergrund – das Leeren darf nie am Netz hängen
     fetch('<?= BASE_PATH ?>/kasse/ajax_bon_abbrechen.php', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(protokoll)
     }).catch(function() {});
-    _resetKasseState();
-    kdSync('idle', {});
-    feedback('Bon abgebrochen', 'ok');
 }
 
 function nullbonDialog() {
@@ -5097,6 +5106,7 @@ function auftragWaehlen(a) {
         }
         var grund = istRetoure || retourePositionen.length ? '' : ' (anderer Kunde)';
         if (!confirm('Es ist bereits ' + auftragNummernText() + ' geladen' + grund + ' — wirklich durch ' + a.auftrag_nr + ' ersetzen?')) return;
+        if (warenkorb.length) bonAbbruchProtokollieren('durch Auftrag ' + a.auftrag_nr + ' ersetzt');
         warenkorb = []; aktiveZeile = -1; globalRabatt = 0; clearNumpad();
         geladeneAuftraege = []; mitnehmenWarteschlange = [];
         retourePositionen = [];

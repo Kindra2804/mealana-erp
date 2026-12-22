@@ -71,6 +71,8 @@ KAPITEL = [
      'modul': ['shop'], 'rollen': ['Manager+'], 'sehen': []},
     {'slug': 'buchhaltung',    'titel': 'Buchhaltung',             'symbol': '📒', 'kurz': 'Export für die Steuerberatung, Zahlungs-Kontrolle', 'datei': 'buchhaltung.md',
      'modul': ['grund', 'buchhaltung'], 'rollen': ['Manager+'], 'sehen': ['Nur lesen']},
+    {'slug': 'finanzpruefung', 'titel': 'Finanzprüfung',           'symbol': '⚖️', 'kurz': 'Ich habe eine Finanzprüfung – was muss ich tun? Export § 131, DEP, Datensatzbeschreibung, E 131, Jahresbeleg', 'datei': 'finanzpruefung.md',
+     'modul': ['kasse'], 'rollen': ['Kassier', 'Manager+'], 'sehen': []},
     {'slug': 'einstellungen',  'titel': 'Einstellungen',           'symbol': '⚙️', 'kurz': 'Firma, Benutzer & Rechte, Mail, Kanäle, Kassen', 'datei': 'einstellungen.md',
      'modul': [], 'rollen': ['Assistent+'], 'sehen': ['Nur lesen']},
 ]
@@ -293,6 +295,9 @@ def main():
     (ZIEL / 'bilder').mkdir(exist_ok=True)
     for datei in ('handbuch.css', 'handbuch.js'):
         shutil.copy2(HIER / 'vorlage' / datei, ZIEL / datei)
+    # Downloads (z. B. Datensatzbeschreibung, E 131-Muster aus tools/handbuch/pruefung_abschnitte.php)
+    if (HIER / 'dateien').is_dir():
+        shutil.copytree(HIER / 'dateien', ZIEL / 'dateien', dirs_exist_ok=True)
     logo = REPO / 'erp' / 'public' / 'img' / 'nahtlos_icon.png'
     if logo.exists():
         shutil.copy2(logo, ZIEL / 'bilder' / 'logo.png')

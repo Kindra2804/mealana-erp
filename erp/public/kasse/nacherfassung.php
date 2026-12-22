@@ -34,8 +34,14 @@ require_once __DIR__ . '/shell_top.php';
 
 <div style="max-width:1000px;margin:0 auto">
 
-  <div style="text-align:right;margin-bottom:10px">
-    <a href="<?= BASE_PATH ?>/kasse/bfr_log.php" style="font-size:12px;color:#60a5fa">🔧 Rohdaten-Protokoll ansehen (für Hersteller-Fehlermeldung) →</a>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <a href="<?= HANDBUCH_URL ?>finanzpruefung.html" target="_blank" style="font-size:12px;color:#60a5fa">📖 Ich habe eine Finanzprüfung – was muss ich tun?</a>
+    <span>
+      <?php if ($darfExport): ?>
+        <a href="<?= BASE_PATH ?>/kasse/nullbelege.php" style="font-size:12px;color:#60a5fa;margin-right:14px">🧾 Nullbelege / Jahresbeleg</a>
+      <?php endif; ?>
+      <a href="<?= BASE_PATH ?>/kasse/bfr_log.php" style="font-size:12px;color:#60a5fa">🔧 Rohdaten-Protokoll ansehen (für Hersteller-Fehlermeldung) →</a>
+    </span>
   </div>
 
   <?php if ($fehler): ?>
@@ -89,8 +95,10 @@ require_once __DIR__ . '/shell_top.php';
     <div class="ks-card-title">Datenexport für die Betriebsprüfung (§ 131 BAO)</div>
     <p style="color:#94a3b8;font-size:12px;margin:0 0 10px">
       ZIP mit allen Kassendaten im Zeitraum, eine Datei je Tabelle (CSV, TAB-getrennt, öffnet in Excel):
-      Belege, Positionen, Kassenbuch, Tagesabschlüsse, Nullbelege, Ausfälle, Messen + kleine Stammdaten.
-      Ohne Artikelstammdaten. LIESMICH.txt beschreibt Inhalt und Format.
+      Belege, Positionen, Kassenbuch, Tagesabschlüsse, Nullbelege, Ausfälle, Messen, Gutscheine, Protokoll
+      (auch abgebrochene Bons und Kassenlade) + kleine Stammdaten. Dazu Datensatzbeschreibung,
+      E 131-Beschreibung der Kasse und eine Prüfung der Belegnummern auf Lücken (LIESMICH.txt).
+      Ohne Artikel- und Kundendaten.
     </p>
     <form method="post" action="<?= BASE_PATH ?>/kasse/pruef_export.php" data-no-loader
           style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap"

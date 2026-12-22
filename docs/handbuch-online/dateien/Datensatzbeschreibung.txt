@@ -1,0 +1,375 @@
+﻿DATENSATZBESCHREIBUNG
+Kassen-Datenexport für die Betriebsprüfung (§ 131 BAO)
+======================================================
+
+Allgemein
+---------
+- Je Datei eine Tabelle, Zeichensatz UTF-8 mit BOM, Trennzeichen TAB, Textbegrenzer " (nur wenn nötig),
+  Zeilenende LF, erste Zeile = Spaltennamen. Öffnen z. B. mit Excel (Daten → Aus Text/CSV) oder IDEA.
+- Werte unverändert aus der Datenbank: Dezimalpunkt, Beträge in EUR brutto, Datum JJJJ-MM-TT,
+  Datum/Zeit JJJJ-MM-TT hh:mm:ss (österreichische Ortszeit), leeres Feld = kein Wert.
+- „→ datei.csv“ bedeutet: Schlüssel auf die Spalte id dieser Datei.
+
+------------------------------------------------------
+kassen.csv – Kassen
+Stammdaten der Kassen. Eine Zeile je Kasse, auch inaktive Kassen.
+
+  id                 Interner Schlüssel der Kasse (Verweis kasse_id in allen anderen Dateien)
+                     [Ganzzahl]
+  name               Bezeichnung der Kasse [Text (bis 100)]
+  kasse_nr           Kassennummer, Vorsilbe der Belegnummern (z. B. K1) [Text (bis 10)]
+  lager_id           Lager, aus dem die Kasse verkauft (interner Schlüssel) [Ganzzahl]
+  modus              online = Kasse am Server, offline = Messe-/Offline-Kasse [Auswahlwert]
+  ausgabe_format     Belegausgabe: 80mm-Bondrucker, A4 oder Auswahl nach der Zahlung [Auswahlwert]
+  rksv_kassen_id     Kassenidentifikationsnummer nach RKSV (bei FinanzOnline gemeldet) [Text (bis
+                     50)]
+  bfr_url            Netzwerkadresse der Signatureinrichtung (BFR) dieser Kasse [Text (bis 255)]
+  bfr_umsatzzaehler  Stand des Umsatzzählers laut Kasse in EUR (zur Kontrolle, maßgeblich ist der
+                     Zähler im BFR) [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  bfr_aktiv_seit     Beginn der Signierung (Inbetriebnahme der Signatureinrichtung) [Datum/Zeit
+                     JJJJ-MM-TT hh:mm:ss]
+  aktiv              1 = Kasse in Verwendung, 0 = stillgelegt [0/1]
+  bon_logo           1 = Logo auf dem Bon drucken [0/1]
+  erstellt_am        Anlagezeitpunkt der Kasse [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+rksv_registrierungen.csv – RKSV-Registrierungen
+Protokoll der Inbetriebnahme je Kasse (Meldung Signaturerstellungseinheit und Kasse bei
+FinanzOnline, Prüfung des Startbelegs). Die Meldung selbst erfolgt im Programm der
+Signatureinrichtung.
+
+  id                         Laufende Nummer [Ganzzahl]
+  kasse_id                   Kasse → kassen.csv [Ganzzahl]
+  rksv_kassen_id             Gemeldete Kassenidentifikationsnummer [Text (bis 50)]
+  bfr_url                    Netzwerkadresse der Signatureinrichtung bei der Registrierung [Text
+                             (bis 255)]
+  uid_nummer                 UID-Nummer, auf die das Signaturzertifikat lautet [Text (bis 30)]
+  vertrauensdiensteanbieter  Kennung des Vertrauensdiensteanbieters (z. B. AT1 = A-Trust) [Text (bis
+                             50)]
+  zertifikat_seriennr_dez    Seriennummer des Signaturzertifikats, dezimal [Text (bis 50)]
+  zertifikat_seriennr_hex    Seriennummer des Signaturzertifikats, hexadezimal [Text (bis 50)]
+  zertifikat_gemeldet_am     Zeitpunkt der Meldung der Signaturerstellungseinheit [Datum/Zeit
+                             JJJJ-MM-TT hh:mm:ss]
+  zertifikat_gueltig_bis     Ablaufdatum des Zertifikats [Datum JJJJ-MM-TT]
+  kasse_gemeldet_am          Zeitpunkt der Meldung der Kasse [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  startbeleg_geprueft_am     Zeitpunkt der Prüfung des Startbelegs [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  startbeleg_inhalt          Inhalt (QR-Code-Daten) des Startbelegs [Text (lang)]
+  abgeschlossen_am           Registrierung abgeschlossen am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  benutzer_id                Durchgeführt von → benutzer.csv [Ganzzahl]
+  erstellt_am                Anlagezeitpunkt des Eintrags [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+bons.csv – Belege
+Alle Belege der Kasse im Zeitraum: Verkauf, Storno, Zahlbelege für offene Rechnungen und die Belege
+der Tagesabschlüsse (Z-Bon) und Zwischenberichte (X-Bon). Ein Storno ist ein eigener Beleg mit
+negativen Beträgen; der stornierte Beleg bleibt unverändert erhalten.
+
+  id                        Interner Schlüssel des Belegs (Verweis bon_id) [Ganzzahl]
+  bon_nr                    Belegnummer. Verkauf: <Kasse>-<Jahr>-<laufende Nr.>, Storno:
+                            <Kasse>-S-<Jahr>-<laufende Nr.> (gleicher Zähler wie Verkauf, je Kasse
+                            und Jahr fortlaufend), Z-Bon: <Kasse>-Z-<Nr.> (eigener Zähler), X-Bon:
+                            <Kasse>-X-<Datum>-<Uhrzeit> [Text (bis 30)]
+  typ                       verkauf, storno, x_bon (Zwischenbericht), z_bon (Tagesabschluss)
+                            [Auswahlwert]
+  kasse_id                  Kasse → kassen.csv [Ganzzahl]
+  auftrag_id                Zugehöriger Auftrag im Warenwirtschaftssystem (interner Spiegel-Auftrag,
+                            kein eigener Beleg) [Ganzzahl]
+  kunden_id                 Kunde (interner Schlüssel, leer = Laufkunde). Kundendaten sind aus
+                            Datenschutzgründen nicht im Export. [Ganzzahl]
+  zahlungsart               bar, karte_extern (Bankomat/Kreditkarte über externes Terminal),
+                            gutschein, gutschein_ausgabe (Erstattung als Gutschein), kombi
+                            (Aufteilung, siehe bar_betrag/karten_betrag/gutschein_betrag)
+                            [Auswahlwert]
+  bruttobetrag              Belegsumme brutto in EUR (inkl. Fremd- und Spendenanteil) [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  fremd_betrag              Darin enthaltener Verkauf im Namen und auf Rechnung eines Partners
+                            (Fremdrechnung, nicht eigener Umsatz) [Zahl, 2 Nachkommastellen,
+                            Dezimalpunkt]
+  spende_betrag             Darin enthaltene Spende (durchlaufend, nicht eigener Umsatz) [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  spende_bar                Bar erhaltener Spendenanteil (kommt nicht in den Kassenstand, sondern in
+                            die Spendenlade) [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  gegeben                   Vom Kunden gegebener Betrag (Barzahlung) [Zahl, 2 Nachkommastellen,
+                            Dezimalpunkt]
+  rueckgeld                 Ausbezahltes Rückgeld [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  bar_betrag                Baranteil bei Kombi- oder Gutscheinzahlung [Zahl, 2 Nachkommastellen,
+                            Dezimalpunkt]
+  karten_betrag             Kartenanteil bei Kombizahlung [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  gutschein_code            Code des eingelösten Gutscheins [Text (bis 100)]
+  gutschein_id              Eingelöster bzw. ausgegebener Gutschein → gutscheine.csv [Ganzzahl]
+  gutschein_betrag          Mit Gutschein bezahlter Betrag [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  rksv_signatur             Ergebnis der Signatureinrichtung je Beleg (signierter Beleg bzw.
+                            Kennzeichnung „Sicherheitseinrichtung ausgefallen“). Leer bei X-/Z-Bon
+                            (nicht signaturpflichtig) und bei Belegen vor bfr_aktiv_seit. [Text
+                            (lang)]
+  rksv_qr                   Inhalt des maschinenlesbaren Codes (QR-Code) laut RKSV, wie auf dem
+                            Beleg gedruckt [Text (bis 500)]
+  steuer_a                  RKSV-Steuergruppe A: Bruttobetrag mit Normalsteuersatz 20 % [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  steuer_b                  RKSV-Steuergruppe B: Bruttobetrag mit ermäßigtem Satz 10 % [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  steuer_c                  RKSV-Steuergruppe C: Bruttobetrag mit ermäßigtem Satz 13 % [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  steuer_d                  RKSV-Steuergruppe D: Bruttobetrag mit 0 % (steuerfrei, z. B. Zahlbelege,
+                            Gutscheinverkauf) [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  steuer_e                  RKSV-Steuergruppe E: Bruttobetrag mit besonderem Steuersatz [Zahl, 2
+                            Nachkommastellen, Dezimalpunkt]
+  signiert_am               Zeitpunkt der Signatur [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  benutzer_id               Kassier → benutzer.csv [Ganzzahl]
+  erstellt_am               Belegdatum und -uhrzeit [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  storniert                 1 = dieser Beleg wurde durch einen Storno-Beleg aufgehoben [0/1]
+  storno_von_id             Nur bei Storno-Belegen: der stornierte Beleg → bons.csv id [Ganzzahl]
+  gedruckt                  1 = Beleg wurde gedruckt [0/1]
+  notiz                     Vermerk auf dem Beleg (z. B. „Nacherfassung Messe-Beleg Nr. …“) [Text
+                            (bis 500)]
+  web_auftrag_id            An der Kasse abgeholter bzw. bezahlter Online-Auftrag (interner
+                            Schlüssel) [Ganzzahl]
+  messe_sync_id             Nacherfassung einer Messe → messen.csv [Ganzzahl]
+  handbeleg_nr              Nummer des nacherfassten Handbelegs bzw. Handgeräte-Belegs [Text (bis
+                            30)]
+  handbeleg_datum           Datum des nacherfassten Handbelegs [Datum JJJJ-MM-TT]
+  paperless_hochgeladen_am  Beleg wurde elektronisch (QR-Code zum Abholen) bereitgestellt am
+                            [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  paperless_abgerufen_am    Erster Abruf des elektronischen Belegs durch den Kunden [Datum/Zeit
+                            JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+bon_positionen.csv – Belegpositionen
+Einzelne Zeilen jedes Belegs aus bons.csv (handelsübliche Bezeichnung, Menge, Preis). Zeilensumme =
+menge × einzelpreis_brutto × (1 − rabatt_prozent/100).
+
+  id                   Laufende Nummer [Ganzzahl]
+  bon_id               Beleg → bons.csv [Ganzzahl]
+  block                Art der Zeile: auftrag (Ware eines abgeholten Auftrags), addon (zusätzlich
+                       verkauft), storno, retour (Rückgabe, negative Menge), gutschein_kauf
+                       (Gutschein verkauft), gutschein_verkauf, zahlung (Zahlung auf offene
+                       Rechnung, 0 %) [Auswahlwert]
+  web_auftrag_id       Zugehöriger Online-Auftrag (interner Schlüssel) [Ganzzahl]
+  fremd_beleg_nr       Bezahlte Fremdrechnung (z. B. Rechnungsnummer aus dem Vorgängersystem) [Text
+                       (bis 40)]
+  artikel_id           Artikel (interner Schlüssel; leer bei freier Eingabe) [Ganzzahl]
+  artikel_gruppe_id    Warengruppe mit Erlöskonto → artikelgruppen.csv [Ganzzahl]
+  partner_id           Partner bei Partnerware → partner.csv [Ganzzahl]
+  partner_modus        kommission, fremdrechnung (im Namen des Partners) oder spende [Auswahlwert]
+  bezeichnung          Handelsübliche Bezeichnung wie auf dem Beleg [Text (bis 300)]
+  ean                  EAN/GTIN des Artikels [Text (bis 50)]
+  menge                Menge (negativ bei Rückgabe/Storno) [Zahl, 3 Nachkommastellen, Dezimalpunkt]
+  einzelpreis_brutto   Einzelpreis brutto in EUR [Zahl, 4 Nachkommastellen, Dezimalpunkt]
+  preis_vorher_brutto  Ursprünglicher Einzelpreis vor Aktion oder Preisänderung an der Kasse [Zahl,
+                       4 Nachkommastellen, Dezimalpunkt]
+  mengen_aktion_id     Angewendete Mengen-Aktion (z. B. „3 für 2“) [Ganzzahl]
+  aktion_hinweis       Text der Aktion wie auf dem Beleg [Text (bis 60)]
+  rabatt_prozent       Rabatt in Prozent auf diese Zeile (Zeilen- oder Bonrabatt) [Zahl, 2
+                       Nachkommastellen, Dezimalpunkt]
+  steuer_prozent       Umsatzsteuersatz in Prozent [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  charge               Charge (Färbepartie) des verkauften Garns [Text (bis 100)]
+  sort_order           Reihenfolge der Zeile auf dem Beleg [Ganzzahl]
+  artikelnummer        Artikelnummer (aus dem Artikelstamm dazugelesen) [Text]
+
+------------------------------------------------------
+bon_auftraege.csv – Beleg ↔ Auftrag
+Welche Aufträge mit einem Beleg abgeholt oder bezahlt wurden (Sammelabholung: mehrere Aufträge auf
+einem Beleg).
+
+  id              Laufende Nummer [Ganzzahl]
+  bon_id          Beleg → bons.csv [Ganzzahl]
+  auftrag_id      Auftrag (interner Schlüssel) [Ganzzahl]
+  vorher_bezahlt  1 = Auftrag war schon bezahlt (z. B. online), an der Kasse nur übergeben [0/1]
+
+------------------------------------------------------
+kassenbuch.csv – Kassenbuch
+Bargeldbewegungen ohne Verkauf: Anfangsbestand, Einlagen, Entnahmen (Kassensturzfähigkeit).
+
+  id           Laufende Nummer [Ganzzahl]
+  typ          anfangsbestand, einlage, entnahme [Auswahlwert]
+  betrag       Betrag in EUR [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  notiz        Grund / Vermerk [Text (bis 500)]
+  kasse_id     Kasse → kassen.csv [Ganzzahl]
+  bon_id       Zugehöriger Beleg, falls vorhanden → bons.csv [Ganzzahl]
+  benutzer_id  Erfasst von → benutzer.csv [Ganzzahl]
+  erstellt_am  Zeitpunkt [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+abschluesse.csv – Tagesabschlüsse
+Tagesabschlüsse (Z) und Zwischenberichte (X). Ein Z-Abschluss umfasst lückenlos die Zeit seit dem
+vorigen Z-Abschluss; für denselben Zeitraum ist kein zweiter möglich. Die Spalte daten enthält alle
+Abschlusswerte als JSON (Kennzahlen, Zahlungsarten, Steuer je Satz, Umsatz je Warengruppe,
+erste/letzte Belegnummer, Nacherfassungen, Partnerumsätze).
+
+  id             Laufende Nummer [Ganzzahl]
+  bon_id         Beleg des Abschlusses (Z-/X-Bon) → bons.csv [Ganzzahl]
+  kasse_id       Kasse → kassen.csv [Ganzzahl]
+  kassierer_id   Erstellt von → benutzer.csv [Ganzzahl]
+  typ            z = Tagesabschluss, x = Zwischenbericht [Auswahlwert]
+  datum          Abschlusstag [Datum JJJJ-MM-TT]
+  bis_zeitpunkt  Ende des abgeschlossenen Zeitraums [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  kassenstand    Gezählter bzw. errechneter Kassenstand in EUR [Zahl, 2 Nachkommastellen,
+                 Dezimalpunkt]
+  daten          Vollständige Abschlusswerte als JSON (siehe Inhalt) [Text (lang)]
+  erstellt_am    Zeitpunkt der Erstellung [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+nullbelege.csv – Nullbelege
+Signierte Nullbelege (Monatsbeleg und manuell ausgelöste Kontroll-Nullbelege). Start-, Jahres- und
+Sammelbelege erstellt die Signatureinrichtung selbst; sie stehen im DEP.
+
+  id                Laufende Nummer [Ganzzahl]
+  kasse_id          Kasse → kassen.csv [Ganzzahl]
+  monat             Monat, für den der Nullbeleg gilt (JJJJ-MM) [Text (7)]
+  beleg_nr          Belegnummer (eigener Nummernkreis) [Text (bis 50)]
+  ausgeloest_durch  automatisch (Monatsbeleg) oder manuell [Auswahlwert]
+  rksv_signatur     Ergebnis der Signatureinrichtung [Text (bis 255)]
+  rksv_qr           Inhalt des QR-Codes laut RKSV [Text (bis 500)]
+  benutzer_id       Ausgelöst von → benutzer.csv (leer = automatisch) [Ganzzahl]
+  erstellt_am       Zeitpunkt [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  signiert_am       Zeitpunkt der Signatur [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+rksv_ausfaelle.csv – Ausfälle der Signatureinrichtung
+Zeiträume, in denen die Signatureinrichtung nicht erreichbar oder ausgefallen war
+(Ausfall-Episoden).
+
+  id                   Laufende Nummer (Verweis ausfall_id) [Ganzzahl]
+  kasse_id             Kasse → kassen.csv [Ganzzahl]
+  erste_erkennung_am   Beginn des Ausfalls (erste Erkennung) [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  letzte_erkennung_am  Letzte Erkennung während des Ausfalls [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  geloest_am           Ende des Ausfalls (leer = noch offen) [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  anzahl_ereignisse    Anzahl der Ereignisse → rksv_ausfall_ereignisse.csv [Ganzzahl]
+
+------------------------------------------------------
+rksv_ausfall_ereignisse.csv – Ausfall-Ereignisse
+Einzelereignisse je Ausfall mit den betroffenen Belegnummern.
+
+  id               Laufende Nummer [Ganzzahl]
+  ausfall_id       Ausfall → rksv_ausfaelle.csv [Ganzzahl]
+  typ              dienst_nicht_erreichbar oder sicherheitseinrichtung_ausgefallen [Auswahlwert]
+  bon_nr           Betroffene Belegnummer [Text (bis 50)]
+  anzahl_versuche  Anzahl der Signaturversuche [Ganzzahl]
+  aufgetreten_am   Zeitpunkt [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+messen.csv – Messe-Einsätze
+Einsätze außerhalb des Geschäfts: elektronisch (Offline-Kasse mit eigener Signatureinrichtung),
+papier (Handbelege, danach einzeln nacherfasst) und mobil (Handgerät ohne Signatureinrichtung,
+Belege danach nacherfasst, siehe messe_mobilbelege.csv).
+
+  id                     Laufende Nummer (Verweis messe_sync_id) [Ganzzahl]
+  kasse_id               Kasse → kassen.csv [Ganzzahl]
+  lager_id               Messelager (interner Schlüssel) [Ganzzahl]
+  typ                    pre = Vorbereitung, post = Rückkehr [Auswahlwert]
+  variante               elektronisch, papier oder mobil [Auswahlwert]
+  status                 vorbereitet, abgeschlossen, fehler [Auswahlwert]
+  artikel_count          Anzahl mitgenommener Artikel [Ganzzahl]
+  bon_count              Anzahl Belege [Ganzzahl]
+  umsatz                 Umsatz in EUR [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  notiz                  Vermerk [Text (bis 500)]
+  differenz_begruendung  Begründung einer Differenz beim Messe-Abschluss [Text (bis 500)]
+  benutzer_id            Durchgeführt von → benutzer.csv [Ganzzahl]
+  erstellt_am            Angelegt am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  abgeschlossen_am       Abgeschlossen am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  rueckkehr_am           Rückkehr gebucht am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+messe_mobilbelege.csv – Handgeräte-Belege (Messe)
+Belege, die auf einer Messe am Handgerät ohne Signatureinrichtung erteilt wurden, fortlaufend
+nummeriert je Messe und Gerät. Jeder Beleg wird danach in der Kasse als signierter Beleg nacherfasst
+(Verweis bon_id, dort handbeleg_nr).
+
+  id               Laufende Nummer [Ganzzahl]
+  sync_id          Messe → messen.csv [Ganzzahl]
+  beleg_nr         Belegnummer am Handgerät [Text (bis 30)]
+  geraet           Gerätekennung [Text (bis 10)]
+  beleg_zeit       Zeitpunkt des Verkaufs am Handgerät [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  zahlungsart      bar oder karte_extern [Auswahlwert]
+  bruttobetrag     Belegsumme brutto in EUR [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  daten            Vollständiger Beleg vom Handgerät als JSON (Positionen, Preise, Steuer) [Text
+                   (lang)]
+  hochgeladen_am   Vom Handgerät übertragen am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  hochgeladen_von  Übertragen von → benutzer.csv [Ganzzahl]
+  bon_id           Nacherfasster, signierter Beleg → bons.csv [Ganzzahl]
+  nacherfasst_am   Nacherfasst am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+gutschein_buchungen.csv – Gutschein-Buchungen
+Bewegungen auf Gutscheinen, die von einem Beleg dieses Exports ausgelöst wurden (Verkauf, Einlösung,
+Erstattung).
+
+  id             Laufende Nummer [Ganzzahl]
+  gutschein_id   Gutschein → gutscheine.csv [Ganzzahl]
+  auftrag_id     Zugehöriger Auftrag (interner Schlüssel) [Ganzzahl]
+  kassen_bon_id  Beleg → bons.csv [Ganzzahl]
+  betrag         Betrag in EUR: negativ = Einlösung, positiv = Aufladung/Erstattung [Zahl, 2
+                 Nachkommastellen, Dezimalpunkt]
+  kanal          kasse, erp oder woocommerce (Online-Shop) [Auswahlwert]
+  notiz          Vermerk [Text (bis 255)]
+  benutzer_id    Gebucht von → benutzer.csv [Ganzzahl]
+  erstellt_am    Zeitpunkt [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+gutscheine.csv – Gutscheine
+Gutscheine, die in den Belegen oder Gutschein-Buchungen dieses Exports vorkommen (ohne
+Empfängerdaten).
+
+  id                   Interner Schlüssel (Verweis gutschein_id) [Ganzzahl]
+  code                 Gutschein-Code [Text (bis 30)]
+  betrag               Ausgestellter Betrag in EUR [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  restguthaben         Aktuelles Restguthaben in EUR (Stand beim Export) [Zahl, 2 Nachkommastellen,
+                       Dezimalpunkt]
+  gueltig_bis          Gültig bis [Datum JJJJ-MM-TT]
+  status               aktiv, teilweise, eingeloest, abgelaufen, storniert [Auswahlwert]
+  kanal_erstellt       Wo ausgestellt: kasse, erp, woocommerce, manuell [Auswahlwert]
+  auftrag_id_ursprung  Auftrag/Beleg, aus dem der Gutschein entstand (Kauf oder Erstattung)
+                       [Ganzzahl]
+  erstellt_am          Ausgestellt am [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+
+------------------------------------------------------
+protokoll.csv – Protokoll (Journal der Kasse)
+Fortlaufendes, im Programm nicht änderbares Protokoll aller Kassenvorgänge, auch derjenigen, die zu
+keinem Beleg geführt haben: abgebrochene Bons (mit Positionen und Betrag), gelöschte geparkte Bons,
+Öffnen der Kassenlade ohne Verkauf, Stornos, Kassenbuch, Tagesabschlüsse, Freigaben per Manager-PIN,
+Ausfälle der Signatureinrichtung, Registrierung, Exporte.
+
+  id                Laufende Nummer (fortlaufend über das ganze System) [Ganzzahl]
+  erstellt_am       Zeitpunkt [Datum/Zeit JJJJ-MM-TT hh:mm:ss]
+  benutzer_id       Benutzer → benutzer.csv [Ganzzahl]
+  aktion            Vorgang, z. B. kasse.bon.erstellt, kasse.bon.storniert, kasse.bon_abbrechen,
+                    kasse.bon_geparkt, kasse.bon_geparkt_geholt, kasse.kassenlade,
+                    kasse.kassenbuch.einlage/entnahme, kasse.z_bon,
+                    kasse.bfr.ausfall_begonnen/geloest, manager_override, kasse.rksv.dep_export,
+                    kasse.rksv.pruefexport [Text (bis 255)]
+  referenz_tabelle  Bezugstabelle: kassen → kassen.csv, kassen_bons → bons.csv, kassen_abschluesse →
+                    abschluesse.csv, bfr_ausfaelle → rksv_ausfaelle.csv [Text (bis 50)]
+  referenz_id       Schlüssel in der Bezugstabelle [Ganzzahl]
+  details           Einzelheiten als JSON (bei kasse.bon_abbrechen: quelle, summe, positionen mit
+                    Artikelnummer, Bezeichnung, Menge, Summe) [Text (lang)]
+  stufe             info, warn, error [Auswahlwert]
+
+------------------------------------------------------
+artikelgruppen.csv – Warengruppen
+Warengruppen mit Erlöskonto (Schlüssel artikel_gruppe_id in bon_positionen.csv).
+
+  id                       Interner Schlüssel [Ganzzahl]
+  konto_nr                 Erlöskonto in der Buchhaltung [Text (bis 10)]
+  name                     Bezeichnung [Text (bis 100)]
+  standard_steuer_prozent  Üblicher Steuersatz der Gruppe [Zahl, 2 Nachkommastellen, Dezimalpunkt]
+  aktiv                    1 = in Verwendung [0/1]
+
+------------------------------------------------------
+benutzer.csv – Benutzer
+Benutzer und Kassiere (ohne Passwörter).
+
+  id            Interner Schlüssel (Verweis benutzer_id, kassierer_id) [Ganzzahl]
+  username      Anmeldename [Text (bis 255)]
+  formularname  Angezeigter Name [Text (bis 255)]
+  aktiv         1 = aktiv, 0 = gesperrt (Benutzer werden nie gelöscht) [0/1]
+
+------------------------------------------------------
+partner.csv – Partner
+Partner, deren Ware an der Kasse verkauft wird (Kommission, Verkauf im fremden Namen, Spende).
+
+  id                Interner Schlüssel (Verweis partner_id) [Ganzzahl]
+  name              Name [Text (bis 200)]
+  typ               fremdrechnung, kommission oder spende [Auswahlwert]
+  uid_nummer        UID-Nummer des Partners [Text (bis 30)]
+  kleinunternehmer  1 = Partner ist Kleinunternehmer [0/1]
+

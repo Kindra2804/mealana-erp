@@ -30,7 +30,8 @@ foreach (array_slice((array)($d['positionen'] ?? []), 0, 100) as $p) {
 }
 
 Logger::log('kasse.bon_abbrechen', 'kassen', $kasseId ?: null, [
-    'summe'      => round((float)($d['summe'] ?? 0), 2),
+    'quelle'     => !empty($d['quelle']) ? mb_substr((string)$d['quelle'], 0, 80) : 'Bon abbrechen',
+    'summe'    => round((float)($d['summe'] ?? 0), 2),
     'anzahl'     => count($positionen),
     'positionen' => $positionen,
     'auftraege'  => array_map('intval', (array)($d['auftraege'] ?? [])),
