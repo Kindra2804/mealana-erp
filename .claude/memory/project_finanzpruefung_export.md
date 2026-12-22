@@ -21,6 +21,6 @@ Jacky 2026-12-22: Vor Inventur + Live-Start von Kasse/ERP im Geschäft alles Fin
 
 **Dev-Befund:** K1 fehlen 23/40/43 = alte X/Z-Nummern vor Migr. 212 (Altlast, Live nicht betroffen).
 
-**Offen / vor Live:** Handbuch hochladen (Jacky fragen); Paket 1.0.51 bauen; am Live Cron `z_bon_auto` + BFR einrichten; Jahresbeleg-Frage an BONit (wo druckt der BFR seinen Jahresbeleg?); Probe-Export der Steuerberatung zeigen; Klicktest Jacky: Bon parken→löschen, Kassenlade, Export-ZIP.
+**✅ 2026-12-22:** Handbuch online (finanzpruefung.html), Paket D:/ERP/pakete/nahtlos-1.0.51.zip gebaut (Commit 502d6b1). **Offen / vor Live:** 1.0.51 am Live einspielen; am Live Cron `z_bon_auto` + BFR einrichten; Jahresbeleg-Frage an BONit (wo druckt der BFR seinen Jahresbeleg?); Probe-Export der Steuerberatung zeigen; Klicktest Jacky: Bon parken→löschen, Kassenlade, Export-ZIP.
 
 Siehe [[project-rksv-exporte-fremdumsatz]], [[project-rksv-bfr]], [[project-handbuch-webseite]].
